@@ -1,0 +1,76 @@
+import { jsPDF } from 'jspdf';
+import { DISCLAIMER, countryLabel } from '../core/engine.js';
+import type { ApprovalEntry, LogCheck } from '../core/approval.js';
+
+const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': 'Changes requested' } as const;
+const STAGE = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' } as const;
+
+export const LOG_LIMITS =
+  'Reviewer names and roles are typed in, not verified logins. Each entry stores a SHA-256 fingerprint of the exact text reviewed and of the entry before it, so a later change to the document or the log shows up. The fingerprints show tampering; they cannot prevent it.';
+
+/** A readable PDF of the approval log, for sharing with an auditor or regulator on request. */
+export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'Untitled document'): jsPDF {
+  const doc = new jsPDF({ unit: 'pt', format: 'a4' });
+  const margin = 48;
+  const width = doc.internal.pageSize.getWidth() - margin * 2;
+  const bottom = doc.internal.pageSize.getHeight() - margin;
+  let y = margin;
+
+  const write = (text: string, size = 10, style: 'normal' | 'bold' = 'normal', gap = 4) => {
+    doc.setFont('helvetica', style).setFontSize(size);
+    for (const line of doc.splitTextToSize(text, width) as string[]) {
+      if (y + size > bottom) {
+        doc.addPage();
+        y = margin;
+      }
+      doc.text(line, margin, y + size);
+      y += size * 1.35;
+    }
+    y += gap;
+  };
+
+  write('PromoProof approval log', 18, 'bold', 6);
+  write(`Document: ${title}`, 11);
+  write(`Exported: ${new Date().toISOString()}`, 9);
+  write(
+    check.intact
+      ? 'Log check: every entry is intact and linked to the one before it.'
+      : `Log check: problems found. ${check.problems.join(' ')}`,
+    10,
+    'bold',
+  );
+  if (log.some((e) => e.decision === 'approve')) {
+    write(
+      check.matchesLastApproval
+        ? 'The current text matches the version last approved.'
+        : 'The current text does not match the version last approved, or was not supplied.',
+      10,
+    );
+  }
+  y += 6;
+
+  for (const e of log) {
+    write(`${e.index + 1}. ${STAGE[e.stage]}: ${DECISION[e.decision]}`, 12, 'bold', 2);
+    write(`${e.reviewer}, ${e.role}. ${e.timestamp}`, 10, 'normal', 2);
+    write(
+      `Version ${e.documentVersion}. Audience: ${e.settings.audience}. Runs in: ${
+        e.settings.countries.map(countryLabel).join(', ') || 'not set'
+      }. Must not reach: ${e.settings.excludedCountries.map(countryLabel).join(', ') || 'none set'}. Channels: ${
+        e.settings.channels.join(', ') || 'not set'
+      }. Type: ${e.settings.contentType}.`,
+      9,
+      'normal',
+      2,
+    );
+    write(`PromoProof findings at review: ${e.findings.high} high, ${e.findings.medium} medium, ${e.findings.low} low.`, 9, 'normal', 2);
+    if (e.firstUse || e.lastUse) write(`First use: ${e.firstUse ?? 'not set'}. Last use: ${e.lastUse ?? 'not set'}.`, 9, 'normal', 2);
+    if (e.comments) write(`Comments: ${e.comments}`, 10, 'normal', 2);
+    write(`Document fingerprint: ${e.documentHash}`, 7, 'normal', 1);
+    write(`Entry fingerprint: ${e.entryHash}`, 7, 'normal', 1);
+    write(`Previous entry: ${e.previousHash}`, 7, 'normal', 10);
+  }
+
+  write(LOG_LIMITS, 8, 'normal', 6);
+  write(DISCLAIMER, 8);
+  return doc;
+}
