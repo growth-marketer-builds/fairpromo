@@ -82,7 +82,7 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   // Missing elements go after the line that triggered them, or at the top for whole-document findings.
   const insertsAfter = new Map<number, Finding[]>();
   for (const f of lineLevel) {
-    const key = insertAfterLine(f);
+    const key = insertAfterLine(f, lines[0]);
     insertsAfter.set(key, [...(insertsAfter.get(key) ?? []), f]);
   }
 

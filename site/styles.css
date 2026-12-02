@@ -1003,18 +1003,19 @@ main.wrap {
   margin-top: 6px;
 }
 
+/* Neutral, not green: no flags is not the same as approved. */
 .all-clear {
   display: flex;
   gap: 12px;
   align-items: flex-start;
   padding: 16px;
-  border: 1px solid var(--go);
+  border: 1px solid var(--rule);
   border-radius: var(--radius-sm);
-  background: var(--go-bg);
+  background: var(--surface-2, transparent);
 }
 
 .all-clear .icon {
-  color: var(--go);
+  color: var(--ink-2);
   width: 28px;
   height: 28px;
 }
