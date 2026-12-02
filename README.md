@@ -22,7 +22,7 @@ always a human's.
   withdrawn in 2024 after it stepped in, a 97.5% increase on 2023.
   ([FCA press release, February 2025](https://www.fca.org.uk/news/press-releases/fca-steps-action-against-misleading-financial-adverts))
 - In research by Saifr with US financial marketing and compliance leaders, more than half said a
-  single piece of content takes their team four to five days to clear.
+  single piece of content takes their team four to five days to get approved.
   ([FinTech Global, June 2026](https://fintech.global/2026/06/25/why-compliance-teams-are-losing-the-content-race/))
 
 Most of what gets bounced is the same handful of issues: a promise that sounds like a guarantee, a
@@ -124,7 +124,7 @@ Rules engine only, run on 2 December 2026 over 28 documents written for three of
 | --- | --- | --- | --- | --- | --- | --- |
 | ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 36 | 35 | 97.2% | 36 | 1 (2.8%) | 1 of 5 |
+| uk-fca | 34 | 33 | 97.1% | 34 | 1 (2.9%) | 1 of 5 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
 
@@ -162,7 +162,7 @@ annotation on the exact line, with the rule and its source.
 
 The demo and the command line run entirely on your machine. There is no server, no account, no
 analytics and no tracking. The page's content security policy stops it loading anything from
-anywhere else. The approval log is kept in your browser's local storage until you clear it.
+anywhere else. The approval log is kept in your browser's local storage until you delete it.
 
 ## Disclaimer
 
@@ -175,6 +175,8 @@ provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 
 Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
 for free, including at work, for anything except building a product that competes with PromoProof.
+
+Required Notice: Copyright 2026 growth-marketer-builds (https://github.com/growth-marketer-builds/promoproof)
 
 ## More about the project
 

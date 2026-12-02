@@ -1,7 +1,8 @@
 #!/usr/bin/env bash
 # Blocks a push if the tracked files or history contain secrets or personal data.
-# Pattern checks only, so no private term is ever stored in the repo.
-# Optional: list extra private terms, one per line, in an untracked .private-terms file.
+# Blocks a push that contains personal data or secrets, using patterns only.
+# Optional: add words your own team never wants committed, such as client names, one per line, in an
+# untracked .private-terms file.
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
 fail=0
