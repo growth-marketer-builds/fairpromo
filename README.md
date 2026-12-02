@@ -171,7 +171,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.2
+- uses: growth-marketer-builds/promoproof@v0.1.3
   with:
     files: copy/launch-email.md copy/landing.md
     type: email

@@ -363,6 +363,7 @@ function goTo(step: number, focus = true) {
   state.step = step;
   state.reached = Math.max(state.reached, step);
   document.querySelectorAll<HTMLElement>('section.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
+  if (step === 1) fitEditor();
   renderStepper();
   if (focus) {
     window.scrollTo({ top: 0 });
@@ -544,6 +545,7 @@ function setupStatic() {
   // Step 1
   const editor = $<HTMLTextAreaElement>('editor');
   editor.addEventListener('input', () => {
+    fitEditor();
     if (state.docId !== 'custom') {
       state.docId = 'custom';
       state.title = 'Your copy';
@@ -701,7 +703,15 @@ function setDocument(id: string, title: string, text: string, hasImages: boolean
   if (settings) state.settings = { ...settings, countries: [...settings.countries], excludedCountries: [...settings.excludedCountries], channels: [...settings.channels] };
   setText(text);
   $<HTMLTextAreaElement>('editor').value = text;
+  fitEditor();
   syncSettingsForm();
+}
+
+// The paste box grows with its text, up to the cap set in the styles, then scrolls.
+function fitEditor() {
+  const area = $<HTMLTextAreaElement>('editor');
+  area.style.height = 'auto';
+  if (area.value) area.style.height = `${area.scrollHeight + 4}px`;
 }
 
 // An example already knows who it is for, so it goes straight to the results.
