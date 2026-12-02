@@ -12,6 +12,7 @@ description: >-
 rules:
   - id: us-finra/promissory-claims
     title: Promise of a guaranteed or risk-free result
+    plain: 'Don''t promise a guaranteed or risk-free result.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -72,6 +73,7 @@ rules:
 
   - id: us-finra/predictions
     title: Prediction or projection of performance
+    plain: 'Don''t predict performance.'
     check: forward-looking
     severity: high
     explanation: >-
@@ -102,6 +104,7 @@ rules:
 
   - id: us-finra/exaggerated-claims
     title: Exaggerated or unwarranted claim
+    plain: 'Tone down claims you can''t back up.'
     check: comparisons-rankings
     severity: medium
     explanation: >-
@@ -135,6 +138,7 @@ rules:
 
   - id: us-finra/tax-free-claims
     title: Tax-free claim without saying which taxes
+    plain: 'Say which taxes it is free of.'
     check: tax-guaranteed-income
     severity: medium
     kind: requires
@@ -165,6 +169,7 @@ rules:
 
   - id: us-finra/comparison-differences
     title: Comparison that may not show the material differences
+    plain: 'Show the key differences in any comparison.'
     check: comparisons-rankings
     severity: medium
     explanation: >-
@@ -189,6 +194,7 @@ rules:
 
   - id: us-finra/testimonial-disclosures
     title: Customer testimonial without the required statements
+    plain: 'Add the required statements to the testimonial.'
     check: testimonials-endorsements
     severity: medium
     kind: requires
@@ -221,6 +227,7 @@ rules:
 
   - id: us-finra/regulator-endorsement
     title: Claim that FINRA or a regulator approves or backs the firm
+    plain: 'Don''t say a regulator approves or backs the firm.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -245,6 +252,7 @@ rules:
 
   - id: us-finra/member-name
     title: Check the member firm's name is shown prominently
+    plain: 'Show the firm''s name clearly.'
     check: missing-disclosure
     severity: low
     kind: reminder

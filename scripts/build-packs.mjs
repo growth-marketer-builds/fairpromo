@@ -59,9 +59,10 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
     if (!rule.id?.startsWith(`${pack.id}/`)) fail(at, `id must start with ${pack.id}/`);
     if (ids.has(rule.id)) fail(at, 'duplicate id');
     ids.add(rule.id);
-    for (const key of ['title', 'check', 'severity', 'explanation', 'source', 'fix']) {
+    for (const key of ['title', 'plain', 'check', 'severity', 'explanation', 'source', 'fix']) {
       if (!rule[key]) fail(at, `missing ${key}`);
     }
+    if (rule.plain && (rule.plain.length > 70 || !/[.]$/.test(rule.plain))) fail(at, 'plain must be one short sentence of 70 characters or fewer');
     if (!CHECKS.includes(rule.check)) fail(at, `unknown check ${rule.check}`);
     if (!SEVERITIES.includes(rule.severity)) fail(at, `unknown severity ${rule.severity}`);
     const kind = rule.kind ?? (rule.requires ? 'requires' : 'pattern');

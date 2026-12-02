@@ -433,3 +433,28 @@ describe('uk-fca: capital at risk, growth promises and statements', () => {
     expect(ids(selling, { contentType: 'email', channels: ['email'] })).toContain('uk-fca/capital-at-risk');
   });
 });
+
+// Found in a simulated compliance review on 2 Dec 2026, then added as general patterns.
+describe('uk-fca: claims a reviewer found missed', () => {
+  it('flags "nothing to lose", a reversed past performance warning and "not had a down year"', () => {
+    expect(ids('Your money is covered, so there is nothing to lose.')).toContain('uk-fca/risk-free-language');
+    expect(ids('Past performance is a good guide to future returns.')).toContain('uk-fca/promised-returns');
+    expect(ids('The fund has not had a down year since 2019.')).toContain('uk-fca/promised-returns');
+    expect(ids("It hasn't had a losing month.")).toContain('uk-fca/promised-returns');
+  });
+
+  it('flags "we expect returns of" as a forecast', () => {
+    expect(ids('We expect returns of around 10% in 2027.')).toContain('uk-fca/forecast-warning');
+  });
+
+  it('flags "most trusted" and "rate us best" comparisons', () => {
+    expect(ids("Example is the UK's most trusted crypto exchange.")).toContain('uk-fca/comparisons-rankings');
+    expect(ids('9 out of 10 users rate us best.')).toContain('uk-fca/comparisons-rankings');
+  });
+
+  it('flags the whole refer-a-friend offer, and "FCA registered" next to crypto', () => {
+    const r = check('Buy bitcoin today. Refer a friend and you both get £50 in BTC.', PACKS, retailUk);
+    expect(r.findings.find((f) => f.ruleId === 'uk-fca/incentives')?.match).toBe('Refer a friend and you both get £50 in BTC');
+    expect(ids('Example is FCA registered, so trade bitcoin with us.')).toContain('uk-fca/regulated-unregulated-mix');
+  });
+});

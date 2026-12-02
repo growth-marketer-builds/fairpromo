@@ -71,6 +71,8 @@ export interface Rule {
   id: string;
   pack: string;
   title: string;
+  /** What to do, in everyday words, in one short sentence. */
+  plain: string;
   regulator: string;
   check: CheckId;
   severity: Severity;
@@ -150,6 +152,8 @@ export interface Finding {
   pack: string;
   check: CheckId;
   title: string;
+  /** What to do, in everyday words. */
+  plain: string;
   severity: Severity;
   explanation: string;
   source: Source;
