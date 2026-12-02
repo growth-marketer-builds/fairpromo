@@ -5,7 +5,7 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 6, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 7, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
@@ -19,10 +19,36 @@ Daniel.
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
 
-## Run 6, 2 December 2026: a second outside review, and press releases
+## Run 7, 2 December 2026: a third review
 
-A second outside review, played as a compliance officer, a hiring manager and a copy editor,
-tested PromoProof with its own risky copy. It found real gaps, and each fix below was checked
+A third review of the same kind found that two run 6 fixes were only partial, and one made things
+worse:
+
+1. **FSCS.** Run 6 stopped flagging "protected" on any line that named the FSCS. That also hid
+   "Your bitcoin is protected by the FSCS", which is false. The exception now applies to cash only,
+   and lines about crypto or investments are checked as before.
+2. **Service guarantees.** Run 6 only covered "guarantee to answer". "We guarantee 24/7 support" and
+   "money-back guarantee" are now left alone too.
+3. **Forecasts flagged as yields.** Run 6 only covered "expected to". "Projected returns of 6% to 8%"
+   and "a target return of 5% to 9%" are now left to the forecast rule.
+
+It also found new gaps, now fixed with tests: "guaranteed 8% returns" with the figure in the middle
+(SEC, FINRA and EU), "FDIC-insured" claimed for crypto (FINRA), "will make investing simple" read as
+a prediction (FINRA), a fixed savings rate asked to say it can fall (UK), and "the easiest money I
+have made", "12% a year, every year", "I made £3,000 in a week" and "your crypto is safe" (UK).
+
+Two things are said on screen now rather than fixed in rules: PromoProof has no US crypto rules, and
+the EU pack covers MiCA only. When copy falls into either gap, the results say so, so a clean result
+is not read as a clean bill of health. A US firm can also now say whether it is an adviser, a
+broker-dealer or both, so it only gets the rules that apply to it.
+
+The benchmark numbers did not change: none of the 32 documents used this wording, which is a reminder
+that the set is small.
+
+## Run 6, 2 December 2026: a second review, and press releases
+
+A second review, by a separate AI agent given only the repository and asked to play a compliance
+officer, a hiring manager and a copy editor, tested PromoProof with its own risky copy. It found real gaps, and each fix below was checked
 against the regulator's text first:
 
 1. **US promises.** "Your money is safe with us" and "our token will 10x by summer" got no flag in
@@ -60,7 +86,7 @@ done on the same documents, so these numbers are kinder than a fresh set would b
 
 ## Run 5, 2 December 2026: one warning for crypto, and "is the best" claims
 
-No new documents. Three changes came from an outside review of the demo:
+No new documents. Three changes came from a review of the demo by a separate AI agent with no part in the build:
 
 1. **One crypto warning, not two.** A crypto post with no warning was flagged twice: once for the
    prescribed crypto risk warning and once for a capital at risk statement. The prescribed warning

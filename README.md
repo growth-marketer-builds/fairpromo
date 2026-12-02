@@ -56,7 +56,7 @@ colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
 The page uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart.
-It works with a keyboard and screen reader, and is checked with axe on desktop and phone, in light and dark mode.
+It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, in light and dark mode. It has not yet been tested by screen reader users.
 
 ![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
@@ -68,7 +68,7 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
 | [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments) and FCA guidance FG24/1 on social media and influencers | 26 | Ready |
-| [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 7 | Ready |
+| [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 8 | Ready |
 | [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
 | [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA): misleading advantages, risk warnings, the set statement and white paper details for token offers and listings, interest on stablecoins, e-money token redemption, labelling influencer posts | 7 | Ready |
 | `ca-ciro` | Canada | | Next |

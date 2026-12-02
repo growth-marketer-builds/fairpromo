@@ -35,17 +35,15 @@ A rule that real reviewers find noisy gets tuned or cut, and the results get pub
    (Singapore MAS, Hong Kong SFC, Australia ASIC) and the Middle East (Dubai VARA, DFSA, Abu Dhabi
    FSRA, Saudi Capital Market Authority). Each rule is checked against the regulator's own text
    before it ships.
-2. **Firm type:** ask whether a US firm is an investment adviser, a broker-dealer or both, so US copy
-   is only checked against the rules that apply.
-3. **Re-review only what changed:** show compliance and legal the lines that changed since they last
+2. **Re-review only what changed:** show compliance and legal the lines that changed since they last
    looked, with earlier findings marked fixed, open or new.
-4. **Optional AI review:** off by default, using the user's own key, adding judgment on context, tone
+3. **Optional AI review:** off by default, using the user's own key, adding judgment on context, tone
    and implied claims that patterns cannot see. The rules engine stays first and free.
-5. **Weekly rule watch:** a scheduled workflow that checks regulators' publication pages and opens an
+4. **Weekly rule watch:** a scheduled workflow that checks regulators' publication pages and opens an
    issue when a rule or guidance note changes.
-6. **Team playbook:** approved wording and dismissed patterns saved for a team and applied on the
+5. **Team playbook:** approved wording and dismissed patterns saved for a team and applied on the
    next check, kept on the team's own machine.
-7. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
+6. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
    internal tools. The GitHub Action already exists.
 
 ## Cut, and why
