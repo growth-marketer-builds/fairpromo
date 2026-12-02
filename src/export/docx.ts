@@ -44,6 +44,7 @@ function commentText(f: Finding, resolved: boolean, inserted: boolean): string[]
     `Suggested fix: ${f.suggestion}`,
     ...(f.insert && !f.missing ? [`Use this wording: ${f.insert}`] : []),
     ...(inserted ? ['PromoProof added the wording here as a tracked change. Accept it, or reject it and fix this another way.'] : []),
+    ...(f.also ?? []).map((a) => `Also breaks ${a.source.citation}: ${a.title}. ${a.source.url}`),
     source,
   ];
 }

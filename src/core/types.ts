@@ -145,6 +145,8 @@ export interface Finding {
   insert?: string;
   /** Put the inserted text at the very top of the copy. */
   insertFirst?: boolean;
+  /** Other rules the same words break, shown on one card instead of two. */
+  also?: { ruleId: string; title: string; source: Source }[];
   /** What a person still has to check by hand after the inserted text goes in. */
   alsoCheck?: string;
   /**
