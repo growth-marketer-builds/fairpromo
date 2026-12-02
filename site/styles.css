@@ -65,6 +65,7 @@
   --radius: 10px;
   --radius-sm: 6px;
   --logo-tile: #1b3558;
+  --logo-edge: #1b3558;
   --logo-mark: #ffffff;
   --logo-tick: #3ccf86;
   --display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
@@ -108,6 +109,8 @@
   --logo-tile: #1b3558;
   --logo-mark: #fff;
   --logo-tick: #3ccf86;
+  /* A thin lighter edge, so the same navy tile still stands out on the dark page. */
+  --logo-edge: #5a7aa6;
   color-scheme: dark;
 }
 
@@ -680,8 +683,8 @@ main.wrap {
     '. show'
     'title show'
     'lede show'
-    'proof show'
     'cta show'
+    'proof show'
     '. show';
   column-gap: 48px;
   padding-bottom: 48px;
@@ -702,6 +705,7 @@ main.wrap {
 
 .hero .proof {
   grid-area: proof;
+  margin-top: 28px;
 }
 
 .hero .hero-actions {
@@ -1160,7 +1164,7 @@ main.wrap {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'title' 'lede' 'show' 'proof' 'cta';
+    grid-template-areas: 'title' 'lede' 'cta' 'show' 'proof';
     padding-bottom: 36px;
   }
   .hero .showcase {

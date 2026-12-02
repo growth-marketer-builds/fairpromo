@@ -53,7 +53,7 @@ The Example Wealth team`,
     settings: { contentType: 'blog', audience: 'retail', countries: ['US'], excludedCountries: [], channels: ['website'] },
     text: `Why our clients never worry about the market
 
-Our model portfolio returned 22% last year and has never had a losing year.
+Our flagship portfolio returned 22% last year and has never had a losing year.
 Our AI predicts market turns before they happen, so you never miss a rally.
 Book a free call with an Example Advisors planner.`,
   },

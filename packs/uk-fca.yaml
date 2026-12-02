@@ -12,8 +12,8 @@ description: >-
 rules:
   # Fair, clear and not misleading
   - id: uk-fca/guaranteed-protected-secure
-    title: '"Guaranteed", "protected" or "secure" used to describe a product'
-    plain: 'Don''t call it guaranteed, protected or secure.'
+    title: '"Guaranteed", "protected", "secure" or "FCA approved" used to describe a product'
+    plain: 'Don''t call it guaranteed, safe, secure or FCA approved.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -453,7 +453,7 @@ rules:
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking)\b'
     patterns:
-      - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b'
+      - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b(?:\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment))?'
       - '\byou\s+(?:may|might|could)\s+lose\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment)\b'
       - '\b(?:you\s+are\s+)?unlikely\s+to\s+be\s+protected\b'
     unless:
