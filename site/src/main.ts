@@ -501,7 +501,10 @@ function renderShow(i: number, focusTab = false) {
   const settings = { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) };
   // The same tidy list the checker shows, so the count here matches what opens there.
   const all_ = tidy(check(s.text, PACKS, settings)).findings;
-  const found = all_.filter((f) => !f.missing && show.lines.includes(f.line) && f.end > f.start);
+  // A mark that stops inside a word such as "AI-driven" runs on to the end of the word, so a pin never splits it.
+  const found = all_
+    .filter((f) => !f.missing && show.lines.includes(f.line) && f.end > f.start)
+    .map((f) => ({ ...f, end: f.end + (/^[-\w]+/.exec((all[f.line] ?? '').slice(f.end))?.[0].length ?? 0) }));
   // One mark per phrase: the longest span wins, then the most serious finding on it.
   const marks: Finding[] = [];
   for (const f of [...found].sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end || sevRank(b.severity) - sevRank(a.severity))) {
@@ -549,14 +552,16 @@ function renderShow(i: number, focusTab = false) {
   );
   // Problems with no words to mark, such as a missing warning, get a plus sign instead of a pin.
   // A second rule on words already marked shares that mark's pin.
-  const rest = all_.filter((f) => !marks.includes(f));
+  const same = (a: Finding, b: Finding) => a.ruleId === b.ruleId && a.line === b.line && a.start === b.start;
+  const rest = all_.filter((f) => !marks.some((m) => same(m, f)));
   const pinOf = (f: Finding) => {
     const m = marks.findIndex((k) => !f.missing && k.line === f.line && f.start < k.end && f.end > k.start);
     return m >= 0 ? String(m + 1) : '+';
   };
   const notes = [...marks.map((f, i) => [f, String(i + 1)] as const), ...rest.map((f) => [f, pinOf(f)] as const)];
-  const n = notes.length;
-  $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found`;
+  const toCheck = notes.filter(([f]) => f.severity === 'low').length;
+  const n = notes.length - toCheck;
+  $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found${toCheck ? `, and ${toCheck} ${toCheck === 1 ? 'thing' : 'things'} to check` : ''}`;
   $('show-notes').replaceChildren(
     ...notes.map(([f, pin]) =>
       h(
@@ -771,6 +776,7 @@ function setupStatic() {
     }
     setText(editor.value);
     $('file-status').textContent = '';
+    $('file-status').classList.remove('error');
   });
   // Control or Command and Enter moves on, for people who live on the keyboard.
   editor.addEventListener('keydown', (e) => {
@@ -895,6 +901,16 @@ function syncSettingsForm() {
 // ---------- Loading copy ----------
 
 function toStep2() {
+  // Too little copy to check is said up front, rather than letting it through to an empty result.
+  const words = state.text.trim().split(/\s+/).filter(Boolean).length;
+  if (!SAMPLES.some((s) => s.id === state.docId) && words < 3) {
+    const status = $('file-status');
+    status.textContent = words ? 'That is very short. Paste the full copy so nothing is missed.' : 'Paste your copy first, or upload a file.';
+    status.classList.add('error');
+    $('editor').focus();
+    return;
+  }
+  $('file-status').classList.remove('error');
   state.typeNeeded = false;
   if (state.text.trim() && !state.typeTouched && !SAMPLES.some((s) => s.id === state.docId)) {
     const guess = guessType(state.text);
@@ -1072,7 +1088,7 @@ function renderHead() {
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('copy-fixed').hidden = fixed.text === state.text;
   $('settings-summary').replaceChildren(
-    `${settingsSentence()} ${rulesRun()} rules checked. `,
+    `${settingsSentence()} ${rulesRun()} of ${PACKS.reduce((n, p) => n + p.rules.length, 0)} rules apply to this copy. `,
     h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
   );
   $('image-note').hidden = !state.hasImages;
