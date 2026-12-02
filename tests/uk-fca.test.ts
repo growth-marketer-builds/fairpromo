@@ -253,3 +253,15 @@ describe('uk-fca: second review fixes', () => {
     expect(ids('The fund returned 41% over the five years to 31 December 2025. Source: Example Data.')).not.toContain('uk-fca/past-performance-period-source');
   });
 });
+
+describe('uk-fca: press release tuning', () => {
+  it('does not treat a job title as investing', () => {
+    expect(ids('She will report to the chief investment officer.')).not.toContain('uk-fca/capital-at-risk');
+  });
+
+  it('treats "expected to return 7%" as a forecast, not a yield', () => {
+    const found = ids('Our fund is expected to return 7% in 2026.');
+    expect(found).toContain('uk-fca/forecast-warning');
+    expect(found).not.toContain('uk-fca/yield-balance');
+  });
+});
