@@ -46,7 +46,7 @@ headings such as "What's wrong" and "How to fix it".
 
 ## Built for every reader
 
-The demo uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart, and left-aligned text
+The demo uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart (its zero carries a slash so it is never read as the letter O, and that is kept on purpose), and left-aligned text
 with generous spacing. An "Easier reading" switch makes text larger and adds space between lines,
 letters and words. Each step asks one question. Everything works with a keyboard, controls have
 labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,

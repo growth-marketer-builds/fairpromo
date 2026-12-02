@@ -230,7 +230,7 @@ function buildFixed(): Fixed {
   const out: string[] = [];
   const lineMap: number[] = [];
   const pushAdds = (at: number) => {
-    for (const f of adds) if (insertAfterLine(f) === at) out.push(f.insert ?? '');
+    for (const f of adds) if (insertAfterLine(f, lines[0]) === at) out.push(f.insert ?? '');
   };
   pushAdds(-1);
   lines.forEach((text, i) => {
@@ -740,6 +740,7 @@ function renderHead() {
       (over ? ' That is longer than the 280 characters a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.' : '')
     : '';
   $('mark-hint').hidden = !openFindings().some(isInline);
+  $('copy-fixed').hidden = fixed.text === state.text;
   $('settings-summary').replaceChildren(
     `${settingsSentence()} ${rulesRun()} rules checked. `,
     h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
@@ -765,7 +766,7 @@ function renderDoc() {
   const added = activeFindings().filter((f) => f.insert && state.added[keyOf(f)]);
   const addedAfter = (at: number) => {
     for (const f of added) {
-      if (insertAfterLine(f) === at) {
+      if (insertAfterLine(f, splitLines(state.text)[0]) === at) {
         doc.append(h('li', { class: 'added' }, h('span', { class: 'visually-hidden' }, 'Added: '), h('span', { class: 'line' }, h('ins', {}, f.insert ?? ''))));
       }
     }
@@ -862,7 +863,7 @@ function renderChecklist() {
           'div',
           {},
           h('p', {}, h('strong', {}, 'No issues found by PromoProof in the rule packs that ran.')),
-          h('p', {}, 'That is not the same as compliant. A qualified compliance professional still needs to review it.'),
+          h('p', {}, 'PromoProof looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
         ),
       ),
     );

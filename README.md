@@ -37,6 +37,14 @@ Most of what gets bounced is the same handful of issues: a promise that sounds l
 missing risk warning, a past return with no warning beside it. Writers can fix those themselves if
 they see them first, which leaves compliance free for the hard calls.
 
+## How it spreads
+
+1. **Who starts:** one marketer, on their own, because it is free, private and needs no sign-up or IT approval.
+2. **How it spreads:** they send compliance the Word file with tracked changes and sources, and
+   compliance asks the rest of the team to run copy through it first.
+3. **The number that matters:** rounds of review per piece. The first target is one round fewer on
+   average across a team's first ten pieces. More in [next steps](docs/next-steps.md).
+
 ## Try it
 
 Open the [live demo](https://growth-marketer-builds.github.io/promoproof/) and pick an example, or paste
@@ -83,7 +91,7 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 | `ca-ciro` | Canada | | Next |
 | `apac` | Singapore, Hong Kong, Australia | | Next |
 | `middle-east` | UAE (VARA, DFSA, FSRA) and Saudi Arabia | | Next |
-| [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof (SEC Marketing Rule, FTC Act and CAP Code) | 5 | Ready |
+| [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof. It cites US and UK cases (SEC Marketing Rule, FTC Act and CAP Code) as examples of how regulators treat these claims, not as the law in every market | 5 | Ready |
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
@@ -165,7 +173,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.0
+- uses: growth-marketer-builds/promoproof@v0.1.1
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
@@ -205,3 +213,9 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 PromoProof was built with [Claude Code](https://claude.com/claude-code). The maintainer chose the
 problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
+
+It was built in a one-day sprint on 2 December 2026. That day, every rule's source was opened on the
+regulator's own site and its wording checked against the rule, and nine rounds of review by AI
+agents playing compliance officers, marketers and first-time users found misses that were then
+fixed, as [the results](docs/results.md) show. No qualified compliance professional has reviewed the
+rules yet. That review is the next step, and its findings will be published here.

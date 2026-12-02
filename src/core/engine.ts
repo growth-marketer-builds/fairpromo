@@ -70,9 +70,13 @@ function finding(rule: Rule, line: number, start: number, end: number, match: st
   };
 }
 
-/** The line an inserted text goes after: -1 means the very top of the copy. */
-export function insertAfterLine(f: Finding): number {
-  return f.insertFirst || f.line < 0 ? -1 : f.line;
+/**
+ * The line an inserted text goes after: -1 means the very top of the copy. Text that has to come
+ * first still goes below an email's "Subject:" line, so it opens the body.
+ */
+export function insertAfterLine(f: Finding, firstLine = ''): number {
+  if (f.insertFirst) return /^\s*subject\s*:/i.test(firstLine) ? 0 : -1;
+  return f.line < 0 ? -1 : f.line;
 }
 
 const LEGEND = {
