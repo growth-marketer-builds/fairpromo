@@ -235,9 +235,22 @@ a:hover {
   color: var(--shell);
 }
 
+.private-short {
+  display: none;
+}
+
+/* On phones the promise stays, in one word. */
 @media (max-width: 720px) {
-  .private {
-    display: none;
+  .private-long {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .private-short {
+    display: inline;
   }
 }
 
@@ -765,7 +778,9 @@ main.wrap {
   margin-bottom: 20px;
 }
 
+/* The heading takes its own line, so the summary below it stays put as the count changes. */
 .result-head h1 {
+  flex: 1 1 100%;
   margin: 0;
 }
 

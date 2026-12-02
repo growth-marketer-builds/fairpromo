@@ -10,7 +10,7 @@ import {
   TextRun,
 } from 'docx';
 import type { ICommentOptions, ParagraphChild } from 'docx';
-import { splitLines } from '../core/engine.js';
+import { insertAfterLine, longDate, splitLines } from '../core/engine.js';
 import type { Finding, Report } from '../core/types.js';
 
 /** A rewrite the user accepted: replace [start, end) on a line with new text, as a tracked change. */
@@ -29,19 +29,25 @@ export interface DocxOptions {
   /** Name shown on the tracked changes and comments. Default "PromoProof". */
   author?: string;
   date?: Date;
+  /** Findings the writer has already fixed in this draft. Their comments say so instead of asking for a fix. */
+  resolved?: (f: Finding) => boolean;
 }
 
 const SEV = { high: 'Must fix', medium: 'Should fix', low: 'Check' } as const;
 
-function commentText(f: Finding): string[] {
+function commentText(f: Finding, resolved: boolean, inserted: boolean): string[] {
+  const source = `Rule ${f.ruleId}. Source: ${f.source.citation}, ${f.source.url} (checked ${longDate(f.source.checked)}).`;
+  if (resolved) return [`Fixed in this draft: ${f.title}`, `Why it was flagged: ${f.explanation}`, source];
   return [
     `${SEV[f.severity]}: ${f.title}`,
     `Why: ${f.explanation}`,
     `Suggested fix: ${f.suggestion}`,
     ...(f.insert && !f.missing ? [`Use this wording: ${f.insert}`] : []),
-    `Rule ${f.ruleId}. Source: ${f.source.citation}, ${f.source.url} (checked ${f.source.checked}).`,
+    ...(inserted ? ['PromoProof added the wording here as a tracked change. Accept it, or reject it and fix this another way.'] : []),
+    source,
   ];
 }
+
 
 /**
  * Builds the Word document. Every finding becomes a comment on the flagged words. Accepted rewrites
@@ -71,20 +77,22 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   const inline = report.findings.filter(isInline);
   const lineLevel = report.findings.filter((f) => !isInline(f));
   const insertMissing = options.insertMissing ?? true;
+  const resolved = options.resolved ?? (() => false);
 
   // Missing elements go after the line that triggered them, or at the top for whole-document findings.
   const insertsAfter = new Map<number, Finding[]>();
   for (const f of lineLevel) {
-    const key = f.line >= 0 ? f.line : -1;
+    const key = insertAfterLine(f);
     insertsAfter.set(key, [...(insertsAfter.get(key) ?? []), f]);
   }
 
   const paragraphs: Paragraph[] = [];
   const insertParagraphs = (key: number) => {
     for (const f of insertsAfter.get(key) ?? []) {
-      const id = addComment(commentText(f));
+      const inserted = insertMissing && !!f.insert;
+      const id = addComment(commentText(f, resolved(f), inserted && !resolved(f)));
       const children: ParagraphChild[] = [new CommentRangeStart(id)];
-      if (insertMissing && f.insert) children.push(new InsertedTextRun({ text: f.insert, id: nextId++, author, date }));
+      if (inserted) children.push(new InsertedTextRun({ text: f.insert, id: nextId++, author, date }));
       children.push(new CommentRangeEnd(id), new TextRun({ children: [new CommentReference(id)] }));
       paragraphs.push(new Paragraph({ children }));
     }
@@ -94,7 +102,7 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   lines.forEach((lineText, i) => {
     const children = lineChildren(
       lineText,
-      inline.filter((f) => f.line === i).map((f) => ({ f, id: addComment(commentText(f)) })),
+      inline.filter((f) => f.line === i).map((f) => ({ f, id: addComment(commentText(f, resolved(f), false)) })),
       revisions.filter((r) => r.line === i),
       () => nextId++,
       author,
@@ -110,6 +118,7 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
 
   return new Document({
     creator: 'PromoProof',
+    lastModifiedBy: 'PromoProof',
     title: 'PromoProof pre-check',
     description: `${report.summary} ${report.disclaimer}`,
     comments: { children: comments },

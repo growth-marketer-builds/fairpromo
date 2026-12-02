@@ -53,3 +53,23 @@ describe('Word export', () => {
     expect(doc).toContain('Third line with symbols &amp; &lt; &gt;.');
   });
 });
+
+describe('Word export after fixes', () => {
+  it('marks fixed findings, puts the crypto warning first and names PromoProof as last editor', async () => {
+    const text = 'Line one about our app.\nBuy bitcoin today. It is risk-free.';
+    const report = check(text, PACKS, settings);
+    const risk = report.findings.find((f) => f.ruleId === 'uk-fca/risk-free-language')!;
+    const zip = await JSZip.loadAsync(
+      await docxBuffer(text, report, { resolved: (f) => f === risk, date: new Date('2026-12-02T09:00:00Z') }),
+    );
+    const comments = await zip.file('word/comments.xml')!.async('string');
+    const doc = await zip.file('word/document.xml')!.async('string');
+    const core = await zip.file('docProps/core.xml')!.async('string');
+    expect(comments).toContain('Fixed in this draft: Claim that an investment has no risk');
+    expect(comments).toContain('checked 2 December 2026');
+    expect(comments).not.toContain('Must fix: Claim that an investment has no risk');
+    // The prescribed crypto warning is inserted before the first line of the copy.
+    expect(doc.indexOf('prepared to lose all the money')).toBeLessThan(doc.indexOf('Line one about our app'));
+    expect(core).toContain('<cp:lastModifiedBy>PromoProof</cp:lastModifiedBy>');
+  });
+});

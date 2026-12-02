@@ -65,8 +65,14 @@ function finding(rule: Rule, line: number, start: number, end: number, match: st
     match,
     suggestion: rule.fix.replace(/\{match\}/g, match),
     insert: rule.insert,
+    insertFirst: rule.insertFirst,
     alsoCheck: rule.alsoCheck,
   };
+}
+
+/** The line an inserted text goes after: -1 means the very top of the copy. */
+export function insertAfterLine(f: Finding): number {
+  return f.insertFirst || f.line < 0 ? -1 : f.line;
 }
 
 const LEGEND = {
@@ -242,4 +248,12 @@ const COUNTRY_LABELS: Record<string, string> = {
 };
 export function countryLabel(code: string): string {
   return COUNTRY_LABELS[code.toUpperCase()] ?? code.toUpperCase();
+}
+
+/** "2026-12-02" becomes "2 December 2026". Anything else is returned as it is. */
+export function longDate(iso: string): string {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso);
+  if (!m) return iso;
+  const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+  return `${Number(m[3])} ${months[Number(m[2]) - 1]} ${m[1]}`;
 }

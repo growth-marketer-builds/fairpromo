@@ -1,4 +1,4 @@
-import { check, COUNTRY_PACKS, countryLabel, DISCLAIMER, PACKS, packsForCountries, splitLines } from '../../src/core/index.js';
+import { check, COUNTRY_PACKS, countryLabel, DISCLAIMER, insertAfterLine, longDate, PACKS, packsForCountries, splitLines } from '../../src/core/index.js';
 import { CONTENT_TYPES } from '../../src/core/types.js';
 import type { Audience, Channel, CheckSettings, ContentType, Finding, Report, Severity } from '../../src/core/types.js';
 import { addApproval, formatWhen, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
@@ -203,6 +203,7 @@ const state: State = {
 
 // A US investment adviser follows the SEC Marketing Rule, a broker-dealer follows FINRA Rule 2210.
 type UsFirm = 'both' | 'adviser' | 'broker';
+const COMING_NEXT = 'Coming next: Canada, Asia Pacific and the Middle East.';
 let usFirm: UsFirm = store<UsFirm>('usFirm', 'both');
 function runSettings(): CheckSettings {
   const s = state.settings;
@@ -229,7 +230,7 @@ function buildFixed(): Fixed {
   const out: string[] = [];
   const lineMap: number[] = [];
   const pushAdds = (at: number) => {
-    for (const f of adds) if ((f.line >= 0 ? f.line : -1) === at) out.push(f.insert ?? '');
+    for (const f of adds) if (insertAfterLine(f) === at) out.push(f.insert ?? '');
   };
   pushAdds(-1);
   lines.forEach((text, i) => {
@@ -286,16 +287,33 @@ function ordered(findings: Finding[]) {
   return [...findings].sort((a, b) => sevRank(b.severity) - sevRank(a.severity) || a.line - b.line || a.start - b.start);
 }
 
-function effectiveReport(): Report {
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+// The opening sentence of a summary for the draft with the writer's fixes in it.
+function draftLead(): string {
+  const open = openFindings();
+  const fixedN = activeFindings().filter(isFixed).length;
+  const c = { high: 0, medium: 0, low: 0 };
+  for (const f of open) c[f.severity]++;
+  return (
+    (open.length === 0
+      ? 'No open issues found by PromoProof in this draft.'
+      : `PromoProof found ${plural(open.length, 'open issue', 'open issues')} in this draft: ${c.high} must fix, ${c.medium} should fix and ${c.low} to check.`) +
+    (fixedN ? ` ${plural(fixedN, 'other was', 'others were')} fixed in this draft and ${fixedN === 1 ? 'is' : 'are'} marked "Fixed in this draft".` : '')
+  );
+}
+
+function effectiveReport(lead?: string): Report {
   const findings = activeFindings();
   const counts = { high: 0, medium: 0, low: 0 };
   for (const f of findings) counts[f.severity]++;
   const n = findings.length;
   const dismissed = report.findings.length - n;
   const summary =
-    (n === 0
-      ? 'No issues found by PromoProof in the packs that ran.'
-      : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`) +
+    (lead ??
+      (n === 0
+        ? 'No issues found by PromoProof in the packs that ran.'
+        : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`)) +
     (dismissed
       ? ` Dismissed by the writer: ${report.findings
           .filter((f) => keyOf(f) in state.dismissed)
@@ -393,7 +411,7 @@ function setupStatic() {
               'li',
               {},
               sevIcon(r.severity, 'icon'),
-              h('span', {}, h('strong', {}, r.title), `. ${SEV[r.severity].word}. `, h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.source.citation), `, checked ${r.source.checked}.`),
+              h('span', {}, h('strong', {}, r.title), `. ${SEV[r.severity].word}. `, h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.source.citation), `, checked ${longDate(r.source.checked)}.`),
             ),
           ),
         ),
@@ -427,12 +445,12 @@ function setupStatic() {
     if (!hasPack) continue;
     countries.append(h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, onchange: readCountries }), name));
   }
-  $('packs-note').textContent = 'Coming next: Canada, Asia Pacific and the Middle East.';
+  $('packs-note').textContent = COMING_NEXT;
   const firm = $('us-firm');
   for (const [value, label] of [
     ['adviser', 'An investment adviser (SEC rules)'],
     ['broker', 'A broker-dealer (FINRA rules)'],
-    ['both', 'Both, or not sure (both sets)'],
+    ['both', 'Not sure, or another kind of firm such as a crypto exchange (both sets)'],
   ] as [UsFirm, string][]) {
     firm.append(h('label', {}, h('input', { type: 'radio', name: 'us-firm', value, checked: value === usFirm, onchange: () => { usFirm = value; save('usFirm', value); } }), label));
   }
@@ -552,7 +570,7 @@ function readChecked(name: string): string[] {
 function readCountries() {
   state.settings.countries = readChecked('country').flatMap((c) => (c === 'EU' ? ['FR'] : [c]));
   $('us-firm-q').hidden = !state.settings.countries.includes('US');
-  if (state.settings.countries.length) $('packs-note').textContent = '';
+  if (state.settings.countries.length) $('packs-note').textContent = COMING_NEXT;
 }
 
 function syncSettingsForm() {
@@ -747,7 +765,7 @@ function renderDoc() {
   const added = activeFindings().filter((f) => f.insert && state.added[keyOf(f)]);
   const addedAfter = (at: number) => {
     for (const f of added) {
-      if ((f.line >= 0 ? f.line : -1) === at) {
+      if (insertAfterLine(f) === at) {
         doc.append(h('li', { class: 'added' }, h('span', { class: 'visually-hidden' }, 'Added: '), h('span', { class: 'line' }, h('ins', {}, f.insert ?? ''))));
       }
     }
@@ -833,6 +851,7 @@ function openItem(key: string) {
 function renderChecklist() {
   const eff = effectiveReport();
   const list = $('checklist');
+  $('list-h').textContent = eff.findings.length ? 'Fix these, in this order' : 'What PromoProof checked';
   if (!eff.findings.length) {
     list.replaceChildren(
       h(
@@ -1062,7 +1081,7 @@ function item(f: Finding): HTMLElement {
       'p',
       { class: 'source' },
       h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
-      `. Checked against the official text on ${f.source.checked}. ${where}.`,
+      `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
     ),
   );
 
@@ -1170,7 +1189,7 @@ async function exportDocx() {
   btn.disabled = true;
   try {
     const { docxBlob } = await import('../../src/export/docx.js');
-    download(`${fileBase()}.promoproof.docx`, await docxBlob(state.text, effectiveReport(), { revisions: revisions() }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    download(`${fileBase()}.promoproof.docx`, await docxBlob(state.text, effectiveReport(draftLead()), { revisions: revisions(), resolved: isFixed }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   } finally {
     btn.disabled = false;
   }
