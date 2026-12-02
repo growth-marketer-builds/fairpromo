@@ -1,0 +1,48 @@
+# Results
+
+How PromoProof was tested, where it fails, and what changed because of it. Numbers come from
+`npm run bench`, rules engine only. The raw output is in [bench/results.json](../bench/results.json).
+
+## Run of 2 December 2026
+
+17 documents for two personas: Priya, a content marketer at a UK fintech app, and Lena, the social
+lead at a crypto exchange. 13 documents have planted problems and 4 are clean.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| uk-fca | 31 | 30 | 96.8% | 31 | 1 (3.2%) | 1 of 4 |
+
+### First run, before any tuning
+
+The first run caught 25 of 30 planted problems and raised 3 false alarms. Each one pointed at a gap,
+and each fix was checked against the FCA text before it went in:
+
+| What happened | Why | Fix |
+| --- | --- | --- |
+| Missed "zero fees on your first stake" in a crypto post | Fee waivers for a first trade were not in the incentive patterns | Added them. COBS 4.12A.8G lists discounts on investments as incentives, and 4.12A.9AG(2) says a benefit tied to investing in the future is likely to be one |
+| Missed "Don't miss out" on a memecoin post | The time pressure rule did not recognise "memecoin" as crypto | Made the crypto word list the same across all crypto rules |
+| Missed the capital at risk statement on a staking post | "Staking" and "SOL" did not count as investment words | Added staking and common coin names |
+| Missed the currency warning on "returned 15% in US dollar terms" | Only symbols such as $ and USD were recognised | Added dollars and euros written as words |
+| False alarm on "Fees are 0.45% a year" as a yield claim | Any "% a year" figure counted as a yield | Fee and charge figures no longer count |
+| "Get rich slowly. Guaranteed income every month" flagged twice for promised returns | Both phrases are promises; the answer key only listed one | Added the second to the answer key. This is the only change made to the answer key after the first run |
+
+### What it still gets wrong
+
+- **Missed: "Your Growth Pot could be worth 20% more by next summer."** The forecast warning fires,
+  but the capital at risk check does not, because "Growth Pot" is a product name and nothing in the
+  sentence says "invest" or "fund". A pattern can only see words, not what a product is. This is the
+  kind of gap the planned AI review is for.
+- **False alarm on a quarterly statement email.** "how each fund has moved" triggers the capital at
+  risk check, which is high severity, on an email that is a service message and not a promotion.
+  The engine cannot tell a promotion from a service message. Dismiss the flag with a reason; the
+  reason goes into the approval record.
+
+## Why these numbers are likely too kind
+
+The same maintainer wrote the rules, the documents and the answer keys, and tuned the rules on this
+set. Real copy is messier. An independent test set is the most useful contribution anyone could make.
+
+## Next runs
+
+The remaining four personas, and documents for the US, EU, Canada, Asia Pacific and Middle East
+packs, come with those packs. This page will keep every run, including the bad ones.
