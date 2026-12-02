@@ -5,9 +5,9 @@ compliance or legal team would likely strike, why, the rule and official source 
 a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
 fingerprinted record of who signed off.
 
-![Picking an example press release, seeing four things to fix, and adding each required warning with one click until it reads All 4 fixed, ready for review](docs/images/demo.gif)
+![Picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
-- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 53 rules in all.
+- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 54 rules in all.
 - **Every flag shows its source:** the rule, a link to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, and every fix is re-checked as you go.
 - **Ready for sign-off:** a Word file with tracked changes for legal, and a tamper-evident approval log for compliance.
@@ -21,8 +21,9 @@ always a human's.
 - The UK Financial Conduct Authority (FCA) says 19,766 financial promotions were amended or
   withdrawn in 2024 after it stepped in, a 97.5% increase on 2023.
   ([FCA press release, February 2025](https://www.fca.org.uk/news/press-releases/fca-steps-action-against-misleading-financial-adverts))
-- In research by Saifr with US financial marketing and compliance leaders, more than half said a
-  single piece of content takes their team four to five days to get approved.
+- In vendor research by Saifr, which sells compliance software, more than half of the US financial
+  marketing and compliance leaders asked said a single piece of content takes their team four to
+  five days to get approved.
   ([FinTech Global, June 2026](https://fintech.global/2026/06/25/why-compliance-teams-are-losing-the-content-race/))
 
 Most of what gets bounced is the same handful of issues: a promise that sounds like a guarantee, a
@@ -54,8 +55,8 @@ one thing. Problems are listed in the order to fix them, marked in the copy with
 colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
-The page uses Atkinson Hyperlegible Next, a typeface designed for low-vision readers, works with a
-keyboard and screen reader, and is checked with axe on desktop and phone, in light and dark mode.
+The page uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart.
+It works with a keyboard and screen reader, and is checked with axe on desktop and phone, in light and dark mode.
 
 ![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
@@ -110,23 +111,23 @@ decision, time, comments, the audience and distribution settings, the findings a
 optional first and last dates of use. Each entry stores a SHA-256 fingerprint of the exact text
 reviewed and of the entry before it, so an edit after approval shows up straight away.
 
-![An exported approval log PDF with marketing, compliance and legal approvals over two days, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
+![An exported approval log PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
 
 Limits, plainly: reviewer names are typed in, not verified logins. The fingerprints show tampering;
 they cannot prevent it.
 
 ## Benchmarks
 
-Rules engine only, run on 2 December 2026 over 28 documents written for three of the six personas.
+Rules engine only, run on 2 December 2026 over 32 documents written for four of the six personas.
 `npm run bench` reproduces it.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 34 | 33 | 97.1% | 34 | 1 (2.9%) | 1 of 5 |
+| uk-fca | 42 | 41 | 97.6% | 42 | 1 (2.4%) | 1 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
-| us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
+| us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
 Please read these with care. The maintainer wrote both the rules and the test documents, and the
 rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. An independent test
@@ -176,7 +177,7 @@ provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
 for free, including at work, for anything except building a product that competes with PromoProof.
 
-Required Notice: Copyright 2026 growth-marketer-builds (https://github.com/growth-marketer-builds/promoproof)
+Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/growth-marketer-builds)
 
 ## More about the project
 
