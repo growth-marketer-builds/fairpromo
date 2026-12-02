@@ -3,167 +3,226 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>PromoProof: a pre-check for financial marketing copy</title>
+    <title>PromoProof: check financial marketing copy before compliance does</title>
     <meta
       name="description"
-      content="Flags the lines in financial and AI marketing copy that compliance or legal would likely strike, with the rule, the official source and a suggested fix. Runs in your browser."
+      content="Paste your marketing copy. PromoProof shows what compliance would likely strike, why, and how to fix it, with the official source for every flag. Runs in your browser."
     />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23173a5e'/%3E%3Cpath d='M9 17l5 5 9-11' stroke='white' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
-    <a class="skip" href="#results">Skip to results</a>
-    <header class="site-header">
-      <div class="wrap">
-        <p class="brand"><span class="logo" aria-hidden="true"></span>PromoProof</p>
-        <h1>Find the lines compliance would strike, before you send the draft.</h1>
-        <p class="lede">
-          Paste or upload marketing copy. PromoProof flags risky wording and missing warnings, cites the rule
-          and the official source, and suggests a fix. Then export a Word file with tracked changes and keep
-          a record of who signed off.
+    <a class="skip" href="#main">Skip to the checker</a>
+
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href="./" aria-label="PromoProof home">
+          <img src="logo.svg" alt="" width="36" height="36" />
+          <span class="wordmark">Promo<b>Proof</b></span>
+        </a>
+        <p class="private">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
+          Private. Runs in your browser.
         </p>
-        <p class="privacy"><span aria-hidden="true">&#128274;</span> Runs in your browser. Nothing you paste or upload leaves this page.</p>
+        <button id="comfort" class="comfort" type="button" aria-pressed="false">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18 9 5l5 13M6 13h6M15 18l3-8 3 8M16 16h4" /></svg>
+          <span>Easier reading</span>
+        </button>
       </div>
     </header>
 
-    <main class="wrap">
-      <section class="panel" aria-labelledby="start-h">
-        <h2 id="start-h">1. Pick a sample or bring your own copy</h2>
-        <div id="samples" class="samples" role="list"></div>
-        <div class="row gap">
-          <label class="button secondary file-button">
+    <nav class="steps" aria-label="Steps">
+      <ol class="wrap" id="stepper"></ol>
+    </nav>
+
+    <main id="main" class="wrap">
+      <!-- Step 1 -->
+      <section class="step" data-step="1" aria-labelledby="s1-h">
+        <h1 id="s1-h" tabindex="-1">See what compliance would strike, before you send it.</h1>
+        <p class="lede">Pick an example to see how it works, or paste your own copy. It takes about ten seconds.</p>
+
+        <h2 class="small-h">Try an example</h2>
+        <div id="examples" class="examples"></div>
+        <details class="more-examples">
+          <summary>More examples</summary>
+          <div id="more-examples" class="examples"></div>
+        </details>
+
+        <h2 class="small-h" id="own-h">Or check your own copy</h2>
+        <label for="editor" class="field-label">Paste your copy here</label>
+        <textarea id="editor" class="editor" rows="8" spellcheck="true" aria-describedby="editor-hint"></textarea>
+        <p id="editor-hint" class="hint">An email, post, ad, press release, web page or FAQ. English only for now.</p>
+        <div class="actions-row">
+          <label class="button ghost file-button">
             <input id="file" type="file" class="visually-hidden" />
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
             Upload a file
           </label>
-          <button id="paste" type="button" class="button secondary">Paste your own</button>
-          <span class="hint">Reads .docx, .pdf, .md, .txt and .html. English only.</span>
+          <span class="hint">Word, PDF, Markdown, text or web page, or drop a file here. It stays on your device.</span>
         </div>
         <p id="file-status" class="status" role="status" aria-live="polite"></p>
+        <div class="next-row">
+          <button id="to-2" type="button" class="button primary">Next: who it is for</button>
+        </div>
       </section>
 
-      <section class="panel" aria-labelledby="settings-h">
-        <h2 id="settings-h">2. Tell PromoProof who it is for and where it will run</h2>
-        <form id="settings" class="settings" novalidate>
-          <div class="field">
-            <label for="type">Content type</label>
-            <select id="type" name="type"></select>
-          </div>
-          <fieldset class="field">
-            <legend>Audience</legend>
-            <div id="audience" class="segmented"></div>
+      <!-- Step 2 -->
+      <section class="step" data-step="2" aria-labelledby="s2-h" hidden>
+        <h1 id="s2-h" tabindex="-1">Three quick questions</h1>
+        <p class="lede">Rules change with the audience and the country, so PromoProof needs to know.</p>
+        <form id="settings" class="questions" novalidate>
+          <fieldset class="question">
+            <legend><span class="q-num" aria-hidden="true">1</span>What is it?</legend>
+            <label for="type" class="visually-hidden">Content type</label>
+            <select id="type" name="type" aria-describedby="type-hint"></select>
+            <p id="type-hint" class="hint" role="status"></p>
           </fieldset>
-          <fieldset class="field wide">
-            <legend>Runs in</legend>
+          <fieldset class="question">
+            <legend><span class="q-num" aria-hidden="true">2</span>Who will read it?</legend>
+            <div id="audience" class="choice-cards"></div>
+          </fieldset>
+          <fieldset class="question">
+            <legend><span class="q-num" aria-hidden="true">3</span>Where will it run?</legend>
             <div id="countries" class="chips"></div>
             <p class="hint" id="packs-note"></p>
           </fieldset>
-          <fieldset class="field wide">
-            <legend>Must not reach</legend>
-            <div id="excluded" class="chips"></div>
-          </fieldset>
-          <fieldset class="field wide">
-            <legend>Channels</legend>
-            <div id="channels" class="chips"></div>
-          </fieldset>
+          <details class="question optional">
+            <summary>Optional: channels, and countries it must not reach</summary>
+            <fieldset class="sub-question">
+              <legend>Where will people see it?</legend>
+              <div id="channels" class="chips"></div>
+            </fieldset>
+            <fieldset class="sub-question">
+              <legend>Countries it must not reach</legend>
+              <div id="excluded" class="chips"></div>
+            </fieldset>
+          </details>
         </form>
+        <div class="next-row">
+          <button type="button" class="button ghost" data-go="1">Back</button>
+          <button id="to-3" type="button" class="button primary">Check my copy</button>
+        </div>
       </section>
 
-      <div class="grid" id="results" tabindex="-1">
-        <section class="panel doc-panel" aria-labelledby="doc-h">
-          <div class="panel-head">
-            <h2 id="doc-h">3. Your copy</h2>
-            <button id="edit" type="button" class="button secondary small">Edit text</button>
-          </div>
-          <p id="image-note" class="note" hidden>
-            This file contains images. PromoProof cannot read text inside images, charts or video, so check
-            those by hand.
-          </p>
-          <p id="changed-note" class="note warn" hidden></p>
-          <label for="editor" class="visually-hidden">Copy to check</label>
-          <textarea id="editor" class="editor" hidden spellcheck="true"></textarea>
-          <ol id="doc" class="doc" aria-describedby="doc-help"></ol>
-          <p id="doc-help" class="hint">Highlighted words have a finding. Select one to jump to it.</p>
-        </section>
-
-        <section class="panel findings-panel" aria-labelledby="found-h">
-          <h2 id="found-h">4. What PromoProof found</h2>
-          <p id="summary" class="summary" role="status" aria-live="polite"></p>
-          <div id="counts" class="counts"></div>
-          <div class="row gap exports">
-            <button id="export-docx" type="button" class="button">Download Word with tracked changes</button>
-            <button id="export-json" type="button" class="button secondary">Download report (JSON)</button>
-          </div>
-          <div id="findings"></div>
-          <details id="dismissed" class="dismissed" hidden>
-            <summary></summary>
-            <ul id="dismissed-list"></ul>
-          </details>
-          <div id="readability" class="readability"></div>
-        </section>
-      </div>
-
-      <section class="panel" aria-labelledby="signoff-h">
-        <h2 id="signoff-h">5. Sign-off</h2>
-        <p class="hint">
-          Marketing, then compliance, then legal. Each decision is fingerprinted with the exact text it covers,
-          so any later edit shows up as changed after approval.
+      <!-- Step 3 -->
+      <section class="step" data-step="3" aria-labelledby="s3-h" hidden>
+        <div class="result-head">
+          <h1 id="s3-h" tabindex="-1"></h1>
+          <p id="settings-summary" class="settings-summary"></p>
+        </div>
+        <div id="progress" class="progress" hidden></div>
+        <p id="image-note" class="note" hidden>
+          This file has images. PromoProof cannot read text inside images, charts or video, so check those by hand.
         </p>
+        <p id="changed-note" class="note warn" hidden></p>
+
+        <div class="fix-grid">
+          <section class="panel" aria-labelledby="list-h">
+            <h2 id="list-h">Fix these, in this order</h2>
+            <div id="raised" class="note raised" role="status" hidden></div>
+            <div id="checklist"></div>
+            <details id="dismissed" class="dismissed" hidden>
+              <summary></summary>
+              <ul id="dismissed-list"></ul>
+            </details>
+            <p class="hint report-link"><button id="export-json" type="button" class="button link small">Download the full report (JSON)</button></p>
+          </section>
+          <section class="panel copy-panel" aria-labelledby="copy-h">
+            <div class="panel-head">
+              <h2 id="copy-h">Your copy</h2>
+              <div class="panel-tools">
+                <button id="copy-fixed" type="button" class="button secondary small">
+                  <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 9h10v11H9z" /><path d="M5 15V4h10" /></svg>
+                  Copy fixed text
+                </button>
+                <button id="edit" type="button" class="button ghost small">Edit</button>
+              </div>
+            </div>
+            <label for="editor2" class="visually-hidden">Edit your copy</label>
+            <textarea id="editor2" class="editor" hidden spellcheck="true"></textarea>
+            <ol id="doc" class="doc"></ol>
+            <p class="hint" id="doc-hint">Marked words have something to fix. Select one to see it in the list. <span id="char-count"></span></p>
+            <div id="readability" class="readability"></div>
+          </section>
+        </div>
+
+        <div class="next-row">
+          <button type="button" class="button ghost" data-go="2">Back</button>
+          <button id="export-docx" type="button" class="button secondary">
+            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg>
+            Word file with tracked changes
+          </button>
+          <button id="to-4" type="button" class="button primary">Next: sign-off</button>
+        </div>
+      </section>
+
+      <!-- Step 4 -->
+      <section class="step" data-step="4" aria-labelledby="s4-h" hidden>
+        <h1 id="s4-h" tabindex="-1">Sign-off</h1>
+        <p class="lede">Marketing, then compliance, then legal. Each decision is fingerprinted with the exact text, so any later edit shows up.</p>
         <ol id="stages" class="stages"></ol>
-        <form id="signoff" class="signoff" novalidate>
-          <p id="next-stage" class="next-stage"></p>
+        <p id="open-note" class="note" hidden></p>
+        <p id="changed-note-4" class="note warn" hidden></p>
+
+        <form id="signoff" class="panel signoff" novalidate>
+          <h2 id="next-stage"></h2>
           <div class="field">
-            <label for="reviewer">Reviewer name</label>
-            <input id="reviewer" name="reviewer" autocomplete="off" required />
+            <label for="reviewer">Your name</label>
+            <input id="reviewer" name="reviewer" autocomplete="name" required />
           </div>
           <div class="field">
-            <label for="role">Role</label>
-            <input id="role" name="role" autocomplete="off" required />
+            <label for="role">Your role</label>
+            <input id="role" name="role" autocomplete="organization-title" required />
           </div>
           <fieldset class="field wide">
-            <legend>Decision</legend>
-            <div class="segmented" id="decision"></div>
+            <legend>Your decision</legend>
+            <div class="choice-row" id="decision"></div>
           </fieldset>
           <div class="field wide">
             <label for="comments">Comments (optional)</label>
             <textarea id="comments" name="comments" rows="2"></textarea>
           </div>
-          <details class="field wide">
-            <summary>Dates of use (optional)</summary>
-            <div class="row gap">
-              <div class="field">
-                <label for="first-use">First use</label>
-                <input id="first-use" type="date" />
-              </div>
-              <div class="field">
-                <label for="last-use">Last use</label>
-                <input id="last-use" type="date" />
-              </div>
+          <details class="wide">
+            <summary>Optional: dates this will be used</summary>
+            <div class="date-row">
+              <div class="field"><label for="first-use">First use</label><input id="first-use" type="date" /></div>
+              <div class="field"><label for="last-use">Last use</label><input id="last-use" type="date" /></div>
             </div>
           </details>
-          <div class="wide row gap">
-            <button type="submit" class="button">Record decision</button>
+          <div class="wide submit-row">
+            <button type="submit" class="button primary">Record my decision</button>
             <p id="signoff-error" class="error" role="alert"></p>
           </div>
         </form>
-        <p id="log-status" class="status" role="status" aria-live="polite"></p>
-        <ol id="log" class="log"></ol>
-        <div class="row gap">
-          <button id="export-pdf" type="button" class="button secondary">Download log (PDF)</button>
-          <button id="export-csv" type="button" class="button secondary">Download log (CSV)</button>
-          <button id="clear-log" type="button" class="button quiet">Clear this log</button>
+
+        <section class="panel" aria-labelledby="log-h">
+          <h2 id="log-h" tabindex="-1">Approval record</h2>
+          <p id="log-status" class="status" role="status" aria-live="polite"></p>
+          <ol id="log" class="log"></ol>
+          <div class="actions-row">
+            <button id="export-pdf" type="button" class="button secondary">Download record (PDF)</button>
+            <button id="export-csv" type="button" class="button ghost">Download record (CSV)</button>
+            <button id="clear-log" type="button" class="button link">Clear this record</button>
+          </div>
+          <p class="hint" id="log-limits"></p>
+        </section>
+        <div class="next-row">
+          <button type="button" class="button ghost" data-go="3">Back to fixes</button>
         </div>
-        <p class="hint" id="log-limits"></p>
       </section>
     </main>
 
-    <footer class="site-footer">
+    <footer class="footer">
       <div class="wrap">
         <p id="disclaimer" class="disclaimer"></p>
-        <p>
+        <details id="all-rules" class="all-rules"></details>
+        <p class="small">
           Source-available under the PolyForm Shield License 1.0.0. Built with Claude Code.
-          <a href="https://github.com/growth-marketer-builds/promoproof">Code and rule packs on GitHub</a>.
+          <a href="https://github.com/growth-marketer-builds/promoproof">Code and rule sources on GitHub</a>.
         </p>
       </div>
     </footer>
