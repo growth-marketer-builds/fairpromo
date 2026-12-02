@@ -34,6 +34,7 @@ rules:
       - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
+      - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
@@ -44,6 +45,8 @@ rules:
       # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
       # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
       - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      # A fixed interest rate on a cash savings account is a true feature, not a promise about an investment.
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)[^\n]*\bguaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate\b'
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -315,15 +318,17 @@ rules:
     kind: requires
     explanation: >-
       A forecast of future performance must be based on reasonable assumptions and objective data,
-      show different market scenarios, and carry a prominent warning that forecasts are not a
-      reliable indicator of future performance.
+      show both good and bad market scenarios, and carry a prominent warning that forecasts are not
+      a reliable indicator of future performance.
     source:
-      citation: FCA Handbook COBS 4.6.7R(1)
+      citation: FCA Handbook COBS 4.6.7R(1)(b), (ca) and (d)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
       checked: '2026-12-02'
       basis: >-
-        It contains a prominent warning that such forecasts are not a reliable indicator of future
-        performance, and it is based on reasonable assumptions supported by objective data.
+        (b) it is based on reasonable assumptions supported by objective data; (ca) it is based on
+        performance scenarios in different market conditions (both negative and positive
+        scenarios) ... (d) it contains a prominent warning that such forecasts are not a reliable
+        indicator of future performance.
     audiences: [retail]
     when:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
@@ -364,8 +369,9 @@ rules:
     requires:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
     fix: >-
-      Add the prescribed risk warning exactly as written, near the top, in its own box and in bold.
-      If the post runs long, shorten your own words, not the warning. The short version is only for
+      Add the prescribed risk warning exactly as written. On a website or app, keep it fixed at the
+      top of the screen in its own box, in bold. In a social post or email, put it first. If the
+      post runs long, shorten your own words, not the warning. The short version is only for
       platforms whose limit is shorter than the full warning itself.
     insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.'
 
@@ -392,6 +398,9 @@ rules:
       - '\b(?:you\s+are\s+)?unlikely\s+to\s+be\s+protected\b'
     unless:
       - "don(?:'|’)?t\\s+invest\\s+unless"
+    # Extra plain-English risk lines are fine once the prescribed warning is there in full.
+    unlessAnywhere:
+      - 'high[- ]risk\s+investment\s+and\s+you\s+should\s+not\s+expect\s+to\s+be\s+protected'
     fix: >-
       Replace "{match}" with the prescribed warning, word for word. Note that the crypto version
       says "you should not expect to be protected", not "unlikely to be protected".
@@ -443,7 +452,7 @@ rules:
       - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
       - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
-      - '\b(?:beats?|outperform(?:s|ed)?|better\s+than)\s+(?:the\s+|a\s+|your\s+)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street|FTSE(?:\s+100)?|market|competitors?|index)\b'
+      - '\b(?:beat(?:s|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street|FTSE(?:\s+100)?|market|competitors?|index)\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
     unless:
       - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
@@ -516,19 +525,23 @@ rules:
       another provider, check the narrow exception in COBS 4.12A.7R(4) with your compliance team.
 
   - id: uk-fca/time-pressure
-    title: Time pressure on a crypto or other high-risk investment promotion
+    title: Urgency or a time-limited offer on a crypto or other high-risk investment promotion
     check: incentives
     severity: medium
     explanation: >-
-      The FCA says a benefit available only for a fixed period is likely to count as an incentive,
-      and urgency can push people to invest without understanding the risks.
+      Urgency pushes people to invest before they understand the risks, which a reviewer is likely
+      to read as not fair, clear and not misleading. Where the copy also offers a benefit for a
+      limited time, the FCA says that benefit is likely to count as an incentive, and incentives
+      are banned on these promotions.
     source:
-      citation: FCA Handbook COBS 4.12A.9AG(2)
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.12A.9AG(2)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
       checked: '2026-12-02'
       basis: >-
-        A benefit which is only available for a fixed period of time, or is contingent upon investing
-        in a restricted mass market investment in the future, is likely to constitute an incentive.
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). A benefit which is only available for a fixed period of time, or is
+        contingent upon investing in a restricted mass market investment in the future, is likely
+        to constitute an incentive (4.12A.9AG(2)).
     audiences: [retail]
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'

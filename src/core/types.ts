@@ -69,6 +69,8 @@ export interface Rule {
   patterns?: string[];
   /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
   unless?: string[];
+  /** Patterns that, if found anywhere in the document, turn the rule off. */
+  unlessAnywhere?: string[];
   /** If the rule fires (via `when`) the document must contain one of these. */
   requires?: string[];
   /** Leave this rule out when any of these rules also found something, because fixing that one covers this. */

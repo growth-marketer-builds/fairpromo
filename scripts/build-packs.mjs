@@ -74,7 +74,7 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
 
     for (const t of rule.contentTypes ?? []) if (!CONTENT_TYPES.includes(t)) fail(at, `unknown content type ${t}`);
     for (const a of rule.audiences ?? []) if (!AUDIENCES.includes(a)) fail(at, `unknown audience ${a}`);
-    for (const field of ['when', 'patterns', 'unless', 'requires']) checkPatterns(at, field, rule[field]);
+    for (const field of ['when', 'patterns', 'unless', 'unlessAnywhere', 'requires']) checkPatterns(at, field, rule[field]);
 
     if (kind === 'pattern' && !rule.patterns?.length) fail(at, 'a pattern rule needs patterns');
     if (kind === 'consumer-language' && !rule.patterns?.length) fail(at, 'needs patterns');

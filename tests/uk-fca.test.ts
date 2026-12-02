@@ -296,3 +296,33 @@ describe('uk-fca: third review fixes', () => {
     expect(ids('A target return of 5% to 9%.')).not.toContain('uk-fca/yield-balance');
   });
 });
+
+describe('uk-fca: launch review fixes', () => {
+  it('does not call extra risk lines a reworded warning when the prescribed warning is there', () => {
+    const found = ids(`${WARNING}\nBuy bitcoin on Example Exchange.\nRemember, you could lose all your money.`);
+    expect(found).not.toContain('uk-fca/crypto-warning-wording');
+  });
+
+  it('still flags a reworded warning when the prescribed one is missing', () => {
+    const found = ids('Buy bitcoin on Example Exchange.\nYou could lose all your money.');
+    expect(found).toContain('uk-fca/crypto-warning-wording');
+  });
+
+  it('allows a guaranteed rate on a fixed cash savings account', () => {
+    const found = ids('Lock in a guaranteed rate for 12 months on our Fixed Saver.');
+    expect(found).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+
+  it('still flags a guaranteed rate on an investment', () => {
+    const found = ids('Invest in our bond fund for a guaranteed rate of 6%.');
+    expect(found).toContain('uk-fca/guaranteed-protected-secure');
+  });
+});
+
+describe('uk-fca: launch review misses', () => {
+  it('flags a safe way to grow money and an unsourced index comparison', () => {
+    const found = ids('The smart, safe way to grow your savings.\nOur fund has been beating the FTSE 100.');
+    expect(found).toContain('uk-fca/guaranteed-protected-secure');
+    expect(found).toContain('uk-fca/comparisons-rankings');
+  });
+});
