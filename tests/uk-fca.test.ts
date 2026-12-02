@@ -204,6 +204,8 @@ describe('uk-fca: comparisons and tax', () => {
     expect(ids('Our fund beats the FTSE 100.')).toContain('uk-fca/comparisons-rankings');
     expect(ids('Highest-paying easy access savings account, according to Example Rates, 1 December 2026.')).not.toContain('uk-fca/comparisons-rankings');
     expect(ids('Top up your ISA before 5 April.')).not.toContain('uk-fca/comparisons-rankings');
+    expect(ids('Example Exchange is the easiest place to buy it.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Our fund is the best in the market.')).toContain('uk-fca/comparisons-rankings');
   });
 
   it('asks for the tax treatment warning', () => {
@@ -211,5 +213,14 @@ describe('uk-fca: comparisons and tax', () => {
     expect(
       ids('Grow your savings tax-free. Tax treatment depends on your individual circumstances and may be subject to change in the future.'),
     ).not.toContain('uk-fca/tax-treatment');
+  });
+});
+
+describe('uk-fca: one warning fix for crypto copy', () => {
+  it('asks for the crypto warning, not a second capital at risk line', () => {
+    const found = ids('Buy bitcoin on Example Exchange today.', { contentType: 'social-post', channels: ['public-social'] });
+    expect(found).toContain('uk-fca/crypto-risk-warning');
+    expect(found).not.toContain('uk-fca/capital-at-risk');
+    expect(ids('Invest in our global fund today.')).toContain('uk-fca/capital-at-risk');
   });
 });

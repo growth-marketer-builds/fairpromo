@@ -3,7 +3,41 @@
 How PromoProof was tested, where it fails, and what changed because of it. Numbers come from
 `npm run bench`, rules engine only. The raw output is in [bench/results.json](../bench/results.json).
 
-## Run of 2 December 2026, AI claims pack
+## Current results
+
+Run 5, 2 December 2026. 28 documents written for three of the six personas: Priya, Lena and Marcus.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
+| eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
+| uk-fca | 34 | 33 | 97.1% | 34 | 1 (2.9%) | 1 of 5 |
+| us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
+| us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
+
+Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
+scored at the time.
+
+## Run 5, 2 December 2026: one warning for crypto, and "is the best" claims
+
+No new documents. Two changes came from an outside review of the demo:
+
+1. **One crypto warning, not two.** A crypto post with no warning was flagged twice: once for the
+   prescribed crypto risk warning and once for a capital at risk statement. The prescribed warning
+   already tells readers they could lose all their money, and the capital at risk check accepts it,
+   so asking for both pushed writers to add a second warning the FCA does not ask for. The capital
+   at risk check now stands down when a crypto warning check fires on the same copy. Two answer
+   keys in Lena's set listed capital at risk and were updated to match. This is the second change to
+   an answer key after a run, and it follows a change in what the rule is meant to do.
+2. **"is the best" wording.** "The easiest place to buy it" and "this fund is the best in the
+   market" were missed, because the ranking patterns only looked for "best" right before a product.
+   The UK comparisons rule and the FINRA exaggerated claims rule now also catch "is the best",
+   "we're the cheapest" and similar, with tests.
+
+The uk-fca numbers dropped from 36 planted problems to 34 because of the two answer key changes. The
+miss and the false alarm are the same ones listed under run 1.
+
+## Run 4, 2 December 2026: AI claims pack
 
 28 documents. The AI pack runs on every document, whatever the market, so all 26 earlier documents
 are also a test of it: it raised nothing on any of them. Two new documents are Priya's: an AI
@@ -18,7 +52,7 @@ The first run raised the "needs proof" check on every line that said "our AI", t
 page. A claim that a product uses AI needs proof once, so that check now looks only for wording such
 as "AI-powered", "powered by AI" and "uses AI".
 
-## Run of 2 December 2026, EU MiCA pack
+## Run 3, 2 December 2026: EU MiCA pack
 
 26 documents. Four new ones are EU versions of Lena's crypto posts: a token listing, a stablecoin
 email offering interest, an influencer post and a clean post.
@@ -34,7 +68,7 @@ contains the word "risk". All three are fixed: "SOL" is in the word list, "risk-
 satisfies the warning check, and the missing warning is in the answer key. Eight planted problems
 is a small set, written by the rule author, so treat 100% as a smoke test.
 
-## Run of 2 December 2026, US packs and a third persona
+## Run 2, 2 December 2026: US packs and a third persona
 
 22 documents for three personas. The new five are for Marcus, the campaign lead at a bank that
 markets investing in the UK and the US: a UK ISA email, a US brokerage landing page, a US performance
@@ -57,7 +91,7 @@ When a document runs for the US, both US packs run, so a line such as "guarantee
 flagged once by the SEC pack and once by the FINRA pack. That is correct for a firm that is both an
 adviser and a broker-dealer, and noise for one that is only one of them.
 
-## Run of 2 December 2026, first persona set
+## Run 1, 2 December 2026: first persona set
 
 17 documents for two personas: Priya, a content marketer at a UK fintech app, and Lena, the social
 lead at a crypto exchange. 13 documents have planted problems and 4 are clean.

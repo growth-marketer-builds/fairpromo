@@ -71,6 +71,8 @@ export interface Rule {
   unless?: string[];
   /** If the rule fires (via `when`) the document must contain one of these. */
   requires?: string[];
+  /** Leave this rule out when any of these rules also found something, because fixing that one covers this. */
+  skipIfFound?: string[];
   /**
    * How the rule runs. `pattern` (default) flags matching lines. `requires` flags a missing element
    * when `when` matches. The legend kinds use the audience and distribution settings.

@@ -154,6 +154,13 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
     }
   }
 
+  // One fix can cover two rules (the crypto warning also says capital is at risk), so only the one to act on is shown.
+  const found = new Set(findings.map((f) => f.ruleId));
+  const ruleById = new Map(packs.flatMap((p) => p.rules.map((r) => [r.id, r] as const)));
+  for (let i = findings.length - 1; i >= 0; i--) {
+    const skip = ruleById.get(findings[i]!.ruleId)?.skipIfFound;
+    if (skip?.some((id) => found.has(id))) findings.splice(i, 1);
+  }
   findings.sort((a, b) => sevRank(a.severity) - sevRank(b.severity) || a.line - b.line || a.start - b.start);
   const counts: Record<Severity, number> = { high: 0, medium: 0, low: 0 };
   for (const f of findings) counts[f.severity]++;

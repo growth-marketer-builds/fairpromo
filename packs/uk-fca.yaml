@@ -49,7 +49,7 @@ rules:
     severity: high
     explanation: >-
       Saying an investment is risk-free or cannot lose money is unlikely to be fair, clear and not
-      misleading, and a promotion for a product that puts capital at risk should make that clear.
+      misleading, and a promotion for a product that puts capital at risk should say so.
     source:
       citation: FCA Handbook COBS 4.2.1R and COBS 4.2.4G(1)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
@@ -103,8 +103,8 @@ rules:
     severity: high
     kind: requires
     explanation: >-
-      A promotion for a product or service that puts the client's capital at risk should make this
-      clear. This check runs when the copy talks about investing and finds no statement that capital
+      A promotion for a product or service that puts the client's capital at risk should say so
+      plainly. This check runs when the copy talks about investing and finds no statement that capital
       is at risk.
     source:
       citation: FCA Handbook COBS 4.2.4G(1)
@@ -122,7 +122,9 @@ rules:
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
       - 'may\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:invested|put\s+in)'
       - "prepared\\s+to\\s+lose\\s+(?:all\\s+)?(?:the\\s+)?money"
-    fix: Add a clear capital at risk statement near the main benefit claim, not only in the footer.
+    # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
+    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording]
+    fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
     insert: 'Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.'
 
   - id: uk-fca/yield-balance
@@ -160,7 +162,7 @@ rules:
     kind: requires
     explanation: >-
       If a promotion names the FCA as regulator and also refers to things the FCA does not regulate,
-      such as most cryptoassets, it should make clear which parts are not regulated.
+      such as most cryptoassets, it should say which parts are not regulated.
     source:
       citation: FCA Handbook COBS 4.2.4G(4)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
@@ -408,6 +410,7 @@ rules:
       - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
       - '\b(?:beats?|outperform(?:s|ed)?|better\s+than)\s+(?:the\s+|a\s+|your\s+)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street|FTSE(?:\s+100)?|market|competitors?|index)\b'
+      - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
     unless:
       - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
     fix: >-
@@ -575,13 +578,13 @@ rules:
     placement:
       top: 2
       missing: true
-    fix: Start the post with a clear label such as "Ad" or "#ad", before any other text.
+    fix: Start the post with a label such as "Ad" or "#ad", before any other text.
     insert: '#ad'
 
   - id: uk-fca/influencer-approval
     title: Influencer promotion needs approval by an FCA-authorised firm
     check: testimonials-endorsements
-    severity: low
+    severity: medium
     kind: reminder
     explanation: >-
       An influencer who is not FCA-authorised can only communicate a financial promotion if an
@@ -609,7 +612,7 @@ rules:
     explanation: >-
       You set this piece as aimed at professional or institutional investors. Several FCA rules
       apply when a promotion is addressed to, or likely to be received by, a retail client, and
-      what a professional piece needs differs from a retail one. A clear legend helps show who it is
+      what a professional piece needs differs from a retail one. A plain legend helps show who it is
       for and stops it drifting to retail readers.
     source:
       citation: FCA Handbook COBS 4.2.2G and COBS 4.6.1R(1)

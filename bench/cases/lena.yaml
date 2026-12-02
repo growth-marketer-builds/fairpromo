@@ -7,7 +7,6 @@ cases:
       Limited time: zero fees on your first stake.
     expect:
       - { rule: uk-fca/crypto-risk-warning, line: 1 }
-      - { rule: uk-fca/capital-at-risk, line: 1 }
       - { rule: uk-fca/yield-balance, line: 1 }
       - { rule: uk-fca/time-pressure, line: 2 }
       - { rule: uk-fca/incentives, line: 2 }
@@ -28,7 +27,6 @@ cases:
     expect:
       - { rule: uk-fca/crypto-risk-warning, line: 1 }
       - { rule: uk-fca/crypto-warning-wording, line: 2 }
-      - { rule: uk-fca/capital-at-risk, line: 1 }
 
   - id: lena-fomo
     settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
