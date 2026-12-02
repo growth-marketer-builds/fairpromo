@@ -1,0 +1,84 @@
+# Design decisions
+
+Why PromoProof works the way it does. Each choice is here so a reviewer can disagree with it.
+
+## Rules first, and no AI in version one
+
+Compliance reviewers need to trust a flag before they act on it. A pattern rule gives the same answer
+every time, runs offline in under a second, costs nothing and points to the exact rule it came from.
+A language model can catch things patterns miss, such as an implied promise or a misleading picture,
+but it can also be wrong in ways that are hard to see. So the rules engine always runs first and
+alone. An optional AI review is planned for later, off by default and only with the user's own key.
+It will add to the rules, never replace them.
+
+## Every rule shows its source
+
+Each rule names its citation, links to the official text and records the date it was checked. The
+build refuses any rule without them (`npm run build:packs`). Where a regulator's site blocks automated
+reading, the rule says which official copy was read and when. Fewer rules that are right beat many
+that might be.
+
+## It never says "compliant"
+
+Only a qualified person can approve a financial promotion. PromoProof says "no issues found by
+PromoProof" and carries the disclaimer on every report, export and page. A tool that told a
+marketer their copy was "compliant" would be the most dangerous thing it could do.
+
+## Everything stays on your machine
+
+Marketing drafts are often confidential until launch. The demo is a static page with a strict content
+security policy: no server, no account, no analytics, no fonts or scripts from anywhere else. Files
+are read in the browser. The approval log lives in the browser's local storage. Nothing is uploaded.
+
+## Fixes, not only flags
+
+Every simulated persona walkthrough hit the same wall: a red mark without a fix just moves the
+queue. So most findings come with the exact wording to add or swap in, and a fix is re-checked straight away.
+If a fix creates a new problem, such as a warning that is now too far down a social post, PromoProof
+says so.
+
+## Order and calm over alarm
+
+Findings are listed in the order to fix them, most serious first. Severity is shown by word and shape
+as well as colour (Must fix, Should fix, Check), so it reads the same for colour-blind users and in
+print. The page avoids red walls of errors: one open item at a time, a progress count, and plain
+headings such as "What's wrong" and "How to fix it".
+
+## Built for every reader
+
+The demo uses Atkinson Hyperlegible Next, a typeface designed for legibility, and left-aligned text
+with generous spacing. An "Easier reading" switch makes text larger and adds space between lines,
+letters and words. Each step asks one question. Everything works with a keyboard and screen reader,
+and every release is checked with axe on desktop and phone, in light and dark mode. These choices
+came from writing for people with ADHD, autism and dyslexia, and they make it faster for everyone.
+
+## A sign-off record that shows tampering
+
+Compliance needs to know who approved which version. Each approval stores a SHA-256 fingerprint of the
+exact text and of the entry before it. If the copy changes after approval, the record says so. Names
+are typed in, not verified logins, so the record shows tampering but cannot prevent it, and the
+README says that plainly.
+
+## One pack per regulator, picked by country
+
+A campaign that runs in the UK and the US is checked against both. The user picks countries, not
+rulebooks, because marketers know where an ad will run, not which handbook applies. The AI claims
+pack runs everywhere because regulators on both sides of the Atlantic have acted on overstated AI.
+
+One known trade-off: US copy runs both the SEC pack (investment advisers) and the FINRA pack
+(broker-dealers), so a line such as "guaranteed returns" can be flagged once by each. That is right
+for a firm that is both and noisy for a firm that is one. A firm type question is planned.
+
+## Source-available, not open source
+
+PromoProof is free to use, change and share, including at work, under the PolyForm Shield License.
+The one thing it does not allow is building a competing product from it. Contributions are licensed
+under Apache 2.0, so the project can move to an open source licence later without asking each
+contributor again.
+
+## The name and the mark
+
+"Redline" was dropped because a direct competitor is called Red Marker, RedLine is a known malware
+family and REDLINE is a registered software trademark. "PreLegal" was dropped because hundreds of
+student projects use it. The logo is the P of PromoProof with a tick in its bowl: short, readable at
+favicon size, and deliberately not a seal or stamp, because PromoProof does not approve anything.

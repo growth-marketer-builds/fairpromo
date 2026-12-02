@@ -1,0 +1,31 @@
+# Next steps
+
+What is planned, in order, and what was cut.
+
+## Planned
+
+1. **More rule packs:** Canada (CIRO and the Canadian Securities Administrators), Asia Pacific
+   (Singapore MAS, Hong Kong SFC, Australia ASIC) and the Middle East (Dubai VARA, DFSA, Abu Dhabi
+   FSRA, Saudi Capital Market Authority). Each rule is checked against the regulator's own text
+   before it ships.
+2. **Firm type:** ask whether a US firm is an investment adviser, a broker-dealer or both, so US copy
+   is only checked against the rules that apply.
+3. **Re-review only what changed:** show compliance and legal the lines that changed since they last
+   looked, with earlier findings marked fixed, open or new.
+4. **Optional AI review:** off by default, using the user's own key, adding judgment on context, tone
+   and implied claims that patterns cannot see. The rules engine stays first and free.
+5. **Weekly rule watch:** a scheduled workflow that checks regulators' publication pages and opens an
+   issue when a rule or guidance note changes.
+6. **Team playbook:** approved wording and dismissed patterns saved for a team and applied on the
+   next check, kept on the team's own machine.
+7. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
+   internal tools. The GitHub Action already exists.
+
+## Cut, and why
+
+- **A hosted version with accounts.** It would mean storing other people's confidential drafts. The
+  browser-only design is a feature, not a limit.
+- **A "compliant" badge or score.** Only a qualified person can approve a promotion. A score would
+  invite people to skip that step.
+- **Reading text inside images and video.** Not reliable enough to trust yet. The report says when a
+  file contains images so a person checks them.
