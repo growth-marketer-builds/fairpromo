@@ -1,7 +1,7 @@
 // Builds the demo page into site/build: one small app bundle, with Word, PDF and file readers
 // split out so they load only when someone uses them.
 import { build } from 'esbuild';
-import { copyFileSync, mkdirSync, rmSync } from 'node:fs';
+import { copyFileSync, cpSync, mkdirSync, rmSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -26,6 +26,7 @@ await build({
   logLevel: 'warning',
 });
 
-for (const f of ['index.html', 'styles.css']) copyFileSync(join(root, 'site', f), join(out, f));
+for (const f of ['index.html', 'styles.css', 'logo.svg']) copyFileSync(join(root, 'site', f), join(out, f));
+cpSync(join(root, 'site', 'fonts'), join(out, 'fonts'), { recursive: true });
 copyFileSync(join(root, 'node_modules', 'pdfjs-dist', 'build', 'pdf.worker.min.mjs'), join(out, 'pdf.worker.min.mjs'));
 console.log('Built the demo into site/build.');
