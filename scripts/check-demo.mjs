@@ -94,6 +94,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       await page.fill('#reviewer', n);
       await page.fill('#role', r);
       await page.fill('#comments', 'Test run: approving with open items to check the record.');
+      await page.check('input[name="decision"][value="approve"]');
       await page.click('#signoff button[type=submit]');
       await page.waitForTimeout(100);
     }
