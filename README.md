@@ -176,6 +176,14 @@ provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
 for free, including at work, for anything except building a product that competes with PromoProof.
 
+## More about the project
+
+- [Design decisions](docs/design-decisions.md): why it works the way it does
+- [Personas](docs/personas.md): who it is for and what they need
+- [Results](docs/results.md): every benchmark run, including the misses
+- [Next steps](docs/next-steps.md): what is planned and what was cut
+- [Contributing](CONTRIBUTING.md): how to add a rule or a test document
+
 ## Built with Claude Code
 
 PromoProof was built with [Claude Code](https://claude.com/claude-code). The commits show the work as
