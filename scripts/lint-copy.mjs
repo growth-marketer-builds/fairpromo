@@ -1,4 +1,4 @@
-// Checks the repository's own copy against the house rules in CLAUDE.md:
+// Checks the repository's own copy against the house style in CONTRIBUTING.md:
 // no em or en dashes, no hype words in prose, and never calling a communication "compliant".
 import { execSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
