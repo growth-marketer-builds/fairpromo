@@ -1,0 +1,21 @@
+{
+  "date": "2026-12-02",
+  "engine": "rules only",
+  "documents": 17,
+  "packs": {
+    "uk-fca": {
+      "planted": 31,
+      "caught": 30,
+      "findings": 31,
+      "falseAlarms": 1,
+      "cleanDocs": 4,
+      "cleanWithHigh": 1
+    }
+  },
+  "misses": [
+    "priya-push: missed uk-fca/capital-at-risk on line 1"
+  ],
+  "falseAlarms": [
+    "priya-clean-email: unexpected uk-fca/capital-at-risk on line 3 (\"fund\")"
+  ]
+}
