@@ -230,3 +230,26 @@ describe('uk-fca: one warning fix for crypto copy', () => {
     expect(ids('Invest in our global fund today.')).toContain('uk-fca/capital-at-risk');
   });
 });
+
+describe('uk-fca: second review fixes', () => {
+  it('leaves service promises and deposit protection alone', () => {
+    expect(ids('We guarantee to answer your call within 2 minutes.')).not.toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your savings are protected by the FSCS up to £85,000.')).not.toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Guaranteed returns of 5% a year.')).toContain('uk-fca/guaranteed-protected-secure');
+  });
+
+  it('does not ask a cash ISA for a capital at risk statement', () => {
+    expect(ids('Open a Cash ISA today and earn interest tax free.')).not.toContain('uk-fca/capital-at-risk');
+    expect(ids('Move your Cash ISA into our Stocks and Shares ISA and start investing.')).toContain('uk-fca/capital-at-risk');
+  });
+
+  it('flags promises that money will multiply', () => {
+    expect(ids('This token will 10x by summer.')).toContain('uk-fca/promised-returns');
+    expect(ids('Your savings will double.')).toContain('uk-fca/promised-returns');
+  });
+
+  it('asks for five years of history, not one good year', () => {
+    expect(ids('The fund returned 12.4% in 2025.')).toContain('uk-fca/past-performance-period-source');
+    expect(ids('The fund returned 41% over the five years to 31 December 2025. Source: Example Data.')).not.toContain('uk-fca/past-performance-period-source');
+  });
+});

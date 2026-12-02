@@ -42,6 +42,7 @@ cases:
       We recommended Example Corp in March before it doubled.
     expect:
       - { rule: us-sec/gross-without-net, line: 2 }
+      - { rule: us-sec/performance-periods, line: 2 }
       - { rule: us-sec/benefits-without-risks, line: 2 }
       - { rule: us-sec/hypothetical-performance, line: 3 }
       - { rule: us-sec/hypothetical-performance, line: 3 }

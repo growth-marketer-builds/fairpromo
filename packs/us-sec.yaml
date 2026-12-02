@@ -5,10 +5,10 @@ jurisdictions: [US]
 description: >-
   Checks for advertisements by SEC-registered investment advisers under the Investment Advisers Act
   Marketing Rule (17 CFR 275.206(4)-1) and section 208(a) of the Investment Advisers Act: misleading
-  claims, benefits without risks, gross and hypothetical performance, cherry-picked advice,
-  testimonials and endorsements, and claims of government approval. Pattern checks only catch
-  wording. They cannot judge whether a claim can be substantiated or whether the adviser's policies
-  and procedures meet the rule.
+  claims, benefits without risks, performance without one-, five- and ten-year results, gross and
+  hypothetical performance, cherry-picked advice, testimonials and endorsements, and claims of
+  government approval. Pattern checks only catch wording. They cannot judge whether a claim can be
+  substantiated or whether the adviser's policies and procedures meet the rule.
 
 # The eCFR blocks automated readers, so the rule wording below was read on 2026-12-02 from the
 # Cornell Legal Information Institute copy of the eCFR
@@ -37,6 +37,10 @@ rules:
       - '\brisk[- ]free\b'
       - '\b(?:no|zero)\s+risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
+      - '\bsafe\s+(?:investment|bet)\b'
+      - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
+      - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -73,6 +77,39 @@ rules:
       Next to the benefit, add a plain statement of the main risks and limitations, including that
       investors can lose money.
     insert: 'All investing involves risk, including the possible loss of the money you invest.'
+
+  - id: us-sec/performance-periods
+    title: Performance shown without one-, five- and ten-year results
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      An adviser advertisement that shows performance results for a portfolio or composite (other
+      than a private fund) must also show that portfolio's results for one-, five- and ten-year
+      periods, with equal prominence, ending no earlier than the last calendar year-end. Where the
+      portfolio is younger than a period, its life is used instead. One good year on its own is not
+      allowed.
+    source:
+      citation: 17 CFR 275.206(4)-1(d)(2)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        An investment adviser may not include in any advertisement any performance results, of any
+        portfolio or any composite aggregation of related portfolios, in each case other than any
+        private fund, unless the advertisement includes performance results of the same portfolio or
+        composite aggregation for one-, five-, and ten-year periods, each presented with equal
+        prominence and ending on a date that is no less recent than the most recent calendar
+        year-end.
+    when:
+      - '\b(?:returned|averaged|gained|earned|delivered|grew|outperformed|achieved)\s+(?:an?\s+)?(?:average\s+(?:of\s+)?)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:annual\s+)?(?:returns?|gains?|growth)\b'
+      - '\b(?:gross\s+|net\s+)?returns?\s+of\s+\d+(?:\.\d+)?\s*%'
+    requires:
+      - '\b(?:1|one)[- ]year\b[\s\S]*\b(?:5|five)[- ]year\b[\s\S]*\b(?:10|ten)[- ]year'
+      - '\bsince\s+(?:inception|launch)\b'
+    fix: >-
+      Next to the figure, show the same portfolio's results for one, five and ten years (or since
+      inception where it is younger), equally prominent and ending at the last calendar year-end.
 
   - id: us-sec/gross-without-net
     title: Gross performance shown without net performance

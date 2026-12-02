@@ -77,3 +77,9 @@ describe('eu-mica: identify marketing', () => {
     expect(ids('#ad I just bought more EXA token. Risky, you may lose money.', { contentType: 'influencer-post' })).not.toContain('eu-mica/identify-as-marketing');
   });
 });
+
+describe('eu-mica: multiplying promises', () => {
+  it('flags a token that "will 10x"', () => {
+    expect(ids('This token will 10x by summer.')).toContain('eu-mica/misleading-advantages');
+  });
+});

@@ -104,3 +104,18 @@ describe('us-sec: Marketing Rule and section 208(a)', () => {
     expect(ids('Example Advisors is an SEC-registered investment adviser.')).not.toContain('us-sec/government-approval');
   });
 });
+
+describe('US packs: second review fixes', () => {
+  it('flags "safe" and multiplying promises in both packs', () => {
+    const found = ids('Your money is safe with us. Our token will 10x by summer.');
+    expect(found.filter((r) => r === 'us-sec/misleading-promises').length).toBe(2);
+    expect(found.filter((r) => r === 'us-finra/promissory-claims').length).toBe(2);
+  });
+
+  it('asks an adviser for one-, five- and ten-year results', () => {
+    expect(ids('Our clients averaged 18% returns last year.', { packs: ['us-sec'] })).toContain('us-sec/performance-periods');
+    expect(
+      ids('Net returns: 18% (1-year), 9% a year (5-year), 7% a year (10-year), to 31 December 2025.', { packs: ['us-sec'] }),
+    ).not.toContain('us-sec/performance-periods');
+  });
+});

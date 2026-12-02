@@ -52,6 +52,7 @@ cases:
       Capital at risk.
     expect:
       - { rule: uk-fca/currency-warning, line: 2 }
+      - { rule: uk-fca/past-performance-period-source, line: 2 }
       - { rule: uk-fca/distribution-legend, line: 0 }
 
   - id: priya-referral
