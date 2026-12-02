@@ -67,7 +67,7 @@ The demo is four steps: your copy, who it is for, fix what was found, sign-off. 
 one thing. Problems are listed in the order to fix them, one open at a time with the fix first and the rule one click away, marked in the copy with a shape as well as a
 colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
-with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
+with a progress count. A "Larger text" button gives bigger text and more space between lines, letters and words.
 The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters.
 It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, on the paper page and the optional dark page. It has not yet been tested by screen reader users.
 

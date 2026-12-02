@@ -103,7 +103,7 @@
 }
 
 /* In Easier reading, the small labels grow too, to at least 16px. */
-.easy-read :is(.hint, .status, .status-word, .item-body h3, .steps .label-long, .preview-cap, .preview-note, .source, .settings-summary, .example-text span, .length-advice, .why > summary, .small, .disclaimer) {
+.easy-read :is(.hint, .status, .status-word, .item-body h3, .steps .label-long, .email-head, .note-title, .note-rule, .source, .settings-summary, .example-text span, .length-advice, .why > summary, .small, .disclaimer) {
   font-size: 1rem;
 }
 
@@ -284,9 +284,6 @@ a:hover {
     padding-inline: 10px;
     font-size: 0.875rem;
     white-space: nowrap;
-  }
-  .comfort:not(.theme) .icon {
-    display: none;
   }
   .topbar-inner {
     gap: 12px;
@@ -671,131 +668,184 @@ main.wrap {
 }
 
 /* On small phones the header keeps the logo and Easier reading; the privacy promise moves here. */
-@media (max-width: 440px) {
-  .topbar .private {
-    display: none;
-  }
-  .hero-note {
-    display: block;
-  }
-}
+
 
 .preview {
   margin: 0;
 }
 
-.preview-cap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  margin-bottom: 10px;
-  font-size: 0.875rem;
-  color: var(--ink-2);
-}
-
-.preview-counts {
-  display: inline-flex;
-  gap: 14px;
-}
-
-.preview-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.preview-count.must {
-  color: var(--must);
-}
-
-.preview-count.should {
-  color: var(--should);
-}
-
-.preview-count .icon {
-  width: 16px;
-  height: 16px;
-}
-
-/* The draft is the one white sheet on the desk. */
+/* The draft is the one white sheet on the desk: an email, then the reviewer's notes on the same page. */
 .sheet {
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px 26px;
+  overflow: hidden;
+}
+
+.email-head {
+  padding: 16px 26px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  display: grid;
+  gap: 2px;
+}
+
+.email-head p {
+  margin: 0;
+}
+
+.email-head p:last-child {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.email-key {
+  display: inline-block;
+  min-width: 4.75em;
+  color: var(--ink-2);
+  font-weight: 400;
 }
 
 .preview-doc {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 20px 26px 22px;
   display: grid;
   gap: 10px;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+.preview-doc mark {
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 3px;
+  text-decoration-skip-ink: none;
 }
 
 .preview-doc mark.must {
   background: var(--must-bg);
-  color: inherit;
   text-decoration: underline wavy var(--must);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28em;
-  text-decoration-skip-ink: none;
-  border-radius: 2px;
-  padding: 0 2px;
 }
 
 .preview-doc mark.should {
   background: var(--should-bg);
-  color: inherit;
   text-decoration: underline dotted var(--should);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
-  border-radius: 2px;
-  padding: 0 2px;
 }
 
-.preview-note {
+/* Each marked phrase and its pin stay together on one line. */
+.preview-doc mark,
+.preview-doc .nw {
+  white-space: nowrap;
+}
+
+/* A numbered pin ties each mark in the email to its note below. */
+.pin {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper);
+  vertical-align: 0.45em;
+  margin-left: 4px;
+  text-decoration: none;
+  flex: none;
+}
+
+.pin.must {
+  background: var(--must);
+}
+
+.pin.should {
+  background: var(--should);
+}
+
+.review {
+  background: var(--surface-2);
+  border-top: 1px solid var(--rule);
+  padding: 16px 26px 18px;
+}
+
+.review-sum {
+  margin: 0 0 10px;
+  font-weight: 650;
+  font-size: 1rem;
+}
+
+.review-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2px 10px;
-  margin: 16px 4px 0;
-  font-size: 0.9375rem;
+  gap: 12px;
 }
 
-.preview-note > .icon {
-  grid-row: span 2;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
+.review-notes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
 }
 
-.preview-note p {
+.review-notes .pin {
+  vertical-align: baseline;
+  margin: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.review-notes p {
   margin: 0;
 }
 
-.preview-title {
+.note-title {
+  font-size: 0.9375rem;
   font-weight: 500;
+  line-height: 1.5;
 }
 
-.sev-word {
+.tag {
+  display: inline-block;
+  font-size: 0.75rem;
   font-weight: 700;
-  margin-right: 4px;
+  line-height: 1;
+  padding: 4px 8px;
+  margin-right: 6px;
+  border-radius: 999px;
+  vertical-align: 0.1em;
+  white-space: nowrap;
 }
 
-.sev-word.sev-must {
+.tag.must {
   color: var(--must);
+  background: var(--must-bg);
 }
 
-.preview-source {
+.tag.should {
+  color: var(--should);
+  background: var(--should-bg);
+}
+
+.note-rule {
+  font-size: 0.8125rem;
   color: var(--ink-2);
-  margin-top: 4px !important;
+  margin-top: 2px !important;
+}
+
+.note-rule a {
+  color: var(--ink-2);
 }
 
 @media (max-width: 900px) {
@@ -804,11 +854,10 @@ main.wrap {
     gap: 28px;
     padding-bottom: 36px;
   }
-  .sheet {
-    padding: 16px 18px;
-  }
-  .preview-note {
-    margin-left: 12px;
+  .email-head,
+  .preview-doc,
+  .review {
+    padding-inline: 18px;
   }
 }
 
@@ -1783,50 +1832,19 @@ section.step.dropping {
   gap: 8px;
 }
 
-/* Light or dark page: one round button, a moon on paper and a sun on the dark page. */
-.comfort.theme {
-  width: 44px;
-  padding: 0;
-  justify-content: center;
-}
-
-.comfort.theme[aria-pressed='true'] {
-  background: transparent;
-  color: var(--shell-ink);
-}
-
-.theme .sun,
-.theme[aria-pressed='true'] .moon {
-  display: none;
-}
-
-.theme[aria-pressed='true'] .sun {
-  display: block;
-}
-
-/* The smallest phones: everything in the header shrinks a little so nothing is pushed off the side. */
-@media (max-width: 374px) {
+/* On phones the two reading buttons move to their own row, so both keep their words. */
+@media (max-width: 600px) {
   .topbar-inner {
-    gap: 6px;
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: 10px;
   }
   .top-actions {
-    gap: 6px;
+    order: 3;
+    width: 100%;
   }
-  .brand {
-    gap: 6px;
-  }
-  .brand svg {
-    width: 28px;
-    height: 28px;
-  }
-  .wordmark {
-    font-size: 1rem;
-  }
-  .comfort {
-    padding-inline: 8px;
-    font-size: 0.8125rem;
-  }
-  .comfort.theme {
-    width: 40px;
+  .top-actions .comfort {
+    flex: 1;
+    justify-content: center;
   }
 }

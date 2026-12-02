@@ -40,13 +40,13 @@
           <span class="private-long">Private. Runs in your browser.</span><span class="private-short" aria-hidden="true">Private</span>
         </p>
         <div class="top-actions">
-        <button id="comfort" class="comfort" type="button" aria-pressed="false">
+        <button id="comfort" class="comfort" type="button" aria-pressed="false" title="Make the text bigger and easier to read">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18 9 5l5 13M6 13h6M15 18l3-8 3 8M16 16h4" /></svg>
-          <span>Easier reading</span>
+          <span>Larger text</span>
         </button>
-        <button id="theme" class="comfort theme" type="button" aria-pressed="false" aria-label="Dark page" title="Dark page">
-          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
-          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        <button id="theme" class="comfort theme" type="button" aria-pressed="false" title="Switch to a dark background">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+          <span>Dark mode</span>
         </button>
         </div>
       </div>
@@ -70,11 +70,18 @@
             <p class="hero-note">Private: it runs in your browser, and nothing you paste leaves this page.</p>
           </div>
           <figure class="preview" aria-labelledby="preview-cap">
-            <figcaption id="preview-cap" class="preview-cap"></figcaption>
-            <div class="sheet">
+            <figcaption id="preview-cap" class="visually-hidden">An example email checked by PromoProof, with each problem numbered and explained below it.</figcaption>
+            <div class="sheet email">
+              <div class="email-head">
+                <p><span class="email-key">From</span> Example App</p>
+                <p><span class="email-key">Subject</span> <span id="preview-subject">Your money, working harder</span></p>
+              </div>
               <ol id="preview-doc" class="preview-doc"></ol>
+              <div class="review">
+                <p id="preview-sum" class="review-sum"></p>
+                <ol id="preview-notes" class="review-notes"></ol>
+              </div>
             </div>
-            <div id="preview-note" class="preview-note"></div>
           </figure>
         </div>
 

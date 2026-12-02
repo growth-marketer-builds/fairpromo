@@ -414,44 +414,64 @@ function exampleTile(id: string) {
 // These lines come from the email example and are checked by the same engine as everything else.
 const PREVIEW_ID = 'priya-email';
 const PREVIEW_LINES = 3;
+// Words like "lock-in" never break at their hyphen.
+function keepHyphens(text: string): (string | HTMLElement)[] {
+  return text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? h('span', { class: 'nw' }, t) : t));
+}
+
 function renderPreview() {
   const s = SAMPLES.find((x) => x.id === PREVIEW_ID);
   if (!s) return;
-  const lines = splitLines(s.text).filter((l) => l.trim() && !/^(subject:|hi |the example app team)/i.test(l.trim())).slice(0, PREVIEW_LINES);
-  const r = check(lines.join('\n'), PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) });
-  const inline = r.findings.filter((f) => !f.missing && f.line >= 0 && f.end > f.start && f.severity !== 'low');
-  const doc = $('preview-doc');
-  doc.replaceChildren(
+  const all = splitLines(s.text);
+  const subject = all.find((l) => /^subject:/i.test(l.trim()));
+  if (subject) $('preview-subject').textContent = subject.replace(/^subject:\s*/i, '');
+  const lines = all.filter((l) => l.trim() && !/^(subject:|hi |the example app team)/i.test(l.trim())).slice(0, PREVIEW_LINES);
+  const settings = { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) };
+  const inline = check(lines.join('\n'), PACKS, settings).findings.filter((f) => !f.missing && f.line >= 0 && f.end > f.start && f.severity !== 'low');
+  // One mark per phrase: the longest span wins, then the most serious finding on it.
+  const marks: Finding[] = [];
+  for (const f of [...inline].sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end || sevRank(b.severity) - sevRank(a.severity))) {
+    if (marks.some((m) => m.line === f.line && f.start < m.end && f.end > m.start)) continue;
+    marks.push(f);
+  }
+  const sevClass = (f: Finding) => (f.severity === 'high' ? 'must' : 'should');
+  $('preview-doc').replaceChildren(
     ...lines.map((line, i) => {
-      // Longest mark first, and no overlaps, so each problem is underlined once.
-      const marks = inline.filter((f) => f.line === i).sort((a, b) => a.start - b.start || b.end - a.end);
       const parts: (string | HTMLElement)[] = [];
       let at = 0;
-      for (const f of marks) {
-        if (f.start < at) continue;
-        parts.push(line.slice(at, f.start), h('mark', { class: f.severity === 'high' ? 'must' : 'should' }, line.slice(f.start, f.end), h('span', { class: 'visually-hidden' }, ` (${SEV[f.severity].word.toLowerCase()})`)));
+      for (const f of marks.filter((m) => m.line === i)) {
+        const n = marks.indexOf(f) + 1;
+        // The pin stays on the same line as the last word it marks.
+        const text = line.slice(f.start, f.end);
+        const cut = text.lastIndexOf(' ') + 1;
+        parts.push(
+          ...keepHyphens(line.slice(at, f.start)),
+          h('mark', { class: sevClass(f) }, text.slice(0, cut), h('span', { class: 'nw' }, text.slice(cut), h('span', { class: `pin ${sevClass(f)}`, 'aria-hidden': 'true' }, String(n))), h('span', { class: 'visually-hidden' }, ` (problem ${n}, ${SEV[f.severity].word.toLowerCase()})`)),
+        );
         at = f.end;
       }
-      parts.push(line.slice(at));
+      parts.push(...keepHyphens(line.slice(at)));
       return h('li', {}, ...parts);
     }),
   );
-  const shown = (sev: (f: Finding) => boolean) => new Set(inline.filter(sev).map((f) => `${f.line}:${f.start}`)).size;
-  const musts = inline.filter((f) => f.severity === 'high');
-  const first = musts.sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end)[0];
-  const must = shown((f) => f.severity === 'high');
-  const should = new Set(inline.filter((f) => f.severity === 'medium' && !musts.some((m) => m.line === f.line && m.start <= f.start && m.end >= f.start)).map((f) => `${f.line}:${f.start}`)).size;
-  const whole = check(s.text, PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) }).findings.length;
+  const whole = check(s.text, PACKS, settings).findings.length;
   $('open-preview').textContent = `See all ${whole} things to fix`;
-  $('preview-cap').replaceChildren(
-    h('span', {}, 'Three lines from an example email'),
-    h('span', { class: 'preview-counts' }, h('span', { class: 'preview-count must' }, sevIcon('high', 'icon'), `${must} must fix`), should ? h('span', { class: 'preview-count should' }, sevIcon('medium', 'icon'), `${should} should fix`) : null),
-  );
-  if (!first) return;
-  $('preview-note').replaceChildren(
-    sevIcon('high', 'icon'),
-    h('p', { class: 'preview-title' }, h('span', { class: 'sev-word sev-must' }, 'Must fix'), ` \u201c${first.match}\u201d: ${first.title.toLowerCase()}.`),
-    h('p', { class: 'preview-source' }, 'Rule: ', h('a', { href: first.source.url, target: '_blank', rel: 'noopener noreferrer' }, first.source.citation), `, checked ${longDate(first.source.checked)}.`),
+  const n = marks.length;
+  $('preview-sum').textContent = `PromoProof found ${n} ${n === 1 ? 'problem' : 'problems'}`;
+  $('preview-notes').replaceChildren(
+    ...marks.map((f, i) =>
+      h(
+        'li',
+        { class: sevClass(f) },
+        h('span', { class: `pin ${sevClass(f)}`, 'aria-hidden': 'true' }, String(i + 1)),
+        h(
+          'div',
+          {},
+          h('p', { class: 'note-title' }, h('span', { class: `tag ${sevClass(f)}` }, SEV[f.severity].word), ` ${f.title}`),
+          h('p', { class: 'note-rule' }, h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation)),
+        ),
+      ),
+    ),
   );
 }
 
@@ -633,7 +653,7 @@ function setupStatic() {
 
   document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
 
-  // Easier reading: bigger text and more space, remembered on this device.
+  // Larger text: bigger text and more space, remembered on this device.
   const comfort = $('comfort');
   const setComfort = (on: boolean) => {
     document.documentElement.classList.toggle('easy-read', on);
