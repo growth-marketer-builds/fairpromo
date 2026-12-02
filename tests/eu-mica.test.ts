@@ -1,0 +1,79 @@
+import { describe, expect, it } from 'vitest';
+import { check, PACKS, packsForCountries } from '../src/core/index.js';
+import type { CheckSettings } from '../src/core/types.js';
+
+const retailEu: CheckSettings = {
+  contentType: 'social-post',
+  audience: 'retail',
+  countries: ['FR', 'DE'],
+  excludedCountries: [],
+  channels: ['public-social'],
+  packs: ['eu-mica'],
+};
+
+function ids(text: string, settings: Partial<CheckSettings> = {}): string[] {
+  return check(text, PACKS, { ...retailEu, ...settings }).findings.map((f) => f.ruleId);
+}
+
+const NOT_APPROVED =
+  'This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.';
+
+describe('eu-mica: picked for EU countries', () => {
+  it('runs for France and Germany', () => {
+    expect(packsForCountries(['FR'], PACKS.map((p) => p.id))).toContain('eu-mica');
+    expect(packsForCountries(['DE'], PACKS.map((p) => p.id))).toContain('eu-mica');
+  });
+});
+
+describe('eu-mica: Article 66', () => {
+  it('flags promises and missing risk warnings', () => {
+    const found = ids('Buy EXA token now. Guaranteed gains, 100x potential.');
+    expect(found).toContain('eu-mica/misleading-advantages');
+    expect(found).toContain('eu-mica/risk-warning');
+  });
+
+  it('accepts a plain risk warning', () => {
+    expect(ids('Buy bitcoin on Example Exchange. Crypto-assets are high risk and you could lose all your money.')).not.toContain('eu-mica/risk-warning');
+  });
+});
+
+describe('eu-mica: Article 7 token offers and listings', () => {
+  it('asks for the statement and white paper details on a listing', () => {
+    const found = ids('EXA is now listed on Example Exchange. Trading opens Monday. Prices can be volatile and you may lose money.');
+    expect(found).toContain('eu-mica/not-approved-statement');
+    expect(found).toContain('eu-mica/white-paper-details');
+  });
+
+  it('is satisfied by the full statement and white paper line', () => {
+    const text = `Join the EXA token sale. Prices can be volatile and you may lose money.\nThe crypto-asset white paper has been published at example.com/exa.\n${NOT_APPROVED}`;
+    const found = ids(text);
+    expect(found).not.toContain('eu-mica/not-approved-statement');
+    expect(found).not.toContain('eu-mica/white-paper-details');
+  });
+
+  it('does not treat a staking launch as a token offer', () => {
+    expect(ids('Solana staking is now live on Example Exchange. Rewards are not guaranteed and you may lose money.')).not.toContain('eu-mica/not-approved-statement');
+  });
+});
+
+describe('eu-mica: e-money tokens', () => {
+  it('flags interest on stablecoins', () => {
+    expect(ids('Earn 5% a year on your USDC with Example Exchange.')).toContain('eu-mica/emt-interest');
+    expect(ids('EURC holders get 4% APY rewards.')).toContain('eu-mica/emt-interest');
+    expect(ids('Buy USDC with no fees. Crypto-assets are risky.')).not.toContain('eu-mica/emt-interest');
+  });
+
+  it('asks for the redemption statement', () => {
+    expect(ids('Meet our new euro stablecoin, backed one to one. Risks apply.')).toContain('eu-mica/emt-redemption');
+    expect(
+      ids('Meet our new euro stablecoin. Holders have a right of redemption against the issuer at any time and at par value. Risks apply.'),
+    ).not.toContain('eu-mica/emt-redemption');
+  });
+});
+
+describe('eu-mica: identify marketing', () => {
+  it('asks influencer posts to say they are marketing', () => {
+    expect(ids('I just bought more EXA token, love this project. Risky but fun.', { contentType: 'influencer-post' })).toContain('eu-mica/identify-as-marketing');
+    expect(ids('#ad I just bought more EXA token. Risky, you may lose money.', { contentType: 'influencer-post' })).not.toContain('eu-mica/identify-as-marketing');
+  });
+});

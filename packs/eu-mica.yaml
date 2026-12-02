@@ -1,0 +1,201 @@
+id: eu-mica
+name: EU crypto-asset marketing (MiCA)
+regulator: European Union, Markets in Crypto-Assets Regulation (EU) 2023/1114, supervised by national competent authorities
+jurisdictions: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE]
+description: >-
+  Checks for crypto-asset marketing in the European Union under the Markets in Crypto-Assets
+  Regulation (MiCA): marketing for token offers and listings (Article 7), e-money token marketing
+  and the ban on interest (Articles 50 and 53), and the duties of crypto-asset service providers
+  to be fair, clear and not misleading and to warn of risks (Article 66). Pattern checks only catch
+  wording. They cannot tell whether a white paper was published or notified, or what kind of
+  token is being promoted.
+
+rules:
+  - id: eu-mica/misleading-advantages
+    title: Crypto promise that overstates gains or hides risk
+    check: promissory-language
+    severity: high
+    explanation: >-
+      MiCA requires crypto-asset marketing to be fair, clear and not misleading, and bars service
+      providers from misleading clients about the real or perceived advantages of a crypto-asset.
+      A promise of guaranteed or risk-free gains does both.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2) and Article 7(1)(b)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        Crypto-asset service providers shall not, deliberately or negligently, mislead a client in
+        relation to the real or perceived advantages of any crypto-assets.
+    patterns:
+      - '\bguarantee(?:d|s)?\s+(?:returns?|profits?|gains?|income|yield|rewards?)\b'
+      - '\b(?:returns?|profits?|gains?|rewards?)\s+(?:is|are)\s+guaranteed\b'
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
+      - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential)|get\s+rich|next\s+bitcoin)\b'
+    unless:
+      - 'not\s+(?:be\s+)?guaranteed'
+      - 'no\s+guarantee'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
+    fix: >-
+      Remove "{match}". Describe the crypto-asset plainly and say that its value can fall and you
+      could lose all the money you put in.
+
+  - id: eu-mica/risk-warning
+    title: Crypto promotion with no risk warning
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A crypto-asset service provider must warn clients of the risks of crypto-asset transactions.
+      This check runs when the copy talks about crypto and finds no mention of risk or loss.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(3)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        Crypto-asset service providers shall warn clients of the risks associated with transactions
+        in crypto-assets.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+    requires:
+      - '\brisk(?:s|y)?\b(?![- ]free)'
+      - '\b(?:may|could|can|might)\s+lose\b'
+    fix: >-
+      Add a plain risk warning near the main claim: crypto-assets are volatile, may not be protected,
+      and you could lose all the money you put in.
+    insert: 'Crypto-assets are high risk. Their value can go down as well as up, and you could lose all the money you put in.'
+
+  - id: eu-mica/not-approved-statement
+    title: Token offer or listing without the "not reviewed or approved" statement
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Marketing for an offer of a crypto-asset to the public, or for its admission to trading, must
+      carry a set statement that no EU authority has reviewed or approved it and that the offeror
+      alone is responsible for its content. When a trading platform or the person seeking admission
+      prepares it, their role replaces "offeror".
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(e)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        This crypto-asset marketing communication has not been reviewed or approved by any
+        competent authority in any Member State of the European Union. The offeror of the
+        crypto-asset is solely responsible for the content of this crypto-asset marketing
+        communication.
+    when:
+      - '\b(?:token\s+sale|pre-?sale|ICO|IEO|initial\s+(?:coin|exchange)\s+offering|public\s+(?:offer|sale)|airdrop)\b'
+      - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
+      - '\bnow\s+trading\s+(?:on|at)\b'
+      - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
+      - '\bwhite\s*paper\b'
+    requires:
+      - 'has\s+not\s+been\s+reviewed\s+or\s+approved\s+by\s+any\s+competent\s+authority'
+    fix: >-
+      Add the statement word for word, clearly and prominently. Replace "offeror" with "person seeking
+      admission to trading" or "operator of the trading platform" if that is who prepared it.
+    insert: 'This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.'
+
+  - id: eu-mica/white-paper-details
+    title: Token offer or listing without the white paper and contact details
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Marketing for a token offer or listing must say clearly that a crypto-asset white paper has
+      been published, and give the website of the offeror (or the person seeking admission, or the
+      trading platform) with a phone number and an email address to contact them.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(d) and Article 53(1)(d)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        The marketing communications clearly state that a crypto-asset white paper has been
+        published and clearly indicate the address of the website of the offeror, the person seeking
+        admission to trading, or the operator of the trading platform for the crypto-asset
+        concerned, as well as a telephone number and an email address to contact that person.
+    when:
+      - '\b(?:token\s+sale|pre-?sale|ICO|IEO|initial\s+(?:coin|exchange)\s+offering|public\s+(?:offer|sale)|airdrop)\b'
+      - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
+      - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
+      - '\be-money\s+tokens?\b'
+    requires:
+      - 'white\s*paper\s+(?:has\s+been\s+|is\s+)?(?:published|available)'
+    fix: >-
+      Say that the crypto-asset white paper has been published, and add the website address, a phone
+      number and an email address for the person responsible.
+    insert: 'A crypto-asset white paper has been published at [website]. Contact: [phone number], [email address].'
+
+  - id: eu-mica/emt-interest
+    title: Interest or rewards offered on a stablecoin
+    check: incentives
+    severity: high
+    explanation: >-
+      Issuers of e-money tokens, and service providers dealing in them, may not grant interest on
+      them. Any reward linked to how long someone holds the token counts as interest. Euro and dollar
+      stablecoins authorised in the EU are e-money tokens.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 50(1) to (3)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        Crypto-asset service providers shall not grant interest when providing crypto-asset services
+        related to e-money tokens. Any remuneration or any other benefit related to the length of
+        time during which a holder of an e-money token holds such e-money token shall be treated as
+        interest.
+    patterns:
+      - '\b(?:earn|get|receive|paid|pays|enjoy)\b[^.\n]{0,50}(?:\d+(?:\.\d+)?\s*%|\b(?:interest|rewards?|yield|APY|APR)\b)[^.\n]{0,50}\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?)\b'
+      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?)\b[^.\n]{0,50}\b(?:\d+(?:\.\d+)?\s*%\s*(?:APY|APR|a\s+year|interest|rewards?)\b|earns?\s+(?:interest|rewards?|yield)\b)'
+    fix: >-
+      Remove "{match}" if the token is an e-money token. Rewards tied to how long someone holds it
+      count as interest under MiCA, whoever pays them.
+
+  - id: eu-mica/emt-redemption
+    title: E-money token marketing without the redemption statement
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Marketing for an e-money token must say clearly that holders can redeem it from the issuer at
+      any time and at par value.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 53(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        Marketing communications shall contain a clear and unambiguous statement that the holders of
+        the e-money token have a right of redemption against the issuer at any time and at par value.
+    when:
+      - '\be-money\s+tokens?\b'
+      - '\bour\s+(?:new\s+)?(?:euro\s+|dollar\s+)?stablecoin\b'
+    requires:
+      - 'right\s+of\s+redemption'
+      - 'redeem\b[^.\n]{0,80}\bat\s+par\b'
+    fix: >-
+      Add a clear statement that holders have a right of redemption against the issuer at any time
+      and at par value.
+    insert: 'Holders of this e-money token have a right of redemption against the issuer at any time and at par value.'
+
+  - id: eu-mica/identify-as-marketing
+    title: Influencer post not identified as marketing
+    check: testimonials-endorsements
+    severity: medium
+    kind: requires
+    explanation: >-
+      Crypto-asset marketing must be clearly identifiable as marketing. A paid or affiliate post
+      that reads like a personal opinion is not.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(a) and Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-02'
+      basis: >-
+        The marketing communications are clearly identifiable as such.
+    contentTypes: [influencer-post]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+    requires:
+      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+partnership\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
+    fix: Label the post clearly as an advert or marketing communication at the start, for example "#ad".
+    insert: '#ad'
