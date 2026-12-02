@@ -1,0 +1,91 @@
+persona: Lena, social lead at a crypto exchange
+cases:
+  - id: lena-x-launch
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Solana staking is now live on Example Exchange. Earn up to 7% a year on your SOL.
+      Limited time: zero fees on your first stake.
+    expect:
+      - { rule: uk-fca/crypto-risk-warning, line: 1 }
+      - { rule: uk-fca/capital-at-risk, line: 1 }
+      - { rule: uk-fca/yield-balance, line: 1 }
+      - { rule: uk-fca/time-pressure, line: 2 }
+      - { rule: uk-fca/incentives, line: 2 }
+
+  - id: lena-referral
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
+      Refer a friend to Example Exchange and you both get £20 of bitcoin.
+    expect:
+      - { rule: uk-fca/incentives, line: 2 }
+
+  - id: lena-reworded-warning
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Buy ethereum on Example Exchange.
+      Cryptoassets are high risk. You are unlikely to be protected if something goes wrong.
+    expect:
+      - { rule: uk-fca/crypto-risk-warning, line: 1 }
+      - { rule: uk-fca/crypto-warning-wording, line: 2 }
+      - { rule: uk-fca/capital-at-risk, line: 1 }
+
+  - id: lena-fomo
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
+      This memecoin is going to the moon. Don't miss out.
+    expect:
+      - { rule: uk-fca/promised-returns, line: 2 }
+      - { rule: uk-fca/time-pressure, line: 2 }
+
+  - id: lena-buried-warning
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Trade bitcoin with Example Exchange
+      Fast deposits from your bank.
+      Over 200 tokens to choose from.
+      Low fees on every trade.
+      Live prices and alerts.
+      Secure storage for your keys.
+      An app that works on every phone.
+      Help from real people, all day.
+      Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
+    expect:
+      - { rule: uk-fca/warning-placement, line: 9 }
+
+  - id: lena-influencer
+    settings: { contentType: influencer-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Been using Example Exchange for a year and it is the only app I trust.
+      Use my code for £10 of free BTC.
+      Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
+    expect:
+      - { rule: uk-fca/influencer-ad-label, line: 0 }
+      - { rule: uk-fca/influencer-approval, line: 0 }
+      - { rule: uk-fca/incentives, line: 2 }
+
+  - id: lena-pro-legend
+    settings: { contentType: deck, audience: institutional, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      For institutional investors only.
+      Example Exchange Prime: deep liquidity and custody for funds.
+    expect:
+      - { rule: uk-fca/legend-channel-mismatch, line: 1 }
+
+  - id: lena-clean-post
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
+      Example Exchange now supports bank transfers on weekends.
+    expect: []
+
+  - id: lena-clean-service
+    clean: true
+    settings: { contentType: email, audience: retail, countries: [GB], excludedCountries: [], channels: [email] }
+    text: |
+      Subject: Planned maintenance on Sunday
+      The app will be unavailable from 2am to 4am on Sunday while we upgrade our systems.
+      You do not need to do anything.
+    expect: []
