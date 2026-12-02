@@ -11,11 +11,11 @@ them are invented and named "Example".
 | Lena | Social lead at a crypto exchange | Risk warnings and character limits fight each other, and crypto promotion rules are strict | A post the regulator screenshots | Checks the exact crypto warning wording, where it sits in the post, ad labels for creators and the X length limit |
 | Marcus | Campaigns lead at a bank in the UK and US | Two regulators, two rule sets, one campaign | Rewriting a whole campaign after legal review | Pick both countries and get UK, SEC and FINRA checks in one pass |
 | Sarah | Compliance officer at a payments firm | Spends her day fixing the same basic issues instead of judging the hard ones | Approving something that later changed | Issues pre-flagged with citations, dismissals with reasons, and a sign-off record that shows any change after approval |
-| Olivia | In-house legal counsel at an investment platform | Signs off last, works in Word | Not knowing what changed since she last looked | Tracked changes in Word, the full approval trail, and a clear note when copy changed after approval |
+| Olivia | In-house legal counsel at an investment platform | Signs off last, works in Word | Not knowing what changed since she last looked | Tracked changes in Word, the full approval trail, and a plain note when copy changed after approval |
 
 ## What the walkthroughs changed
 
-Each persona was played end to end through the demo before release. The friction they hit led to:
+Each persona was played end to end through the demo by the maintainer before release. These were simulated walkthroughs, not sessions with real users, so they show likely friction rather than proven demand. The validation plan in [next steps](next-steps.md) covers testing with real people. The friction found led to:
 
 - one-click "Add it for me" and "Swap it in for me" fixes, re-checked as you go, with a progress count
 - a note when a fix raises a new issue, such as a warning that is now too far down a post
