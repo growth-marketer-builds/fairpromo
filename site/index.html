@@ -135,8 +135,9 @@
           <section class="panel" aria-labelledby="list-h">
             <h2 id="list-h">Fix these, in this order</h2>
             <div id="raised" class="note raised" role="status" hidden></div>
-            <p id="length-note" class="note warn" role="status" hidden></p>
             <div id="checklist"></div>
+            <!-- A should fix, so it comes after the must fix items, in the same order as the list. -->
+            <p id="length-note" class="note should length-note" role="status" hidden></p>
             <details id="dismissed" class="dismissed" hidden>
               <summary></summary>
               <ul id="dismissed-list"></ul>

@@ -259,7 +259,27 @@ a:hover {
   .comfort {
     padding-inline: 10px;
     font-size: 0.875rem;
+    white-space: nowrap;
   }
+  .comfort .icon {
+    display: none;
+  }
+  .topbar-inner {
+    gap: 12px;
+  }
+  .wordmark {
+    font-size: 1.25rem;
+  }
+  .brand {
+    gap: 8px;
+  }
+}
+
+/* Footer links are at least 24px tall, so they are easy to tap. */
+.footer .small a {
+  display: inline-block;
+  min-height: 24px;
+  padding-block: 2px;
 }
 
 /* Stepper */
@@ -850,6 +870,15 @@ main.wrap {
 .note.warn {
   border-color: var(--must);
   background: var(--must-bg);
+}
+
+.note.should {
+  border-color: var(--should);
+  background: var(--should-bg);
+}
+
+.length-note {
+  margin: 12px 0 0;
 }
 
 /* The checklist: each problem is a line with dotted leaders to its status, like a pre-flight card. */

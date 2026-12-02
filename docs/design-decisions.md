@@ -28,7 +28,7 @@ marketer their copy was "compliant" would be the most dangerous thing it could d
 
 Marketing drafts are often confidential until launch. The demo is a static page with a strict content
 security policy: no server, no account, no analytics, no fonts or scripts from anywhere else. Files
-are read in the browser. The approval log lives in the browser's local storage. Nothing is uploaded.
+are read in the browser. The approval record lives in the browser's local storage. Nothing is uploaded.
 
 ## Fixes, not only flags
 

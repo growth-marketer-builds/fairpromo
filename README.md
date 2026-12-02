@@ -116,14 +116,14 @@ flowchart LR
   C --> D[Findings: rule, source, why, fix]
   D --> E[Word file with comments and tracked changes]
   D --> F[Sign-off: marketing, compliance, legal]
-  F --> G[Approval log: PDF and CSV]
+  F --> G[Approval record: PDF and CSV]
 ```
 
 The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
 and gives the same answer every time, which is what a reviewer needs to trust it. An optional AI
 review for context and tone is planned, off by default, and will only ever use your own key.
 
-## Sign-off and approval log
+## Sign-off and approval record
 
 Three stages: marketing, then compliance, then legal. Each decision records the reviewer, role,
 decision, time, comments, the audience and distribution settings, the findings at the time, and
@@ -131,7 +131,7 @@ optional first and last dates of use. Each entry stores a SHA-256 fingerprint of
 reviewed and of the entry before it, so an edit after approval shows up straight away. The exported
 PDF prints the fingerprint of the approved text, so anyone can check a copy against it later.
 
-![An exported approval log PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
+![An exported approval record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
 
 Limits, plainly: the record lives in the browser it was made in, and each reviewer's name is typed
 in, not a verified login. It is a working record of who approved what, not a secure audit trail.
@@ -184,7 +184,7 @@ annotation on the exact line, with the rule and its source.
 
 The demo and the command line run entirely on your machine. There is no server, no account, no
 analytics and no tracking. The page's content security policy stops it loading anything from
-anywhere else. The approval log is kept in your browser's local storage until you delete it.
+anywhere else. The approval record is kept in your browser's local storage until you delete it.
 
 ## Disclaimer
 

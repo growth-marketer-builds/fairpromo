@@ -2,6 +2,7 @@ import { jsPDF } from 'jspdf';
 import { DISCLAIMER, countryLabel } from '../core/engine.js';
 import { formatWhen, LOG_LIMITS } from '../core/approval.js';
 import type { ApprovalEntry, LogCheck } from '../core/approval.js';
+import { AUDIENCE_LABELS, CHANNEL_LABELS } from '../core/types.js';
 
 export { LOG_LIMITS };
 
@@ -34,8 +35,8 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
   write(`Exported: ${formatWhen(new Date().toISOString())}`, 9);
   write(
     check.intact
-      ? 'Log check: every entry is intact and linked to the one before it.'
-      : `Log check: problems found. ${check.problems.join(' ')}`,
+      ? 'Record check: every entry is intact and linked to the one before it.'
+      : `Record check: problems found. ${check.problems.join(' ')}`,
     10,
     'bold',
   );
@@ -53,10 +54,10 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
     write(`${e.index + 1}. ${STAGE[e.stage]}: ${DECISION[e.decision]}`, 12, 'bold', 2);
     write(`${e.reviewer}, ${e.role}. ${formatWhen(e.timestamp)}`, 10, 'normal', 2);
     write(
-      `Version ${e.documentVersion}. Audience: ${e.settings.audience}. Runs in: ${
+      `Version ${e.documentVersion}. Audience: ${AUDIENCE_LABELS[e.settings.audience] ?? e.settings.audience}. Runs in: ${
         e.settings.countries.map(countryLabel).join(', ') || 'not set'
       }. Must not reach: ${e.settings.excludedCountries.map(countryLabel).join(', ') || 'none set'}. Channels: ${
-        e.settings.channels.join(', ') || 'not set'
+        e.settings.channels.map((c) => CHANNEL_LABELS[c] ?? c).join(', ') || 'not set'
       }. Type: ${e.settings.contentType.replace(/-/g, ' ')}.`,
       9,
       'normal',
