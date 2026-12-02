@@ -101,6 +101,7 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
     for (const rule of pack.rules) {
       if (!applies(rule, settings)) continue;
       if (rule.when && !anyMatch(rule.when, text)) continue;
+      if (rule.unlessAnywhere && anyMatch(rule.unlessAnywhere, text)) continue;
       const kind = rule.kind ?? (rule.requires ? 'requires' : 'pattern');
 
       if (kind === 'pattern') {
