@@ -1,14 +1,14 @@
 {
   "date": "2026-12-02",
   "engine": "rules only",
-  "documents": 28,
+  "documents": 32,
   "packs": {
     "ai-and-advertising-claims": {
       "planted": 5,
       "caught": 5,
       "findings": 5,
       "falseAlarms": 0,
-      "cleanDocs": 6,
+      "cleanDocs": 7,
       "cleanWithHigh": 0
     },
     "eu-mica": {
@@ -20,11 +20,11 @@
       "cleanWithHigh": 0
     },
     "uk-fca": {
-      "planted": 35,
-      "caught": 34,
-      "findings": 35,
+      "planted": 42,
+      "caught": 41,
+      "findings": 42,
       "falseAlarms": 1,
-      "cleanDocs": 5,
+      "cleanDocs": 6,
       "cleanWithHigh": 1
     },
     "us-finra": {

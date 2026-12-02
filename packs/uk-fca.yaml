@@ -122,7 +122,8 @@ rules:
         service that places a client's capital at risk makes this clear.
     audiences: [retail]
     when:
-      - '\binvest(?:ing|ment|ments|or|ors)?\b'
+      # Job titles and bond grades ("chief investment officer", "investment grade") are not investing.
+      - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team))'
       - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|tokens?|staking|memecoins?|altcoins?)\b'
     requires:
       - 'capital\s+(?:is\s+)?at\s+risk'
@@ -160,6 +161,8 @@ rules:
       - '\b(?:variable|can\s+change|may\s+change|not\s+guaranteed|could\s+fall|depends\s+on)\b'
       # Past figures are covered by the past performance rules instead.
       - '\b(?:grew|grown|returned|over\s+the\s+(?:past|last))\b'
+      # Forecasts are covered by the forecast rule instead.
+      - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting|on\s+track)\s+to\s+(?:return|deliver|grow|yield|earn|make)\b'
       # Fee and charge figures are not yields.
       - '\b(?:fees?|charges?|costs?|commission)\b'
     fix: >-
@@ -318,12 +321,17 @@ rules:
     when:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
       - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
+      - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
     requires:
       - 'forecasts?\s+(?:are|is)\s+not\s+a\s+reliable\s+indicator'
     fix: >-
       Add a prominent warning, show both positive and negative scenarios, and state the assumptions
       behind the figure.
     insert: 'Forecasts are not a reliable indicator of future performance.'
+    alsoCheck: >-
+      PromoProof can add the warning, but not judge the forecast. Make sure it rests on reasonable
+      assumptions backed by objective data, and shows how it could turn out in both good and bad
+      market conditions.
 
   # Restricted mass market investments, including cryptoassets (retail)
   - id: uk-fca/crypto-risk-warning

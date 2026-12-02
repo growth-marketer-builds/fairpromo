@@ -1,0 +1,42 @@
+persona: Daniel, PR and communications manager at an asset manager
+cases:
+  - id: daniel-record-year
+    settings: { contentType: press-release, audience: retail, countries: [GB], excludedCountries: [], channels: [website, email] }
+    text: |
+      Example Asset Management's Balanced Fund delivers its best year yet
+      LONDON. The Example Balanced Fund returned 14.8% in 2025, according to Example Data Ltd.
+      Investors who joined at launch have seen their money double.
+      Capital at risk. The value of your investments can go down as well as up.
+    expect:
+      - { rule: uk-fca/past-performance-warning, line: 2 }
+      - { rule: uk-fca/past-performance-period-source, line: 2 }
+      - { rule: uk-fca/past-performance-period-source, line: 3 }
+
+  - id: daniel-outlook
+    settings: { contentType: press-release, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Example Asset Management sets out its 2026 outlook
+      Our Global Income Fund is expected to return 7% in 2026 as rates fall.
+      The fund's income is guaranteed to rise every year.
+      Capital at risk. The value of your investments can go down as well as up.
+    expect:
+      - { rule: uk-fca/forecast-warning, line: 2 }
+      - { rule: uk-fca/guaranteed-protected-secure, line: 3 }
+
+  - id: daniel-professional-note
+    settings: { contentType: press-release, audience: professional, countries: [GB], excludedCountries: [US], channels: [website] }
+    text: |
+      Example Asset Management launches a short-dated credit strategy
+      LONDON. The strategy invests in investment grade bonds with less than three years to maturity.
+    expect:
+      - { rule: uk-fca/professional-legend, line: 0 }
+      - { rule: uk-fca/distribution-legend, line: 0 }
+
+  - id: daniel-clean-release
+    clean: true
+    settings: { contentType: press-release, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Example Asset Management appoints a new head of fixed income
+      LONDON. Example Asset Management today named a new head of fixed income, who joins from another firm in March.
+      She will lead a team of twelve and report to the chief investment officer.
+    expect: []
