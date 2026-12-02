@@ -1419,25 +1419,34 @@ main.wrap {
 
 .doc mark {
   color: inherit;
-  border-radius: 4px;
-  padding: 1px 3px;
-  border-bottom: 3px solid;
+  border-radius: 2px;
+  padding: 0 2px;
+  text-decoration-line: underline;
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.28em;
   cursor: pointer;
 }
 
+/* The same marks as the first screen: a wavy red pen for must fix, dotted amber for should fix. */
 .doc mark.must {
   background: var(--must-bg);
-  border-color: var(--must);
+  text-decoration-style: wavy;
+  text-decoration-color: var(--must);
+  text-decoration-thickness: 1.5px;
 }
 
 .doc mark.should {
   background: var(--should-bg);
-  border-color: var(--should);
+  text-decoration-style: dotted;
+  text-decoration-color: var(--should);
+  text-decoration-thickness: 2px;
 }
 
 .doc mark.check {
   background: var(--check-bg);
-  border-color: var(--check);
+  text-decoration-style: dashed;
+  text-decoration-color: var(--check);
+  text-decoration-thickness: 1.5px;
 }
 
 .doc mark .icon {

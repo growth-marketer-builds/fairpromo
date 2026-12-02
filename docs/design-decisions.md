@@ -42,12 +42,13 @@ says so.
 Findings are listed in the order to fix them, most serious first. Severity is shown by word and shape
 as well as colour (Must fix, Should fix, Check), so it reads the same for colour-blind users and in
 print. The page avoids red walls of errors: one open item at a time, a progress count, and plain
-headings such as "What's wrong" and "How to fix it".
+headings. Each item leads with the fix, and the reason and the rule sit one click away.
 
 ## Built for every reader
 
-The demo uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart (its zero carries a slash so it is never read as the letter O, and that is kept on purpose), and left-aligned text
-with generous spacing. An "Easier reading" switch makes text larger and adds space between lines,
+The demo uses Lexend, a typeface designed and tested to make reading easier, with wide, open letters
+and plain zeros, and left-aligned text with generous spacing. An earlier version used Atkinson
+Hyperlegible Next, whose slashed zero made figures such as 2026 look like code in a marketing tool. An "Easier reading" switch makes text larger and adds space between lines,
 letters and words. Each step asks one question. Everything works with a keyboard, controls have
 labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,
 in light and dark mode, before each release. It has not yet been tested by screen reader users. These choices
@@ -84,3 +85,12 @@ contributor again.
 family and REDLINE is a registered software trademark. "PreLegal" was dropped because hundreds of
 student projects use it. The logo is the P of PromoProof with a tick in its bowl: short, readable at
 favicon size, and deliberately not a seal or stamp, because PromoProof does not approve anything.
+
+## A proofreading desk, not a dashboard
+
+The page looks like a draft on a desk: warm paper, navy ink, a red pen for what must change, amber
+for what should, green for what is fixed. There is one page colour, and the draft is the only white
+sheet on it, so the eye knows where the copy is. The first screen shows a real draft already checked,
+with the rule behind the first problem, because a tool that only describes itself reads as a landing
+page. The examples are a plain list rather than a grid of matching cards, and the logo follows the
+light or dark theme so it never sits navy on navy.
