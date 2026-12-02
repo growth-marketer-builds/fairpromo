@@ -371,3 +371,24 @@ describe('uk-fca: final review misses', () => {
     expect(ids('Our fund outperformed every high street bank.')).toContain('uk-fca/comparisons-rankings');
   });
 });
+
+describe('uk-fca: second final review', () => {
+  it('leaves the standard past performance line alone', () => {
+    expect(ids('Past performance is not a guarantee of future returns.')).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+  it('catches money multiplied, FCA approval claims, halving hype and expected growth', () => {
+    expect(ids('Turn £100 into £1,000. Our members doubled their money in six months.', { contentType: 'social-post' })).toContain(
+      'uk-fca/promised-returns',
+    );
+    expect(ids('FCA approved, so your crypto is in safe hands.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Smart investors are loading up on Solana before the halving.')).toContain('uk-fca/time-pressure');
+    expect(ids('We expect the portfolio to grow by 8% a year.')).toContain('uk-fca/forecast-warning');
+  });
+  it('does not treat a login token as crypto, or plain FCA status as a mix', () => {
+    expect(ids('Use your security token to log in.')).not.toContain('uk-fca/crypto-risk-warning');
+    expect(ids('Example Invest Ltd is authorised and regulated by the Financial Conduct Authority. Invest in our global fund.')).not.toContain(
+      'uk-fca/regulated-unregulated-mix',
+    );
+    expect(ids('Example Ltd is regulated by the FCA. Buy bitcoin in our app.')).toContain('uk-fca/regulated-unregulated-mix');
+  });
+});

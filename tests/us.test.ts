@@ -179,3 +179,17 @@ describe('us: final review misses', () => {
     );
   });
 });
+
+describe('us: second final review', () => {
+  it('leaves the standard past performance line alone', () => {
+    const found = ids('Past performance does not guarantee future results.');
+    expect(found).not.toContain('us-finra/promissory-claims');
+    expect(found).not.toContain('us-sec/misleading-promises');
+  });
+  it('catches a cherry-picked call, a gross return, ten straight years and a regulator "endorsement"', () => {
+    expect(ids('We told clients to buy Nvidia at $40. It is now over $800.')).toContain('us-sec/specific-advice');
+    expect(ids('The strategy returned 22.4% gross in 2025.')).toContain('us-sec/gross-without-net');
+    expect(ids('We have beaten the market for 10 straight years.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('FINRA endorses our approach.')).not.toContain('us-sec/testimonial-disclosures');
+  });
+});

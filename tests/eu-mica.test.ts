@@ -109,3 +109,16 @@ describe('eu-mica: final review misses', () => {
     }
   });
 });
+
+describe('eu-mica: second final review', () => {
+  it('catches 50x for early buyers, income for life and low risk high reward', () => {
+    expect(ids('Early buyers will see 50x.')).toContain('eu-mica/misleading-advantages');
+    expect(ids('Passive income for life with our token. Never worry about money again.')).toContain('eu-mica/misleading-advantages');
+    const found = ids('Low risk, high reward: buy our token today.');
+    expect(found).toContain('eu-mica/misleading-advantages');
+    expect(found).toContain('eu-mica/risk-warning');
+  });
+  it('leaves "guaranteed" alone when it is denied', () => {
+    expect(ids('Returns on this token are not a guarantee of anything.')).not.toContain('eu-mica/misleading-advantages');
+  });
+});
