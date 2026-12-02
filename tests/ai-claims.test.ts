@@ -54,3 +54,12 @@ describe('ai-and-advertising-claims: launch review fixes', () => {
     expect(ids('Our machine learning model predicts which stocks will outperform.')).toContain('ai-and-advertising-claims/ai-forecasts');
   });
 });
+
+describe('ai-claims: third final review', () => {
+  it('catches an AI adviser that never makes mistakes', () => {
+    const found = check('Meet our AI financial adviser that never makes mistakes.', PACKS, {
+      contentType: 'landing-page', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['website'], packs: ['ai-and-advertising-claims'],
+    }).findings.map((f) => f.ruleId);
+    expect(found).toContain('ai-and-advertising-claims/ai-capability');
+  });
+});

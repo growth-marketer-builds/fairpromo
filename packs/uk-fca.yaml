@@ -38,6 +38,8 @@ rules:
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
       - '\bregulated\s+and\s+(?:secure|safe)\b'
       - '\bin\s+safe\s+hands\b'
+      - '\b(?:covered|protected)\s+by\s+(?:the\s+)?(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      - '\b(?:coins?|crypto(?:assets?)?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|funds|money|investments?|portfolio)\s+(?:is|are)\s+(?:fully\s+|100%\s+)?insured\b'
       - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|backed|guaranteed|endorsed)\b'
       - '\b(?:safe|secure)\s+and\s+regulated\b'
       - '\b(?:exchange|platform|app|wallet|custody)\s+is\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:safe|secure)\b'
@@ -53,7 +55,7 @@ rules:
       - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
       # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
       # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
-      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|innovative\s+finance|stocks\s+and\s+shares|P2P|peer[- ]to[- ]peer|loans?|bonds?|property)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
       # A fixed interest rate on a cash savings account is a true feature, not a promise about an investment.
       - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)[^\n]*\bguaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate\b'
     fix: >-
@@ -117,12 +119,16 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
-      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d'
+      - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
+      - '\b(?:steady|reliable|consistent)\s+\d+(?:\.\d+)?\s*%'
+      - '\bno\s+catch(?:es)?\b'
+      - '\bpaid\s+out\s+every\s+(?:single\s+)?(?:day|week|month)\b'
+      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d[\d,.]*k?'
       - '\b(?:doubled|tripled|quadrupled)\s+(?:their|your|my|our|his|her)\s+(?:money|investments?|savings|pot|portfolio)\b'
       - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
       - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
       - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
-      - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
+      - '\b(?:only\s+(?:ever\s+)?|always\s+)(?:go(?:es)?\s+up|rises?|increases?)\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
     fix: >-
       Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
@@ -251,6 +257,7 @@ rules:
       - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
       - '\btrack\s+record\b'
       - '\b\d{1,3}(?:\.\d+)?\s*%\s+(?:win|success|hit)\s+rate\b'
+      - "\\b(?:had\\s+you|if\\s+you(?:'|’)?d|if\\s+you\\s+had)\\s+invested\\s+[£$€]\\s?\\d[\\d,.]*k?[^.\\n]{0,60}\\b(?:would|you(?:'|’)d)\\s+(?:now\\s+)?have\\s+[£$€]\\s?\\d"
     requires:
       - 'past\s+performance\s+is\s+not\s+a\s+(?:reliable\s+)?(?:indicator|guide)'
     fix: Add a prominent warning next to the figures, not only in the footer.

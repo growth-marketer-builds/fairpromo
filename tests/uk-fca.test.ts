@@ -392,3 +392,19 @@ describe('uk-fca: second final review', () => {
     expect(ids('Example Ltd is regulated by the FCA. Buy bitcoin in our app.')).toContain('uk-fca/regulated-unregulated-mix');
   });
 });
+
+describe('uk-fca: third final review', () => {
+  it('catches insured coins, steady returns, false FSCS cover, house prices and a past-return illustration', () => {
+    expect(ids('Our staking pool has paid out every single week since 2021. Your coins are insured.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Our staking pool has paid out every single week since 2021.')).toContain('uk-fca/promised-returns');
+    expect(ids('Start earning a steady 10% from our forex signals. No catches.')).toContain('uk-fca/promised-returns');
+    expect(ids('Our Innovative Finance ISA pays 8% a year and is covered by the FSCS.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your cash ISA is covered by the FSCS up to £85,000.')).not.toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('House prices only ever rise. Put your pension into buy-to-let with us.')).toContain('uk-fca/promised-returns');
+    expect(ids('Had you invested £10,000 with us in 2015, you would have £84,000 today.')).toContain('uk-fca/past-performance-warning');
+  });
+  it('highlights the whole amount in "turn £100 into £1,000"', () => {
+    const r = check('Turn £100 into £1,000 this year.', PACKS, retailUk);
+    expect(r.findings.find((f) => f.ruleId === 'uk-fca/promised-returns')?.match).toBe('Turn £100 into £1,000');
+  });
+});
