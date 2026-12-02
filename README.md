@@ -74,10 +74,12 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 | `ca-ciro` | Canada | | Next |
 | `apac` | Singapore, Hong Kong, Australia | | Next |
 | `middle-east` | UAE (VARA, DFSA, FSRA) and Saudi Arabia | | Next |
-| [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof (SEC, FTC and CAP Code sources) | 5 | Ready |
+| [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof (SEC Marketing Rule, FTC Act and CAP Code) | 5 | Ready |
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
+All 54 rules were read against the regulators' own pages on 2 December 2026, and a weekly rule
+watch that flags changes is on the [next steps](docs/next-steps.md) list.
 
 Findings are grouped into named checks so they can be compared line for line with paid tools:
 promissory or exaggerated language, performance claims, comparisons and rankings, testimonials and
@@ -138,7 +140,7 @@ set would likely score lower. [docs/results.md](docs/results.md) lists every mis
 ```sh
 npm ci && npm run build
 node dist/cli.js check examples/crypto-app-retail.txt --country GB
-node dist/cli.js check launch.docx --country GB --audience retail --type social-post --format docx
+node dist/cli.js check examples/crypto-app-retail.txt --country GB --type social-post --format docx
 node dist/cli.js packs
 ```
 

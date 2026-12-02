@@ -9,3 +9,5 @@ local-data/
 coverage/
 .DS_Store
 src/generated/
+.impeccable/
+design/
