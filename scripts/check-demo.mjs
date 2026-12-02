@@ -113,11 +113,11 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       if (!d.suggestedFilename()) problems.push(`${where}: ${button} gave no file`);
     }
 
-    // Easier reading must not break the layout.
+    // Larger text must not break the layout.
     await page.click('#comfort');
     for (const n of ['1', '2', '3', '4']) {
       await page.click(`#stepper li:nth-child(${n}) button`);
-      if (await wide(page)) problems.push(`${where}: step ${n} scrolls sideways in easier reading`);
+      if (await wide(page)) problems.push(`${where}: step ${n} scrolls sideways with larger text`);
     }
     await ctx.close();
 
@@ -158,7 +158,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.click('#to-4');
     await runAxe('step 4');
     await axePage.click('#comfort');
-    await runAxe('step 4 easier reading');
+    await runAxe('step 4 larger text');
     await axeCtx.close();
     console.log(`Checked ${where}.`);
   }
