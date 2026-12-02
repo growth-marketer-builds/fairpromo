@@ -265,3 +265,34 @@ describe('uk-fca: press release tuning', () => {
     expect(found).not.toContain('uk-fca/yield-balance');
   });
 });
+
+describe('uk-fca: third review fixes', () => {
+  it('still flags FSCS claims next to crypto or investments', () => {
+    expect(ids('Your bitcoin is protected by the FSCS.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your investments are protected by the FSCS, so you can invest with confidence.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your savings are protected by the FSCS up to £85,000.')).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+
+  it('leaves more service guarantees alone', () => {
+    expect(ids('We guarantee 24/7 support.')).not.toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Money-back guarantee on your first month of fees.')).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+
+  it('does not ask a fixed savings rate to say it can fall', () => {
+    expect(ids('Earn 4.5% AER, fixed for one year.')).not.toContain('uk-fca/yield-balance');
+  });
+
+  it('catches more promises and returns', () => {
+    expect(ids('Honestly the easiest money I have made.')).toContain('uk-fca/promised-returns');
+    expect(ids('Returns of 12% a year, every year.')).toContain('uk-fca/promised-returns');
+    expect(ids('I made £3,000 in a week trading.')).toContain('uk-fca/promised-returns');
+    expect(ids('Your crypto is safe with us.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Our clients made 40% last year.')).toContain('uk-fca/past-performance-warning');
+    expect(ids('I got 11% back on my fund.')).toContain('uk-fca/past-performance-warning');
+  });
+
+  it('flags a forecast once, not also as a yield', () => {
+    expect(ids('Projected returns of 6% to 8% a year.')).not.toContain('uk-fca/yield-balance');
+    expect(ids('A target return of 5% to 9%.')).not.toContain('uk-fca/yield-balance');
+  });
+});

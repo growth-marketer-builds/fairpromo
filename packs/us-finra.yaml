@@ -26,23 +26,26 @@ rules:
         No member may make any false, exaggerated, unwarranted, promissory or misleading statement
         or claim in any communication.
     patterns:
-      - '\bguarantee(?:d|s)?\s+(?:returns?|income|profits?|gains?|growth|results?|yield|payouts?)\b'
-      - '\b(?:returns?|income|profits?|gains?|growth|results?)\s+(?:is|are)\s+guaranteed\b'
+      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b'
+      - '\b(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b[^.\n]{0,25}\bguaranteed\b'
       - '\brisk[- ]free\b'
       - '\b(?:no|zero)\s+risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bsure\s+thing\b'
       - "\\b(?:can(?:'|’)?t|cannot)\\s+(?:go\\s+wrong|miss|fail)\\b"
-      - '\b(?:money|capital|savings|investments?|funds?|deposits?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|tokens?|coins?)\b[^.\n]{0,40}\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b'
+      - '\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b[^.\n]{0,40}\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|tokens?|coins?)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
       - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
       - '\bno\s+investment\s+is\s+risk[- ]free\b'
-      - '\bFDIC[- ]insured\b'
+      # True statements about insured bank deposits, but never next to crypto, which FDIC does not cover.
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|tokens?|coins?)\b)[^\n]*\bFDIC[- ]insured\b'
     fix: >-
       Remove "{match}". Describe what the product does without promising a result, and say plainly
       that investing involves risk, including possible loss of the money invested.
@@ -63,7 +66,10 @@ rules:
         Communications may not predict or project performance, imply that past performance will
         recur or make any exaggerated or unwarranted claim, opinion or forecast.
     patterns:
-      - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:return|earn|make|grow|gain|double|triple|rise|soar|beat\s+the\s+market|outperform)\b'
+      # "We will make investing simple" and "we will return your money in 14 days" are not predictions.
+      - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:return|earn|make|grow|gain|rise)\s+(?:you\s+)?(?:an?\s+)?(?:average\s+(?:of\s+)?)?(?:\d+(?:\.\d+)?\s*%|[$£€]\s?\d)'
+      - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:double|triple|soar|beat\s+the\s+market|outperform)\b'
+      - '\b(?:fund|portfolio|stock|shares?|account|investment|strategy|price|bitcoin|BTC|token|coin)s?\s+(?:will|is\s+set\s+to|is\s+going\s+to)\s+(?:grow|rise|gain|return|hit|reach)\b'
       - '\b(?:could|might|may)\s+be\s+worth\s+\d+(?:\.\d+)?\s*%\s+more\b'
       - '\b(?:projected|expected|forecast|target(?:ed)?)\s+(?:annual\s+)?(?:returns?|yield|growth)\s+of\s+\d+(?:\.\d+)?\s*%'
       - '\b(?:do|does|did)\s+it\s+again\b'

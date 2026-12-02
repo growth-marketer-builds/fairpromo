@@ -27,13 +27,13 @@ rules:
         Crypto-asset service providers shall not, deliberately or negligently, mislead a client in
         relation to the real or perceived advantages of any crypto-assets.
     patterns:
-      - '\bguarantee(?:d|s)?\s+(?:returns?|profits?|gains?|income|yield|rewards?)\b'
-      - '\b(?:returns?|profits?|gains?|rewards?)\s+(?:is|are)\s+guaranteed\b'
+      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b'
+      - '\b(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b[^.\n]{0,25}\bguaranteed\b'
       - '\brisk[- ]free\b'
       - '\b(?:no|zero)\s+risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential)|get\s+rich|next\s+bitcoin)\b'
-      - '\b(?:money|capital|savings|investments?|funds?|deposits?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'

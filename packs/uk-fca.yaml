@@ -30,8 +30,8 @@ rules:
         is capable of being a fair, clear and not misleading description of it.
     patterns:
       # Service promises ("we guarantee to answer within 2 minutes") are not product claims.
-      - '\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+)?(?:reply|response|call\s*back)))'
-      - '\b(?:capital|money|funds|savings|investments?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
+      - '(?<!money[- ]back\s)(?<!price\s)\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+|our\s+)?(?:reply|response|call\s*back)|(?:24/7\s+|round[- ]the[- ]clock\s+)?(?:support|service|help|delivery)))'
+      - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
@@ -42,7 +42,8 @@ rules:
       - "(?:is|are)n(?:'|’)?t\\s+guaranteed"
       - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
       # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
-      - '\bFSCS\b|Financial\s+Services\s+Compensation\s+Scheme'
+      # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -94,7 +95,9 @@ rules:
       - '\b(?:guaranteed|certain|assured|promised)\s+(?:returns?|profits?|income|gains?|yield)\b'
       - '\b(?:double|triple|10x|100x)\s+your\s+(?:money|investment|savings)\b'
       - '\bwill\s+(?:definitely|certainly)\s+(?:grow|rise|increase|go\s+up)\b'
-      - '\b(?:get\s+rich|easy\s+money|passive\s+income\s+for\s+life)\b'
+      - '\b(?:get\s+rich|eas(?:y|iest)\s+money|passive\s+income\s+for\s+life)\b'
+      - '\b\d+(?:\.\d+)?\s*%[^.\n]{0,30}\bevery\s+(?:single\s+)?(?:year|month|week)\b'
+      - '\bmade\s+[£$€]\s?\d[\d,.]*k?\s+in\s+(?:a|one|just\s+a|only\s+a)\s+(?:day|week|month)\b'
       - '\bto\s+the\s+moon\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
@@ -163,8 +166,12 @@ rules:
       - '\b(?:grew|grown|returned|over\s+the\s+(?:past|last))\b'
       # Forecasts are covered by the forecast rule instead.
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting|on\s+track)\s+to\s+(?:return|deliver|grow|yield|earn|make)\b'
+      - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth)\b'
       # Fee and charge figures are not yields.
       - '\b(?:fees?|charges?|costs?|commission)\b'
+      # Fixed rates cannot fall, and cash savings are covered by banking rules, not these.
+      - '\bfixed\b'
+      - '\b(?:cash\s+ISA|savings\s+account|easy[- ]access|AER)\b'
     fix: >-
       Next to "{match}", say whether the rate is fixed or variable, what it depends on, and that it
       can fall. Avoid making the yield the only thing the reader sees.
@@ -213,7 +220,7 @@ rules:
         past performance is not a reliable indicator of future results.
     audiences: [retail]
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
       - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
       - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
       - '\btrack\s+record\b'
