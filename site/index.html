@@ -10,6 +10,12 @@
     />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="PromoProof: check financial marketing copy before compliance does" />
+    <meta property="og:description" content="See which lines compliance would likely strike, why, and how to fix them, with the official source for every flag. Free, and runs in your browser." />
+    <meta property="og:image" content="https://growth-marketer-builds.github.io/promoproof/social-preview.png" />
+    <meta property="og:image:alt" content="PromoProof flags a risky line in a sample email and shows the fix and its source." />
+    <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
     <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -145,7 +151,7 @@
             <label for="editor2" class="visually-hidden">Edit your copy</label>
             <textarea id="editor2" class="editor" hidden spellcheck="true"></textarea>
             <ol id="doc" class="doc"></ol>
-            <p class="hint" id="doc-hint">Marked words have something to fix. Select one to see it in the list. <span id="char-count"></span></p>
+            <p class="hint" id="doc-hint"><span id="mark-hint">Marked words have something to fix. Select one to see it in the list.</span> <span id="char-count"></span></p>
             <div id="readability" class="readability"></div>
           </section>
         </div>
@@ -206,7 +212,7 @@
           <div class="actions-row">
             <button id="export-pdf" type="button" class="button secondary">Download record (PDF)</button>
             <button id="export-csv" type="button" class="button ghost">Download record (CSV)</button>
-            <button id="clear-log" type="button" class="button link">Clear this record</button>
+            <button id="clear-log" type="button" class="button link">Delete this record</button>
           </div>
           <p class="hint" id="log-limits"></p>
         </section>

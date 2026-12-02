@@ -66,7 +66,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await page.click('.example[data-id="lena-post"]');
     await page.locator('details.item:has(.item-title:has-text("reworded")) summary').click();
     await page.click('details.item[open] button:has-text("Swap it in for me")');
-    if (!/3 of 7 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear three items and count the two it raised`);
+    if (!/2 of 7 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear two items and count the two it raised`);
     if (await page.isHidden('#raised')) problems.push(`${where}: a warning placed too low after a fix was not reported`);
 
     // A marked word opens its item in the list.
@@ -93,6 +93,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     for (const [n, r] of [['Test Writer', 'Content lead'], ['Test Checker', 'Compliance'], ['Test Counsel', 'Legal']]) {
       await page.fill('#reviewer', n);
       await page.fill('#role', r);
+      await page.fill('#comments', 'Test run: approving with open items to check the record.');
       await page.click('#signoff button[type=submit]');
       await page.waitForTimeout(100);
     }

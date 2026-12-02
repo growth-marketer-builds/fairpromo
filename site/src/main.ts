@@ -289,6 +289,17 @@ function effectiveReport(): Report {
   return { ...report, findings, counts, summary };
 }
 
+// What a reviewer signs off: the copy with the writer's fixes in it, and what is still open in it.
+function openFindings() {
+  return [...activeFindings().filter((f) => !isFixed(f)), ...raisedByFixes()];
+}
+function signoffReport(): Report {
+  const findings = openFindings();
+  const counts = { high: 0, medium: 0, low: 0 };
+  for (const f of findings) counts[f.severity]++;
+  return { ...effectiveReport(), findings, counts };
+}
+
 // ---------- Steps ----------
 
 function goTo(step: number, focus = true) {
@@ -674,9 +685,16 @@ function renderHead() {
   );
   const chars = [...fixed.text].length;
   const social = ['social-post', 'influencer-post'].includes(state.settings.contentType);
-  $('char-count').textContent =
-    `${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` +
-    (social && chars > 280 ? ' That is longer than the 280 characters a standard post on X allows.' : '');
+  // Length only matters where a platform cuts the post off.
+  const count = $('char-count');
+  const over = social && chars > 280;
+  count.hidden = !social;
+  count.className = over ? 'over' : '';
+  count.textContent = social
+    ? `${over ? 'Should fix: ' : ''}${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` +
+      (over ? ' That is longer than the 280 characters a standard post on X allows, so the end may be cut off. Shorten it, or keep the risk warning at the start.' : '')
+    : '';
+  $('mark-hint').hidden = !openFindings().some(isInline);
   $('settings-summary').replaceChildren(
     `${settingsSentence()} ${rulesRun()} rules checked. `,
     h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
@@ -874,7 +892,28 @@ function item(f: Finding): HTMLElement {
   );
 
   const actions = h('div', { class: 'item-actions' });
-  if (f.insert && isInline(f)) {
+  const squash = (t: string) => t.replace(/[’']/g, "'").replace(/\s+/g, ' ').toLowerCase();
+  const alreadyIn = !!f.insert && rewrite === undefined && squash(fixed.text).includes(squash(f.insert));
+  if (f.insert && isInline(f) && alreadyIn) {
+    // The right wording is already in the copy (for example added from another item), so take the reworded line out.
+    body.append(
+      h(
+        'div',
+        { class: 'add-text' },
+        h('p', {}, 'The right wording is already in your copy, so this reworded version is not needed.'),
+        h(
+          'div',
+          { class: 'item-actions' },
+          h('button', { type: 'button', class: 'button primary small', onclick: () => {
+            const line = splitLines(state.text)[f.line] ?? '';
+            rewriteEnds[key] = sentenceEnd(line, f.end);
+            state.rewrites[key] = '';
+            refresh();
+          } }, icon(ICONS.check), 'Take it out for me'),
+        ),
+      ),
+    );
+  } else if (f.insert && isInline(f)) {
     // Reworded prescribed text: swap the right wording in, rather than adding a second copy.
     body.append(
       h(
@@ -1098,7 +1137,7 @@ const log = () => state.logs[state.docId] ?? [];
 
 async function renderSignoff() {
   const entries = log();
-  const hash = await sha256(normalise(state.text));
+  const hash = await sha256(normalise(fixed.text));
   const next = nextStage(entries, hash);
   const cleared = next === 'done';
 
@@ -1112,14 +1151,17 @@ async function renderSignoff() {
       `${STAGE_TEXT[s]}${done ? ' approved' : current ? ': up next' : ''}`,
     );
   });
-  if (cleared) stages.push(h('li', { class: 'cleared' }, icon(ICONS.check), 'Cleared by all three'));
+  if (cleared) stages.push(h('li', { class: 'cleared' }, icon(ICONS.check), 'Signed off by all three reviewers'));
   $('stages').replaceChildren(...stages);
 
   // Sign-off is never blocked, but open must-fix items are said out loud before anyone approves.
-  const openMust = activeFindings().filter((f) => f.severity === 'high' && !isFixed(f)).length;
+  const openMust = openFindings().filter((f) => f.severity === 'high').length;
   const openNote = $('open-note');
-  openNote.hidden = cleared || openMust === 0;
-  openNote.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open in PromoProof. Each decision records the findings at that moment.`;
+  const items = `${openMust} must-fix ${openMust === 1 ? 'item' : 'items'}`;
+  openNote.hidden = openMust === 0;
+  openNote.textContent = cleared
+    ? `Signed off with ${items} still open in PromoProof. The reasons each reviewer gave are in the record.`
+    : `${items[0]!.toUpperCase()}${items.slice(1)} ${openMust === 1 ? 'is' : 'are'} still open in PromoProof. To approve anyway, give your reason in Comments. It goes into the record.`;
 
   const form = $<HTMLFormElement>('signoff');
   form.hidden = cleared;
@@ -1132,7 +1174,7 @@ async function renderSignoff() {
       : `${STAGE_TEXT[next]}: record your decision`;
   }
 
-  const result = await verifyLog(entries, state.text);
+  const result = await verifyLog(entries, fixed.text);
   const lastApproval = [...entries].reverse().find((e) => e.decision === 'approve');
   const changed = !!lastApproval && !result.matchesLastApproval;
   const changedText = changed
@@ -1179,15 +1221,22 @@ async function onSignoff(e: Event) {
     $(missing).focus();
     return;
   }
-  const hash = await sha256(normalise(state.text));
+  const hash = await sha256(normalise(fixed.text));
   const next = nextStage(log(), hash);
   if (next === 'done') return;
+  const decision = (readChecked('decision')[0] ?? 'approve') as Decision;
+  const openMust = openFindings().filter((f) => f.severity === 'high').length;
+  if (decision === 'approve' && openMust > 0 && !val('comments')) {
+    err.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open. To approve anyway, say why in Comments.`;
+    $('comments').focus();
+    return;
+  }
   try {
-    state.logs[state.docId] = await addApproval(log(), state.text, effectiveReport(), {
+    state.logs[state.docId] = await addApproval(log(), fixed.text, signoffReport(), {
       stage: next,
       reviewer: val('reviewer'),
       role: val('role'),
-      decision: (readChecked('decision')[0] ?? 'approve') as Decision,
+      decision,
       comments: val('comments') || undefined,
       firstUse: val('first-use') || undefined,
       lastUse: val('last-use') || undefined,
@@ -1203,7 +1252,7 @@ async function onSignoff(e: Event) {
 
 async function exportPdf() {
   const { approvalLogPdf } = await import('../../src/export/approval-pdf.js');
-  const pdf = approvalLogPdf(log(), await verifyLog(log(), state.text), state.title);
+  const pdf = approvalLogPdf(log(), await verifyLog(log(), fixed.text), state.title, fixed.text);
   download(`${fileBase()}.approval-record.pdf`, pdf.output('arraybuffer'), 'application/pdf');
 }
 
@@ -1212,15 +1261,15 @@ function clearLog() {
   const btn = $('clear-log');
   if (!clearArmed) {
     clearArmed = true;
-    btn.textContent = 'Select again to clear it for good';
+    btn.textContent = 'Select again to delete it for good';
     setTimeout(() => {
       clearArmed = false;
-      btn.textContent = 'Clear this record';
+      btn.textContent = 'Delete this record';
     }, 5000);
     return;
   }
   clearArmed = false;
-  btn.textContent = 'Clear this record';
+  btn.textContent = 'Delete this record';
   delete state.logs[state.docId];
   save('logs', state.logs);
   void renderSignoff();

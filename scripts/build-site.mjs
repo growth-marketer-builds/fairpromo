@@ -28,5 +28,6 @@ await build({
 
 for (const f of ['index.html', 'styles.css', 'logo.svg']) copyFileSync(join(root, 'site', f), join(out, f));
 cpSync(join(root, 'site', 'fonts'), join(out, 'fonts'), { recursive: true });
+copyFileSync(join(root, 'docs', 'images', 'social-preview.png'), join(out, 'social-preview.png'));
 copyFileSync(join(root, 'node_modules', 'pdfjs-dist', 'build', 'pdf.worker.min.mjs'), join(out, 'pdf.worker.min.mjs'));
 console.log('Built the demo into site/build.');

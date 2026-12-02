@@ -9,7 +9,7 @@ const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': '
 const STAGE = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' } as const;
 
 /** A readable PDF of the approval log, for sharing with an auditor or regulator on request. */
-export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'Untitled document'): jsPDF {
+export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'Untitled document', text?: string): jsPDF {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const margin = 48;
   const width = doc.internal.pageSize.getWidth() - margin * 2;
@@ -68,6 +68,14 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
     write(`Document fingerprint: ${e.documentHash}`, 7, 'normal', 1);
     write(`Entry fingerprint: ${e.entryHash}`, 7, 'normal', 1);
     write(`Previous entry: ${e.previousHash}`, 7, 'normal', 10);
+  }
+
+  // Keep the words themselves with the record, not only their fingerprint.
+  if (text !== undefined) {
+    const approved = check.matchesLastApproval && log.some((e) => e.decision === 'approve');
+    write(approved ? 'Approved text (matches the last approval fingerprint)' : 'Current text (not the version last approved)', 12, 'bold', 4);
+    for (const line of text.split(/\r?\n/)) write(line || ' ', 10, 'normal', 1);
+    y += 10;
   }
 
   write(LOG_LIMITS, 8, 'normal', 6);
