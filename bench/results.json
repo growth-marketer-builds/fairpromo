@@ -21,11 +21,11 @@
     },
     "uk-fca": {
       "planted": 42,
-      "caught": 41,
+      "caught": 42,
       "findings": 42,
-      "falseAlarms": 1,
+      "falseAlarms": 0,
       "cleanDocs": 6,
-      "cleanWithHigh": 1
+      "cleanWithHigh": 0
     },
     "us-finra": {
       "planted": 9,
@@ -44,10 +44,6 @@
       "cleanWithHigh": 0
     }
   },
-  "misses": [
-    "priya-push: missed uk-fca/capital-at-risk on line 1"
-  ],
-  "falseAlarms": [
-    "priya-clean-email: unexpected uk-fca/capital-at-risk on line 3 (\"fund\")"
-  ]
+  "misses": [],
+  "falseAlarms": []
 }

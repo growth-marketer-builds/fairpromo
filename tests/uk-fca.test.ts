@@ -418,3 +418,18 @@ describe('uk-fca: fourth final review', () => {
     expect(found).toContain('uk-fca/incentives');
   });
 });
+
+describe('uk-fca: capital at risk, growth promises and statements', () => {
+  it('asks for a capital at risk line when a pot or balance is promised to grow', () => {
+    expect(ids('Your pension could grow by 8% next year.')).toContain('uk-fca/capital-at-risk');
+    expect(ids('Your savings balance could be worth 15% more by spring.')).toContain('uk-fca/capital-at-risk');
+    expect(ids('Your pot could be worth 20% more. Capital at risk.')).not.toContain('uk-fca/capital-at-risk');
+  });
+
+  it('leaves an account statement alone, but not a statement that sells', () => {
+    const statement = 'Your annual statement is ready.\nSee how each fund in your portfolio has moved this year.';
+    expect(ids(statement, { contentType: 'email', channels: ['email'] })).not.toContain('uk-fca/capital-at-risk');
+    const selling = 'Your statement is ready.\nTop up now and invest in our Growth Fund.';
+    expect(ids(selling, { contentType: 'email', channels: ['email'] })).toContain('uk-fca/capital-at-risk');
+  });
+});
