@@ -97,6 +97,8 @@ export interface Rule {
   fix: string;
   /** Exact wording to add when something required is missing. */
   insert?: string;
+  /** What a person still has to check by hand after the inserted text goes in. */
+  alsoCheck?: string;
 }
 
 export interface RulePack {
@@ -136,6 +138,8 @@ export interface Finding {
   suggestion: string;
   /** Text to insert for a missing element. */
   insert?: string;
+  /** What a person still has to check by hand after the inserted text goes in. */
+  alsoCheck?: string;
   /**
    * True when something required is missing from the document (a warning, a legend, an ad label)
    * rather than a problem with words that are there. line and match then only show what triggered it.
