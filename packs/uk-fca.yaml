@@ -29,7 +29,7 @@ rules:
         is capable of being a fair, clear and not misleading description of it.
     patterns:
       - '\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund))'
-      - '\b(?:capital|money|funds|savings|investment)\s+(?:is\s+|are\s+)?(?:fully\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:capital|money|funds|savings|investments?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
     unless:
@@ -136,6 +136,8 @@ rules:
       - '\b(?:yield|earn|returns?)\s+(?:of\s+|up\s+to\s+)?\d+(?:\.\d+)?\s*%'
     unless:
       - '\b(?:variable|can\s+change|may\s+change|not\s+guaranteed|could\s+fall|depends\s+on)\b'
+      # Past figures are covered by the past performance rules instead.
+      - '\b(?:grew|grown|returned|over\s+the\s+(?:past|last))\b'
     fix: >-
       Next to "{match}", say whether the rate is fixed or variable, what it depends on, and that it
       can fall. Avoid making the yield the only thing the reader sees.
@@ -184,7 +186,7 @@ rules:
         past performance is not a reliable indicator of future results.
     audiences: [retail]
     when:
-      - '\b(?:returned|grew|gained|rose|up|outperformed|delivered|achieved)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
       - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
       - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
       - '\btrack\s+record\b'
@@ -209,7 +211,7 @@ rules:
         information must be based on complete 12-month periods.
     audiences: [retail]
     patterns:
-      - '\b(?:returned|grew|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
     unless:
       - '\bsource\b'
       - '\b(?:19|20)\d{2}\b'
