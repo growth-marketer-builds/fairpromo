@@ -172,6 +172,8 @@ interface State {
   added: Record<string, true>;
   logs: Record<string, ApprovalEntry[]>;
   typeTouched: boolean;
+  /** True when PromoProof could not guess the kind of copy, so the person has to pick one. */
+  typeNeeded?: boolean;
   open?: string;
 }
 
@@ -439,6 +441,7 @@ function setupStatic() {
   );
 
   const type = $<HTMLSelectElement>('type');
+  type.append(h('option', { value: '', disabled: true, hidden: true }, 'Pick one'));
   for (const t of CONTENT_TYPES) type.append(h('option', { value: t }, TYPE_LABEL[t]));
   type.addEventListener('change', () => (state.settings.contentType = type.value as ContentType));
 
@@ -519,12 +522,18 @@ function setupStatic() {
   // Step 2
   $('type').addEventListener('change', () => {
     state.typeTouched = true;
+    state.typeNeeded = false;
     $('type-hint').textContent = '';
   });
   $('to-3').addEventListener('click', () => {
     if (!state.settings.countries.length) {
       $('packs-note').textContent = 'Pick at least one place it will run.';
       $('countries').querySelector<HTMLInputElement>('input:not(:disabled)')?.focus();
+      return;
+    }
+    if (state.typeNeeded) {
+      $('type-hint').textContent = 'Pick the kind of copy first, so the right rules run.';
+      $('type').focus();
       return;
     }
     if (!SAMPLES.some((s) => s.id === state.docId)) save('settings', state.settings);
@@ -599,15 +608,18 @@ function syncSettingsForm() {
 // ---------- Loading copy ----------
 
 function toStep2() {
+  state.typeNeeded = false;
   if (state.text.trim() && !state.typeTouched && !SAMPLES.some((s) => s.id === state.docId)) {
     const guess = guessType(state.text);
     const hint = $('type-hint');
     hint.textContent = '';
+    state.typeNeeded = !guess;
     if (guess) {
       state.settings.contentType = guess;
       syncSettingsForm();
       hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
     } else {
+      $<HTMLSelectElement>('type').value = '';
       hint.textContent = 'PromoProof could not tell what kind of copy this is. Please pick one, so the right rules run.';
     }
   }
