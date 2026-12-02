@@ -397,11 +397,58 @@ function exampleTile(id: string) {
   const s = SAMPLES.find((x) => x.id === id);
   if (!s) return null;
   return h(
-    'button',
-    { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
-    icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
-    h('strong', {}, s.label),
-    h('span', {}, s.role),
+    'li',
+    {},
+    h(
+      'button',
+      { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
+      icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
+      h('span', { class: 'example-text' }, h('strong', {}, s.label), h('span', {}, s.role)),
+      icon(['M9 6l6 6-6 6'], 'icon chevron'),
+    ),
+  );
+}
+
+// The first screen shows PromoProof working on a real draft, so nobody has to click to see what it does.
+// These lines come from the email example and are checked by the same engine as everything else.
+const PREVIEW_ID = 'priya-email';
+const PREVIEW_LINES = 3;
+function renderPreview() {
+  const s = SAMPLES.find((x) => x.id === PREVIEW_ID);
+  if (!s) return;
+  const lines = splitLines(s.text).filter((l) => l.trim() && !/^(subject:|hi |the example app team)/i.test(l.trim())).slice(0, PREVIEW_LINES);
+  const r = check(lines.join('\n'), PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) });
+  const inline = r.findings.filter((f) => !f.missing && f.line >= 0 && f.end > f.start && f.severity !== 'low');
+  const doc = $('preview-doc');
+  doc.replaceChildren(
+    ...lines.map((line, i) => {
+      // Longest mark first, and no overlaps, so each problem is underlined once.
+      const marks = inline.filter((f) => f.line === i).sort((a, b) => a.start - b.start || b.end - a.end);
+      const parts: (string | HTMLElement)[] = [];
+      let at = 0;
+      for (const f of marks) {
+        if (f.start < at) continue;
+        parts.push(line.slice(at, f.start), h('mark', { class: f.severity === 'high' ? 'must' : 'should' }, line.slice(f.start, f.end), h('span', { class: 'visually-hidden' }, ` (${SEV[f.severity].word.toLowerCase()})`)));
+        at = f.end;
+      }
+      parts.push(line.slice(at));
+      return h('li', {}, ...parts);
+    }),
+  );
+  const shown = (sev: (f: Finding) => boolean) => new Set(inline.filter(sev).map((f) => `${f.line}:${f.start}`)).size;
+  const musts = inline.filter((f) => f.severity === 'high');
+  const first = musts.sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end)[0];
+  const must = shown((f) => f.severity === 'high');
+  const should = new Set(inline.filter((f) => f.severity === 'medium' && !musts.some((m) => m.line === f.line && m.start <= f.start && m.end >= f.start)).map((f) => `${f.line}:${f.start}`)).size;
+  $('preview-cap').replaceChildren(
+    h('span', {}, `Example: ${s.label.toLowerCase()}`),
+    h('span', { class: 'preview-counts' }, h('span', { class: 'preview-count must' }, sevIcon('high', 'icon'), `${must} must fix`), should ? h('span', { class: 'preview-count should' }, sevIcon('medium', 'icon'), `${should} should fix`) : null),
+  );
+  if (!first) return;
+  $('preview-note').replaceChildren(
+    sevIcon('high', 'icon'),
+    h('p', { class: 'preview-title' }, h('span', { class: 'sev-word sev-must' }, 'Must fix'), ` \u201c${first.match}\u201d: ${first.title.toLowerCase()}.`),
+    h('p', { class: 'preview-source' }, 'Rule: ', h('a', { href: first.source.url, target: '_blank', rel: 'noopener noreferrer' }, first.source.citation), `, checked ${longDate(first.source.checked)}.`),
   );
 }
 
@@ -435,9 +482,17 @@ function setupStatic() {
   $<HTMLInputElement>('file').accept = ACCEPT;
   $('log-limits').textContent = LOG_LIMITS;
 
-  $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLButtonElement => !!x));
+  $('rule-total').textContent = String(total);
+  renderPreview();
+  $('open-preview').addEventListener('click', () => loadSample(PREVIEW_ID));
+  $('start-own').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('own-h').scrollIntoView({ block: 'start' });
+    $('editor').focus({ preventScroll: true });
+  });
+  $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLLIElement => !!x));
   $('more-examples').replaceChildren(
-    ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLButtonElement => !!x),
+    ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLLIElement => !!x),
   );
 
   const type = $<HTMLSelectElement>('type');
@@ -765,9 +820,16 @@ function renderHead() {
   // Too long for X sits in the fix list, where people look, not only in the small print under the copy.
   const lengthNote = $('length-note');
   lengthNote.hidden = !over;
-  lengthNote.textContent = over
-    ? `Should fix: this post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, longer than the 280 a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.`
-    : '';
+  lengthNote.replaceChildren(
+    ...(over
+      ? [
+          sevIcon('medium'),
+          h('span', { class: 'item-title' }, `Post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows`),
+          h('span', { class: 'status-word sev-should' }, h('span', { class: 'visually-hidden' }, ', '), 'Should fix'),
+          h('span', { class: 'length-advice' }, 'The end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.'),
+        ]
+      : []),
+  );
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('copy-fixed').hidden = fixed.text === state.text;
   $('settings-summary').replaceChildren(
@@ -977,10 +1039,8 @@ function item(f: Finding): HTMLElement {
             openNextAfterDismiss(key);
           } }, 'Skip it, it is approved'))
       : null,
-    h('h3', {}, "What's wrong"),
-    h('p', {}, f.explanation),
     f.line >= 0 && !f.missing ? h('p', { class: 'quote' }, h('span', { class: 'visually-hidden' }, `${where}: `), lines[f.line] ?? f.match) : null,
-    h('h3', {}, 'How to fix it'),
+    h('h3', {}, 'The fix'),
     h('p', {}, f.suggestion),
     rewrite !== undefined ? h('p', { class: 'add-text' }, h('strong', {}, 'Your rewrite: '), rewrite || '(delete these words)') : null,
   );
@@ -1103,30 +1163,35 @@ function item(f: Finding): HTMLElement {
       if (!why.hidden) select.focus();
     } }, 'Not an issue?'),
   );
+  // The reason and the rule sit one click away, so the fix is the first thing anyone reads.
   body.append(
     actions,
     why,
-    h('h3', {}, 'The rule behind it'),
     h(
-      'p',
-      { class: 'source' },
-      h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
-      `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
-    ),
-    ...(f.also ?? []).map((a) =>
-      h('p', { class: 'source' }, 'The same words also break ', h('a', { href: a.source.url, target: '_blank', rel: 'noopener noreferrer' }, a.source.citation), ` (${a.title.charAt(0).toLowerCase()}${a.title.slice(1)}).`),
+      'details',
+      { class: 'why' },
+      h('summary', {}, 'Why it is flagged, and the rule'),
+      h('p', {}, f.explanation),
+      h(
+        'p',
+        { class: 'source' },
+        h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
+        `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
+      ),
+      ...(f.also ?? []).map((a) =>
+        h('p', { class: 'source' }, 'The same words also break ', h('a', { href: a.source.url, target: '_blank', rel: 'noopener noreferrer' }, a.source.citation), ` (${a.title.charAt(0).toLowerCase()}${a.title.slice(1)}).`),
+      ),
     ),
   );
 
   const el = h(
     'details',
-    { class: `item${done ? ' done' : ''}`, 'data-key': key, open: state.open === key },
+    { class: `item${done ? ' done' : ''}`, 'data-key': key, name: 'fixes', open: state.open === key },
     h(
       'summary',
       {},
       done ? icon(ICONS.check, 'sev-icon ok') : sevIcon(f.severity),
       h('span', { class: 'item-title' }, f.title),
-      h('span', { class: 'leader', 'aria-hidden': 'true' }),
       h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
     ),
     body,

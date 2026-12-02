@@ -1,51 +1,59 @@
 @font-face {
-  font-family: 'Atkinson Hyperlegible Next';
+  font-family: 'Lexend';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('fonts/atkinson-hyperlegible-next-latin.woff2') format('woff2');
+  src: url('fonts/lexend-latin.woff2') format('woff2');
   unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-  font-family: 'Atkinson Hyperlegible Next';
+  font-family: 'Lexend';
   font-style: normal;
-  font-weight: 200 800;
+  font-weight: 100 900;
   font-display: swap;
-  src: url('fonts/atkinson-hyperlegible-next-latin-ext.woff2') format('woff2');
+  src: url('fonts/lexend-latin-ext.woff2') format('woff2');
   unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
-/* Palette: a flight-deck navy shell, a cool ground, and the checklist's three states. */
+/*
+  Palette: a proofreading desk. Warm paper, navy ink, a red pen for what must change, green for
+  what is fixed, amber for what should. One page colour; the draft itself is the only white sheet.
+*/
 :root {
-  --shell: #12304f;
-  --shell-ink: #ffffff;
-  --shell-soft: #c3d3e4;
-  --ground: #edf1f5;
-  --surface: #ffffff;
-  --surface-2: #f6f8fa;
-  --ink: #0f1d2c;
-  --ink-2: #3a4b5e;
-  --rule: #cfd8e2;
-  --rule-strong: #8fa1b5;
-  --primary: #12304f;
-  --primary-hover: #1b4470;
+  --shell: #f6f3ec;
+  --shell-ink: #14233a;
+  --shell-soft: #4a5468;
+  --ground: #f6f3ec;
+  --surface: #fffdf8;
+  --surface-2: #efebe2;
+  --paper: #ffffff;
+  --ink: #14233a;
+  --ink-2: #4a5468;
+  --rule: #e0dacd;
+  --rule-strong: #9a9384;
+  --primary: #1b3558;
+  --primary-hover: #254673;
   --primary-ink: #ffffff;
-  --go: #13794a;
-  --go-bg: #e3f4ea;
-  --must: #b3261e;
-  --must-bg: #fde9e7;
-  --should: #8a5100;
-  --should-bg: #fff1d8;
-  --check: #1d5fa8;
-  --check-bg: #e5effb;
-  --focus: #e8a200;
-  --ins: #13794a;
-  --del: #b3261e;
-  --radius: 12px;
-  --radius-sm: 8px;
-  --font: 'Atkinson Hyperlegible Next', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --go: #16703e;
+  --go-bg: #e4f3e8;
+  --must: #b4231a;
+  --must-bg: #fbe8e4;
+  --should: #8a4f00;
+  --should-bg: #fdf0d9;
+  --check: #2a5b94;
+  --check-bg: #e6eef8;
+  --focus: #d98e04;
+  --ins: #16703e;
+  --del: #b4231a;
+  --shadow: 0 1px 2px rgb(40 30 10 / 6%), 0 8px 24px -8px rgb(40 30 10 / 14%);
+  --radius: 10px;
+  --radius-sm: 6px;
+  --logo-tile: #1b3558;
+  --logo-mark: #ffffff;
+  --logo-tick: #3ccf86;
+  --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --size: 1.0625rem;
-  --leading: 1.6;
+  --leading: 1.65;
   --tracking: 0;
   --word: 0;
   color-scheme: light;
@@ -53,34 +61,39 @@
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --shell: #0b1d31;
-    --shell-soft: #a9bdd2;
-    --ground: #0f1720;
-    --surface: #17212c;
-    --surface-2: #1d2935;
-    --ink: #e7edf3;
-    --ink-2: #b2c0cf;
-    --rule: #2f3d4c;
-    --rule-strong: #5b6e83;
-    --primary: #9cc6f2;
-    --primary-hover: #bcd9f7;
-    --primary-ink: #0b1d31;
-    --go: #74d3a0;
-    --go-bg: #12301f;
-    --must: #ff9e96;
-    --must-bg: #3a1917;
-    --should: #ffc56e;
-    --should-bg: #35260e;
-    --check: #9cc6f2;
-    --check-bg: #152a42;
-    --focus: #ffcc4d;
-    --ins: #74d3a0;
-    --del: #ff9e96;
+    --shell: #15171b;
+    --shell-ink: #ece8df;
+    --shell-soft: #b8b2a5;
+    --ground: #15171b;
+    --surface: #1b1e23;
+    --surface-2: #23272d;
+    --paper: #1f2328;
+    --ink: #ece8df;
+    --ink-2: #b8b2a5;
+    --rule: #33373e;
+    --rule-strong: #6d6a63;
+    --primary: #a9c6ec;
+    --primary-hover: #c6daf4;
+    --primary-ink: #0f1a2a;
+    --go: #7fd3a1;
+    --go-bg: #14301f;
+    --must: #ff9d92;
+    --must-bg: #3a1a17;
+    --should: #f2c06b;
+    --should-bg: #33270f;
+    --check: #a9c6ec;
+    --check-bg: #182a40;
+    --focus: #f2b13a;
+    --ins: #7fd3a1;
+    --del: #ff9d92;
+    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -10px rgb(0 0 0 / 60%);
+    --logo-tile: #ece8df;
+    --logo-mark: #1b3558;
+    --logo-tick: #16703e;
     color-scheme: dark;
   }
 }
 
-/* Easier reading: bigger text, more space between lines, letters and words. */
 :root.easy-read {
   --size: 1.25rem;
   --leading: 1.85;
@@ -178,6 +191,11 @@ a:hover {
 .topbar {
   background: var(--shell);
   color: var(--shell-ink);
+}
+
+.brand svg {
+  display: block;
+  flex: none;
 }
 
 .topbar-inner {
@@ -284,7 +302,7 @@ a:hover {
 
 /* Stepper */
 .steps {
-  background: var(--surface);
+  border-top: 1px solid var(--rule);
   border-bottom: 1px solid var(--rule);
 }
 
@@ -372,8 +390,9 @@ main {
 
 h1 {
   font-size: 2.25rem;
+  font-weight: 650;
   line-height: 1.15;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.02em;
   margin: 0 0 10px;
   max-width: 24ch;
   text-wrap: balance;
@@ -385,6 +404,7 @@ h1:focus {
 
 h2 {
   font-size: 1.25rem;
+  font-weight: 600;
   line-height: 1.3;
   margin: 0 0 12px;
 }
@@ -441,7 +461,7 @@ h2 {
   border-radius: var(--radius-sm);
   border: 2px solid transparent;
   font: inherit;
-  font-weight: 700;
+  font-weight: 600;
   text-align: center;
   cursor: pointer;
   transition: background-color 150ms ease-out, border-color 150ms ease-out;
@@ -450,6 +470,10 @@ h2 {
 .button.primary {
   background: var(--primary);
   color: var(--primary-ink);
+}
+
+a.button {
+  text-decoration: none;
 }
 
 .button.primary:hover {
@@ -476,7 +500,7 @@ h2 {
 .button.link {
   background: none;
   border: 0;
-  padding: 10px 4px;
+  padding: 10px 0;
   color: var(--ink-2);
   text-decoration: underline;
   font-weight: 400;
@@ -598,52 +622,280 @@ main.wrap {
 }
 
 /* Step 1 */
-.examples {
+/* Step 1: the hero shows the tool working on a real draft. */
+.hero {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
+  gap: 48px;
+  align-items: center;
+  padding-bottom: 48px;
+}
+
+.hero h1 {
+  font-size: clamp(2rem, 1.2rem + 2.4vw, 2.875rem);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  font-weight: 650;
+  max-width: 17ch;
+  margin-bottom: 18px;
+}
+
+.hero .lede {
+  max-width: 46ch;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
   gap: 12px;
+  margin-top: 26px;
+}
+
+.hero-note {
+  display: none;
+  margin: 14px 0 0;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+/* On small phones the header keeps the logo and Easier reading; the privacy promise moves here. */
+@media (max-width: 440px) {
+  .topbar .private {
+    display: none;
+  }
+  .hero-note {
+    display: block;
+  }
+}
+
+.preview {
+  margin: 0;
+}
+
+.preview-cap {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+.preview-counts {
+  display: inline-flex;
+  gap: 14px;
+}
+
+.preview-count {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.preview-count.must {
+  color: var(--must);
+}
+
+.preview-count.should {
+  color: var(--should);
+}
+
+.preview-count .icon {
+  width: 16px;
+  height: 16px;
+}
+
+/* The draft is the one white sheet on the desk. */
+.sheet {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  padding: 22px 26px;
+}
+
+.preview-doc {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+  font-size: 1.0625rem;
+  line-height: 1.7;
+}
+
+.preview-doc mark.must {
+  background: var(--must-bg);
+  color: inherit;
+  text-decoration: underline wavy var(--must);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.28em;
+  text-decoration-skip-ink: none;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.preview-doc mark.should {
+  background: var(--should-bg);
+  color: inherit;
+  text-decoration: underline dotted var(--should);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+  border-radius: 2px;
+  padding: 0 2px;
+}
+
+.preview-note {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 2px 10px;
+  margin: 16px 4px 0;
+  font-size: 0.9375rem;
+}
+
+.preview-note > .icon {
+  grid-row: span 2;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+}
+
+.preview-note p {
+  margin: 0;
+}
+
+.preview-title {
+  font-weight: 500;
+}
+
+.sev-word {
+  font-weight: 700;
+  margin-right: 4px;
+}
+
+.sev-word.sev-must {
+  color: var(--must);
+}
+
+.preview-source {
+  color: var(--ink-2);
+  margin-top: 4px !important;
+}
+
+@media (max-width: 900px) {
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding-bottom: 36px;
+  }
+  .sheet {
+    padding: 16px 18px;
+  }
+  .preview-note {
+    margin-left: 12px;
+  }
+}
+
+.own,
+.examples-block {
+  padding-top: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.examples-block {
+  margin-top: 40px;
+}
+
+.own h2,
+.examples-block h2 {
+  font-size: 1.375rem;
+  margin-bottom: 6px;
+}
+
+.field-label {
+  display: block;
+  font-weight: 500;
+  margin-top: 12px;
+}
+
+.examples {
+  list-style: none;
+  margin: 16px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 32px;
+  border-top: 1px solid var(--rule);
+}
+
+.examples li {
+  border-bottom: 1px solid var(--rule);
 }
 
 .example {
   display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 4px 12px;
-  align-items: start;
-  text-align: left;
-  min-height: 88px;
-  padding: 16px;
-  border: 2px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 12px 4px;
+  border: 0;
+  background: transparent;
   color: var(--ink);
   font: inherit;
+  text-align: left;
   cursor: pointer;
-  transition: border-color 150ms ease-out;
 }
 
-.example:hover {
-  border-color: var(--primary);
+.example:hover .example-text strong {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
 }
 
 .example .icon {
-  grid-row: span 2;
-  width: 28px;
-  height: 28px;
-  color: var(--primary);
-  margin-top: 2px;
-}
-
-.example strong {
-  font-size: 1.0625rem;
-}
-
-.example span {
+  width: 22px;
+  height: 22px;
   color: var(--ink-2);
-  font-size: 0.9375rem;
+}
+
+.example .chevron {
+  width: 18px;
+  height: 18px;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.example:hover .chevron {
+  transform: translateX(3px);
+  color: var(--ink);
+}
+
+.example-text {
+  display: grid;
+  line-height: 1.4;
+}
+
+.example-text strong {
+  font-weight: 500;
+}
+
+.example-text span {
+  color: var(--ink-2);
+  font-size: 0.875rem;
+}
+
+@media (max-width: 720px) {
+  .examples {
+    grid-template-columns: 1fr;
+  }
 }
 
 .more-examples {
-  margin-top: 8px;
+  margin-top: 12px;
 }
 
 .more-examples .examples {
@@ -661,17 +913,16 @@ main.wrap {
 /* Step 2 */
 .questions {
   display: grid;
-  gap: 16px;
+  gap: 0;
   margin-top: 20px;
   max-width: 820px;
 }
 
 .question {
   margin: 0;
-  padding: 20px;
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  background: var(--surface);
+  padding: 22px 0 24px;
+  border: 0;
+  border-top: 1px solid var(--rule);
   min-width: 0;
 }
 
@@ -734,6 +985,8 @@ main.wrap {
   padding: 14px;
   border: 2px solid var(--rule);
   border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 500;
   cursor: pointer;
 }
 
@@ -756,7 +1009,7 @@ main.wrap {
 .chips label:has(input:checked),
 .choice-row label:has(input:checked) {
   border-color: var(--primary);
-  background: color-mix(in srgb, var(--primary) 8%, var(--surface));
+  background: color-mix(in srgb, var(--primary) 7%, var(--paper));
 }
 
 .chips,
@@ -768,6 +1021,7 @@ main.wrap {
 
 .chips label,
 .choice-row label {
+  background: var(--surface);
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -823,8 +1077,8 @@ main.wrap {
 
 .fix-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
-  gap: 20px;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 40px;
   align-items: start;
 }
 
@@ -835,11 +1089,28 @@ main.wrap {
 }
 
 .panel {
-  background: var(--surface);
-  border: 1px solid var(--rule);
-  border-radius: var(--radius);
-  padding: 20px;
   min-width: 0;
+}
+
+/* The draft is a white sheet that stays in view while you work down the list. */
+.copy-panel {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  padding: 20px 22px;
+}
+
+@media (min-width: 961px) {
+  .copy-panel {
+    position: sticky;
+    top: 16px;
+  }
+}
+
+.signoff,
+#log-h {
+  scroll-margin-top: 16px;
 }
 
 .panel-head {
@@ -860,8 +1131,8 @@ main.wrap {
 }
 
 .note {
-  border: 1px solid var(--check);
-  background: var(--check-bg);
+  border: 1px solid var(--rule-strong);
+  background: var(--surface);
   border-radius: var(--radius-sm);
   padding: 12px 14px;
   margin: 0 0 16px;
@@ -877,22 +1148,55 @@ main.wrap {
   background: var(--should-bg);
 }
 
-.length-note {
-  margin: 12px 0 0;
+.note.length-note {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 4px 10px;
+  margin: 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  padding: 14px 4px;
 }
 
-/* The checklist: each problem is a line with dotted leaders to its status, like a pre-flight card. */
+.note.length-note[hidden] {
+  display: none;
+}
+
+.length-note .sev-icon {
+  align-self: start;
+  margin-top: 0.15em;
+}
+
+@media (max-width: 520px) {
+  .note.length-note {
+    grid-template-columns: auto minmax(0, 1fr);
+  }
+  .length-note .status-word {
+    grid-column: 2;
+  }
+}
+
+.length-advice {
+  grid-column: 2 / -1;
+  color: var(--ink-2);
+  font-size: 0.9375rem;
+}
+
+/* The checklist: one line per problem, with its status at the end. One is open at a time. */
 .item {
   border-top: 1px solid var(--rule);
 }
 
-.item:first-of-type {
-  border-top: 0;
+.item:last-of-type {
+  border-bottom: 1px solid var(--rule);
 }
 
 .item > summary {
   display: grid;
-  grid-template-columns: auto minmax(0, auto) 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: baseline;
   gap: 10px;
   padding: 14px 4px;
@@ -910,20 +1214,23 @@ main.wrap {
 }
 
 .item-title {
-  font-weight: 700;
+  font-weight: 600;
 }
 
-.leader {
-  border-bottom: 2px dotted var(--rule-strong);
-  min-width: 16px;
-  transform: translateY(-0.3em);
+.item > summary:hover .item-title {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.item[open] > summary .item-title {
+  text-decoration: none;
 }
 
 .status-word {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  font-weight: 700;
+  font-weight: 600;
   font-size: 0.875rem;
   white-space: nowrap;
 }
@@ -937,9 +1244,6 @@ main.wrap {
 @media (max-width: 520px) {
   .item > summary {
     grid-template-columns: auto minmax(0, 1fr);
-  }
-  .item > summary .leader {
-    display: none;
   }
   .item > summary .status-word {
     grid-column: 2;
@@ -1021,6 +1325,21 @@ main.wrap {
 
 .source {
   font-size: 0.9375rem;
+  margin-top: 8px !important;
+}
+
+.why {
+  margin-top: 16px;
+}
+
+.why > summary {
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--primary);
+}
+
+.why > p:first-of-type {
+  margin-top: 8px;
 }
 
 .rewrite {
@@ -1070,8 +1389,6 @@ main.wrap {
   margin: 0;
   padding: 12px 0;
   counter-reset: line;
-  border-radius: var(--radius-sm);
-  background: var(--surface-2);
   max-height: 65vh;
   overflow: auto;
 }
@@ -1281,7 +1598,6 @@ main.wrap {
 .footer {
   padding: 28px 0 44px;
   border-top: 1px solid var(--rule);
-  background: var(--surface);
   color: var(--ink-2);
 }
 
