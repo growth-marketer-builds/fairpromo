@@ -1,0 +1,120 @@
+id: ai-and-advertising-claims
+name: AI and technology claims (all markets)
+regulator: Securities and Exchange Commission (SEC), Federal Trade Commission (FTC) and the UK Committee of Advertising Practice (CAP)
+jurisdictions: [ALL]
+description: >-
+  Runs for every market. Regulators have acted against firms that overstate what their AI does,
+  claim to be first, promise AI-made money or present AI forecasts as reliable. These checks flag
+  wording that needs proof before it goes out. Pattern checks only catch wording. They cannot tell
+  whether a firm really uses AI the way it says.
+
+rules:
+  - id: ai-and-advertising-claims/ai-forecasts
+    title: AI presented as predicting markets or returns
+    check: ai-claims
+    severity: high
+    explanation: >-
+      Saying an AI predicts the market, picks winners or gives expert forecasts suggests a level of
+      reliability no model has. The SEC fined an investment adviser that claimed to offer "expert
+      AI-driven forecasts" it could not back up.
+    source:
+      citation: SEC press release 2024-36, settled charges against Delphia (USA) Inc. and Global Predictions Inc., 18 March 2024
+      url: https://www.sec.gov/newsroom/press-releases/2024-36
+      checked: '2026-12-02'
+      basis: >-
+        The firm falsely claimed to be the "first regulated AI financial advisor" and misrepresented
+        that its platform provided "[e]xpert AI-driven forecasts."
+    patterns:
+      - '\b(?:AI|algorithm|machine\s+learning|our\s+model)\s+(?:that\s+)?(?:predicts?|forecasts?|knows|beats?|outsmarts?|picks?\s+(?:the\s+)?winners?)\b'
+      - '\bAI[- ](?:driven|powered|based)\s+(?:forecasts?|predictions?|price\s+targets?|signals?\s+that)\b'
+      - '\b(?:predicts?|forecasts?)\s+(?:the\s+)?(?:market|prices?|returns?)\s+(?:with|using)\s+(?:AI|machine\s+learning)\b'
+    fix: >-
+      Remove "{match}", or describe what the model actually does, how it was tested and its limits,
+      and say plainly that no model can predict markets.
+
+  - id: ai-and-advertising-claims/first-or-only-ai
+    title: Claim to be the first or only AI product
+    check: ai-claims
+    severity: medium
+    explanation: >-
+      "First" and "only" claims need proof at the time they are made. The SEC found an adviser's claim
+      to be the "first regulated AI financial advisor" was false.
+    source:
+      citation: SEC press release 2024-36, settled charges against Delphia (USA) Inc. and Global Predictions Inc., 18 March 2024
+      url: https://www.sec.gov/newsroom/press-releases/2024-36
+      checked: '2026-12-02'
+      basis: >-
+        The firm falsely claimed to be the "first regulated AI financial advisor".
+    patterns:
+      - "\\b(?:the\\s+)?(?:world(?:'|’)?s\\s+|UK(?:'|’)?s\\s+|America(?:'|’)?s\\s+)?(?:first|only)\\s+(?:\\w+\\s+){0,2}(?:AI|A\\.I\\.|artificial\\s+intelligence|AI-powered|machine\\s+learning)\\b"
+    fix: >-
+      Remove "{match}" unless you hold evidence that it is true today, and name what makes it first or
+      only next to the claim.
+
+  - id: ai-and-advertising-claims/ai-money-claims
+    title: Promise that AI will make people money
+    check: ai-claims
+    severity: high
+    explanation: >-
+      The FTC's Operation AI Comply targeted firms that claimed AI could help people make money.
+      There is no AI exemption from the rules on misleading claims.
+    source:
+      citation: FTC press release, FTC Announces Crackdown on Deceptive AI Claims and Schemes (Operation AI Comply), September 2024
+      url: https://www.ftc.gov/news-events/news/press-releases/2024/09/ftc-announces-crackdown-deceptive-ai-claims-schemes
+      checked: '2026-12-02'
+      basis: >-
+        Multiple companies claiming that they could use AI to help consumers make money through
+        online storefronts. There is no AI exemption from the laws on the books.
+    patterns:
+      - '\b(?:AI|bot|algorithm)s?\b[^.\n]{0,40}\b(?:makes?|earns?|generates?|grows?)\s+(?:you\s+)?(?:money|profits?|income|returns?|\$|£|€)'
+      - '\b(?:passive\s+income|profits?|money)\s+(?:with|from|using)\s+(?:our\s+)?(?:AI|trading\s+bots?|algorithms?)\b'
+      - '\b(?:let|have)\s+(?:our\s+)?(?:AI|bot|algorithm)\s+(?:trade|invest)\s+for\s+you\b'
+    fix: >-
+      Remove "{match}". Say what the tool does, show real and typical results with their period, and
+      say that you can lose money.
+
+  - id: ai-and-advertising-claims/ai-capability
+    title: AI described as perfect or as replacing a professional
+    check: ai-claims
+    severity: medium
+    explanation: >-
+      Ads must not mislead by exaggerating what a product can do. Saying an AI is never wrong, fully
+      accurate or a replacement for a lawyer or adviser overstates any current system.
+    source:
+      citation: CAP Code rule 3.11 (ASA AdviceOnline, Exaggeration)
+      url: https://www.asa.org.uk/advice-online/exaggeration.html
+      checked: '2026-12-02'
+      basis: >-
+        Marketing communications must not mislead consumers by exaggerating the capability or
+        performance of a product.
+    patterns:
+      - '\b(?:100%|fully|perfectly|completely)\s+accurate\b'
+      - '\b(?:never|cannot|can(?:''|’)?t)\s+(?:be\s+)?wrong\b'
+      - '\berror[- ]free\b'
+      - '\b(?:replaces?|no\s+need\s+for)\s+(?:a\s+|your\s+)?(?:lawyer|solicitor|accountant|financial\s+(?:adviser|advisor|planner)|compliance\s+team)\b'
+      - '\bAI\s+(?:lawyer|solicitor|accountant)\b'
+    fix: >-
+      Remove "{match}". Say what the AI helps with, where a person still needs to check, and how
+      accurate it has been in testing, with the source.
+
+  - id: ai-and-advertising-claims/ai-use-proof
+    title: Claim about using AI that needs proof
+    check: ai-claims
+    severity: low
+    explanation: >-
+      Saying a product or process uses AI is a factual claim. Regulators have fined firms for saying
+      they used AI when they did not. Keep a record of what the AI does and where.
+    source:
+      citation: SEC press release 2024-36, settled charges against Delphia (USA) Inc. and Global Predictions Inc., 18 March 2024
+      url: https://www.sec.gov/newsroom/press-releases/2024-36
+      checked: '2026-12-02'
+      basis: >-
+        Investment advisers should not mislead the public by saying they are using an AI model when
+        they are not.
+    patterns:
+      - '\b(?:AI|A\.I\.|artificial\s+intelligence|machine\s+learning)[- ](?:powered|driven|based|led|first)\b(?!\s+(?:forecasts?|predictions?|price\s+targets?|signals?))'
+      - '\b(?:powered|driven)\s+by\s+(?:AI|A\.I\.|artificial\s+intelligence|machine\s+learning)\b'
+      - '\b(?:uses|using)\s+(?:proprietary\s+)?(?:AI|artificial\s+intelligence|machine\s+learning)\b'
+    fix: >-
+      Keep "{match}" only if you can show what the AI does in this product today. If it is planned or
+      limited, say so.
