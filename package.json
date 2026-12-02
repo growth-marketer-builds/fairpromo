@@ -10,14 +10,16 @@
   },
   "scripts": {
     "build:packs": "node scripts/build-packs.mjs",
-    "build:cli": "esbuild src/cli/main.ts --bundle --platform=node --format=esm --outfile=dist/cli.js --banner:js=\"#!/usr/bin/env node\"",
-    "build": "npm run build:packs && npm run build:cli",
+    "build:cli": "esbuild src/cli/main.ts --bundle --platform=node --format=esm --external:mammoth --outfile=dist/cli.js --banner:js=\"#!/usr/bin/env node\"",
+    "build": "npm run build:packs && npm run build:cli && npm run build:site",
     "typecheck": "tsc --noEmit",
     "test": "npm run build:packs && vitest run",
     "bench": "npm run build:packs && tsx scripts/bench.ts",
     "scan": "bash scripts/scan.sh",
     "lint": "npm run build:packs && tsc --noEmit && node scripts/lint-copy.mjs",
-    "check": "npm run build && node dist/cli.js check"
+    "check": "npm run build && node dist/cli.js check",
+    "build:site": "node scripts/build-site.mjs",
+    "check:demo": "npm run build:site && node scripts/check-demo.mjs"
   },
   "engines": {
     "node": ">=20"
@@ -25,6 +27,7 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.11",
+    "axe-core": "^4.14.1",
     "esbuild": "^0.28.2",
     "jszip": "^3.10.2",
     "tsx": "^4.23.15",
@@ -35,6 +38,7 @@
     "docx": "^9.16.2",
     "js-yaml": "^5.5.0",
     "jspdf": "^4.2.1",
-    "mammoth": "^1.13.0"
+    "mammoth": "^1.13.0",
+    "pdfjs-dist": "^5.7.284"
   }
 }
