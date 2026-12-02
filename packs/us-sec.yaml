@@ -1,0 +1,211 @@
+id: us-sec
+name: US investment adviser advertising (SEC)
+regulator: Securities and Exchange Commission (SEC)
+jurisdictions: [US]
+description: >-
+  Checks for advertisements by SEC-registered investment advisers under the Investment Advisers Act
+  Marketing Rule (17 CFR 275.206(4)-1) and section 208(a) of the Investment Advisers Act: misleading
+  claims, benefits without risks, gross and hypothetical performance, cherry-picked advice,
+  testimonials and endorsements, and claims of government approval. Pattern checks only catch
+  wording. They cannot judge whether a claim can be substantiated or whether the adviser's policies
+  and procedures meet the rule.
+
+# The eCFR blocks automated readers, so the rule wording below was read on 2026-12-02 from the
+# Cornell Legal Information Institute copy of the eCFR
+# (https://www.law.cornell.edu/cfr/text/17/275.206(4)-1, amended through 87 FR 22447, 15 April 2022).
+# The official location is linked on each rule.
+rules:
+  - id: us-sec/misleading-promises
+    title: Guarantee or no-risk claim in an adviser advertisement
+    check: promissory-language
+    severity: high
+    explanation: >-
+      An adviser advertisement may not include untrue statements, statements the adviser cannot
+      substantiate on demand, or anything that creates a misleading implication. A promise that an
+      investment is guaranteed or cannot lose falls into all three.
+    source:
+      citation: 17 CFR 275.206(4)-1(a)(1), (a)(2), (a)(3) and (a)(7)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        An advertisement may not: Include any untrue statement of a material fact ... Include
+        information that would reasonably be likely to cause an untrue or misleading implication or
+        inference ... Otherwise be materially misleading.
+    patterns:
+      - '\bguarantee(?:d|s)?\s+(?:returns?|income|profits?|gains?|growth|results?|yield|performance)\b'
+      - '\b(?:returns?|income|profits?|gains?|growth|results?|performance)\s+(?:is|are)\s+guaranteed\b'
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
+    unless:
+      - 'not\s+(?:be\s+)?guaranteed'
+      - 'no\s+guarantee'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
+      - '\bno\s+investment\s+is\s+risk[- ]free\b'
+    fix: >-
+      Remove "{match}". Describe the strategy and its risks plainly, and keep only statements you
+      could back with records if the SEC asked.
+
+  - id: us-sec/benefits-without-risks
+    title: Benefits described with no mention of risks
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      An adviser advertisement that talks about the benefits of its services must give fair and
+      balanced treatment of the material risks or limitations. This check runs when the copy talks
+      about growth, returns or income and finds no mention of risk or possible loss.
+    source:
+      citation: 17 CFR 275.206(4)-1(a)(4)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        An advertisement may not: ... without providing fair and balanced treatment of any material
+        risks or material limitations
+    when:
+      - '\b(?:grow|grows|growing|growth|returns?|income|outperform\w*|beat(?:s|ing)?\s+the\s+market|build\s+wealth)\b'
+    requires:
+      - '\brisks?\b'
+      - '\b(?:may|could|can)\s+lose\b'
+      - '\bloss\s+of\s+(?:principal|capital)\b'
+      - '\bnot\s+guaranteed\b'
+    fix: >-
+      Next to the benefit, add a plain statement of the main risks and limitations, including that
+      investors can lose money.
+    insert: 'All investing involves risk, including the possible loss of the money you invest.'
+
+  - id: us-sec/gross-without-net
+    title: Gross performance shown without net performance
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      An adviser advertisement may not show gross performance unless it also shows net performance,
+      with at least equal prominence and in a format that makes the two easy to compare, over the
+      same time period.
+    source:
+      citation: 17 CFR 275.206(4)-1(d)(1)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        Any presentation of gross performance, unless the advertisement also presents net
+        performance: With at least equal prominence to, and in a format designed to facilitate
+        comparison with, the gross performance.
+    when:
+      - '\bgross\s+(?:of\s+fees\s+)?(?:returns?|performance)\b'
+      - '\bgross\s+of\s+fees\b'
+      - '\bbefore\s+fees\b'
+    requires:
+      - '\bnet\s+(?:of\s+fees\s+)?(?:returns?|performance)\b'
+      - '\bnet\s+of\s+(?:all\s+)?fees\b'
+      - '\bafter\s+(?:all\s+)?fees\b'
+    fix: >-
+      Show the net performance figure for the same period right beside the gross figure, at least as
+      prominent and in the same format.
+
+  - id: us-sec/hypothetical-performance
+    title: Hypothetical, backtested or target returns
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Model portfolio, backtested, targeted and projected returns are hypothetical performance. An
+      adviser may use them only if it has policies to make sure they are relevant to the likely
+      financial situation and objectives of the audience, and explains the criteria, assumptions,
+      risks and limitations. They are generally a poor fit for mass-market advertising.
+    source:
+      citation: 17 CFR 275.206(4)-1(d)(6) and (e)(8)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        Any hypothetical performance unless the investment adviser: Adopts and implements policies
+        and procedures reasonably designed to ensure that the hypothetical performance is relevant
+        ... Provides sufficient information to enable the intended audience to understand the
+        criteria used and assumptions made.
+    patterns:
+      - '\bback[- ]?test(?:ed|ing|s)?\b'
+      - '\bmodel\s+portfolio\s+(?:returned|returns?|performance|gained|grew)\b'
+      - '\b(?:target(?:ed)?|projected|expected)\s+(?:annual\s+)?(?:returns?|yield|IRR)\b'
+      - '\bhypothetical\s+(?:returns?|performance|growth)\b'
+      - '\bwould\s+have\s+(?:returned|grown|gained|made|earned)\b'
+    fix: >-
+      Remove "{match}" from mass-market advertising. If it stays, show it only to an audience it is
+      relevant to, and explain how it was worked out, every key assumption, and its risks and
+      limitations next to it.
+
+  - id: us-sec/specific-advice
+    title: Past winning pick shown without fair context
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      An adviser may refer to specific investment advice it gave only if it is presented in a fair
+      and balanced way. Showing a single winning call without the full picture is a classic case of
+      cherry-picking.
+    source:
+      citation: 17 CFR 275.206(4)-1(a)(5)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        Include a reference to specific investment advice provided by the investment adviser where
+        such investment advice is not presented in a manner that is fair and balanced.
+    patterns:
+      - '\b(?:we|our\s+(?:team|analysts?|advisers?|advisors?|clients?))\s+(?:recommended|picked|called|spotted|bought|flagged)\b[^.\n]{0,80}\b(?:before\s+it|rose|soared|jumped|gained|returned|doubled|tripled|up\s+\d)'
+      - '\bour\s+(?:top|best|winning)\s+(?:pick|call|idea|recommendation)s?\b'
+    fix: >-
+      Take out "{match}", or show it alongside all comparable recommendations from the same period,
+      winners and losers, so the picture is fair and balanced.
+
+  - id: us-sec/testimonial-disclosures
+    title: Testimonial or endorsement without the required statements
+    check: testimonials-endorsements
+    severity: medium
+    kind: requires
+    explanation: >-
+      An adviser advertisement with a testimonial or endorsement must clearly and prominently say
+      whether the person is a current client or investor, whether they were paid in cash or in kind,
+      and any material conflicts of interest they have.
+    source:
+      citation: 17 CFR 275.206(4)-1(b)(1)(i)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-02'
+      basis: >-
+        Clearly and prominently: That the testimonial was given by a current client or investor
+        ... That cash or non-cash compensation was provided for the testimonial or endorsement, if
+        applicable. A brief statement of any material conflicts of interest on the part of the
+        person giving the testimonial.
+    when:
+      - '\b(?:client|investor|customer)s?\s+(?:says?|said|told\s+us|reviews?|testimonials?|stor(?:y|ies))\b'
+      - '\b(?:testimonials?|endorse(?:d|s|ment|ments))\b'
+      - '["“][^"”\n]{15,}["”]\s*,?\s*(?:-|\u2013|\u2014|says|said)\s*\w+'
+    requires:
+      - '\b(?:is|was)\s+(?:a\s+)?(?:current\s+)?(?:client|investor)\b[^.\n]{0,80}\b(?:paid|compensat|unpaid|not\s+paid)'
+      - '\b(?:not\s+a|non-?)\s*(?:current\s+)?(?:client|investor)\b[^.\n]{0,80}\b(?:paid|compensat|unpaid|not\s+paid)'
+    fix: >-
+      Next to the testimonial or endorsement, state whether the person is a current client or
+      investor, whether they were paid or given anything for it, and any material conflict of
+      interest.
+    insert: '[Name] is a current client and was not paid for this testimonial. [Describe any material conflicts of interest, or say there are none.]'
+
+  - id: us-sec/government-approval
+    title: Claim that the SEC or the government approves the adviser
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A registered adviser may say it is registered with the SEC, but it may not say or imply that
+      the United States, the SEC or any government agency has sponsored, recommended or approved it,
+      or vouched for its abilities.
+    source:
+      citation: Investment Advisers Act of 1940, section 208(a), 15 U.S.C. 80b-8(a)
+      url: https://www.govinfo.gov/content/pkg/USCODE-2023-title15/html/USCODE-2023-title15-chap2D-subchapII-sec80b-8.htm
+      checked: '2026-12-02'
+      basis: >-
+        It shall be unlawful for any person registered under section 80b-3 of this title to
+        represent or imply in any manner whatsoever that such person has been sponsored,
+        recommended, or approved, or that his abilities or qualifications have in any respect been
+        passed upon by the United States or any agency or any officer thereof.
+    patterns:
+      - '\bSEC[- ](?:approved|endorsed|certified|backed|vetted|sanctioned)\b'
+      - '\b(?:approved|endorsed|certified|backed|vetted|recommended|sponsored)\s+by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission|U\.?S\.?\s+government|federal\s+government|government)\b'
+      - '\bgovernment[- ](?:approved|endorsed|certified)\b'
+    fix: >-
+      Remove "{match}". Saying the firm is registered with the SEC is allowed. Saying or hinting that
+      the SEC or the government approves it is not.

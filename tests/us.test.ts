@@ -1,0 +1,106 @@
+import { describe, expect, it } from 'vitest';
+import { check, PACKS, packsForCountries } from '../src/core/index.js';
+import type { CheckSettings } from '../src/core/types.js';
+
+const retailUs: CheckSettings = {
+  contentType: 'landing-page',
+  audience: 'retail',
+  countries: ['US'],
+  excludedCountries: [],
+  channels: ['website'],
+  packs: ['us-sec', 'us-finra'],
+};
+
+function ids(text: string, settings: Partial<CheckSettings> = {}): string[] {
+  return check(text, PACKS, { ...retailUs, ...settings }).findings.map((f) => f.ruleId);
+}
+
+describe('US packs are picked for the United States', () => {
+  it('runs SEC and FINRA for US copy', () => {
+    const picked = packsForCountries(['US'], PACKS.map((p) => p.id));
+    expect(picked).toContain('us-sec');
+    expect(picked).toContain('us-finra');
+  });
+});
+
+describe('us-finra: Rule 2210', () => {
+  it('flags promissory wording and leaves warnings alone', () => {
+    expect(ids('Guaranteed returns with zero risk.')).toContain('us-finra/promissory-claims');
+    expect(ids("You can't go wrong with our income portfolio.")).toContain('us-finra/promissory-claims');
+    expect(ids('Returns are not guaranteed and no investment is risk-free.')).not.toContain('us-finra/promissory-claims');
+    expect(ids('Deposits are FDIC-insured up to $250,000 and risk-free up to that limit.')).not.toContain('us-finra/promissory-claims');
+  });
+
+  it('flags predictions and implied repeat performance', () => {
+    expect(ids('Our growth fund will double your money.')).toContain('us-finra/predictions');
+    expect(ids('Projected annual return of 12% for 2027.')).toContain('us-finra/predictions');
+    expect(ids('Up 41% last year. We plan to do it again.')).toContain('us-finra/predictions');
+    expect(ids('The fund returned 8.2% in 2025, net of fees.')).not.toContain('us-finra/predictions');
+  });
+
+  it('flags unsourced superlatives but not sourced ones', () => {
+    expect(ids('The best brokerage app in America.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('Rated #1 for mobile trading by Example Reviews, 2026.')).not.toContain('us-finra/exaggerated-claims');
+  });
+
+  it('asks which taxes a tax-free claim covers', () => {
+    expect(ids('Earn tax-free income with Example Muni Fund.')).toContain('us-finra/tax-free-claims');
+    expect(ids('Earn tax-free income: exempt from federal income tax. State and local taxes may apply.')).not.toContain('us-finra/tax-free-claims');
+  });
+
+  it('flags comparisons with banks and indexes', () => {
+    expect(ids('Our cash account pays more and is safer than a bank.')).toContain('us-finra/comparison-differences');
+    expect(ids('Our model beats the S&P 500.')).toContain('us-finra/comparison-differences');
+  });
+
+  it('asks for the testimonial statements', () => {
+    const quote = '"Example Advisors changed how I invest for retirement," says Dana, a customer since 2019.';
+    expect(ids(quote)).toContain('us-finra/testimonial-disclosures');
+    const withLegend = `${quote}\nThis testimonial may not be representative of the experience of other customers and is no guarantee of future performance or success.`;
+    expect(ids(withLegend)).not.toContain('us-finra/testimonial-disclosures');
+  });
+
+  it('flags claims that a regulator approves the firm', () => {
+    expect(ids('Our platform is FINRA-approved.')).toContain('us-finra/regulator-endorsement');
+    expect(ids('Member FINRA/SIPC.')).not.toContain('us-finra/regulator-endorsement');
+  });
+
+  it('reminds retail investment copy to name the member', () => {
+    expect(ids('Start investing in ETFs today.')).toContain('us-finra/member-name');
+    expect(ids('Start investing in ETFs today.', { audience: 'institutional' })).not.toContain('us-finra/member-name');
+  });
+});
+
+describe('us-sec: Marketing Rule and section 208(a)', () => {
+  it('flags benefits with no risk statement', () => {
+    expect(ids('Grow your wealth with a portfolio built for you.')).toContain('us-sec/benefits-without-risks');
+    expect(ids('Grow your wealth. All investing involves risk, including possible loss of principal.')).not.toContain('us-sec/benefits-without-risks');
+  });
+
+  it('flags gross performance without net', () => {
+    expect(ids('Composite gross return of 14.2% in 2025.')).toContain('us-sec/gross-without-net');
+    expect(ids('Composite gross return of 14.2% and net return of 13.1% in 2025.')).not.toContain('us-sec/gross-without-net');
+  });
+
+  it('flags hypothetical, backtested and target returns', () => {
+    expect(ids('Our backtested strategy returned 19% a year since 2000.')).toContain('us-sec/hypothetical-performance');
+    expect(ids('Target return of 9% a year.')).toContain('us-sec/hypothetical-performance');
+    expect(ids('$10,000 would have grown to $31,000.')).toContain('us-sec/hypothetical-performance');
+  });
+
+  it('flags cherry-picked winning calls', () => {
+    expect(ids('We recommended Example Corp in March before it doubled.')).toContain('us-sec/specific-advice');
+  });
+
+  it('asks for client status and pay on testimonials', () => {
+    const quote = '"They made retirement planning simple." - Sam, client review';
+    expect(ids(quote)).toContain('us-sec/testimonial-disclosures');
+    expect(ids(`${quote}\nSam is a current client and was not paid for this testimonial.`)).not.toContain('us-sec/testimonial-disclosures');
+  });
+
+  it('flags claims of SEC or government approval but not plain registration', () => {
+    expect(ids('An SEC-approved adviser you can trust.')).toContain('us-sec/government-approval');
+    expect(ids('Example Advisors is approved by the SEC.')).toContain('us-sec/government-approval');
+    expect(ids('Example Advisors is an SEC-registered investment adviser.')).not.toContain('us-sec/government-approval');
+  });
+});
