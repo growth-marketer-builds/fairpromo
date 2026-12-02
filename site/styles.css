@@ -87,9 +87,10 @@
   --ins: #7fd3a1;
   --del: #ff9d92;
   --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -10px rgb(0 0 0 / 60%);
-  --logo-tile: #2b3038;
-  --logo-mark: #ece8df;
-  --logo-tick: #7fd3a1;
+  /* The logo never changes colour: same navy tile, white P and green tick on every page. */
+  --logo-tile: #1b3558;
+  --logo-mark: #fff;
+  --logo-tick: #3ccf86;
   color-scheme: dark;
 }
 
