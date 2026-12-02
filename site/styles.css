@@ -285,7 +285,7 @@ a:hover {
     font-size: 0.875rem;
     white-space: nowrap;
   }
-  .comfort .icon {
+  .comfort:not(.theme) .icon {
     display: none;
   }
   .topbar-inner {
@@ -1777,7 +1777,56 @@ section.step.dropping {
   font-weight: 700;
 }
 
-.button.theme-toggle {
-  margin-top: 8px;
-  padding-inline: 0;
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* Light or dark page: one round button, a moon on paper and a sun on the dark page. */
+.comfort.theme {
+  width: 44px;
+  padding: 0;
+  justify-content: center;
+}
+
+.comfort.theme[aria-pressed='true'] {
+  background: transparent;
+  color: var(--shell-ink);
+}
+
+.theme .sun,
+.theme[aria-pressed='true'] .moon {
+  display: none;
+}
+
+.theme[aria-pressed='true'] .sun {
+  display: block;
+}
+
+/* The smallest phones: everything in the header shrinks a little so nothing is pushed off the side. */
+@media (max-width: 374px) {
+  .topbar-inner {
+    gap: 6px;
+  }
+  .top-actions {
+    gap: 6px;
+  }
+  .brand {
+    gap: 6px;
+  }
+  .brand svg {
+    width: 28px;
+    height: 28px;
+  }
+  .wordmark {
+    font-size: 1rem;
+  }
+  .comfort {
+    padding-inline: 8px;
+    font-size: 0.8125rem;
+  }
+  .comfort.theme {
+    width: 40px;
+  }
 }

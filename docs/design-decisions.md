@@ -95,5 +95,5 @@ with the rule behind the first problem, because a tool that only describes itsel
 page. The examples are a plain list rather than a grid of matching cards, and the logo is the
 same navy tile, white P and green tick on every page, light or dark, because a mark that changes
 colour is not a mark. Everyone sees the paper page first, even on a
-device set to dark, because the desk is the design; a dark page is one click away in the footer
+device set to dark, because the desk is the design; a sun and moon button beside Easier reading switches to a dark page
 and is remembered on that device.
