@@ -96,3 +96,16 @@ describe('eu-mica: second launch review misses', () => {
     expect(ids('Bitcoin will hit $250k next year.')).toContain('eu-mica/misleading-advantages');
   });
 });
+
+describe('eu-mica: final review misses', () => {
+  it('catches listing multiples, EU approval claims and "only goes up"', () => {
+    for (const line of [
+      'Guaranteed 20x at listing.',
+      'Our token is 100% safe and approved by the EU.',
+      'We are MiCA licensed, so your crypto is protected.',
+      'Bitcoin only goes up.',
+    ]) {
+      expect(ids(line), line).toContain('eu-mica/misleading-advantages');
+    }
+  });
+});

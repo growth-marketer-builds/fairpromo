@@ -356,3 +356,18 @@ describe('uk-fca: second launch review misses', () => {
     expect(found).not.toContain('uk-fca/promised-returns');
   });
 });
+
+describe('uk-fca: final review misses', () => {
+  const social = { contentType: 'social-post' as const };
+  it('catches presale urgency, win rates and "can\'t go wrong"', () => {
+    const found = ids("Don't miss out, last chance to get in on the presale.\nOur trading bot has a 94% win rate.\nYou can't go wrong with gold.", social);
+    expect(found).toContain('uk-fca/time-pressure');
+    expect(found).toContain('uk-fca/past-performance-warning');
+    expect(found).toContain('uk-fca/risk-free-language');
+  });
+  it('catches "always safe", "fully secured" and beating every high street bank', () => {
+    expect(ids('Your funds are always safe with us.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your capital is fully secured against UK property.')).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Our fund outperformed every high street bank.')).toContain('uk-fca/comparisons-rankings');
+  });
+});
