@@ -107,7 +107,7 @@ rules:
     audiences: [retail]
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b'
-      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|token)\b'
+      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|tokens?|staking|memecoins?|altcoins?)\b'
     requires:
       - 'capital\s+(?:is\s+)?at\s+risk'
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
@@ -138,6 +138,8 @@ rules:
       - '\b(?:variable|can\s+change|may\s+change|not\s+guaranteed|could\s+fall|depends\s+on)\b'
       # Past figures are covered by the past performance rules instead.
       - '\b(?:grew|grown|returned|over\s+the\s+(?:past|last))\b'
+      # Fee and charge figures are not yields.
+      - '\b(?:fees?|charges?|costs?|commission)\b'
     fix: >-
       Next to "{match}", say whether the rate is fixed or variable, what it depends on, and that it
       can fall. Avoid making the yield the only thing the reader sees.
@@ -237,7 +239,7 @@ rules:
         decrease as a result of currency fluctuations.
     audiences: [retail]
     when:
-      - '(?:returned|grew|gained|return\s+of|performance\s+of)[^.\n]{0,60}(?:USD|US\s*\$|\$|EUR|€|in\s+(?:dollar|euro)s?)'
+      - '(?:returned|grew|grown|gained|return\s+of|performance\s+of)[^.\n]{0,60}(?:USD|US\s*\$|\$|EUR|€|\b(?:US\s+)?dollars?\b|\beuros?\b)'
       - '(?:USD|EUR|US\s*\$|€)\s*terms'
     requires:
       - 'currency\s+(?:fluctuations|movements|exchange\s+rate)'
@@ -402,6 +404,7 @@ rules:
       - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
       - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
       - '\bairdrops?\b'
+      - '\b(?:zero|no|free\s+of)\s+(?:fees?|commission|charges?)\s+(?:on|for)\s+(?:your\s+)?first\b'
       - '\b(?:discount|rebate)s?\s+on\s+(?:fees|trading)\b[^.\n]{0,40}\b(?:volume|trade\s+more|the\s+more\s+you\s+trade)\b'
     fix: >-
       Remove the incentive "{match}". If it relates only to transferring an existing holding from
@@ -423,7 +426,7 @@ rules:
         in a restricted mass market investment in the future, is likely to constitute an incentive.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|staking|P2P|crowdfunding)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
     patterns:
       - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in))\b'
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
