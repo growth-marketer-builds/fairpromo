@@ -1,22 +1,18 @@
 # PromoProof
 
-**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**: no sign-up, nothing leaves your browser.
+See what compliance would likely strike in your financial marketing copy, before you send it.
 
-A free pre-check for financial marketing copy. Paste a draft and PromoProof shows the lines a
-compliance or legal team would likely strike, why, the rule and official source behind each one, and
-a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
-fingerprinted record of who signed off, in your browser.
+**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
 
 ![Picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
-- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 55 rules in all.
-- **Every flag shows its source:** the rule, a link to the official text and the date it was checked.
-- **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, and every fix is re-checked as you go.
-- **Ready for sign-off:** a Word file with tracked changes for legal, and an approval record that shows if the copy changed after anyone approved it.
-- **Free and private:** it runs in your browser. Nothing you paste or upload leaves the page. Free to use at work under the [PolyForm Shield licence](LICENSE), which only rules out selling a competing product.
+- **55 rules from four rulebooks:** the UK FCA, the US SEC and FINRA, and the EU's MiCA, plus AI claims in every market. Each flag links to the official text and the date it was checked.
+- **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
+- **Tested in the open:** on its own test set of 32 documents written for four marketer personas, 73 of 73 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
-always a human's.
+always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
+rules out selling a competing product.
 
 **What this is, and what it isn't.** A fast first pass that catches the common reasons copy gets
 struck, before it reaches your compliance team. It is not a full compliance review and it will miss
@@ -68,11 +64,11 @@ citations and a clean record of who approved what.
 ## Made to be easy
 
 The demo is four steps: your copy, who it is for, fix what was found, sign-off. Each screen asks for
-one thing. Problems are listed in the order to fix them, marked in the copy with a shape as well as a
+one thing. Problems are listed in the order to fix them, one open at a time with the fix first and the rule one click away, marked in the copy with a shape as well as a
 colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
-The page uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart.
+The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters.
 It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, in light and dark mode. It has not yet been tested by screen reader users.
 
 ![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
@@ -175,7 +171,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.2
+- uses: growth-marketer-builds/promoproof@v0.1.3
   with:
     files: copy/launch-email.md copy/landing.md
     type: email

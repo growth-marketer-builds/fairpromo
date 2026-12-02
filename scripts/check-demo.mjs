@@ -64,7 +64,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     // One-click fixes: swapping in the prescribed crypto warning clears it and the checks it satisfies.
     await page.click('#stepper li:first-child button');
     await page.click('.example[data-id="lena-post"]');
-    await page.locator('details.item:has(.item-title:has-text("reworded")) summary').click();
+    await page.locator('details.item:has(.item-title:has-text("reworded")) > summary').click();
     await page.click('details.item[open] button:has-text("Swap it in for me")');
     if (!/2 of 7 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear two items and count the two it raised`);
     if (await page.isHidden('#raised')) problems.push(`${where}: a warning placed too low after a fix was not reported`);
@@ -138,7 +138,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await runAxe('step 3');
     await axePage.click('#stepper li:first-child button');
     await axePage.click('.example[data-id="lena-post"]');
-    await axePage.locator('details.item:has(.item-title:has-text("reworded")) summary').click();
+    await axePage.locator('details.item:has(.item-title:has-text("reworded")) > summary').click();
     await axePage.click('details.item[open] button:has-text("Swap it in for me")');
     await axePage.click('details.item[open] button:has-text("Rewrite these words")');
     await axePage.click('details.item[open] button:has-text("Not an issue?")');
