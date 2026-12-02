@@ -34,6 +34,10 @@ rules:
       - '\bsure\s+thing\b'
       - '\b(?:no|zero)\s+downside\b'
       - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
+      - '\bnever\s+(?:fallen|dropped|lost\s+value|gone\s+down)\b'
+      - '\b(?:whatever|no\s+matter\s+what)\s+(?:the\s+)?markets?\s+(?:does|do)\b|\bregardless\s+of\s+(?:the\s+)?markets?\b'
+      - '\bas\s+safe\s+as\s+(?:a\s+)?(?:bank|cash|savings|deposits?|government\s+bonds?)\b'
+      - '\bretire\s+(?:a\s+)?millionaire\b'
       - '\b(?:steady|reliable|consistent)\s+\d+(?:\.\d+)?\s*%'
       - '\bno\s+catch(?:es)?\b'
       - '\bpaid\s+out\s+every\s+(?:single\s+)?(?:day|week|month)\b'
@@ -90,6 +94,7 @@ rules:
       - '\b(?:projected|expected|forecast|target(?:ed)?)\s+(?:annual\s+)?(?:returns?|yield|growth)\s+of\s+\d+(?:\.\d+)?\s*%'
       - '\b(?:do|does|did)\s+it\s+again\b'
       - '\babout\s+to\s+(?:explode|skyrocket|take\s+off|soar|moon|pop)\b'
+      - '\b(?:typically|usually|normally|can\s+expect\s+to)\s+(?:see|earn|get|make)\s+(?:returns?\s+of\s+)?\d+(?:\.\d+)?\s*%'
       - '\b(?:keep|continue)s?\s+(?:to\s+)?(?:deliver|beat|outperform|return|grow)(?:ing)?\b'
     fix: >-
       Take out "{match}". Show only past figures with their period and source, and say that past
@@ -115,6 +120,7 @@ rules:
       - '\bunbeatable\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
       - '\bskyrocket(?:s|ing)?\b'
+      - '\b(?:stocks?|shares|coins?|picks)\s+that\s+(?:double|triple|soar|skyrocket|10x)\b'
       - '\b(?:beat(?:s|en)?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P(?:\s+500)?|market|index|Dow|Nasdaq|benchmark)[^.\n]{0,30}\bevery\s+(?:single\s+)?(?:year|quarter)\b'
       - '\b(?:beat(?:s|en)?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P(?:\s+500)?|market|index|Dow|Nasdaq|benchmark)[^.\n]{0,20}\b(?:\d+|three|five|seven|ten)\s+(?:straight|consecutive)\s+years\b'
       - '\b\d{1,3}(?:\.\d+)?\s*%\s+(?:win|success|hit)\s+rate\b'

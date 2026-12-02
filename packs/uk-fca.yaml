@@ -111,7 +111,7 @@ rules:
       - '\b(?:guaranteed|certain|assured|promised)\s+(?:returns?|profits?|income|gains?|yield)\b'
       - '\b(?:double|triple|10x|100x)\s+your\s+(?:money|investment|savings)\b'
       - '\bwill\s+(?:definitely|certainly)\s+(?:grow|rise|increase|go\s+up)\b'
-      - '\b(?:get\s+rich|eas(?:y|iest)\s+money|passive\s+income\s+for\s+life)\b'
+      - '\b(?:get(?:ting)?\s+rich|eas(?:y|iest)\s+money|passive\s+income\s+for\s+life)\b'
       - '\b\d+(?:\.\d+)?\s*%[^.\n]{0,30}\bevery\s+(?:single\s+)?(?:year|month|week)\b'
       - '\bmade\s+[£$€]\s?\d[\d,.]*k?\s+in\s+(?:a|one|just\s+a|only\s+a)\s+(?:day|week|month)\b'
       - '\bto\s+the\s+moon\b'
@@ -120,6 +120,9 @@ rules:
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
       - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
+      - '\bnever\s+(?:fallen|dropped|lost\s+value|gone\s+down)\b'
+      - '\b(?:whatever|no\s+matter\s+what)\s+(?:the\s+)?markets?\s+(?:does|do)\b|\bregardless\s+of\s+(?:the\s+)?markets?\b'
+      - '\bas\s+safe\s+as\s+(?:a\s+)?(?:bank|cash|savings|deposits?|government\s+bonds?)\b'
       - '\b(?:steady|reliable|consistent)\s+\d+(?:\.\d+)?\s*%'
       - '\bno\s+catch(?:es)?\b'
       - '\bpaid\s+out\s+every\s+(?:single\s+)?(?:day|week|month)\b'
@@ -485,7 +488,7 @@ rules:
         balanced way; (b) the sources of the information used for the comparison are specified;
         and (c) the key facts and assumptions used to make the comparison are included.
     patterns:
-      - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
+      - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest|safest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
       - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
       - '\b(?:beat(?:s|en|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+|every\s+|all\s+(?:the\s+)?)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street(?:\s+banks?)?|FTSE(?:\s+100)?|market|competitors?|index)\b'
@@ -554,6 +557,7 @@ rules:
       - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
       - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
       - '\bairdrops?\b'
+      - '\bfree\s+spins?\b'
       - '\b(?:zero|no|free\s+of)\s+(?:fees?|commission|charges?)\s+(?:on|for)\s+(?:your\s+)?first\b'
       - '\b(?:discount|rebate)s?\s+on\s+(?:fees|trading)\b[^.\n]{0,40}\b(?:volume|trade\s+more|the\s+more\s+you\s+trade)\b'
     fix: >-

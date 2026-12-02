@@ -408,3 +408,13 @@ describe('uk-fca: third final review', () => {
     expect(r.findings.find((f) => f.ruleId === 'uk-fca/promised-returns')?.match).toBe('Turn £100 into £1,000');
   });
 });
+
+describe('uk-fca: fourth final review', () => {
+  it('catches never fallen, the safest platform, free spins and getting rich', () => {
+    expect(ids('Capital at risk. Beat inflation with our fund, which has never fallen in value.')).toContain('uk-fca/promised-returns');
+    expect(ids('The safest investment platform in Britain. Capital at risk.')).toContain('uk-fca/comparisons-rankings');
+    const found = ids(`${WARNING}\nEveryone is getting rich on memecoins. Deposit £10 and get 50 free spins.`);
+    expect(found).toContain('uk-fca/promised-returns');
+    expect(found).toContain('uk-fca/incentives');
+  });
+});

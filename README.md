@@ -217,7 +217,7 @@ problem, the people it is for, the scope and the bar every rule source has to me
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
 
 It was built in a one-day sprint on 2 December 2026. That day, every rule's source was opened on the
-regulator's own site and its wording checked against the rule, and nine rounds of review by AI
-agents playing compliance officers, marketers and first-time users found misses that were then
-fixed, as [the results](docs/results.md) show. No qualified compliance professional has reviewed the
+regulator's own site and its wording checked against the rule. Repeated reviews by AI agents
+playing compliance officers, marketers and first-time users found misses that were then fixed,
+recorded across ten runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
 rules yet. That review is the next step, and its findings will be published here.

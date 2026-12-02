@@ -130,3 +130,9 @@ describe('eu-mica: third final review', () => {
     );
   });
 });
+
+describe('eu-mica: fourth final review', () => {
+  it('catches a fixed APY paid whatever the market does', () => {
+    expect(ids('Stake with us for a fixed 14% APY, paid whatever the market does. You could lose money.')).toContain('eu-mica/misleading-advantages');
+  });
+});
