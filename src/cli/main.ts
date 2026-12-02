@@ -1,9 +1,10 @@
-import { readFileSync } from 'node:fs';
-import { extname } from 'node:path';
+import { readFileSync, writeFileSync } from 'node:fs';
+import { basename, extname } from 'node:path';
 import { check, PACKS, packIds } from '../core/index.js';
 import { CONTENT_TYPES } from '../core/types.js';
 import type { Audience, Channel, CheckSettings, ContentType, Report, Severity } from '../core/types.js';
 import { formatText } from './format.js';
+import { docxBuffer } from '../export/docx.js';
 
 const HELP = `PromoProof: a pre-check for financial and AI marketing copy. Not legal advice.
 
@@ -18,7 +19,8 @@ Options
   --type <t>           ${CONTENT_TYPES.join(', ')} (default landing-page)
   --channel <c>        public-social, website, app, email, print, broadcast, private-meeting
   --packs <ids>        Run only these packs, comma separated (see "promoproof packs")
-  --format <f>         text or json (default text)
+  --format <f>         text, json or docx (default text)
+  --out <file>         Where to write the Word file for --format docx (default <name>.promoproof.docx)
   --fail-on <level>    Exit with code 1 if anything at this level or above is found: high, medium,
                        low or none (default high)
 
@@ -88,7 +90,11 @@ export async function main(args: string[]): Promise<number> {
   const format = arg(args, 'format') ?? 'text';
   if (format === 'json') process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   else if (format === 'text') process.stdout.write(formatText(report, text, process.stdout.isTTY ?? false));
-  else throw new Error(`--format must be text or json, not "${format}"`);
+  else if (format === 'docx') {
+    const out = arg(args, 'out') ?? `${basename(file, extname(file))}.promoproof.docx`;
+    writeFileSync(out, await docxBuffer(text, report));
+    process.stdout.write(`${report.summary}\nWrote ${out} with comments and tracked changes.\n\n${report.disclaimer}\n`);
+  } else throw new Error(`--format must be text, json or docx, not "${format}"`);
   return shouldFail(report, arg(args, 'fail-on') ?? 'high') ? 1 : 0;
 }
 
