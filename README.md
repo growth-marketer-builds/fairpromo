@@ -1,6 +1,6 @@
 # PromoProof
 
-See what compliance would likely strike in your financial marketing copy, before you send it.
+See what compliance would likely flag in your financial marketing copy, before you send it.
 
 **[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
 
@@ -68,7 +68,8 @@ one thing. Problems are listed in the order to fix them, one open at a time with
 colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. A "Larger text" button gives bigger text and more space between lines, letters and words.
-The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters.
+The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters, and Newsreader for headlines.
+Each problem leads with what to do in everyday words, then the exact words flagged; the formal rule and its source sit one click away.
 It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, on the paper page and the optional dark page. It has not yet been tested by screen reader users.
 
 ![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)

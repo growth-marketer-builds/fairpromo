@@ -11,6 +11,7 @@ description: >-
 rules:
   - id: ai-and-advertising-claims/ai-forecasts
     title: AI presented as predicting markets or returns
+    plain: 'Don''t say your AI can predict markets or returns.'
     check: ai-claims
     severity: high
     explanation: >-
@@ -35,6 +36,7 @@ rules:
 
   - id: ai-and-advertising-claims/first-or-only-ai
     title: Claim to be the first or only AI product
+    plain: 'Prove any "first" or "only" claim, or drop it.'
     check: ai-claims
     severity: medium
     explanation: >-
@@ -55,6 +57,7 @@ rules:
 
   - id: ai-and-advertising-claims/ai-money-claims
     title: Promise that AI will make people money
+    plain: 'Don''t promise that AI will make people money.'
     check: ai-claims
     severity: high
     explanation: >-
@@ -78,6 +81,7 @@ rules:
 
   - id: ai-and-advertising-claims/ai-capability
     title: AI described as perfect or as replacing a professional
+    plain: 'Don''t call your AI perfect or a replacement for an expert.'
     check: ai-claims
     severity: medium
     explanation: >-
@@ -103,6 +107,7 @@ rules:
 
   - id: ai-and-advertising-claims/ai-use-proof
     title: Claim about using AI that needs proof
+    plain: 'Be ready to prove how you use AI.'
     check: ai-claims
     severity: low
     explanation: >-

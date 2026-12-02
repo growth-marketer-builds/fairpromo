@@ -56,6 +56,7 @@ function finding(rule: Rule, line: number, start: number, end: number, match: st
     pack: rule.pack,
     check: rule.check,
     title: rule.title,
+    plain: rule.plain,
     severity: rule.severity,
     explanation: rule.explanation,
     source: rule.source,

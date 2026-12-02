@@ -29,6 +29,49 @@ Start investing today from just £1. Tap Invest in the app.
 The Example App team`,
   },
   {
+    id: 'newsletter',
+    persona: 'Tom',
+    role: 'Newsletter editor, UK wealth manager',
+    label: 'Monthly newsletter with fund results',
+    settings: { contentType: 'email', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['email'] },
+    text: `Subject: Your December update from Example Wealth
+
+Hi Sam,
+
+Our Global Growth Fund returned 14% this year, beating the FTSE 100.
+Your savings are safe with us.
+Top up before 31 December to use this year's allowance.
+Read our 2027 outlook on the Example Wealth blog.
+
+The Example Wealth team`,
+  },
+  {
+    id: 'adviser-blog',
+    persona: 'Maya',
+    role: 'Content lead, US investment adviser',
+    label: 'Blog post from a US adviser',
+    settings: { contentType: 'blog', audience: 'retail', countries: ['US'], excludedCountries: [], channels: ['website'] },
+    text: `Why our clients never worry about the market
+
+Our model portfolio returned 22% last year and has never had a losing year.
+Our AI predicts market turns before they happen, so you never miss a rally.
+Book a free call with an Example Advisors planner.`,
+  },
+  {
+    id: 'token-release',
+    persona: 'Jonas',
+    role: 'Communications lead, EU crypto firm',
+    label: 'Press release for a token launch in the EU',
+    settings: { contentType: 'press-release', audience: 'retail', countries: ['DE', 'FR'], excludedCountries: [], channels: ['website'] },
+    text: `Example Labs launches the EXT token across the EU
+
+BERLIN. Example Labs today launched EXT, a token that can only go up in value.
+Holders of its EXE euro stablecoin will earn 8% a year in rewards, paid daily.
+Built on the first AI-driven trading engine, EXT lists on major exchanges from 1 March.
+
+Ends.`,
+  },
+  {
     id: 'daniel-release',
     persona: 'Daniel',
     role: 'PR manager, asset manager',

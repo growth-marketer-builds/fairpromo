@@ -17,6 +17,7 @@ description: >-
 rules:
   - id: us-sec/misleading-promises
     title: Guarantee or no-risk claim in an adviser advertisement
+    plain: 'Don''t promise a guarantee or no risk.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -61,6 +62,7 @@ rules:
 
   - id: us-sec/benefits-without-risks
     title: Benefits described with no mention of risks
+    plain: 'Mention the risks alongside the benefits.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -89,6 +91,7 @@ rules:
 
   - id: us-sec/performance-periods
     title: Performance shown without one-, five- and ten-year results
+    plain: 'Show one-, five- and ten-year results.'
     check: performance-claims
     severity: high
     kind: requires
@@ -123,6 +126,7 @@ rules:
 
   - id: us-sec/gross-without-net
     title: Gross performance shown without net performance
+    plain: 'Show net returns next to gross.'
     check: performance-claims
     severity: high
     kind: requires
@@ -153,6 +157,7 @@ rules:
 
   - id: us-sec/hypothetical-performance
     title: Hypothetical, backtested or target returns
+    plain: 'Model or hypothetical returns need extra disclosures.'
     check: performance-claims
     severity: high
     explanation: >-
@@ -182,6 +187,7 @@ rules:
 
   - id: us-sec/specific-advice
     title: Past winning pick shown without fair context
+    plain: 'Show past picks fairly, losers as well as winners.'
     check: performance-claims
     severity: medium
     explanation: >-
@@ -207,6 +213,7 @@ rules:
 
   - id: us-sec/testimonial-disclosures
     title: Testimonial or endorsement without the required statements
+    plain: 'Add the required statements to the testimonial.'
     check: testimonials-endorsements
     severity: medium
     kind: requires
@@ -241,6 +248,7 @@ rules:
 
   - id: us-sec/government-approval
     title: Claim that the SEC or the government approves the adviser
+    plain: 'Don''t say the SEC or the government approves the adviser.'
     check: promissory-language
     severity: high
     explanation: >-
