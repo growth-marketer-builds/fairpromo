@@ -1,0 +1,101 @@
+import { readFileSync } from 'node:fs';
+import { extname } from 'node:path';
+import { check, PACKS, packIds } from '../core/index.js';
+import { CONTENT_TYPES } from '../core/types.js';
+import type { Audience, Channel, CheckSettings, ContentType, Report, Severity } from '../core/types.js';
+import { formatText } from './format.js';
+
+const HELP = `PromoProof: a pre-check for financial and AI marketing copy. Not legal advice.
+
+Usage
+  promoproof check <file> [options]
+  promoproof packs
+
+Options
+  --country <codes>    Where the piece will run, comma separated ISO codes (default GB)
+  --exclude <codes>    Countries it must not reach, for "not for distribution" legends
+  --audience <a>       retail, professional or institutional (default retail)
+  --type <t>           ${CONTENT_TYPES.join(', ')} (default landing-page)
+  --channel <c>        public-social, website, app, email, print, broadcast, private-meeting
+  --packs <ids>        Run only these packs, comma separated (see "promoproof packs")
+  --format <f>         text or json (default text)
+  --fail-on <level>    Exit with code 1 if anything at this level or above is found: high, medium,
+                       low or none (default high)
+
+Files can be .txt, .md or .docx. Everything runs on your machine. Nothing is uploaded.
+`;
+
+function arg(args: string[], name: string): string | undefined {
+  const i = args.indexOf(`--${name}`);
+  return i >= 0 ? args[i + 1] : undefined;
+}
+
+function list(value: string | undefined): string[] {
+  return (value ?? '').split(',').map((s) => s.trim()).filter(Boolean);
+}
+
+async function readInput(file: string): Promise<string> {
+  if (extname(file).toLowerCase() === '.docx') {
+    const mammoth = await import('mammoth');
+    const { value } = await mammoth.extractRawText({ path: file });
+    return value;
+  }
+  return readFileSync(file, 'utf8');
+}
+
+function shouldFail(report: Report, level: string): boolean {
+  const order: Severity[] = ['high', 'medium', 'low'];
+  if (level === 'none') return false;
+  const cutoff = order.indexOf(level as Severity);
+  if (cutoff < 0) throw new Error(`--fail-on must be high, medium, low or none, not "${level}"`);
+  return order.slice(0, cutoff + 1).some((s) => report.counts[s] > 0);
+}
+
+export async function main(args: string[]): Promise<number> {
+  const [command, file] = args;
+  if (!command || command === '--help' || command === '-h' || command === 'help') {
+    process.stdout.write(HELP);
+    return 0;
+  }
+  if (command === 'packs') {
+    for (const p of PACKS) process.stdout.write(`${p.id.padEnd(28)}${p.name} (${p.rules.length} rules)\n`);
+    return 0;
+  }
+  if (command !== 'check' || !file) {
+    process.stderr.write(HELP);
+    return 2;
+  }
+
+  const type = (arg(args, 'type') ?? 'landing-page') as ContentType;
+  if (!CONTENT_TYPES.includes(type)) throw new Error(`Unknown --type "${type}"`);
+  const audience = (arg(args, 'audience') ?? 'retail') as Audience;
+  if (!['retail', 'professional', 'institutional'].includes(audience)) throw new Error(`Unknown --audience "${audience}"`);
+  const packs = list(arg(args, 'packs'));
+  const unknown = packs.filter((p) => !packIds().includes(p));
+  if (unknown.length) throw new Error(`Unknown pack: ${unknown.join(', ')}. Run "promoproof packs" to see them.`);
+
+  const settings: CheckSettings = {
+    contentType: type,
+    audience,
+    countries: list(arg(args, 'country') ?? 'GB').map((c) => c.toUpperCase()),
+    excludedCountries: list(arg(args, 'exclude')).map((c) => c.toUpperCase()),
+    channels: (list(arg(args, 'channel')) as Channel[]).length ? (list(arg(args, 'channel')) as Channel[]) : ['website'],
+    packs: packs.length ? packs : undefined,
+  };
+
+  const text = await readInput(file);
+  const report = check(text, PACKS, settings);
+  const format = arg(args, 'format') ?? 'text';
+  if (format === 'json') process.stdout.write(JSON.stringify(report, null, 2) + '\n');
+  else if (format === 'text') process.stdout.write(formatText(report, text, process.stdout.isTTY ?? false));
+  else throw new Error(`--format must be text or json, not "${format}"`);
+  return shouldFail(report, arg(args, 'fail-on') ?? 'high') ? 1 : 0;
+}
+
+main(process.argv.slice(2)).then(
+  (code) => process.exit(code),
+  (err: Error) => {
+    process.stderr.write(`promoproof: ${err.message}\n`);
+    process.exit(2);
+  },
+);

@@ -1,0 +1,36 @@
+import { splitLines } from '../core/engine.js';
+import type { Report } from '../core/types.js';
+
+const SEV_LABEL = { high: 'HIGH', medium: 'MEDIUM', low: 'LOW' } as const;
+
+export function formatText(report: Report, text: string, color: boolean): string {
+  const c = (code: number, s: string) => (color ? `\x1b[${code}m${s}\x1b[0m` : s);
+  const sevColor = { high: 31, medium: 33, low: 36 } as const;
+  const lines = splitLines(text);
+  const out: string[] = [];
+
+  out.push(c(1, report.summary));
+  out.push(`Packs: ${report.packs.join(', ') || 'none'}`);
+  out.push('');
+
+  for (const f of report.findings) {
+    const where = f.line >= 0 ? `line ${f.line + 1}` : 'whole document';
+    out.push(`${c(sevColor[f.severity], SEV_LABEL[f.severity])}  ${f.title}  (${where}, ${f.ruleId})`);
+    if (f.line >= 0) {
+      const src = lines[f.line] ?? '';
+      out.push(`    ${src.slice(0, f.start)}${c(4, src.slice(f.start, f.end))}${src.slice(f.end)}`.trimEnd());
+    }
+    out.push(`    Why: ${f.explanation}`);
+    out.push(`    Fix: ${f.suggestion}`);
+    if (f.insert) out.push(`    Add: ${f.insert}`);
+    out.push(`    Source: ${f.source.citation}, ${f.source.url} (checked ${f.source.checked})`);
+    out.push('');
+  }
+
+  const r = report.readability;
+  out.push(`Readability: ${r.score} out of 100, ${r.label}. Average sentence length ${r.averageSentenceLength} words.`);
+  for (const h of r.hardSentences) out.push(`    Line ${h.line + 1}: ${h.words} words. Consider splitting it.`);
+  out.push('');
+  out.push(c(2, report.disclaimer));
+  return out.join('\n') + '\n';
+}
