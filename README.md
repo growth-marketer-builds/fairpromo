@@ -189,5 +189,6 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 
 ## Built with Claude Code
 
-PromoProof was built with [Claude Code](https://claude.com/claude-code). The commits show the work as
-it happened.
+PromoProof was built with [Claude Code](https://claude.com/claude-code). The maintainer chose the
+problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
+change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
