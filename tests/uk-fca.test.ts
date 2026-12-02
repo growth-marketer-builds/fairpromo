@@ -1,0 +1,177 @@
+import { describe, expect, it } from 'vitest';
+import { check, PACKS } from '../src/core/index.js';
+import type { CheckSettings } from '../src/core/types.js';
+
+const retailUk: CheckSettings = {
+  contentType: 'landing-page',
+  audience: 'retail',
+  countries: ['GB'],
+  excludedCountries: [],
+  channels: ['website'],
+  packs: ['uk-fca'],
+};
+
+const WARNING =
+  'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.';
+
+function ids(text: string, settings: Partial<CheckSettings> = {}): string[] {
+  return check(text, PACKS, { ...retailUk, ...settings }).findings.map((f) => f.ruleId);
+}
+
+describe('uk-fca: fair, clear and not misleading', () => {
+  it('flags guaranteed and risk-free wording', () => {
+    const found = ids('Guaranteed returns with zero risk. Your capital is fully protected.');
+    expect(found).toContain('uk-fca/guaranteed-protected-secure');
+    expect(found).toContain('uk-fca/risk-free-language');
+  });
+
+  it('does not flag "not guaranteed"', () => {
+    expect(ids('Returns are not guaranteed.')).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+
+  it('does not flag a guarantee scheme', () => {
+    expect(ids('Deposits are covered by a guarantee scheme up to a limit.')).not.toContain(
+      'uk-fca/guaranteed-protected-secure',
+    );
+  });
+
+  it('points at the exact words it flags', () => {
+    const r = check('Intro line.\nThis is a risk-free way to grow.', PACKS, retailUk);
+    const f = r.findings.find((x) => x.ruleId === 'uk-fca/risk-free-language');
+    expect(f?.line).toBe(1);
+    expect(f?.match.toLowerCase()).toBe('risk-free');
+    expect(f?.suggestion).toContain('risk-free');
+    expect(f?.source.url).toMatch(/^https:\/\/www\.handbook\.fca\.org\.uk\//);
+  });
+});
+
+describe('uk-fca: cryptoassets', () => {
+  it('requires the prescribed warning on a retail crypto promotion', () => {
+    expect(ids('Buy bitcoin in minutes with our app.')).toContain('uk-fca/crypto-risk-warning');
+  });
+
+  it('accepts the exact prescribed warning', () => {
+    const found = ids(`${WARNING}\nBuy bitcoin in minutes with our app.`);
+    expect(found).not.toContain('uk-fca/crypto-risk-warning');
+    expect(found).not.toContain('uk-fca/learn-more-link');
+  });
+
+  it('accepts straight apostrophes as well as curly ones', () => {
+    const straight = WARNING.replace(/’/g, "'");
+    expect(ids(`${straight}\nBuy bitcoin today.`)).not.toContain('uk-fca/crypto-risk-warning');
+  });
+
+  it('flags a reworded warning', () => {
+    const found = ids('Buy bitcoin. Crypto is high risk and you may lose all your money.');
+    expect(found).toContain('uk-fca/crypto-warning-wording');
+    expect(found).toContain('uk-fca/crypto-risk-warning');
+  });
+
+  it('flags a missing "Take 2 mins to learn more" link on digital media', () => {
+    const noLink = WARNING.replace(' Take 2 mins to learn more.', '');
+    expect(ids(`${noLink}\nBuy bitcoin today.`)).toContain('uk-fca/learn-more-link');
+  });
+
+  it('flags incentives and time pressure', () => {
+    const found = ids(`${WARNING}\nGet a £50 sign-up bonus on your first bitcoin purchase. Ends tonight!`);
+    expect(found).toContain('uk-fca/incentives');
+    expect(found).toContain('uk-fca/time-pressure');
+  });
+
+  it('does not run crypto rules for a professional audience', () => {
+    const found = ids('For professional clients only. Not for retail investors.\nOur bitcoin fund.', {
+      audience: 'professional',
+    });
+    expect(found).not.toContain('uk-fca/crypto-risk-warning');
+  });
+
+  it('flags a warning that only appears at the bottom of a long piece', () => {
+    const body = Array.from({ length: 10 }, (_, i) => `Line ${i + 1} about our bitcoin app.`).join('\n');
+    expect(ids(`${body}\n${WARNING}`)).toContain('uk-fca/warning-placement');
+    expect(ids(`${WARNING}\n${body}`)).not.toContain('uk-fca/warning-placement');
+  });
+});
+
+describe('uk-fca: performance', () => {
+  it('asks for the past performance warning', () => {
+    expect(ids('The fund returned 12% last year.')).toContain('uk-fca/past-performance-warning');
+  });
+});
+
+describe('uk-fca: social media and influencers (FG24/1)', () => {
+  const influencer: Partial<CheckSettings> = { contentType: 'influencer-post', channels: ['public-social'] };
+
+  it('flags a paid post with no ad label', () => {
+    expect(ids(`${WARNING}\nI love this bitcoin app.`, influencer)).toContain('uk-fca/influencer-ad-label');
+  });
+
+  it('accepts #ad at the start', () => {
+    expect(ids(`#ad\n${WARNING}\nI love this bitcoin app.`, influencer)).not.toContain('uk-fca/influencer-ad-label');
+  });
+
+  it('flags an ad label hidden at the end', () => {
+    expect(ids(`I love this bitcoin app.\n${WARNING}\nLink in bio.\n#ad`, influencer)).toContain(
+      'uk-fca/influencer-ad-label',
+    );
+  });
+
+  it('flags a warning pushed below the fold of a social post', () => {
+    const post = `#ad\nI love this bitcoin app.\nSo easy to use.\nDownload it now.\n${WARNING}`;
+    expect(ids(post, influencer)).toContain('uk-fca/social-warning-upfront');
+  });
+
+  it('reminds about approval on influencer financial promotions', () => {
+    expect(ids(`#ad\n${WARNING}\nI love this bitcoin app.`, influencer)).toContain('uk-fca/influencer-approval');
+  });
+});
+
+describe('uk-fca: audience and distribution legends', () => {
+  it('asks for a legend on professional content', () => {
+    expect(ids('Our credit fund targets mid-market lenders.', { audience: 'professional' })).toContain(
+      'uk-fca/professional-legend',
+    );
+  });
+
+  it('flags a professional legend on a public channel', () => {
+    expect(
+      ids('For professional clients only.\nOur credit fund.', { audience: 'professional', channels: ['public-social'] }),
+    ).toContain('uk-fca/legend-channel-mismatch');
+  });
+
+  it('asks for a "not for distribution" legend per excluded country', () => {
+    const r = check('Our credit fund.', PACKS, { ...retailUk, excludedCountries: ['US'] });
+    const f = r.findings.find((x) => x.ruleId === 'uk-fca/distribution-legend');
+    expect(f?.insert).toBe('Not for distribution in the United States.');
+    const ok = check('Not for distribution in the United States.\nOur credit fund.', PACKS, {
+      ...retailUk,
+      excludedCountries: ['US'],
+    });
+    expect(ok.findings.map((x) => x.ruleId)).not.toContain('uk-fca/distribution-legend');
+  });
+});
+
+describe('report', () => {
+  it('never says compliant and always carries the disclaimer', () => {
+    const r = check('Hello.', PACKS, retailUk);
+    expect(r.summary).toBe('No issues found by PromoProof in the packs that ran.');
+    expect(r.summary.toLowerCase()).not.toContain('compliant');
+    expect(r.disclaimer).toContain('not legal advice');
+  });
+
+  it('every rule cites an official source with a date', () => {
+    for (const pack of PACKS) {
+      for (const rule of pack.rules) {
+        expect(rule.source.url, rule.id).toMatch(/^https:\/\//);
+        expect(rule.source.checked, rule.id).toMatch(/^\d{4}-\d{2}-\d{2}$/);
+        expect(rule.pack).toBe(pack.id);
+      }
+    }
+  });
+});
+
+describe('engine', () => {
+  it('reports overlapping matches from one rule once', () => {
+    const r = check('Your money is fully protected.', PACKS, retailUk);
+    expect(r.findings.filter((f) => f.ruleId === 'uk-fca/guaranteed-protected-secure')).toHaveLength(1);
+  });
+});
