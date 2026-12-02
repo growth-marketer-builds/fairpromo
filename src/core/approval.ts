@@ -178,3 +178,12 @@ export function logToCsv(log: ApprovalEntry[]): string {
   });
   return [CSV_COLUMNS.join(','), ...rows].join('\r\n') + '\r\n';
 }
+
+/** One readable date format for the screen and the PDF, always in UTC so every reviewer sees the same time. */
+export function formatWhen(iso: string): string {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return iso;
+  const date = d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' });
+  const time = d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit', hour12: false, timeZone: 'UTC' });
+  return `${date}, ${time} UTC`;
+}

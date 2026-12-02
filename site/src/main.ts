@@ -1,7 +1,7 @@
 import { check, COUNTRY_PACKS, countryLabel, DISCLAIMER, PACKS, packsForCountries, splitLines } from '../../src/core/index.js';
 import { CONTENT_TYPES } from '../../src/core/types.js';
 import type { Audience, Channel, CheckSettings, ContentType, Finding, Report, Severity } from '../../src/core/types.js';
-import { addApproval, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
+import { addApproval, formatWhen, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
 import type { ApprovalEntry, Decision, Stage } from '../../src/core/approval.js';
 import { SAMPLES } from './samples.js';
 import { ACCEPT, parseFile } from './parse.js';
@@ -146,10 +146,11 @@ const DISMISS_REASONS = [
   'Compliance has approved this wording',
   'False flag: the wording is accurate',
 ];
+// The same names on every screen, so the steps never change shape as you move through them.
 const STEPS: [string, string][] = [
-  ['Your copy', 'Add your copy'],
+  ['Your copy', 'Your copy'],
   ['Who it is for', 'Who it is for'],
-  ['Fix', 'Fix what was found'],
+  ['Fix', 'Fix'],
   ['Sign-off', 'Sign-off'],
 ];
 // The four examples most people will recognise go first; the rest sit behind "More examples".
@@ -424,7 +425,7 @@ function setupStatic() {
     );
   }
   for (const [value, text] of DECISIONS) {
-    $('decision').append(h('label', {}, h('input', { type: 'radio', name: 'decision', value, checked: value === 'approve' }), text));
+    $('decision').append(h('label', {}, h('input', { type: 'radio', name: 'decision', value }), text));
   }
 
   // Step 1
@@ -628,7 +629,8 @@ function toggleEdit() {
 
 // ---------- Rendering ----------
 
-// Wording compliance has already approved is remembered on this device, so it is not flagged twice.
+// Wording marked as approved by compliance is remembered on this device. It is never skipped
+// silently: the item still shows, says when it was marked, and a person chooses to skip it again.
 interface Approved { ruleId: string; words: string; date: string }
 let approved = store<Approved[]>('approved', []);
 const APPROVED_REASON = 'Compliance has approved this wording';
@@ -637,10 +639,6 @@ const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.ruleId &
 
 function rerun() {
   report = check(state.text, PACKS, state.settings);
-  for (const f of report.findings) {
-    const a = isInline(f) ? approvalFor(f) : undefined;
-    if (a && !(keyOf(f) in state.dismissed)) state.dismissed[keyOf(f)] = `${APPROVED_REASON} (remembered from ${a.date})`;
-  }
   renderResults();
   void renderSignoff();
 }
@@ -659,7 +657,8 @@ const REPO = 'https://github.com/growth-marketer-builds/promoproof';
 function settingsSentence() {
   const s = state.settings;
   const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
-  const places = s.countries.map((c) => countryLabel(c)).join(', ');
+  const names = [...new Set(s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'the EU' : countryLabel(c))))];
+  const places = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
   return `Checked as ${/^[aeiou]/i.test(TYPE_LABEL[s.contentType]) ? 'an' : 'a'} ${TYPE_LABEL[s.contentType].toLowerCase()} for ${aud} in ${places || 'no country'}.`;
 }
 
@@ -668,11 +667,14 @@ function renderHead() {
   const n = eff.findings.length;
   const done = eff.findings.filter(isFixed).length;
   const left = n - done + raisedByFixes().length;
+  const byHand = eff.findings.filter((f) => isFixed(f) && f.alsoCheck).length;
   $('s3-h').textContent =
     n === 0
       ? 'No issues found by PromoProof'
       : left === 0
-        ? `All ${n} fixed. Ready for review.`
+        ? byHand
+          ? `All ${n} fixed. Check ${byHand} by hand, then send for review.`
+          : `All ${n} fixed. Ready for review.`
         : done || left !== n
           ? `${left} left to fix`
           : `${n} thing${n === 1 ? '' : 's'} to fix before you send this`;
@@ -692,7 +694,7 @@ function renderHead() {
   count.className = over ? 'over' : '';
   count.textContent = social
     ? `${over ? 'Should fix: ' : ''}${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` +
-      (over ? ' That is longer than the 280 characters a standard post on X allows, so the end may be cut off. Shorten it, or keep the risk warning at the start.' : '')
+      (over ? ' That is longer than the 280 characters a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.' : '')
     : '';
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('settings-summary').replaceChildren(
@@ -878,10 +880,20 @@ function item(f: Finding): HTMLElement {
     'div',
     { class: 'item-body' },
     done && !acted ? h('p', { class: 'note ok-note' }, 'Your other fixes have cleared this one too.') : null,
+    done && f.alsoCheck ? h('p', { class: 'note warn' }, h('strong', {}, 'Still check by hand: '), f.alsoCheck) : null,
     stuck
       ? h('p', { class: 'note warn' }, rewrite !== undefined
           ? 'Your rewrite still trips this rule. Try other words, or use the fix below.'
           : 'This is still flagged after adding the text. Use Edit to check where it sits in your copy.')
+      : null,
+    !done && !(key in state.dismissed) && isInline(f) && approvalFor(f)
+      ? h('div', { class: 'note' },
+          h('p', {}, `Someone on this device marked this wording as approved by compliance on ${approvalFor(f)!.date}. Check that is still true for this piece.`),
+          h('button', { type: 'button', class: 'button ghost small', onclick: () => {
+            state.dismissed[key] = `${APPROVED_REASON} (marked on ${approvalFor(f)!.date})`;
+            renderResults();
+            openNextAfterDismiss(key);
+          } }, 'Skip it, it is approved'))
       : null,
     h('h3', {}, "What's wrong"),
     h('p', {}, f.explanation),
@@ -1104,7 +1116,7 @@ function renderReadability() {
     h('h3', {}, `How easy it is to read: ${r.score} out of 100`),
     h('p', {}, `${r.label}. Sentences average ${r.averageSentenceLength} words.`),
     ...hard,
-    h('p', { class: 'hint' }, 'Flesch reading ease, a guide for the FCA Consumer Duty expectation that people understand what they are sent. It is a guide, not a rule.'),
+    h('p', { class: 'hint' }, 'Flesch reading ease, a guide for the FCA Consumer Duty expectation that people understand what they are sent. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.'),
   );
 }
 
@@ -1163,6 +1175,10 @@ async function renderSignoff() {
     ? `Signed off with ${items} still open in PromoProof. The reasons each reviewer gave are in the record.`
     : `${items[0]!.toUpperCase()}${items.slice(1)} ${openMust === 1 ? 'is' : 'are'} still open in PromoProof. To approve anyway, give your reason in Comments. It goes into the record.`;
 
+  document.querySelector('label[for="comments"]')!.textContent = openMust > 0 && !cleared
+    ? 'Comments (needed if you approve with must-fix items open)'
+    : 'Comments (optional)';
+
   const form = $<HTMLFormElement>('signoff');
   form.hidden = cleared;
   if (!cleared) {
@@ -1178,7 +1194,7 @@ async function renderSignoff() {
   const lastApproval = [...entries].reverse().find((e) => e.decision === 'approve');
   const changed = !!lastApproval && !result.matchesLastApproval;
   const changedText = changed
-    ? `This copy has changed since ${STAGE_TEXT[lastApproval.stage].toLowerCase()} approved it on ${new Date(lastApproval.timestamp).toLocaleString()}. It needs sign-off again.`
+    ? `This copy has changed since ${STAGE_TEXT[lastApproval.stage].toLowerCase()} approved it on ${formatWhen(lastApproval.timestamp)}. It needs sign-off again.`
     : '';
   for (const id of ['changed-note', 'changed-note-4']) {
     $(id).hidden = !changed;
@@ -1201,7 +1217,7 @@ async function renderSignoff() {
         'li',
         {},
         h('strong', {}, `${STAGE_TEXT[e.stage]}: ${LOGGED[e.decision] ?? e.decision}`),
-        ` by ${e.reviewer}, ${e.role}, ${new Date(e.timestamp).toLocaleString()}. Version ${e.documentVersion}. Open findings at the time: ${e.findings.high} must fix, ${e.findings.medium} should fix, ${e.findings.low} to check.`,
+        ` by ${e.reviewer}, ${e.role}, ${formatWhen(e.timestamp)}. Version ${e.documentVersion}. Open findings at the time: ${e.findings.high} must fix, ${e.findings.medium} should fix, ${e.findings.low} to check.`,
         e.comments ? h('div', {}, `Comments: ${e.comments}`) : null,
         h('div', { class: 'fingerprint' }, `Text fingerprint ${e.documentHash.slice(0, 16)}... Entry fingerprint ${e.entryHash.slice(0, 16)}...`),
       ),
@@ -1224,10 +1240,20 @@ async function onSignoff(e: Event) {
   const hash = await sha256(normalise(fixed.text));
   const next = nextStage(log(), hash);
   if (next === 'done') return;
-  const decision = (readChecked('decision')[0] ?? 'approve') as Decision;
+  const decision = readChecked('decision')[0] as Decision | undefined;
+  if (!decision) {
+    err.textContent = 'Choose your decision: approve, ask for changes or reject.';
+    document.querySelector<HTMLInputElement>('input[name="decision"]')?.focus();
+    return;
+  }
+  const last = log()[log().length - 1];
+  if (decision === 'approve' && last && last.decision !== 'approve' && last.documentHash === hash) {
+    err.textContent = `${STAGE_TEXT[last.stage]} sent this version back, and it has not changed since. Make the changes first, then approve the new version.`;
+    return;
+  }
   const openMust = openFindings().filter((f) => f.severity === 'high').length;
-  if (decision === 'approve' && openMust > 0 && !val('comments')) {
-    err.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open. To approve anyway, say why in Comments.`;
+  if (decision === 'approve' && openMust > 0 && val('comments').split(/\s+/).filter(Boolean).length < 5) {
+    err.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open. To approve anyway, explain why in Comments, in a full sentence of at least five words.`;
     $('comments').focus();
     return;
   }

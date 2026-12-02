@@ -1,6 +1,6 @@
 import { jsPDF } from 'jspdf';
 import { DISCLAIMER, countryLabel } from '../core/engine.js';
-import { LOG_LIMITS } from '../core/approval.js';
+import { formatWhen, LOG_LIMITS } from '../core/approval.js';
 import type { ApprovalEntry, LogCheck } from '../core/approval.js';
 
 export { LOG_LIMITS };
@@ -31,7 +31,7 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
 
   write('PromoProof approval log', 18, 'bold', 6);
   write(`Document: ${title}`, 11);
-  write(`Exported: ${new Date().toISOString()}`, 9);
+  write(`Exported: ${formatWhen(new Date().toISOString())}`, 9);
   write(
     check.intact
       ? 'Log check: every entry is intact and linked to the one before it.'
@@ -51,7 +51,7 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
 
   for (const e of log) {
     write(`${e.index + 1}. ${STAGE[e.stage]}: ${DECISION[e.decision]}`, 12, 'bold', 2);
-    write(`${e.reviewer}, ${e.role}. ${e.timestamp}`, 10, 'normal', 2);
+    write(`${e.reviewer}, ${e.role}. ${formatWhen(e.timestamp)}`, 10, 'normal', 2);
     write(
       `Version ${e.documentVersion}. Audience: ${e.settings.audience}. Runs in: ${
         e.settings.countries.map(countryLabel).join(', ') || 'not set'
