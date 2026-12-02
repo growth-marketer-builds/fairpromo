@@ -117,6 +117,12 @@ describe('uk-fca: performance', () => {
     expect(ids('Our portfolios have grown by 9% a year over the past five years.')).not.toContain('uk-fca/yield-balance');
     expect(ids('Earn 7% a year on your savings pot.')).toContain('uk-fca/yield-balance');
   });
+
+  it('asks for a period and source when a claim says money doubled', () => {
+    expect(ids('Investors who joined us early have seen their money double.')).toContain('uk-fca/past-performance-period-source');
+    expect(ids('Customers have watched their pots grow 30% since launch.')).toContain('uk-fca/past-performance-period-source');
+    expect(ids('From 2021 to 2025 investors saw their money double. Source: Example Data.')).not.toContain('uk-fca/past-performance-period-source');
+  });
 });
 
 describe('uk-fca: social media and influencers (FG24/1)', () => {

@@ -225,6 +225,7 @@ rules:
     audiences: [retail]
     patterns:
       - '\b(?:returned|grew|grown|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:seen|saw|watched|had)\s+their\s+(?:money|investments?|savings|pots?)\s+(?:double|triple|grow\s+(?:by\s+)?\d+(?:\.\d+)?\s*%)'
     unless:
       - '\bsource\b'
       - '\b(?:19|20)\d{2}\b'
