@@ -48,6 +48,18 @@ and "it only goes up" (MiCA). The MiCA risk warning check is now "Should fix", b
 two citations, COBS 4.2.1R(3) and FINRA Rule 2210(d)(1)(F). Both were read again on the regulators'
 sites and are correct as cited.
 
+A second final review ran 30 more risky lines and 13 fine ones. Fixed, each with a test:
+
+1. **False alarms.** "Past performance does not guarantee future results" and "is not a guarantee
+   of" no longer get a guarantee flag. A login "security token" is no longer read as crypto. "FINRA
+   endorses" no longer counts as a testimonial. Plain "authorised and regulated by the FCA" is no
+   longer flagged unless the copy also mentions something the FCA may not regulate.
+2. **Misses.** "Turn £100 into £1,000", "doubled their money", "FCA approved, so your crypto is in
+   safe hands", "loading up before the halving", "we expect the portfolio to grow by 8%" (UK),
+   "we told clients to buy at $40, now over $800", "22.4% gross", "10 straight years" (US), "early
+   buyers will see 50x", "passive income for life" and "low risk, high reward" (MiCA). The MiCA
+   warning check now needs words about losing money, not just the word "risk".
+
 The benchmark numbers did not change, because none of the 32 documents used these phrases. These
 fixes are covered by tests, not by the benchmark.
 

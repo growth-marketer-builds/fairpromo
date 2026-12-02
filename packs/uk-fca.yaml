@@ -31,26 +31,31 @@ rules:
     patterns:
       # Service promises ("we guarantee to answer within 2 minutes") are not product claims.
       - '(?<!money[- ]back\s)(?<!price\s)\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+|our\s+)?(?:reply|response|call\s*back)|(?:24/7\s+|round[- ]the[- ]clock\s+)?(?:support|service|help|delivery)))'
-      - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:always\s+|fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:always\s+|fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:capital|money|funds|investments?|loans?)\s+(?:is|are)\s+(?:always\s+|fully\s+|100%\s+)?secured\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
       - '\bregulated\s+and\s+(?:secure|safe)\b'
+      - '\bin\s+safe\s+hands\b'
+      - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|backed|guaranteed|endorsed)\b'
       - '\b(?:safe|secure)\s+and\s+regulated\b'
       - '\b(?:exchange|platform|app|wallet|custody)\s+is\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:safe|secure)\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
+      - '\b(?:not|never)\s+(?:a\s+|any\s+)?guarantee'
+      - "\\b(?:does|do|did|will|can|could)(?:\\s+not|n(?:'|’)?t)\\s+guarantee"
+      - '\bcannot\s+guarantee'
       - "(?:nothing|none\\s+of\\s+this)\\s+is\\s+guaranteed"
       - "(?:is|are)n(?:'|’)?t\\s+guaranteed"
       - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
       # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
       # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
-      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
       # A fixed interest rate on a cash savings account is a true feature, not a promise about an investment.
-      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)[^\n]*\bguaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate\b'
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)[^\n]*\bguaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate\b'
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -112,6 +117,11 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d'
+      - '\b(?:doubled|tripled|quadrupled)\s+(?:their|your|my|our|his|her)\s+(?:money|investments?|savings|pot|portfolio)\b'
+      - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
+      - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
+      - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
       - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
     fix: >-
@@ -140,7 +150,7 @@ rules:
     when:
       # Job titles and bond grades ("chief investment officer", "investment grade") are not investing.
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team))'
-      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|tokens?|staking|memecoins?|altcoins?)\b'
+      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|staking|memecoins?|altcoins?)\b'
     requires:
       - 'capital\s+(?:is\s+)?at\s+risk'
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
@@ -206,6 +216,9 @@ rules:
         not regulated by either should make clear that those matters are not regulated.
     when:
       - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+    # Only when the copy also mentions something the FCA may not regulate.
+    alsoWhen:
+      - '\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|NFTs?|DeFi|staking|memecoins?|altcoins?|property\s+development|loan\s+notes?|mini[- ]bonds?|unregulated)\b'
     requires:
       - '\bnot\s+(?:regulated|covered)\b'
       - '\bunregulated\b'
@@ -345,6 +358,7 @@ rules:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
       - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
+      - '\b(?:expect|predict|anticipate|forecast|project)s?\s+(?:the\s+|our\s+|your\s+|it\s+|this\s+)?(?:\w+\s+){0,2}to\s+(?:return|deliver|grow|yield|earn|make|rise|gain)\b[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
     requires:
       - 'forecasts?\s+(?:are|is)\s+not\s+a\s+reliable\s+indicator'
     fix: >-
@@ -376,7 +390,7 @@ rules:
         investment and you should not expect to be protected if something goes wrong.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
     requires:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
     fix: >-
@@ -403,7 +417,7 @@ rules:
         wrong.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|stablecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking)\b'
     patterns:
       - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b'
       - '\byou\s+(?:may|might|could)\s+lose\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment)\b'
@@ -525,12 +539,12 @@ rules:
         incentive.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
     patterns:
       - '\b(?:sign[- ]?up|welcome|joining|deposit|trading|first[- ]trade)\s+bonus(?:es)?\b'
       - '\brefer[- ]a[- ]friend\b|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
       - '\bcash\s?back\b'
-      - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
+      - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
       - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
       - '\bairdrops?\b'
       - '\b(?:zero|no|free\s+of)\s+(?:fees?|commission|charges?)\s+(?:on|for)\s+(?:your\s+)?first\b'
@@ -559,9 +573,9 @@ rules:
         to constitute an incentive (4.12A.9AG(2)).
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
     patterns:
-      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now)\b'
+      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now|loading\s+up\s+on|get\s+in\s+early|before\s+the\s+(?:halving|listing|launch|pump))\b'
       - '\b(?:zero|no|0%|free\s+of)\s+(?:trading\s+|staking\s+|deposit\s+)?(?:fees?|commission|charges?)\b[^.\n]{0,40}?\b(?:this\s+(?:week|weekend|month)|until\s+\w+|today|for\s+a\s+limited\s+(?:time|period)|for\s+(?:the\s+first\s+)?\d+\s+(?:days|weeks|months))'
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
 
@@ -583,11 +597,11 @@ rules:
         received by a retail client.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|tokens?|stablecoins?|DeFi)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi)\b'
     patterns:
       - '\b(?:up\s+to\s+)?\d{1,3}\s*[x×]\s+(?:leverage|margin)\b'
       - '\bleverage(?:d)?\s+(?:of\s+|up\s+to\s+)?\d{1,3}\s*[x×:]'
-      - '\b(?:margin\s+trading|leveraged\s+(?:trading|tokens?|positions?|ETNs?)|perpetual\s+(?:futures|swaps?|contracts?)|perps)\b'
+      - '\b(?:margin\s+trading|leveraged\s+(?:trading|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|positions?|ETNs?)|perpetual\s+(?:futures|swaps?|contracts?)|perps)\b'
       - '\b(?:crypto|bitcoin|BTC|ether(?:eum)?|ETH)\s+(?:futures|options|CFDs?|derivatives)\b'
       - '\bcontracts?\s+for\s+difference\b'
     fix: >-
@@ -692,7 +706,7 @@ rules:
         A breach of s21 is a criminal offence which is punishable by up to 2 years imprisonment.
     contentTypes: [influencer-post]
     when:
-      - '\b(?:invest(?:ing|ment|ments|or|ors)?|crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|stocks?|shares|trading|ISA|pension|fund|loans?|credit|mortgage|insurance)\b'
+      - '\b(?:invest(?:ing|ment|ments|or|ors)?|crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stocks?|shares|trading|ISA|pension|fund|loans?|credit|mortgage|insurance)\b'
     fix: >-
       Before it goes out, confirm in writing that an FCA-authorised firm with permission to approve
       financial promotions has approved this exact post, and keep the record with the approval log.

@@ -33,12 +33,17 @@ rules:
       - '\b(?:no|zero)\s+risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential)|get\s+rich|next\s+bitcoin)\b'
-      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:always\s+|completely\s+|totally\s+|fully\s+|100%\s+)?(?:safe|protected|secure)\b'
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:always\s+|completely\s+|totally\s+|fully\s+|100%\s+)?(?:safe|protected|secure)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bguaranteed\s+\d+(?:\.\d+)?\s*x\b'
+      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d'
+      - '\b(?:doubled|tripled|quadrupled)\s+(?:their|your|my|our|his|her)\s+(?:money|investments?|savings|pot|portfolio)\b'
+      - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
+      - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
+      - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
       - '\b\d+(?:\.\d+)?\s*x\s+(?:at|on|after)\s+(?:listing|launch)\b'
       - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - '\b(?:approved|endorsed|backed|guaranteed)\s+by\s+(?:the\s+)?(?:EU|European\s+(?:Union|Commission)|ESMA|EBA|ECB|BaFin|AMF|CONSOB|CNMV|AFM|regulators?)\b'
@@ -49,6 +54,9 @@ rules:
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
+      - '\b(?:not|never)\s+(?:a\s+|any\s+)?guarantee'
+      - "\\b(?:does|do|did|will|can|could)(?:\\s+not|n(?:'|’)?t)\\s+guarantee"
+      - '\bcannot\s+guarantee'
       - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
     fix: >-
       Remove "{match}". Describe the crypto-asset plainly and say that its value can fall and you
@@ -72,10 +80,13 @@ rules:
         Crypto-asset service providers shall warn clients of the risks associated with transactions
         in crypto-assets.
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+    # A warning has to say money can be lost. "Low risk" on its own is not a warning.
     requires:
-      - '\brisk(?:s|y)?\b(?![- ]free)'
-      - '\b(?:may|could|can|might)\s+lose\b'
+      - '\b(?:may|could|can|might|will)\s+(?:\w+\s+)?lose\b'
+      - '\b(?:loss|losses)\b'
+      - '\bvalue\s+(?:\w+\s+){0,2}(?:can|could|may|might)\s+(?:fall|go\s+down|drop|decrease)'
+      - '\b(?:high|significant|substantial|considerable)[- ]risks?\b'
     fix: >-
       Add a plain risk warning near the main claim: crypto-assets are volatile, may not be protected,
       and you could lose all the money you put in.
@@ -135,7 +146,7 @@ rules:
       - '\b(?:token\s+sale|pre-?sale|ICO|IEO|initial\s+(?:coin|exchange)\s+offering|public\s+(?:offer|sale)|airdrop)\b'
       - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
       - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
-      - '\be-money\s+tokens?\b'
+      - '\be-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?\b'
     requires:
       - 'white\s*paper\s+(?:has\s+been\s+|is\s+)?(?:published|available)'
     fix: >-
@@ -161,8 +172,8 @@ rules:
         time during which a holder of an e-money token holds such e-money token shall be treated as
         interest.
     patterns:
-      - '\b(?:earn|get|receive|paid|pays|enjoy)\b[^.\n]{0,50}(?:\d+(?:\.\d+)?\s*%|\b(?:interest|rewards?|yield|APY|APR)\b)[^.\n]{0,50}\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?)\b'
-      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?)\b[^.\n]{0,50}\b(?:\d+(?:\.\d+)?\s*%\s*(?:APY|APR|a\s+year|interest|rewards?)\b|earns?\s+(?:interest|rewards?|yield)\b)'
+      - '\b(?:earn|get|receive|paid|pays|enjoy)\b[^.\n]{0,50}(?:\d+(?:\.\d+)?\s*%|\b(?:interest|rewards?|yield|APY|APR)\b)[^.\n]{0,50}\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
+      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b[^.\n]{0,50}\b(?:\d+(?:\.\d+)?\s*%\s*(?:APY|APR|a\s+year|interest|rewards?)\b|earns?\s+(?:interest|rewards?|yield)\b)'
     fix: >-
       Remove "{match}" if the token is an e-money token. Rewards tied to how long someone holds it
       count as interest under MiCA, whoever pays them.
@@ -183,7 +194,7 @@ rules:
         Marketing communications shall contain a clear and unambiguous statement that the holders of
         the e-money token have a right of redemption against the issuer at any time and at par value.
     when:
-      - '\be-money\s+tokens?\b'
+      - '\be-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?\b'
       - '\bour\s+(?:new\s+)?(?:euro\s+|dollar\s+)?stablecoin\b'
     requires:
       - 'right\s+of\s+redemption'
@@ -209,7 +220,7 @@ rules:
         The marketing communications are clearly identifiable as such.
     contentTypes: [influencer-post]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
     requires:
       - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+partnership\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
     fix: Label the post clearly as an advert or marketing communication at the start, for example "#ad".

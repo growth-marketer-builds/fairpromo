@@ -25,6 +25,22 @@ export type Channel =
   | 'broadcast'
   | 'private-meeting';
 
+/** How each channel and audience reads to a person, in exports and on the page. */
+export const CHANNEL_LABELS: Record<Channel, string> = {
+  'public-social': 'Public social media',
+  website: 'Website',
+  app: 'App',
+  email: 'Email',
+  print: 'Print',
+  broadcast: 'TV, radio or podcast',
+  'private-meeting': 'Private meeting',
+};
+export const AUDIENCE_LABELS: Record<Audience, string> = {
+  retail: 'The public',
+  professional: 'Professional investors',
+  institutional: 'Institutions',
+};
+
 /** Named checks, so results can be compared line for line with other tools. */
 export const CHECKS = {
   'promissory-language': 'Promissory or exaggerated language',
@@ -70,6 +86,8 @@ export interface Rule {
   patterns?: string[];
   /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
   unless?: string[];
+  /** A second condition: the rule runs only when one of these also appears somewhere in the copy. */
+  alsoWhen?: string[];
   /** Patterns that, if found anywhere in the document, turn the rule off. */
   unlessAnywhere?: string[];
   /** If the rule fires (via `when`) the document must contain one of these. */
