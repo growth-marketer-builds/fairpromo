@@ -922,6 +922,13 @@ main.wrap {
   resize: vertical;
 }
 
+/* The first paste box starts small and grows with the copy, so an empty page never looks like a form. */
+#editor {
+  min-height: 132px;
+  max-height: 70vh;
+  overflow-y: auto;
+}
+
 /* Step 2 */
 .questions {
   display: grid;
