@@ -3,6 +3,22 @@
 How PromoProof was tested, where it fails, and what changed because of it. Numbers come from
 `npm run bench`, rules engine only. The raw output is in [bench/results.json](../bench/results.json).
 
+## Run of 2 December 2026, EU MiCA pack
+
+26 documents. Four new ones are EU versions of Lena's crypto posts: a token listing, a stablecoin
+email offering interest, an influencer post and a clean post.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
+
+The first run missed the influencer post entirely, because "SOL" was not in the crypto word list,
+and it showed a mistake in the answer key: that post has no risk warning, but the key did not list
+one. Running it also showed that "feels risk-free" counted as a risk warning simply because it
+contains the word "risk". All three are fixed: "SOL" is in the word list, "risk-free" no longer
+satisfies the warning check, and the missing warning is in the answer key. Eight planted problems
+is a small set, written by the rule author, so treat 100% as a smoke test.
+
 ## Run of 2 December 2026, US packs and a third persona
 
 22 documents for three personas. The new five are for Marcus, the campaign lead at a bank that

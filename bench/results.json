@@ -1,8 +1,16 @@
 {
   "date": "2026-12-02",
   "engine": "rules only",
-  "documents": 22,
+  "documents": 26,
   "packs": {
+    "eu-mica": {
+      "planted": 8,
+      "caught": 8,
+      "findings": 8,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
     "uk-fca": {
       "planted": 36,
       "caught": 35,
