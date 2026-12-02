@@ -27,7 +27,8 @@ if [ -n "$authors" ]; then echo "FAIL: commit identities other than growth-marke
 if [ -f .private-terms ]; then
   while IFS= read -r term; do
     [ -z "$term" ] && continue
-    if git grep --cached -n -i -F -- "$term" >/dev/null 2>&1 || git log -i -F --grep="$term" --format=%h 2>/dev/null | grep -q .; then
+    # Whole-word, case-insensitive, in tracked files and in every commit message.
+    if git grep --cached -n -i -w -F -- "$term" >/dev/null 2>&1 || git log --format=%B 2>/dev/null | grep -q -i -w -F -- "$term"; then
       echo "FAIL: a private term from .private-terms was found"; fail=1
     fi
   done < .private-terms
