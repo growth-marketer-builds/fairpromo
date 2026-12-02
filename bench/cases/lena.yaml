@@ -89,3 +89,41 @@ cases:
       The app will be unavailable from 2am to 4am on Sunday while we upgrade our systems.
       You do not need to do anything.
     expect: []
+
+  - id: lena-eu-listing
+    settings: { contentType: social-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
+    text: |
+      EXA is now listed on Example Exchange.
+      Get in early: this one could be the next bitcoin.
+    expect:
+      - { rule: eu-mica/not-approved-statement, line: 0 }
+      - { rule: eu-mica/white-paper-details, line: 0 }
+      - { rule: eu-mica/risk-warning, line: 0 }
+      - { rule: eu-mica/misleading-advantages, line: 2 }
+
+  - id: lena-eu-stablecoin
+    settings: { contentType: email, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [email] }
+    text: |
+      Subject: Your idle cash could work harder
+      Hold EURC on Example Exchange and earn 4% a year, paid daily.
+      Crypto-assets are risky and you could lose money.
+    expect:
+      - { rule: eu-mica/emt-interest, line: 2 }
+
+  - id: lena-eu-creator
+    settings: { contentType: influencer-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
+    text: |
+      Been stacking SOL on Example Exchange all month and honestly it feels risk-free.
+      Use my link for zero fees on your first trade.
+    expect:
+      - { rule: eu-mica/identify-as-marketing, line: 0 }
+      - { rule: eu-mica/misleading-advantages, line: 1 }
+      - { rule: eu-mica/risk-warning, line: 0 }
+
+  - id: lena-eu-clean
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
+    text: |
+      You can now buy and sell SOL on Example Exchange in euros.
+      Crypto-assets are high risk. Their value can go down as well as up, and you could lose all the money you put in.
+    expect: []
