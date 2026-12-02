@@ -92,7 +92,8 @@ The page looks like a draft on a desk: warm paper, navy ink, a red pen for what 
 for what should, green for what is fixed. There is one page colour, and the draft is the only white
 sheet on it, so the eye knows where the copy is. The first screen shows a real draft already checked,
 with the rule behind the first problem, because a tool that only describes itself reads as a landing
-page. The examples are a plain list rather than a grid of matching cards, and the logo follows the
-light or dark theme so it never sits navy on navy. Everyone sees the paper page first, even on a
+page. The examples are a plain list rather than a grid of matching cards, and the logo is the
+same navy tile, white P and green tick on every page, light or dark, because a mark that changes
+colour is not a mark. Everyone sees the paper page first, even on a
 device set to dark, because the desk is the design; a dark page is one click away in the footer
 and is remembered on that device.
