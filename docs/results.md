@@ -33,6 +33,9 @@ No new documents. Two changes came from an outside review of the demo:
    market" were missed, because the ranking patterns only looked for "best" right before a product.
    The UK comparisons rule and the FINRA exaggerated claims rule now also catch "is the best",
    "we're the cheapest" and similar, with tests.
+3. **"seen their money double".** A claim that investors doubled their money is a performance
+   figure, so it now needs a period and source like any other. Found while checking the demo's press
+   release, which was also rewritten so that, once fixed, it reads as copy a reviewer could approve.
 
 The uk-fca numbers dropped from 36 planted problems to 34 because of the two answer key changes. The
 miss and the false alarm are the same ones listed under run 1.
