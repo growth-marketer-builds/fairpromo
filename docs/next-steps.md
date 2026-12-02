@@ -2,6 +2,21 @@
 
 What is planned, in order, and what was cut.
 
+## Validate with real people first
+
+The personas and walkthroughs so far were simulated by the maintainer, and the benchmark documents
+were written by the same person who wrote the rules. Before more packs, the plan is to test with the
+people it is for:
+
+1. **Five sessions each** with financial content marketers and compliance reviewers, using their own
+   anonymised copy. Measure how many of their reviewer's real comments PromoProof flagged first.
+2. **An independent benchmark:** published enforcement notices and regulator case studies turned into
+   test documents by someone who has not seen the rules, scored the same way as today.
+3. **One question after each check:** "Did this save you a round with compliance?" Kept on the
+   user's machine and shared only if they choose to.
+
+A rule that real reviewers find noisy gets tuned or cut, and the results get published with the rest.
+
 ## Planned
 
 1. **More rule packs:** Canada (CIRO and the Canadian Securities Administrators), Asia Pacific
