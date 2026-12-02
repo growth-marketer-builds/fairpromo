@@ -13,7 +13,7 @@ const outFile = join(root, 'src', 'generated', 'packs.json');
 const CHECKS = [
   'promissory-language', 'performance-claims', 'comparisons-rankings', 'testimonials-endorsements',
   'tax-guaranteed-income', 'missing-disclosure', 'incentives', 'audience-legend', 'forward-looking',
-  'ai-claims', 'prominence',
+  'ai-claims', 'prominence', 'restricted-products',
 ];
 const KINDS = [
   'pattern', 'requires', 'placement', 'reminder', 'audience-legend', 'distribution-legend',

@@ -159,3 +159,10 @@ describe('US packs: launch review fixes', () => {
     expect(ids('Our strategy has never had a losing year.')).toContain('us-sec/misleading-promises');
   });
 });
+
+describe('us: second launch review misses', () => {
+  it('flags a record of never losing and a bitcoin price call', () => {
+    expect(ids('Our trading bot has never had a losing month.')).toContain('us-finra/promissory-claims');
+    expect(ids('Bitcoin will hit $250k next year.')).toContain('us-finra/predictions');
+  });
+});

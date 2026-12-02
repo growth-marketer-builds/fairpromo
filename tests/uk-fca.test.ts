@@ -326,3 +326,33 @@ describe('uk-fca: launch review misses', () => {
     expect(found).toContain('uk-fca/comparisons-rankings');
   });
 });
+
+describe('uk-fca: second launch review misses', () => {
+  const W = `${WARNING}\n`;
+  it('flags a bot that never had a losing month and a price call', () => {
+    expect(ids(`${W}Our AI trading bot has never had a losing month.`)).toContain('uk-fca/promised-returns');
+    const found = ids(`${W}Bitcoin will hit $250k next year. Buy now.`);
+    expect(found).toContain('uk-fca/promised-returns');
+    expect(found).toContain('uk-fca/time-pressure');
+  });
+  it('treats a fee holiday on crypto as a time-limited benefit', () => {
+    expect(ids(`${W}Stake ETH with zero fees this month.`)).toContain('uk-fca/time-pressure');
+  });
+  it('flags "regulated and secure" and a secure exchange claim', () => {
+    expect(ids(`${W}Example Exchange is regulated and secure.`)).toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids(`${W}Our exchange is fully secure.`)).toContain('uk-fca/guaranteed-protected-secure');
+  });
+  it('flags crypto leverage and derivatives offered to retail, but not to professionals', () => {
+    expect(ids(`${W}Trade bitcoin with up to 100x leverage.`)).toContain('uk-fca/crypto-derivatives-retail');
+    expect(ids(`${W}Trade BTC perpetual futures today.`)).toContain('uk-fca/crypto-derivatives-retail');
+    expect(ids('For professional clients only. Trade bitcoin with up to 100x leverage.', { audience: 'professional' })).not.toContain(
+      'uk-fca/crypto-derivatives-retail',
+    );
+  });
+  it('leaves ordinary wording alone', () => {
+    const found = ids(`${W}Buy bitcoin in a few taps. Your future is yours to plan.`);
+    expect(found).not.toContain('uk-fca/time-pressure');
+    expect(found).not.toContain('uk-fca/crypto-derivatives-retail');
+    expect(found).not.toContain('uk-fca/promised-returns');
+  });
+});

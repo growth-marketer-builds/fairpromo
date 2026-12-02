@@ -53,12 +53,12 @@ labels and live updates for screen readers, and the demo is checked with axe on 
 in light and dark mode, before each release. It has not yet been tested by screen reader users. These choices
 came from writing for people with ADHD, autism and dyslexia, and they make it faster for everyone.
 
-## A sign-off record that shows tampering
+## A sign-off record that shows when the copy changed
 
 Compliance needs to know who approved which version. Each approval stores a SHA-256 fingerprint of the
-exact text and of the entry before it. If the copy changes after approval, the record says so. Names
-are typed in, not verified logins, so the record shows tampering but cannot prevent it, and the
-README says that plainly.
+exact text and of the entry before it. If the copy changes after approval, the record says so. It
+lives in the browser it was made in and names are typed in, not verified logins, so it is a working
+record rather than a secure audit trail, and the README says that plainly.
 
 ## One pack per regulator, picked by country
 

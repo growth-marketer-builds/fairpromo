@@ -89,3 +89,10 @@ describe('eu-mica: guarantees after the figure', () => {
     expect(ids('Staking rewards of 12% APY, guaranteed.')).toContain('eu-mica/misleading-advantages');
   });
 });
+
+describe('eu-mica: second launch review misses', () => {
+  it('flags a record of never losing and a bitcoin price call', () => {
+    expect(ids('Our trading bot has never had a losing month.')).toContain('eu-mica/misleading-advantages');
+    expect(ids('Bitcoin will hit $250k next year.')).toContain('eu-mica/misleading-advantages');
+  });
+});
