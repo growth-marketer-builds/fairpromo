@@ -11,6 +11,7 @@
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://growth-marketer-builds.github.io/promoproof/" />
     <meta property="og:title" content="PromoProof: check financial marketing copy before compliance does" />
     <meta property="og:description" content="See which lines compliance would likely strike, why, and how to fix them, with the official source for every flag. Free, and runs in your browser." />
     <meta property="og:image" content="https://growth-marketer-builds.github.io/promoproof/social-preview.png" />
@@ -18,7 +19,7 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light dark" />
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/atkinson-hyperlegible-next-latin.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
@@ -27,7 +28,11 @@
     <header class="topbar">
       <div class="wrap topbar-inner">
         <a class="brand" href="./" aria-label="PromoProof home">
-          <img src="logo.svg" alt="" width="36" height="36" />
+          <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
+            <rect width="64" height="64" rx="14" fill="var(--logo-tile)" />
+            <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="var(--logo-mark)" stroke-width="6.5" stroke-linejoin="round" />
+            <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="var(--logo-tick)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
           <span class="wordmark">Promo<b>Proof</b></span>
         </a>
         <p class="private">
@@ -48,32 +53,53 @@
     <main id="main" class="wrap">
       <!-- Step 1 -->
       <section class="step" data-step="1" aria-labelledby="s1-h">
-        <h1 id="s1-h" tabindex="-1">See what compliance would likely strike, before you send it.</h1>
-        <p class="lede">Pick an example to see how it works, or paste your own copy. It takes about ten seconds.</p>
-
-        <h2 class="small-h">Try an example</h2>
-        <div id="examples" class="examples"></div>
-        <details class="more-examples">
-          <summary>More examples</summary>
-          <div id="more-examples" class="examples"></div>
-        </details>
-
-        <h2 class="small-h" id="own-h">Or check your own copy</h2>
-        <label for="editor" class="field-label">Paste your copy here</label>
-        <textarea id="editor" class="editor" rows="8" spellcheck="true" aria-describedby="editor-hint"></textarea>
-        <p id="editor-hint" class="hint">An email, post, ad, press release, web page or FAQ. English only for now.</p>
-        <div class="actions-row">
-          <label class="button ghost file-button">
-            <input id="file" type="file" class="visually-hidden" />
-            <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
-            Upload a file
-          </label>
-          <span class="hint">Word, PDF, Markdown, text or web page, or drop a file here. It stays on your device.</span>
+        <div class="hero">
+          <div class="hero-copy">
+            <h1 id="s1-h" tabindex="-1">See what compliance would likely strike, before you send it.</h1>
+            <p class="lede">PromoProof checks financial marketing copy against <span id="rule-total">55</span> rules from the UK FCA, the US SEC and FINRA, and the EU's MiCA. Every flag links to the official rule and comes with a fix.</p>
+            <div class="hero-actions">
+              <button type="button" class="button primary" id="open-preview">See the full example</button>
+              <a class="button secondary" href="#own-h" id="start-own">Check your own copy</a>
+            </div>
+            <p class="hero-note">Private: it runs in your browser, and nothing you paste leaves this page.</p>
+          </div>
+          <figure class="preview" aria-labelledby="preview-cap">
+            <figcaption id="preview-cap" class="preview-cap"></figcaption>
+            <div class="sheet">
+              <ol id="preview-doc" class="preview-doc"></ol>
+            </div>
+            <div id="preview-note" class="preview-note"></div>
+          </figure>
         </div>
-        <p id="file-status" class="status" role="status" aria-live="polite"></p>
-        <div class="next-row">
-          <button id="to-2" type="button" class="button primary">Next: who it is for</button>
-        </div>
+
+        <section class="own" aria-labelledby="own-h">
+          <h2 id="own-h" tabindex="-1">Check your own copy</h2>
+          <label for="editor" class="field-label">Paste an email, post, ad, press release, web page or FAQ</label>
+          <textarea id="editor" class="editor" rows="4" spellcheck="true" aria-describedby="editor-hint"></textarea>
+          <p id="editor-hint" class="hint">English only for now.</p>
+          <div class="actions-row">
+            <label class="button ghost file-button">
+              <input id="file" type="file" class="visually-hidden" />
+              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
+              Upload a file
+            </label>
+            <span class="hint">Word, PDF, Markdown, text or a web page. You can also drop a file here. It stays on your device.</span>
+          </div>
+          <p id="file-status" class="status" role="status" aria-live="polite"></p>
+          <div class="next-row">
+            <button id="to-2" type="button" class="button primary">Next: who it is for</button>
+          </div>
+        </section>
+
+        <section class="examples-block" aria-labelledby="ex-h">
+          <h2 id="ex-h">Or open an example</h2>
+          <p class="hint">Made-up companies, real rules. Each opens straight on its results.</p>
+          <ul id="examples" class="examples"></ul>
+          <details class="more-examples">
+            <summary>More examples</summary>
+            <ul id="more-examples" class="examples"></ul>
+          </details>
+        </section>
       </section>
 
       <!-- Step 2 -->

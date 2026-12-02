@@ -363,6 +363,7 @@ function goTo(step: number, focus = true) {
   state.step = step;
   state.reached = Math.max(state.reached, step);
   document.querySelectorAll<HTMLElement>('section.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
+  if (step === 1) fitEditor();
   renderStepper();
   if (focus) {
     window.scrollTo({ top: 0 });
@@ -397,11 +398,60 @@ function exampleTile(id: string) {
   const s = SAMPLES.find((x) => x.id === id);
   if (!s) return null;
   return h(
-    'button',
-    { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
-    icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
-    h('strong', {}, s.label),
-    h('span', {}, s.role),
+    'li',
+    {},
+    h(
+      'button',
+      { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
+      icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
+      h('span', { class: 'example-text' }, h('strong', {}, s.label), h('span', {}, s.role)),
+      icon(['M9 6l6 6-6 6'], 'icon chevron'),
+    ),
+  );
+}
+
+// The first screen shows PromoProof working on a real draft, so nobody has to click to see what it does.
+// These lines come from the email example and are checked by the same engine as everything else.
+const PREVIEW_ID = 'priya-email';
+const PREVIEW_LINES = 3;
+function renderPreview() {
+  const s = SAMPLES.find((x) => x.id === PREVIEW_ID);
+  if (!s) return;
+  const lines = splitLines(s.text).filter((l) => l.trim() && !/^(subject:|hi |the example app team)/i.test(l.trim())).slice(0, PREVIEW_LINES);
+  const r = check(lines.join('\n'), PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) });
+  const inline = r.findings.filter((f) => !f.missing && f.line >= 0 && f.end > f.start && f.severity !== 'low');
+  const doc = $('preview-doc');
+  doc.replaceChildren(
+    ...lines.map((line, i) => {
+      // Longest mark first, and no overlaps, so each problem is underlined once.
+      const marks = inline.filter((f) => f.line === i).sort((a, b) => a.start - b.start || b.end - a.end);
+      const parts: (string | HTMLElement)[] = [];
+      let at = 0;
+      for (const f of marks) {
+        if (f.start < at) continue;
+        parts.push(line.slice(at, f.start), h('mark', { class: f.severity === 'high' ? 'must' : 'should' }, line.slice(f.start, f.end), h('span', { class: 'visually-hidden' }, ` (${SEV[f.severity].word.toLowerCase()})`)));
+        at = f.end;
+      }
+      parts.push(line.slice(at));
+      return h('li', {}, ...parts);
+    }),
+  );
+  const shown = (sev: (f: Finding) => boolean) => new Set(inline.filter(sev).map((f) => `${f.line}:${f.start}`)).size;
+  const musts = inline.filter((f) => f.severity === 'high');
+  const first = musts.sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end)[0];
+  const must = shown((f) => f.severity === 'high');
+  const should = new Set(inline.filter((f) => f.severity === 'medium' && !musts.some((m) => m.line === f.line && m.start <= f.start && m.end >= f.start)).map((f) => `${f.line}:${f.start}`)).size;
+  const whole = check(s.text, PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) }).findings.length;
+  $('open-preview').textContent = `See all ${whole} things to fix`;
+  $('preview-cap').replaceChildren(
+    h('span', {}, 'Three lines from an example email'),
+    h('span', { class: 'preview-counts' }, h('span', { class: 'preview-count must' }, sevIcon('high', 'icon'), `${must} must fix`), should ? h('span', { class: 'preview-count should' }, sevIcon('medium', 'icon'), `${should} should fix`) : null),
+  );
+  if (!first) return;
+  $('preview-note').replaceChildren(
+    sevIcon('high', 'icon'),
+    h('p', { class: 'preview-title' }, h('span', { class: 'sev-word sev-must' }, 'Must fix'), ` \u201c${first.match}\u201d: ${first.title.toLowerCase()}.`),
+    h('p', { class: 'preview-source' }, 'Rule: ', h('a', { href: first.source.url, target: '_blank', rel: 'noopener noreferrer' }, first.source.citation), `, checked ${longDate(first.source.checked)}.`),
   );
 }
 
@@ -435,9 +485,17 @@ function setupStatic() {
   $<HTMLInputElement>('file').accept = ACCEPT;
   $('log-limits').textContent = LOG_LIMITS;
 
-  $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLButtonElement => !!x));
+  $('rule-total').textContent = String(total);
+  renderPreview();
+  $('open-preview').addEventListener('click', () => loadSample(PREVIEW_ID));
+  $('start-own').addEventListener('click', (e) => {
+    e.preventDefault();
+    $('own-h').scrollIntoView({ block: 'start' });
+    $('editor').focus({ preventScroll: true });
+  });
+  $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLLIElement => !!x));
   $('more-examples').replaceChildren(
-    ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLButtonElement => !!x),
+    ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLLIElement => !!x),
   );
 
   const type = $<HTMLSelectElement>('type');
@@ -487,6 +545,7 @@ function setupStatic() {
   // Step 1
   const editor = $<HTMLTextAreaElement>('editor');
   editor.addEventListener('input', () => {
+    fitEditor();
     if (state.docId !== 'custom') {
       state.docId = 'custom';
       state.title = 'Your copy';
@@ -620,7 +679,7 @@ function toStep2() {
       hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
     } else {
       $<HTMLSelectElement>('type').value = '';
-      hint.textContent = 'PromoProof could not tell what kind of copy this is. Please pick one, so the right rules run.';
+      hint.textContent = 'Pick the closest match. The rules change with the kind of copy.';
     }
   }
   goTo(2);
@@ -644,7 +703,15 @@ function setDocument(id: string, title: string, text: string, hasImages: boolean
   if (settings) state.settings = { ...settings, countries: [...settings.countries], excludedCountries: [...settings.excludedCountries], channels: [...settings.channels] };
   setText(text);
   $<HTMLTextAreaElement>('editor').value = text;
+  fitEditor();
   syncSettingsForm();
+}
+
+// The paste box grows with its text, up to the cap set in the styles, then scrolls.
+function fitEditor() {
+  const area = $<HTMLTextAreaElement>('editor');
+  area.style.height = 'auto';
+  if (area.value) area.style.height = `${area.scrollHeight + 4}px`;
 }
 
 // An example already knows who it is for, so it goes straight to the results.
@@ -765,9 +832,15 @@ function renderHead() {
   // Too long for X sits in the fix list, where people look, not only in the small print under the copy.
   const lengthNote = $('length-note');
   lengthNote.hidden = !over;
-  lengthNote.textContent = over
-    ? `Should fix: this post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, longer than the 280 a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.`
-    : '';
+  lengthNote.replaceChildren(
+    ...(over
+      ? [
+          h('span', { class: 'also-label' }, 'Also worth knowing'),
+          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows.`),
+          h('span', { class: 'length-advice' }, 'The end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.'),
+        ]
+      : []),
+  );
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('copy-fixed').hidden = fixed.text === state.text;
   $('settings-summary').replaceChildren(
@@ -822,9 +895,14 @@ function renderDoc() {
         c = Math.max(rwEnd(rw), c + 1);
         continue;
       }
-      const o = owner[c];
+      // Touching or overlapping problems read as one phrase, so they get one mark, led by the strongest.
+      let o = owner[c];
       let end = c + 1;
-      while (end < text.length && owner[end] === o && !rewrites.some((f) => f.start === end)) end++;
+      while (end < text.length && (o ? !!owner[end] : !owner[end]) && !rewrites.some((f) => f.start === end)) {
+        const next = owner[end];
+        if (o && next && sevRank(next.severity) > sevRank(o.severity)) o = next;
+        end++;
+      }
       const chunk = text.slice(c, end);
       if (o) {
         const key = keyOf(o);
@@ -845,8 +923,9 @@ function renderDoc() {
                 }
               },
             },
-            icon(SEV[o.severity].shape, 'icon', true),
-            chunk,
+            // The icon stays on the same line as the first word.
+            h('span', { class: 'nw' }, icon(SEV[o.severity].shape, 'icon', true), chunk.split(/(?<=\S)(?=\s)/)[0] ?? chunk),
+            chunk.slice((chunk.split(/(?<=\S)(?=\s)/)[0] ?? chunk).length),
           ),
         );
       } else body.append(chunk);
@@ -977,10 +1056,8 @@ function item(f: Finding): HTMLElement {
             openNextAfterDismiss(key);
           } }, 'Skip it, it is approved'))
       : null,
-    h('h3', {}, "What's wrong"),
-    h('p', {}, f.explanation),
     f.line >= 0 && !f.missing ? h('p', { class: 'quote' }, h('span', { class: 'visually-hidden' }, `${where}: `), lines[f.line] ?? f.match) : null,
-    h('h3', {}, 'How to fix it'),
+    h('h3', {}, 'The fix'),
     h('p', {}, f.suggestion),
     rewrite !== undefined ? h('p', { class: 'add-text' }, h('strong', {}, 'Your rewrite: '), rewrite || '(delete these words)') : null,
   );
@@ -1103,30 +1180,35 @@ function item(f: Finding): HTMLElement {
       if (!why.hidden) select.focus();
     } }, 'Not an issue?'),
   );
+  // The reason and the rule sit one click away, so the fix is the first thing anyone reads.
   body.append(
     actions,
     why,
-    h('h3', {}, 'The rule behind it'),
     h(
-      'p',
-      { class: 'source' },
-      h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
-      `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
-    ),
-    ...(f.also ?? []).map((a) =>
-      h('p', { class: 'source' }, 'The same words also break ', h('a', { href: a.source.url, target: '_blank', rel: 'noopener noreferrer' }, a.source.citation), ` (${a.title.charAt(0).toLowerCase()}${a.title.slice(1)}).`),
+      'details',
+      { class: 'why' },
+      h('summary', {}, 'Why it is flagged, and the rule'),
+      h('p', {}, f.explanation),
+      h(
+        'p',
+        { class: 'source' },
+        h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
+        `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
+      ),
+      ...(f.also ?? []).map((a) =>
+        h('p', { class: 'source' }, 'The same words also break ', h('a', { href: a.source.url, target: '_blank', rel: 'noopener noreferrer' }, a.source.citation), ` (${a.title.charAt(0).toLowerCase()}${a.title.slice(1)}).`),
+      ),
     ),
   );
 
   const el = h(
     'details',
-    { class: `item${done ? ' done' : ''}`, 'data-key': key, open: state.open === key },
+    { class: `item${done ? ' done' : ''}`, 'data-key': key, name: 'fixes', open: state.open === key },
     h(
       'summary',
       {},
       done ? icon(ICONS.check, 'sev-icon ok') : sevIcon(f.severity),
       h('span', { class: 'item-title' }, f.title),
-      h('span', { class: 'leader', 'aria-hidden': 'true' }),
       h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
     ),
     body,
