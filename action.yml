@@ -1,0 +1,46 @@
+# Run PromoProof in a GitHub workflow. Each finding shows as an annotation on the exact line in a
+# pull request. Everything runs inside the workflow; nothing is sent anywhere else.
+name: PromoProof
+description: Pre-check financial marketing copy against FCA rules, with the official source for every flag. Not legal advice.
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  files:
+    description: Files to check, separated by spaces (.txt, .md or .docx)
+    required: true
+  country:
+    description: Where the copy will run, comma-separated ISO codes
+    default: GB
+  audience:
+    description: retail, professional or institutional
+    default: retail
+  type:
+    description: Content type, for example social-post, email or landing-page
+    default: landing-page
+  fail-on:
+    description: Fail the check at this level or above (high, medium, low or none)
+    default: high
+runs:
+  using: composite
+  steps:
+    - name: Build PromoProof
+      shell: bash
+      working-directory: ${{ github.action_path }}
+      run: npm ci --no-audit --no-fund && npm run build:packs && npm run build:cli
+    - name: Check the copy
+      shell: bash
+      # Inputs go through environment variables, never straight into the script.
+      env:
+        PP_FILES: ${{ inputs.files }}
+        PP_COUNTRY: ${{ inputs.country }}
+        PP_AUDIENCE: ${{ inputs.audience }}
+        PP_TYPE: ${{ inputs.type }}
+        PP_FAIL_ON: ${{ inputs.fail-on }}
+        PP_CLI: ${{ github.action_path }}/dist/cli.js
+      run: |
+        status=0
+        for f in $PP_FILES; do
+          node "$PP_CLI" check "$f" --country "$PP_COUNTRY" --audience "$PP_AUDIENCE" --type "$PP_TYPE" --fail-on "$PP_FAIL_ON" --format github || status=$?
+        done
+        exit $status

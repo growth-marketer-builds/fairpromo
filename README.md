@@ -115,7 +115,21 @@ node dist/cli.js packs
 ```
 
 It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
-can run in a pipeline. Formats: `text`, `json` and `docx`.
+can run in a pipeline. Formats: `text`, `json`, `docx` and `github`.
+
+## In a GitHub workflow
+
+Teams that keep copy in a repository can check it on every pull request. Each finding shows as an
+annotation on the exact line, with the rule and its source.
+
+```yaml
+- uses: actions/checkout@v4
+- uses: growth-marketer-builds/promoproof@main
+  with:
+    files: copy/launch-email.md copy/landing.md
+    type: email
+    country: GB
+```
 
 ## Privacy
 

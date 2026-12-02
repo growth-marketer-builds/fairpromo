@@ -19,7 +19,8 @@ Options
   --type <t>           ${CONTENT_TYPES.join(', ')} (default landing-page)
   --channel <c>        public-social, website, app, email, print, broadcast, private-meeting
   --packs <ids>        Run only these packs, comma separated (see "promoproof packs")
-  --format <f>         text, json or docx (default text)
+  --format <f>         text, json, docx or github (default text). github prints each finding as a
+                       GitHub Actions annotation, so it shows on the line in a pull request
   --out <file>         Where to write the Word file for --format docx (default <name>.promoproof.docx)
   --fail-on <level>    Exit with code 1 if anything at this level or above is found: high, medium,
                        low or none (default high)
@@ -44,6 +45,19 @@ async function readInput(file: string): Promise<string> {
     return value;
   }
   return readFileSync(file, 'utf8');
+}
+
+// GitHub Actions workflow commands: one annotation per finding, on the line it is about.
+const LEVEL: Record<Severity, string> = { high: 'error', medium: 'warning', low: 'notice' };
+const escData = (s: string) => s.replace(/%/g, '%25').replace(/\r/g, '%0D').replace(/\n/g, '%0A');
+const escProp = (s: string) => escData(s).replace(/:/g, '%3A').replace(/,/g, '%2C');
+export function formatGithub(report: Report, file: string): string {
+  const lines = report.findings.map((f) => {
+    const where = f.line >= 0 ? `,line=${f.line + 1},col=${f.start + 1}` : ',line=1';
+    const body = `${f.explanation} Fix: ${f.suggestion} Source: ${f.source.citation} ${f.source.url}`;
+    return `::${LEVEL[f.severity]} file=${escProp(file)}${where},title=${escProp(`PromoProof: ${f.title}`)}::${escData(body)}`;
+  });
+  return [...lines, `::notice file=${escProp(file)},title=PromoProof::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
 }
 
 function shouldFail(report: Report, level: string): boolean {
@@ -95,7 +109,8 @@ export async function main(args: string[]): Promise<number> {
     const out = arg(args, 'out') ?? `${basename(file, extname(file))}.promoproof.docx`;
     writeFileSync(out, await docxBuffer(text, report));
     process.stdout.write(`${report.summary}\nWrote ${out} with comments and tracked changes.\n\n${report.disclaimer}\n`);
-  } else throw new Error(`--format must be text, json or docx, not "${format}"`);
+  } else if (format === 'github') process.stdout.write(formatGithub(report, file));
+  else throw new Error(`--format must be text, json, docx or github, not "${format}"`);
   return shouldFail(report, arg(args, 'fail-on') ?? 'high') ? 1 : 0;
 }
 
