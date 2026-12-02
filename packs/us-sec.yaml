@@ -42,7 +42,7 @@ rules:
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|lost\s+(?:money\s+)?in\s+a\s+)?(?:losing|down|negative)\s+(?:year|quarter|month)\b'
-      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d'
+      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d[\d,.]*k?'
       - '\b(?:doubled|tripled|quadrupled)\s+(?:their|your|my|our|his|her)\s+(?:money|investments?|savings|pot|portfolio)\b'
       - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
       - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
@@ -113,6 +113,7 @@ rules:
       - '\b(?:returned|averaged|gained|earned|delivered|grew|outperformed|achieved|made)\s+(?:an?\s+)?(?:average\s+(?:of\s+)?)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*%'
       - '\b\d+(?:\.\d+)?\s*%\s+(?:annual\s+)?(?:returns?|gains?|growth)\b'
       - '\b(?:gross\s+|net\s+)?returns?\s+of\s+\d+(?:\.\d+)?\s*%'
+      - "\\b(?:had\\s+you|if\\s+you(?:'|’)?d|if\\s+you\\s+had)\\s+invested\\s+[£$€]\\s?\\d[\\d,.]*k?[^.\\n]{0,60}\\b(?:would|you(?:'|’)d)\\s+(?:now\\s+)?have\\s+[£$€]\\s?\\d"
     requires:
       - '\b(?:1|one)[- ]year\b[\s\S]*\b(?:5|five)[- ]year\b[\s\S]*\b(?:10|ten)[- ]year'
       - '\bsince\s+(?:inception|launch)\b'
@@ -197,6 +198,7 @@ rules:
     patterns:
       - '\b(?:we|our\s+(?:team|analysts?|advisers?|advisors?|clients?))\s+(?:recommended|picked|called|spotted|bought|flagged)\b[^.\n]{0,80}\b(?:before\s+it|rose|soared|jumped|gained|returned|doubled|tripled|up\s+\d)'
       - '\bour\s+(?:top|best|winning)\s+(?:pick|call|idea|recommendation)s?\b'
+      - '\b(?:followed|used|took)\s+our\s+(?:picks|calls|signals|recommendations|trades|tips)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*%'
       - '\b(?:we|our\s+\w+)\s+(?:told|advised|urged)\s+(?:our\s+)?(?:clients|members|subscribers|readers|you)\s+to\s+buy\b[^\n]{0,120}\b(?:now|today)\s+(?:over|above|at|worth|trading\s+at)\s+[$£€]?\s?\d'
     fix: >-
       Take out "{match}", or show it alongside all comparable recommendations from the same period,

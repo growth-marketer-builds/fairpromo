@@ -33,12 +33,16 @@ rules:
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bsure\s+thing\b'
       - '\b(?:no|zero)\s+downside\b'
-      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d'
+      - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
+      - '\b(?:steady|reliable|consistent)\s+\d+(?:\.\d+)?\s*%'
+      - '\bno\s+catch(?:es)?\b'
+      - '\bpaid\s+out\s+every\s+(?:single\s+)?(?:day|week|month)\b'
+      - '\bturn(?:ed|s|ing)?\s+[£$€]\s?\d[\d,.]*k?\s+into\s+[£$€]\s?\d[\d,.]*k?'
       - '\b(?:doubled|tripled|quadrupled)\s+(?:their|your|my|our|his|her)\s+(?:money|investments?|savings|pot|portfolio)\b'
       - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
       - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
       - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
-      - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
+      - '\b(?:only\s+(?:ever\s+)?|always\s+)(?:go(?:es)?\s+up|rises?|increases?)\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - "\\b(?:can(?:'|’)?t|cannot)\\s+(?:go\\s+wrong|miss|fail)\\b"
       - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
       - '\bsafe\s+(?:investment|bet)\b'
@@ -114,6 +118,7 @@ rules:
       - '\b(?:beat(?:s|en)?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P(?:\s+500)?|market|index|Dow|Nasdaq|benchmark)[^.\n]{0,30}\bevery\s+(?:single\s+)?(?:year|quarter)\b'
       - '\b(?:beat(?:s|en)?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P(?:\s+500)?|market|index|Dow|Nasdaq|benchmark)[^.\n]{0,20}\b(?:\d+|three|five|seven|ten)\s+(?:straight|consecutive)\s+years\b'
       - '\b\d{1,3}(?:\.\d+)?\s*%\s+(?:win|success|hit)\s+rate\b'
+      - '\b(?:outperform(?:s|ed)?|beat(?:s|en)?)\s+\d{1,3}(?:\.\d+)?\s*%\s+of\s+(?:its\s+|their\s+|our\s+)?(?:peers|competitors|rivals|funds|managers)\b'
       - '\bto\s+the\s+moon\b'
       - '\b(?:once\s+in\s+a\s+lifetime|life[- ]changing)\s+(?:opportunity|returns?|wealth)\b'
     unless:
@@ -233,7 +238,7 @@ rules:
       regulator approves, backs or guarantees the firm or a product.
 
   - id: us-finra/member-name
-    title: Retail communication must name the member firm
+    title: Check the member firm's name is shown prominently
     check: missing-disclosure
     severity: low
     kind: reminder

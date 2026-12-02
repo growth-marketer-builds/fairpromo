@@ -193,3 +193,11 @@ describe('us: second final review', () => {
     expect(ids('FINRA endorses our approach.')).not.toContain('us-sec/testimonial-disclosures');
   });
 });
+
+describe('us: third final review', () => {
+  it('catches followers\' average gains, beating 99% of peers and a $10,000 illustration', () => {
+    expect(ids('Clients who followed our picks made an average of 43% last year.')).toContain('us-sec/specific-advice');
+    expect(ids('Our fund outperformed 99% of its peers.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('Had you invested $10,000 with us in 2015, you would have $84,000 today.')).toContain('us-sec/performance-periods');
+  });
+});

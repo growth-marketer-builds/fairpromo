@@ -122,3 +122,11 @@ describe('eu-mica: second final review', () => {
     expect(ids('Returns on this token are not a guarantee of anything.')).not.toContain('eu-mica/misleading-advantages');
   });
 });
+
+describe('eu-mica: third final review', () => {
+  it('catches a floor that can never be broken', () => {
+    expect(ids('Our token is backed by gold and can never fall below 1 euro. Crypto-assets are high risk and you could lose money.')).toContain(
+      'eu-mica/misleading-advantages',
+    );
+  });
+});
