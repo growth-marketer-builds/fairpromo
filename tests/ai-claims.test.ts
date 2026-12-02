@@ -48,3 +48,9 @@ describe('ai-and-advertising-claims', () => {
     expect(ids('A budgeting app that sorts your spending for you.')).toEqual([]);
   });
 });
+
+describe('ai-and-advertising-claims: launch review fixes', () => {
+  it('flags a model that predicts winners with words in between', () => {
+    expect(ids('Our machine learning model predicts which stocks will outperform.')).toContain('ai-and-advertising-claims/ai-forecasts');
+  });
+});

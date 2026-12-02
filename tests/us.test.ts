@@ -141,3 +141,21 @@ describe('US packs: third review fixes', () => {
     expect(ids('Our clients made 40% last year.', { packs: ['us-sec'] })).toContain('us-sec/performance-periods');
   });
 });
+
+describe('US packs: launch review fixes', () => {
+  it('needs testimonial statements for a quote signed with initials', () => {
+    expect(ids('"Best adviser I have ever had, truly." J.D., client')).toContain('us-sec/testimonial-disclosures');
+  });
+
+  it('flags SEC registration used as a reason to trust the adviser', () => {
+    expect(ids('We are registered with the SEC, so you know you can trust us.')).toContain('us-sec/government-approval');
+  });
+
+  it('allows a plain statement of SEC registration', () => {
+    expect(ids('Example Advisers LLC is registered with the SEC as an investment adviser.')).not.toContain('us-sec/government-approval');
+  });
+
+  it('flags a claim of never having a losing year', () => {
+    expect(ids('Our strategy has never had a losing year.')).toContain('us-sec/misleading-promises');
+  });
+});

@@ -41,6 +41,7 @@ rules:
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
+      - '\bnever\s+(?:had\s+a\s+|lost\s+(?:money\s+)?in\s+a\s+)?(?:losing|down|negative)\s+(?:year|quarter|month)\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -213,6 +214,9 @@ rules:
       - '\b(?:client|investor|customer)s?\s+(?:says?|said|told\s+us|reviews?|testimonials?|stor(?:y|ies))\b'
       - '\b(?:testimonials?|endorse(?:d|s|ment|ments))\b'
       - '["“][^"”\n]{15,}["”]\s*,?\s*(?:-|\u2013|\u2014|says|said)\s*\w+'
+      # A quote signed with initials ("... ." J.D.) or a name and "client".
+      - '["“][^"”\n]{15,}["”]\s*,?\s*(?:[A-Z]\.\s?){1,3}\s*(?:,|\n|$)'
+      - '["“][^"”\n]{15,}["”]\s*,?\s*(?:\w+\.?\s+){0,2}\w+\s*,\s*(?:a\s+)?(?:current\s+|former\s+)?(?:client|investor|customer)\b'
     requires:
       - '\b(?:is|was)\s+(?:a\s+)?(?:current\s+)?(?:client|investor)\b[^.\n]{0,80}\b(?:paid|compensat|unpaid|not\s+paid)'
       - '\b(?:not\s+a|non-?)\s*(?:current\s+)?(?:client|investor)\b[^.\n]{0,80}\b(?:paid|compensat|unpaid|not\s+paid)'
@@ -243,6 +247,7 @@ rules:
       - '\bSEC[- ](?:approved|endorsed|certified|backed|vetted|sanctioned)\b'
       - '\b(?:approved|endorsed|certified|backed|vetted|recommended|sponsored)\s+by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission|U\.?S\.?\s+government|federal\s+government|government)\b'
       - '\bgovernment[- ](?:approved|endorsed|certified)\b'
+      - '\bregistered\s+with\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission)\b[^.\n]{0,40}\b(?:trust|safe|vouch|approv|endorse|guarantee|peace\s+of\s+mind|confidence)'
     fix: >-
       Remove "{match}". Saying the firm is registered with the SEC is allowed. Saying or hinting that
       the SEC or the government approves it is not.
