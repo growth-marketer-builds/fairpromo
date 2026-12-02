@@ -19,7 +19,8 @@
     "lint": "npm run build:packs && tsc --noEmit && node scripts/lint-copy.mjs",
     "check": "npm run build && node dist/cli.js check",
     "build:site": "node scripts/build-site.mjs",
-    "check:demo": "npm run build:site && node scripts/check-demo.mjs"
+    "check:demo": "npm run build:site && node scripts/check-demo.mjs",
+    "demo": "npm run build && node scripts/serve.mjs"
   },
   "engines": {
     "node": ">=20"
