@@ -48,6 +48,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     page.on('pageerror', (e) => problems.push(`${where}: page error ${e.message}`));
     await page.goto(url);
     await page.waitForSelector('.example');
+    // The page is paper for everyone, even on a device set to dark; the dark page is opt-in.
+    const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    if (bg !== 'rgb(246, 243, 236)') problems.push(`${where}: the page did not open on paper (${bg})`);
+    if (colorScheme === 'dark') await page.click('#theme');
     if (await wide(page)) problems.push(`${where}: step 1 scrolls sideways`);
 
     // Every example goes straight to its results.
@@ -122,6 +126,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     const axePage = await axeCtx.newPage();
     await axePage.goto(url);
     await axePage.waitForSelector('.example');
+    if (colorScheme === 'dark') {
+      await axePage.click('#theme');
+      await axePage.waitForTimeout(300); // let the colour change finish before measuring contrast
+    }
     await axePage.addScriptTag({ path: axePath });
     const runAxe = async (label) => {
       const violations = await axePage.evaluate(async () =>

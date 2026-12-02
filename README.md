@@ -69,7 +69,7 @@ colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
 The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters.
-It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, in light and dark mode. It has not yet been tested by screen reader users.
+It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, on the paper page and the optional dark page. It has not yet been tested by screen reader users.
 
 ![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
