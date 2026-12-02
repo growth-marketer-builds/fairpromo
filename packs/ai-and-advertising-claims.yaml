@@ -26,7 +26,7 @@ rules:
         release: the firm falsely claimed to be the "first regulated AI financial advisor" and misrepresented
         that its platform provided "[e]xpert AI-driven forecasts."
     patterns:
-      - '\b(?:AI|algorithms?|machine\s+learning|model)\s+(?:\w+\s+){0,2}(?:that\s+)?(?:predicts?|forecasts?|knows|beats?|outsmarts?|picks?\s+(?:the\s+)?winners?)\b'
+      - '\b(?:AI|algorithms?|machine\s+learning|model)\s+(?:\w+\s+){0,2}(?:that\s+)?(?:predicts?|forecasts?|knows|beats?|outsmarts?|picks?\s+(?:the\s+)?(?:winners?|winning\s+\w+|best\s+(?:stocks|trades|coins)))\b'
       - '\bAI[- ](?:driven|powered|based)\s+(?:forecasts?|predictions?|price\s+targets?|signals?\s+that)\b'
       - '\b(?:predicts?|forecasts?)\s+(?:the\s+)?(?:market|prices?|returns?)\s+(?:with|using)\s+(?:AI|machine\s+learning)\b'
     fix: >-

@@ -73,3 +73,16 @@ describe('Word export after fixes', () => {
     expect(core).toContain('<cp:lastModifiedBy>PromoProof</cp:lastModifiedBy>');
   });
 });
+
+describe('Word export placement in emails', () => {
+  it('puts the crypto warning under the Subject line', async () => {
+    const text = 'Subject: Stake ETH today\nStake ETH with Example Exchange.';
+    const report = check(text, PACKS, { ...settings, contentType: 'email' });
+    const zip = await JSZip.loadAsync(await docxBuffer(text, report, { date: new Date('2026-12-02T09:00:00Z') }));
+    const doc = await zip.file('word/document.xml')!.async('string');
+    const subject = doc.indexOf('Subject: Stake ETH today');
+    const warning = doc.indexOf('prepared to lose all the money');
+    expect(subject).toBeLessThan(warning);
+    expect(warning).toBeLessThan(doc.indexOf('Stake ETH with Example Exchange'));
+  });
+});

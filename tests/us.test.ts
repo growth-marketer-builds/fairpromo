@@ -166,3 +166,16 @@ describe('us: second launch review misses', () => {
     expect(ids('Bitcoin will hit $250k next year.')).toContain('us-finra/predictions');
   });
 });
+
+describe('us: final review misses', () => {
+  it('catches zero downside, beating the S&P every year and "about to explode"', () => {
+    expect(ids('Earn a steady 8% yield with zero downside.')).toContain('us-finra/promissory-claims');
+    expect(ids('We have beaten the S&P 500 every year since 2015.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('This stock is about to explode. Get in before Monday.')).toContain('us-finra/predictions');
+  });
+  it('catches AI that picks winning stocks', () => {
+    expect(ids('Our AI picks winning stocks before the market moves.', { packs: ['us-sec', 'us-finra', 'ai-and-advertising-claims'] })).toContain(
+      'ai-and-advertising-claims/ai-forecasts',
+    );
+  });
+});

@@ -38,6 +38,16 @@ with a test, and each checked against the regulator's text first:
 5. **Plain claims.** The approval record is now described as what it is: a working record kept in
    the browser, not a secure audit trail.
 
+A final review then pasted 33 risky lines of its own. Sixteen got no flag or missed the main claim.
+Fixed, each with a test: presale urgency, "94% win rate", "can't go wrong", "always safe", "fully
+secured" and beating "every high street bank" (UK), "zero downside" (UK and FINRA), beating
+the S&P 500 "every year" and "about to explode" (FINRA), "our AI picks winning stocks" (AI claims),
+and "guaranteed 20x at listing", "approved by the EU", "MiCA licensed, so your crypto is protected"
+and "it only goes up" (MiCA). The MiCA risk warning check is now "Should fix", because Article
+66(3) is a general duty to warn clients, not set wording for every advert. The same review doubted
+two citations, COBS 4.2.1R(3) and FINRA Rule 2210(d)(1)(F). Both were read again on the regulators'
+sites and are correct as cited.
+
 The benchmark numbers did not change, because none of the 32 documents used these phrases. These
 fixes are covered by tests, not by the benchmark.
 

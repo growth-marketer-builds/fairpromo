@@ -33,10 +33,16 @@ rules:
       - '\b(?:no|zero)\s+risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential)|get\s+rich|next\s+bitcoin)\b'
-      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:always\s+|completely\s+|totally\s+|fully\s+|100%\s+)?(?:safe|protected|secure)\b'
+      - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
+      - '\bguaranteed\s+\d+(?:\.\d+)?\s*x\b'
+      - '\b\d+(?:\.\d+)?\s*x\s+(?:at|on|after)\s+(?:listing|launch)\b'
+      - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
+      - '\b(?:approved|endorsed|backed|guaranteed)\s+by\s+(?:the\s+)?(?:EU|European\s+(?:Union|Commission)|ESMA|EBA|ECB|BaFin|AMF|CONSOB|CNMV|AFM|regulators?)\b'
+      - '\b(?:MiCA|regulated|licensed|authori[sz]ed)\b[^.\n]{0,30}\bso\s+your\s+(?:crypto|money|funds|assets|coins|tokens)\s+(?:is|are)\s+(?:protected|safe|secure)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
@@ -51,11 +57,13 @@ rules:
   - id: eu-mica/risk-warning
     title: Crypto promotion with no risk warning
     check: missing-disclosure
-    severity: high
+    severity: medium
     kind: requires
     explanation: >-
       A crypto-asset service provider must warn clients of the risks of crypto-asset transactions.
-      This check runs when the copy talks about crypto and finds no mention of risk or loss.
+      MiCA does not set wording for every advert, but a reviewer is likely to expect a plain risk
+      line in a crypto promotion. This check runs when the copy talks about crypto and finds no
+      mention of risk or loss.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(3)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114

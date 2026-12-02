@@ -31,7 +31,8 @@ rules:
     patterns:
       # Service promises ("we guarantee to answer within 2 minutes") are not product claims.
       - '(?<!money[- ]back\s)(?<!price\s)\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+|our\s+)?(?:reply|response|call\s*back)|(?:24/7\s+|round[- ]the[- ]clock\s+)?(?:support|service|help|delivery)))'
-      - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:always\s+|fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:capital|money|funds|investments?|loans?)\s+(?:is|are)\s+(?:always\s+|fully\s+|100%\s+)?secured\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
@@ -76,6 +77,8 @@ rules:
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bwithout\s+(?:any\s+)?risk\b'
       - '\bsure\s+thing\b'
+      - "\\b(?:can(?:'|’)?t|cannot)\\s+go\\s+wrong\\b"
+      - '\b(?:no|zero)\s+downside\b'
     # A warning that something is not risk-free is the opposite of the claim this rule looks for.
     unless:
       - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
@@ -109,6 +112,7 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      - '\b(?:only|always)\s+goes?\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
     fix: >-
       Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
@@ -233,6 +237,7 @@ rules:
       - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
       - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
       - '\btrack\s+record\b'
+      - '\b\d{1,3}(?:\.\d+)?\s*%\s+(?:win|success|hit)\s+rate\b'
     requires:
       - 'past\s+performance\s+is\s+not\s+a\s+(?:reliable\s+)?(?:indicator|guide)'
     fix: Add a prominent warning next to the figures, not only in the footer.
@@ -371,7 +376,7 @@ rules:
         investment and you should not expect to be protected if something goes wrong.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
     requires:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
     fix: >-
@@ -462,7 +467,7 @@ rules:
       - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
       - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
-      - '\b(?:beat(?:s|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street|FTSE(?:\s+100)?|market|competitors?|index)\b'
+      - '\b(?:beat(?:s|en|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+|every\s+|all\s+(?:the\s+)?)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street(?:\s+banks?)?|FTSE(?:\s+100)?|market|competitors?|index)\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
     unless:
       - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
@@ -520,7 +525,7 @@ rules:
         incentive.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|tokens?|stablecoins?|memecoins?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
     patterns:
       - '\b(?:sign[- ]?up|welcome|joining|deposit|trading|first[- ]trade)\s+bonus(?:es)?\b'
       - '\brefer[- ]a[- ]friend\b|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
@@ -554,7 +559,7 @@ rules:
         to constitute an incentive (4.12A.9AG(2)).
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
     patterns:
       - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now)\b'
       - '\b(?:zero|no|0%|free\s+of)\s+(?:trading\s+|staking\s+|deposit\s+)?(?:fees?|commission|charges?)\b[^.\n]{0,40}?\b(?:this\s+(?:week|weekend|month)|until\s+\w+|today|for\s+a\s+limited\s+(?:time|period)|for\s+(?:the\s+first\s+)?\d+\s+(?:days|weeks|months))'
@@ -578,7 +583,7 @@ rules:
         received by a retail client.
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|tokens?|stablecoins?|DeFi)\b'
     patterns:
       - '\b(?:up\s+to\s+)?\d{1,3}\s*[x×]\s+(?:leverage|margin)\b'
       - '\bleverage(?:d)?\s+(?:of\s+|up\s+to\s+)?\d{1,3}\s*[x×:]'
