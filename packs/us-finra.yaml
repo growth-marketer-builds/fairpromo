@@ -33,6 +33,10 @@ rules:
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bsure\s+thing\b'
       - "\\b(?:can(?:'|’)?t|cannot)\\s+(?:go\\s+wrong|miss|fail)\\b"
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
+      - '\bsafe\s+(?:investment|bet)\b'
+      - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
+      - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'

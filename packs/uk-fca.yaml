@@ -20,15 +20,17 @@ rules:
       or use a similar term, unless the word is a fair description and everything needed to make
       it fair is shown clearly and prominently.
     source:
-      citation: FCA Handbook COBS 4.2.5G
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.5G
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
       checked: '2026-12-02'
       basis: >-
-        A communication or a financial promotion should not describe a feature of a product or
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). Guidance under that rule: a communication or a financial promotion should not describe a feature of a product or
         service as "guaranteed", "protected" or "secure", or use a similar term unless that term
         is capable of being a fair, clear and not misleading description of it.
     patterns:
-      - '\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund))'
+      # Service promises ("we guarantee to answer within 2 minutes") are not product claims.
+      - '\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+)?(?:reply|response|call\s*back)))'
       - '\b(?:capital|money|funds|savings|investments?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
@@ -39,6 +41,8 @@ rules:
       - "(?:nothing|none\\s+of\\s+this)\\s+is\\s+guaranteed"
       - "(?:is|are)n(?:'|’)?t\\s+guaranteed"
       - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
+      # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
+      - '\bFSCS\b|Financial\s+Services\s+Compensation\s+Scheme'
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -92,6 +96,8 @@ rules:
       - '\bwill\s+(?:definitely|certainly)\s+(?:grow|rise|increase|go\s+up)\b'
       - '\b(?:get\s+rich|easy\s+money|passive\s+income\s+for\s+life)\b'
       - '\bto\s+the\s+moon\b'
+      - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
+      - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
     fix: >-
       Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
       next to the risks, and add a prominent warning that forecasts are not a reliable indicator of
@@ -107,12 +113,13 @@ rules:
       plainly. This check runs when the copy talks about investing and finds no statement that capital
       is at risk.
     source:
-      citation: FCA Handbook COBS 4.2.4G(1)
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.4G(1)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
       checked: '2026-12-02'
       basis: >-
-        A firm should ensure that a financial promotion for a product or service that places a
-        client's capital at risk makes this clear.
+        A firm must ensure that a financial promotion is fair, clear and not misleading (4.2.1R).
+        Guidance under that rule: a firm should ensure that a financial promotion for a product or
+        service that places a client's capital at risk makes this clear.
     audiences: [retail]
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b'
@@ -122,6 +129,10 @@ rules:
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
       - 'may\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:invested|put\s+in)'
       - "prepared\\s+to\\s+lose\\s+(?:all\\s+)?(?:the\\s+)?money"
+    # For this kind of check, unless is read across the whole copy: a cash ISA with no investing in it
+    # does not put capital at risk.
+    unless:
+      - '^(?![\s\S]*\b(?:stocks|shares|funds?|invest(?:ing|ment|ments)?|portfolio|crypto|bonds?)\b)[\s\S]*\bcash\s+ISA\b'
     # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
     skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording]
     fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
@@ -209,29 +220,34 @@ rules:
     insert: 'Past performance is not a reliable indicator of future results.'
 
   - id: uk-fca/past-performance-period-source
-    title: Performance figure without a stated period or source
+    title: Performance figure without five years of history, a period or a source
     check: performance-claims
     severity: medium
     explanation: >-
-      Past performance must state the reference period and the source of the figures, and should be
-      based on complete 12-month periods covering up to the last five years.
+      Past performance must cover at least the five years before, or the whole time since launch if
+      that is shorter, in complete 12-month periods, and must state the period and the source. One
+      good year on its own is not enough.
     source:
       citation: FCA Handbook COBS 4.6.2R(2) and (3)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
       checked: '2026-12-02'
       basis: >-
-        The reference period and the source of information are clearly stated. Performance
-        information must be based on complete 12-month periods.
+        It includes appropriate performance information which covers at least the immediately
+        preceding five years, or the whole period for which the investment has been offered if less
+        than five years, and is based on complete 12-month periods. The reference period and the
+        source of information are clearly stated.
     audiences: [retail]
     patterns:
       - '\b(?:returned|grew|grown|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
       - '\b(?:seen|saw|watched|had)\s+their\s+(?:money|investments?|savings|pots?)\s+(?:double|triple|grow\s+(?:by\s+)?\d+(?:\.\d+)?\s*%)'
+    # A line that gives a five-year view or the history since launch, and names a source, is fine.
     unless:
-      - '\bsource\b'
-      - '\b(?:19|20)\d{2}\b'
+      - '\bsource\b[\s\S]*\b(?:five|5|ten|10)[- ]years?\b|\b(?:five|5|ten|10)[- ]years?\b[\s\S]*\bsource\b'
+      - '\bsource\b[\s\S]*\b(?:19|20)\d{2}\s*(?:to|-|\u2013)\s*(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\s*(?:to|-|\u2013)\s*(?:19|20)\d{2}\b[\s\S]*\bsource\b'
+      - '\bsince\s+(?:launch|inception)\b[\s\S]*\bsource\b'
     fix: >-
-      Give the exact period (for example "1 January 2021 to 31 December 2025") and the source of the
-      figures next to "{match}", using complete 12-month periods.
+      Next to "{match}", show each of the last five complete 12-month periods (or every year since
+      launch if shorter), with the exact dates and the source of the figures.
 
   - id: uk-fca/currency-warning
     title: Performance in a foreign currency without a currency warning
@@ -317,11 +333,12 @@ rules:
     kind: requires
     explanation: >-
       A UK promotion of qualifying cryptoassets to retail clients must contain the prescribed risk
-      warning, word for word. On platforms with a character limit set by a third party, the shorter
-      prescribed warning may be used instead.
+      warning, word for word. The shorter prescribed warning is allowed only where the full warning
+      itself is longer than a third-party platform allows.
     source:
       citation: FCA Handbook COBS 4.12A.10R and COBS 4.12A.11R(1)(d) and (2)(a)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      # 4.12A.11R(2)(a) short form: "Don’t invest unless you’re prepared to lose all the money you invest."
       checked: '2026-12-02'
       basis: >-
         Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk
@@ -333,7 +350,8 @@ rules:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
     fix: >-
       Add the prescribed risk warning exactly as written, near the top, in its own box and in bold.
-      Use the short version only where a third-party platform's character limit leaves no room.
+      If the post runs long, shorten your own words, not the warning. The short version is only for
+      platforms whose limit is shorter than the full warning itself.
     insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.'
 
   - id: uk-fca/crypto-warning-wording
@@ -554,7 +572,7 @@ rules:
       top: 3
     fix: >-
       Put the risk warning in the first lines of the post, above where the platform cuts the text
-      off. If space is limited by the platform, use the prescribed short warning in full.
+      off. If the post is too long, shorten your own words, not the warning.
 
   - id: uk-fca/influencer-ad-label
     title: Paid influencer post not labelled as an advert at the start
@@ -670,14 +688,15 @@ rules:
     fix: Replace "{match}" with wording aimed at professional investors, or treat the piece as retail.
 
   - id: uk-fca/distribution-legend
-    title: Missing "not for distribution" legend for an excluded country
+    title: No "not for distribution" legend for a country it must not reach
     check: audience-legend
-    severity: medium
+    severity: low
     kind: distribution-legend
     explanation: >-
-      You marked a country this piece must not reach, but the copy has no legend saying so. A legend
-      does not stop the piece travelling, but it records who it was meant for and warns anyone
-      forwarding it.
+      You marked a country this piece must not reach, but the copy does not say so. No FCA rule asks
+      for this exact legend; it is common practice. The rule below asks firms to take account of
+      who will receive a promotion, and a legend records who this one was meant for and warns anyone
+      forwarding it. It does not stop the piece travelling.
     source:
       citation: FCA Handbook COBS 4.2.1R(3)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html

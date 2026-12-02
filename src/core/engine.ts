@@ -110,7 +110,8 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
           }
         });
       } else if (kind === 'requires') {
-        if (!anyMatch(rule.requires, text)) {
+        // For a whole-copy check, unless is read across the whole copy too.
+        if (!anyMatch(rule.requires, text) && !anyMatch(rule.unless, text)) {
           const trigger = firstMatch(rule.when ?? [], lines);
           findings.push({ ...finding(rule, trigger?.line ?? -1, trigger?.start ?? 0, trigger?.end ?? 0, trigger?.match ?? ''), missing: true });
         }

@@ -20,9 +20,9 @@
       "cleanWithHigh": 0
     },
     "uk-fca": {
-      "planted": 34,
-      "caught": 33,
-      "findings": 34,
+      "planted": 35,
+      "caught": 34,
+      "findings": 35,
       "falseAlarms": 1,
       "cleanDocs": 5,
       "cleanWithHigh": 1
@@ -36,9 +36,9 @@
       "cleanWithHigh": 0
     },
     "us-sec": {
-      "planted": 8,
-      "caught": 8,
-      "findings": 8,
+      "planted": 9,
+      "caught": 9,
+      "findings": 9,
       "falseAlarms": 0,
       "cleanDocs": 0,
       "cleanWithHigh": 0
