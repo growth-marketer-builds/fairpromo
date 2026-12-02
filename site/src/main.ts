@@ -642,6 +642,16 @@ function setupStatic() {
   };
   setComfort(store('comfort', false));
   comfort.addEventListener('click', () => setComfort(comfort.getAttribute('aria-pressed') !== 'true'));
+
+  // A dark page only when someone asks for it, remembered on this device.
+  const theme = $('theme');
+  const setDark = (on: boolean) => {
+    document.documentElement.classList.toggle('dark', on);
+    theme.setAttribute('aria-pressed', String(on));
+    save('dark', on);
+  };
+  setDark(store('dark', false));
+  theme.addEventListener('click', () => setDark(theme.getAttribute('aria-pressed') !== 'true'));
 }
 
 function readChecked(name: string): string[] {

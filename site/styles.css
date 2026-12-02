@@ -59,39 +59,38 @@
   color-scheme: light;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --shell: #15171b;
-    --shell-ink: #ece8df;
-    --shell-soft: #b8b2a5;
-    --ground: #15171b;
-    --surface: #1b1e23;
-    --surface-2: #23272d;
-    --paper: #1f2328;
-    --ink: #ece8df;
-    --ink-2: #b8b2a5;
-    --rule: #33373e;
-    --rule-strong: #6d6a63;
-    --primary: #a9c6ec;
-    --primary-hover: #c6daf4;
-    --primary-ink: #0f1a2a;
-    --go: #7fd3a1;
-    --go-bg: #14301f;
-    --must: #ff9d92;
-    --must-bg: #3a1a17;
-    --should: #f2c06b;
-    --should-bg: #33270f;
-    --check: #a9c6ec;
-    --check-bg: #182a40;
-    --focus: #f2b13a;
-    --ins: #7fd3a1;
-    --del: #ff9d92;
-    --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -10px rgb(0 0 0 / 60%);
-    --logo-tile: #2b3038;
-    --logo-mark: #ece8df;
-    --logo-tick: #7fd3a1;
-    color-scheme: dark;
-  }
+/* The paper page is the design everyone sees first. A dark page is a choice in the footer, never automatic. */
+:root.dark {
+  --shell: #15171b;
+  --shell-ink: #ece8df;
+  --shell-soft: #b8b2a5;
+  --ground: #15171b;
+  --surface: #1b1e23;
+  --surface-2: #23272d;
+  --paper: #1f2328;
+  --ink: #ece8df;
+  --ink-2: #b8b2a5;
+  --rule: #33373e;
+  --rule-strong: #6d6a63;
+  --primary: #a9c6ec;
+  --primary-hover: #c6daf4;
+  --primary-ink: #0f1a2a;
+  --go: #7fd3a1;
+  --go-bg: #14301f;
+  --must: #ff9d92;
+  --must-bg: #3a1a17;
+  --should: #f2c06b;
+  --should-bg: #33270f;
+  --check: #a9c6ec;
+  --check-bg: #182a40;
+  --focus: #f2b13a;
+  --ins: #7fd3a1;
+  --del: #ff9d92;
+  --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -10px rgb(0 0 0 / 60%);
+  --logo-tile: #2b3038;
+  --logo-mark: #ece8df;
+  --logo-tick: #7fd3a1;
+  color-scheme: dark;
 }
 
 :root.easy-read {
@@ -1775,4 +1774,9 @@ section.step.dropping {
 #char-count.over {
   color: var(--should);
   font-weight: 700;
+}
+
+.button.theme-toggle {
+  margin-top: 8px;
+  padding-inline: 0;
 }

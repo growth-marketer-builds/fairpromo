@@ -51,7 +51,7 @@ and plain zeros, and left-aligned text with generous spacing. An earlier version
 Hyperlegible Next, whose slashed zero made figures such as 2026 look like code in a marketing tool. An "Easier reading" switch makes text larger and adds space between lines,
 letters and words. Each step asks one question. Everything works with a keyboard, controls have
 labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,
-in light and dark mode, before each release. It has not yet been tested by screen reader users. These choices
+on the paper page and the optional dark page, before each release. It has not yet been tested by screen reader users. These choices
 came from writing for people with ADHD, autism and dyslexia, and they make it faster for everyone.
 
 ## A sign-off record that shows when the copy changed
@@ -93,4 +93,6 @@ for what should, green for what is fixed. There is one page colour, and the draf
 sheet on it, so the eye knows where the copy is. The first screen shows a real draft already checked,
 with the rule behind the first problem, because a tool that only describes itself reads as a landing
 page. The examples are a plain list rather than a grid of matching cards, and the logo follows the
-light or dark theme so it never sits navy on navy.
+light or dark theme so it never sits navy on navy. Everyone sees the paper page first, even on a
+device set to dark, because the desk is the design; a dark page is one click away in the footer
+and is remembered on that device.
