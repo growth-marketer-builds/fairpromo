@@ -354,7 +354,7 @@ function renderDoc() {
   doc.replaceChildren();
   $('image-note').hidden = !state.hasImages;
   const lines = splitLines(state.text);
-  const inline = activeFindings().filter((f) => f.line >= 0 && f.end > f.start);
+  const inline = activeFindings().filter((f) => !f.missing && f.line >= 0 && f.end > f.start);
 
   lines.forEach((text, i) => {
     const li = h('li', { class: text ? '' : 'empty' });
@@ -442,8 +442,9 @@ function renderFindings() {
 
   const list = $('findings');
   list.replaceChildren();
-  const missing = eff.findings.filter((f) => f.insert || f.line < 0);
-  const wording = eff.findings.filter((f) => !(f.insert || f.line < 0));
+  const isMissing = (f: Finding) => f.missing || f.check === 'prominence';
+  const missing = eff.findings.filter(isMissing);
+  const wording = eff.findings.filter((f) => !isMissing(f));
   if (missing.length) list.append(h('h3', { class: 'group-title' }, 'Missing or misplaced'), ...missing.map(card));
   if (wording.length) list.append(h('h3', { class: 'group-title' }, 'Wording to change'), ...wording.map(card));
 
@@ -471,7 +472,7 @@ function renderFindings() {
 function card(f: Finding): HTMLElement {
   const key = keyOf(f);
   const lines = splitLines(state.text);
-  const where = f.line >= 0 ? `Line ${f.line + 1}` : 'Whole document';
+  const where = f.missing ? (f.line >= 0 ? `Whole document (triggered by line ${f.line + 1})` : 'Whole document') : `Line ${f.line + 1}`;
   const rewrite = state.rewrites[key];
   const el = h(
     'article',
@@ -497,7 +498,7 @@ function card(f: Finding): HTMLElement {
   );
 
   const actions = h('div', { class: 'actions' });
-  if (f.line >= 0 && f.end > f.start && !f.insert) {
+  if (!f.missing && f.line >= 0 && f.end > f.start) {
     actions.append(
       h('button', { type: 'button', class: 'button secondary small', onclick: () => openRewrite(el, f) }, rewrite !== undefined ? 'Edit rewrite' : 'Rewrite'),
     );

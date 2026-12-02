@@ -134,6 +134,11 @@ export interface Finding {
   suggestion: string;
   /** Text to insert for a missing element. */
   insert?: string;
+  /**
+   * True when something required is missing from the document (a warning, a legend, an ad label)
+   * rather than a problem with words that are there. line and match then only show what triggered it.
+   */
+  missing?: boolean;
 }
 
 export interface Report {

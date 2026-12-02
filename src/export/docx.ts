@@ -38,6 +38,7 @@ function commentText(f: Finding): string[] {
     `${SEV[f.severity]}: ${f.title}`,
     `Why: ${f.explanation}`,
     `Suggested fix: ${f.suggestion}`,
+    ...(f.insert && !f.missing ? [`Use this wording: ${f.insert}`] : []),
     `Rule ${f.ruleId}. Source: ${f.source.citation}, ${f.source.url} (checked ${f.source.checked}).`,
   ];
 }
@@ -66,7 +67,7 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   const revisions = dropOverlaps((options.revisions ?? []).filter((r) => r.line >= 0 && r.end >= r.start));
   // Findings that come with text to add (a risk warning, a legend) get their own inserted paragraph.
   // The rest are comments on the exact words flagged.
-  const isInline = (f: Finding) => f.line >= 0 && f.end > f.start && !f.insert;
+  const isInline = (f: Finding) => !f.missing && f.line >= 0 && f.end > f.start;
   const inline = report.findings.filter(isInline);
   const lineLevel = report.findings.filter((f) => !isInline(f));
   const insertMissing = options.insertMissing ?? true;

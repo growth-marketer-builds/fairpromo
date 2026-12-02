@@ -112,16 +112,16 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
       } else if (kind === 'requires') {
         if (!anyMatch(rule.requires, text)) {
           const trigger = firstMatch(rule.when ?? [], lines);
-          findings.push(finding(rule, trigger?.line ?? -1, trigger?.start ?? 0, trigger?.end ?? 0, trigger?.match ?? ''));
+          findings.push({ ...finding(rule, trigger?.line ?? -1, trigger?.start ?? 0, trigger?.end ?? 0, trigger?.match ?? ''), missing: true });
         }
       } else if (kind === 'placement') {
         const hit = placementProblem(rule, lines);
-        if (hit) findings.push(finding(rule, hit.line, hit.start, hit.end, hit.match));
+        if (hit) findings.push({ ...finding(rule, hit.line, hit.start, hit.end, hit.match), missing: hit.line < 0 || undefined });
       } else if (kind === 'reminder') {
-        findings.push(finding(rule, -1, 0, 0, ''));
+        findings.push({ ...finding(rule, -1, 0, 0, ''), missing: true });
       } else if (kind === 'audience-legend') {
         if (settings.audience === 'retail') continue;
-        if (!anyMatch([LEGEND[settings.audience]], text)) findings.push(finding(rule, -1, 0, 0, ''));
+        if (!anyMatch([LEGEND[settings.audience]], text)) findings.push({ ...finding(rule, -1, 0, 0, ''), missing: true });
       } else if (kind === 'legend-channel-mismatch') {
         const hasLegend = anyMatch([LEGEND.professional, LEGEND.institutional], text);
         const publicChannel = settings.channels.includes('public-social');
@@ -144,6 +144,7 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
           if (!anyMatch([legend], text)) {
             findings.push({
               ...finding(rule, -1, 0, 0, ''),
+              missing: true,
               suggestion: rule.fix.replace(/\{country\}/g, countryLabel(country)),
               insert: (rule.insert ?? '').replace(/\{country\}/g, countryLabel(country)),
             });
