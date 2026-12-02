@@ -1,5 +1,7 @@
 # PromoProof
 
+**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**: no sign-up, nothing leaves your browser.
+
 A free pre-check for financial marketing copy. Paste a draft and PromoProof shows the lines a
 compliance or legal team would likely strike, why, the rule and official source behind each one, and
 a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
@@ -32,15 +34,17 @@ they see them first, which leaves compliance free for the hard calls.
 
 ## Try it
 
-The live demo goes up with the public release. To run it now:
+Open the [live demo](https://growth-marketer-builds.github.io/promoproof/) and pick an example, or paste
+your own copy. Everything runs in your browser. Nothing you paste or upload leaves the page.
+
+To run it on your own machine:
 
 ```sh
 npm ci
 npm run demo
 ```
 
-Then open http://localhost:4173 and pick an example. Everything runs in your browser. Nothing you paste
-or upload leaves the page.
+Then open http://localhost:4173.
 
 ## Who it is for
 
@@ -154,7 +158,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@main
+- uses: growth-marketer-builds/promoproof@v0.1.0
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
