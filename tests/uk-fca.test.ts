@@ -196,3 +196,20 @@ describe('engine', () => {
     expect(r.findings.filter((f) => f.ruleId === 'uk-fca/guaranteed-protected-secure')).toHaveLength(1);
   });
 });
+
+describe('uk-fca: comparisons and tax', () => {
+  it('flags unsourced comparisons and rankings', () => {
+    expect(ids('The best ISA in the UK.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Rated number one by our customers.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Our fund beats the FTSE 100.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Highest-paying easy access savings account, according to Example Rates, 1 December 2026.')).not.toContain('uk-fca/comparisons-rankings');
+    expect(ids('Top up your ISA before 5 April.')).not.toContain('uk-fca/comparisons-rankings');
+  });
+
+  it('asks for the tax treatment warning', () => {
+    expect(ids('Grow your savings tax-free in a Stocks and Shares ISA.')).toContain('uk-fca/tax-treatment');
+    expect(
+      ids('Grow your savings tax-free. Tax treatment depends on your individual circumstances and may be subject to change in the future.'),
+    ).not.toContain('uk-fca/tax-treatment');
+  });
+});

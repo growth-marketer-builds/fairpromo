@@ -386,6 +386,65 @@ rules:
     fix: Add the link text "Take 2 mins to learn more" after the risk warning, linking to the risk summary.
     insert: 'Take 2 mins to learn more'
 
+  # Comparisons and tax
+  - id: uk-fca/comparisons-rankings
+    title: Comparison or "best" claim with no source or basis
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      A comparison must be meaningful and presented in a fair and balanced way. Under the MiFID
+      rules it must also name the sources used and include the key facts and assumptions. A bare
+      "best", "number one" or "beats the bank" gives the reader none of that.
+    source:
+      citation: FCA Handbook COBS 4.5A.7R and COBS 4.5.6R
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/5A.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm must ensure that: (a) the comparison is meaningful and presented in a fair and
+        balanced way; (b) the sources of the information used for the comparison are specified;
+        and (c) the key facts and assumptions used to make the comparison are included.
+    patterns:
+      - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
+      - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
+      - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
+      - '\b(?:beats?|outperform(?:s|ed)?|better\s+than)\s+(?:the\s+|a\s+|your\s+)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street|FTSE(?:\s+100)?|market|competitors?|index)\b'
+    unless:
+      - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
+    fix: >-
+      Next to "{match}", name the source and date, say what was compared and on what basis, and
+      include the key facts and assumptions. If you cannot, take the claim out.
+
+  - id: uk-fca/tax-treatment
+    title: Tax benefit mentioned without the tax treatment warning
+    check: tax-guaranteed-income
+    severity: medium
+    kind: requires
+    explanation: >-
+      When a promotion refers to a particular tax treatment, such as tax-free growth or tax relief,
+      it must prominently say that tax treatment depends on each client's individual circumstances
+      and may change in future.
+    source:
+      citation: FCA Handbook COBS 4.5A.8R and COBS 4.5.7R(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/5A.html
+      checked: '2026-12-02'
+      basis: >-
+        If any information refers to a particular tax treatment, a firm must ensure that it
+        prominently states that the tax treatment depends on the individual circumstances of each
+        client and may be subject to change in the future.
+    when:
+      - '\btax[- ](?:free|efficient|exempt|wrapper)\b'
+      - '\btax\s+relief\b'
+      - '\bfree\s+(?:of|from)\s+(?:income\s+|capital\s+gains\s+)?tax\b'
+      - '\bno\s+(?:income\s+|capital\s+gains\s+)?tax\s+(?:on|to\s+pay)\b'
+      - '\b(?:government\s+)?(?:top[- ]up|bonus)\s+of\s+25%'
+    requires:
+      - 'tax\s+(?:treatment|rules)\s+depends?\s+on\s+(?:your|the|each\s+client(?:''|’)?s)\s+individual\s+circumstances'
+      - 'depends?\s+on\s+(?:your|the)\s+individual\s+circumstances\b[^.\n]{0,80}\b(?:change|subject\s+to\s+change)'
+    fix: >-
+      Add, prominently and near the tax claim, that tax treatment depends on individual circumstances
+      and may change in the future.
+    insert: 'Tax treatment depends on your individual circumstances and may be subject to change in the future.'
+
   - id: uk-fca/incentives
     title: Incentive to invest in crypto or another restricted mass market investment
     check: incentives
