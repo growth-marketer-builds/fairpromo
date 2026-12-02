@@ -98,6 +98,14 @@ const TYPE_LABEL: Record<ContentType, string> = {
   'video-script': 'Video script',
   faq: 'FAQ',
 };
+/** "a press release", "an FAQ": lower case except acronyms, with the article that sounds right. */
+function typePhrase(t: ContentType): string {
+  const label = TYPE_LABEL[t];
+  const acronym = /^[A-Z]{2,}\b/.test(label);
+  const words = acronym ? label : label.toLowerCase();
+  const an = acronym ? /^[AEFHILMNORSX]/.test(label) : /^[aeiou]/i.test(label);
+  return `${an ? 'an' : 'a'} ${words}`;
+}
 const TYPE_ICON: Partial<Record<ContentType, string[]>> = {
   email: ICONS.email,
   'press-release': ICONS.release,
@@ -193,7 +201,16 @@ const state: State = {
   typeTouched: false,
 };
 
-let report: Report = check(state.text, PACKS, state.settings);
+// A US investment adviser follows the SEC Marketing Rule, a broker-dealer follows FINRA Rule 2210.
+type UsFirm = 'both' | 'adviser' | 'broker';
+let usFirm: UsFirm = store<UsFirm>('usFirm', 'both');
+function runSettings(): CheckSettings {
+  const s = state.settings;
+  const all = packsForCountries(s.countries, PACKS.map((p) => p.id));
+  const drop = usFirm === 'adviser' ? 'us-finra' : usFirm === 'broker' ? 'us-sec' : '';
+  return { ...s, packs: all.filter((p) => p !== drop) };
+}
+let report: Report = check(state.text, PACKS, runSettings());
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
 // so the page can say honestly which problems are now cleared.
@@ -228,7 +245,7 @@ function buildFixed(): Fixed {
     pushAdds(i);
   });
   const text = out.join('\n');
-  return { text, lineMap, report: text === state.text ? report : check(text, PACKS, state.settings) };
+  return { text, lineMap, report: text === state.text ? report : check(text, PACKS, runSettings()) };
 }
 
 function isFixed(f: Finding) {
@@ -413,6 +430,14 @@ function setupStatic() {
     );
   }
   $('packs-note').textContent = `Ready now: ${covered.join(', ')}. The places with dashed outlines are coming soon.`;
+  const firm = $('us-firm');
+  for (const [value, label] of [
+    ['adviser', 'An investment adviser (SEC rules)'],
+    ['broker', 'A broker-dealer (FINRA rules)'],
+    ['both', 'Both, or not sure (both sets)'],
+  ] as [UsFirm, string][]) {
+    firm.append(h('label', {}, h('input', { type: 'radio', name: 'us-firm', value, checked: value === usFirm, onchange: () => { usFirm = value; save('usFirm', value); } }), label));
+  }
 
   for (const code of EXCLUDABLE) {
     $('excluded').append(
@@ -528,6 +553,7 @@ function readChecked(name: string): string[] {
 }
 function readCountries() {
   state.settings.countries = readChecked('country').flatMap((c) => (c === 'EU' ? ['FR'] : [c]));
+  $('us-firm-q').hidden = !state.settings.countries.includes('US');
   if (state.settings.countries.length) $('packs-note').textContent = '';
 }
 
@@ -539,6 +565,7 @@ function syncSettingsForm() {
   document.querySelectorAll<HTMLInputElement>('input[name="country"]').forEach((i) => (i.checked = shown.includes(i.value)));
   document.querySelectorAll<HTMLInputElement>('input[name="excluded"]').forEach((i) => (i.checked = s.excludedCountries.includes(i.value)));
   document.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((i) => (i.checked = s.channels.includes(i.value as Channel)));
+  $('us-firm-q').hidden = !s.countries.includes('US');
 }
 
 // ---------- Loading copy ----------
@@ -551,7 +578,7 @@ function toStep2() {
     if (guess) {
       state.settings.contentType = guess;
       syncSettingsForm();
-      hint.textContent = `Guessed from your copy: ${TYPE_LABEL[guess].toLowerCase()}. Change it if that is wrong.`;
+      hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
     }
   }
   goTo(2);
@@ -638,7 +665,7 @@ const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
 const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.ruleId && a.words === norm(f.match));
 
 function rerun() {
-  report = check(state.text, PACKS, state.settings);
+  report = check(state.text, PACKS, runSettings());
   renderResults();
   void renderSignoff();
 }
@@ -659,7 +686,7 @@ function settingsSentence() {
   const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
   const names = [...new Set(s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'the EU' : countryLabel(c))))];
   const places = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
-  return `Checked as ${/^[aeiou]/i.test(TYPE_LABEL[s.contentType]) ? 'an' : 'a'} ${TYPE_LABEL[s.contentType].toLowerCase()} for ${aud} in ${places || 'no country'}.`;
+  return `Checked as ${typePhrase(s.contentType)} for ${aud} in ${places || 'no country'}.`;
 }
 
 function renderHead() {
@@ -702,6 +729,14 @@ function renderHead() {
     h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
   );
   $('image-note').hidden = !state.hasImages;
+  // Say plainly what was not checked, so a clean result is never read as a clean bill of health.
+  const crypto = /\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|solana|SOL|tokens?|stablecoins?|memecoins?|altcoins?|DeFi|staking)\b/i.test(state.text);
+  const gaps: string[] = [];
+  if (crypto && state.settings.countries.includes('US')) gaps.push('PromoProof has no US crypto rules yet, so crypto claims for the US were not checked.');
+  const eu = state.settings.countries.some((c) => COUNTRY_PACKS[c]?.includes('eu-mica'));
+  if (eu && !crypto) gaps.push('The EU pack covers crypto-asset rules (MiCA) only, so other EU investment rules were not checked.');
+  $('coverage-note').hidden = gaps.length === 0;
+  $('coverage-note').textContent = gaps.join(' ');
 }
 
 function renderDoc() {
@@ -1116,7 +1151,7 @@ function renderReadability() {
     h('h3', {}, `How easy it is to read: ${r.score} out of 100`),
     h('p', {}, `${r.label}. Sentences average ${r.averageSentenceLength} words.`),
     ...hard,
-    h('p', { class: 'hint' }, 'Flesch reading ease, a guide for the FCA Consumer Duty expectation that people understand what they are sent. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.'),
+    h('p', { class: 'hint' }, `Flesch reading ease${state.settings.countries.includes('GB') ? ', a guide for the FCA Consumer Duty expectation that people understand what they are sent' : ''}. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.`),
   );
 }
 
@@ -1249,6 +1284,12 @@ async function onSignoff(e: Event) {
   const last = log()[log().length - 1];
   if (decision === 'approve' && last && last.decision !== 'approve' && last.documentHash === hash) {
     err.textContent = `${STAGE_TEXT[last.stage]} sent this version back, and it has not changed since. Make the changes first, then approve the new version.`;
+    return;
+  }
+  const sameName = log().find((x) => x.decision === 'approve' && x.documentHash === hash && x.reviewer.trim().toLowerCase() === val('reviewer').toLowerCase());
+  if (decision === 'approve' && sameName) {
+    err.textContent = `${sameName.reviewer} already approved this version for ${STAGE_TEXT[sameName.stage].toLowerCase()}. Each stage needs a different person.`;
+    $('reviewer').focus();
     return;
   }
   const openMust = openFindings().filter((f) => f.severity === 'high').length;
