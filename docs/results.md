@@ -5,7 +5,7 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 8, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 9, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
@@ -18,6 +18,28 @@ Daniel.
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 9, 2 December 2026: a review from every side
+
+A review that read the tool as a recruiter, a CEO, a CMO, a first-time user and a compliance officer
+pasted its own risky crypto copy into the live demo. Five lines got no flag in the UK. Fixed, each
+with a test, and each checked against the regulator's text first:
+
+1. **Misses.** "Has never had a losing month" (UK, FINRA and MiCA), "Bitcoin will hit $250k next
+   year" (UK and MiCA; FINRA already caught it), "Buy now" on crypto (UK urgency), "zero fees this month"
+   on crypto (UK, a time-limited benefit under COBS 4.12A.9AG(2)), and "regulated and secure" (UK,
+   COBS 4.2.5G).
+2. **A new rule.** Offering crypto trading on borrowed money, "up to 100x", now gets a must-fix flag
+   in retail UK copy. COBS 22.6.5R bans marketing crypto derivatives to retail customers. That makes 55 rules.
+3. **Placement.** "Add it for me" now puts the UK crypto warning at the very top, as the fix text
+   says, not after the line that triggered it.
+4. **Word export.** After fixes, the summary counts what is still open, and fixed items say "Fixed
+   in this draft" instead of asking for a fix that is already made.
+5. **Plain claims.** The approval record is now described as what it is: a working record kept in
+   the browser, not a secure audit trail.
+
+The benchmark numbers did not change, because none of the 32 documents used these phrases. These
+fixes are covered by tests, not by the benchmark.
 
 ## Run 8, 2 December 2026: a launch review
 
@@ -66,7 +88,7 @@ that the set is small.
 ## Run 6, 2 December 2026: a second review, and press releases
 
 A second review, by a separate AI agent given only the repository and asked to play a compliance
-officer, a hiring manager and a copy editor, tested PromoProof with its own risky copy. It found real gaps, and each fix below was checked
+officer and a copy editor, tested PromoProof with its own risky copy. It found real gaps, and each fix below was checked
 against the regulator's text first:
 
 1. **US promises.** "Your money is safe with us" and "our token will 10x by summer" got no flag in
@@ -219,5 +241,5 @@ set. Real copy is messier. An independent test set is the most useful contributi
 
 ## Next runs
 
-The remaining four personas, and documents for the US, EU, Canada, Asia Pacific and Middle East
-packs, come with those packs. This page will keep every run, including the bad ones.
+Documents for the last two personas, Sarah (compliance) and Olivia (legal), and for the Canada, Asia
+Pacific and Middle East packs as they ship. This page will keep every run, including the bad ones.

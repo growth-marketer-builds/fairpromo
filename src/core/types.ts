@@ -38,6 +38,7 @@ export const CHECKS = {
   'forward-looking': 'Forward-looking statements',
   'ai-claims': 'AI and technology claims',
   'prominence': 'Prominence of required information',
+  'restricted-products': 'Products that cannot be offered to this audience',
 } as const;
 export type CheckId = keyof typeof CHECKS;
 
@@ -99,6 +100,8 @@ export interface Rule {
   fix: string;
   /** Exact wording to add when something required is missing. */
   insert?: string;
+  /** Put the inserted text at the very top of the copy, not after the line that triggered it. */
+  insertFirst?: boolean;
   /** What a person still has to check by hand after the inserted text goes in. */
   alsoCheck?: string;
 }
@@ -140,6 +143,8 @@ export interface Finding {
   suggestion: string;
   /** Text to insert for a missing element. */
   insert?: string;
+  /** Put the inserted text at the very top of the copy. */
+  insertFirst?: boolean;
   /** What a person still has to check by hand after the inserted text goes in. */
   alsoCheck?: string;
   /**

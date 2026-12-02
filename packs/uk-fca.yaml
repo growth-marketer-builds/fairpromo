@@ -35,6 +35,9 @@ rules:
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
+      - '\bregulated\s+and\s+(?:secure|safe)\b'
+      - '\b(?:safe|secure)\s+and\s+regulated\b'
+      - '\b(?:exchange|platform|app|wallet|custody)\s+is\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:safe|secure)\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
@@ -104,6 +107,9 @@ rules:
       - '\bto\s+the\s+moon\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
+      - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
+      - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
     fix: >-
       Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
       next to the risks, and add a prominent warning that forecasts are not a reliable indicator of
@@ -374,6 +380,7 @@ rules:
       post runs long, shorten your own words, not the warning. The short version is only for
       platforms whose limit is shorter than the full warning itself.
     insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.'
+    insertFirst: true
 
   - id: uk-fca/crypto-warning-wording
     title: Crypto risk warning reworded
@@ -430,6 +437,9 @@ rules:
       - 'take\s+2\s+mins\s+to\s+learn\s+more'
     fix: Add the link text "Take 2 mins to learn more" after the risk warning, linking to the risk summary.
     insert: 'Take 2 mins to learn more'
+    alsoCheck: >-
+      Make "Take 2 mins to learn more" a working link that opens your risk summary. Plain text does
+      not meet the rule.
 
   # Comparisons and tax
   - id: uk-fca/comparisons-rankings
@@ -546,8 +556,39 @@ rules:
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
     patterns:
-      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in))\b'
+      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now)\b'
+      - '\b(?:zero|no|0%|free\s+of)\s+(?:trading\s+|staking\s+|deposit\s+)?(?:fees?|commission|charges?)\b[^.\n]{0,40}?\b(?:this\s+(?:week|weekend|month)|until\s+\w+|today|for\s+a\s+limited\s+(?:time|period)|for\s+(?:the\s+first\s+)?\d+\s+(?:days|weeks|months))'
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
+
+  - id: uk-fca/crypto-derivatives-retail
+    title: Crypto derivatives or leverage marketed to retail customers
+    check: restricted-products
+    severity: high
+    explanation: >-
+      UK firms must not market, sell or distribute cryptoasset derivatives, such as crypto futures,
+      perpetuals, options, CFDs or leveraged trading, to retail customers. A promotion likely to
+      reach the public cannot offer them at all.
+    source:
+      citation: FCA Handbook COBS 22.6.5R
+      url: https://www.handbook.fca.org.uk/handbook/COBS/22/6.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm must not market a cryptoasset derivative or a non-UK RIE cryptoasset exchange traded
+        note if the marketing is addressed to or disseminated in such a way that it is likely to be
+        received by a retail client.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|tokens?|stablecoins?|DeFi)\b'
+    patterns:
+      - '\b(?:up\s+to\s+)?\d{1,3}\s*[x×]\s+(?:leverage|margin)\b'
+      - '\bleverage(?:d)?\s+(?:of\s+|up\s+to\s+)?\d{1,3}\s*[x×:]'
+      - '\b(?:margin\s+trading|leveraged\s+(?:trading|tokens?|positions?|ETNs?)|perpetual\s+(?:futures|swaps?|contracts?)|perps)\b'
+      - '\b(?:crypto|bitcoin|BTC|ether(?:eum)?|ETH)\s+(?:futures|options|CFDs?|derivatives)\b'
+      - '\bcontracts?\s+for\s+difference\b'
+    fix: >-
+      Remove "{match}" from anything a retail customer is likely to see. Crypto derivatives can only
+      be promoted to professional clients, so check the audience and distribution with your
+      compliance team.
 
   - id: uk-fca/warning-placement
     title: Risk warning buried at the end of the copy

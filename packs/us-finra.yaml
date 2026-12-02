@@ -39,6 +39,8 @@ rules:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|tokens?|coins?)\b[^.\n]{0,40}\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b'
       - '\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b[^.\n]{0,40}\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|tokens?|coins?)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
+      - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
+      - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'

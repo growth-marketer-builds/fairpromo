@@ -5,18 +5,23 @@
 A free pre-check for financial marketing copy. Paste a draft and PromoProof shows the lines a
 compliance or legal team would likely strike, why, the rule and official source behind each one, and
 a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
-fingerprinted record of who signed off.
+fingerprinted record of who signed off, in your browser.
 
 ![Picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
-- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 54 rules in all.
+- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 55 rules in all.
 - **Every flag shows its source:** the rule, a link to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, and every fix is re-checked as you go.
-- **Ready for sign-off:** a Word file with tracked changes for legal, and a tamper-evident approval log for compliance.
-- **Free and private:** it runs in your browser. Nothing you paste or upload leaves the page.
+- **Ready for sign-off:** a Word file with tracked changes for legal, and an approval record that shows if the copy changed after anyone approved it.
+- **Free and private:** it runs in your browser. Nothing you paste or upload leaves the page. Free to use at work under the [PolyForm Shield licence](LICENSE), which only rules out selling a competing product.
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
 always a human's.
+
+**What this is, and what it isn't.** A fast first pass that catches the common reasons copy gets
+struck, before it reaches your compliance team. It is not a full compliance review and it will miss
+things. If it misses something it should catch, or flags something it shouldn't, please
+[open an issue](https://github.com/growth-marketer-builds/promoproof/issues) with the wording.
 
 ## The problem
 
@@ -71,7 +76,7 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
-| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments) and FCA guidance FG24/1 on social media and influencers | 26 | Ready |
+| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 27 | Ready |
 | [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 8 | Ready |
 | [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
 | [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA): misleading advantages, risk warnings, the set statement and white paper details for token offers and listings, interest on stablecoins, e-money token redemption, labelling influencer posts | 7 | Ready |
@@ -82,7 +87,7 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
-All 54 rules were read against the regulators' own pages on 2 December 2026, and a weekly rule
+All 55 rules were read against the regulators' own pages on 2 December 2026, and a weekly rule
 watch that flags changes is on the [next steps](docs/next-steps.md) list.
 
 Findings are grouped into named checks so they can be compared line for line with paid tools:
@@ -115,12 +120,14 @@ review for context and tone is planned, off by default, and will only ever use y
 Three stages: marketing, then compliance, then legal. Each decision records the reviewer, role,
 decision, time, comments, the audience and distribution settings, the findings at the time, and
 optional first and last dates of use. Each entry stores a SHA-256 fingerprint of the exact text
-reviewed and of the entry before it, so an edit after approval shows up straight away.
+reviewed and of the entry before it, so an edit after approval shows up straight away. The exported
+PDF prints the fingerprint of the approved text, so anyone can check a copy against it later.
 
 ![An exported approval log PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
 
-Limits, plainly: reviewer names are typed in, not verified logins. The fingerprints show tampering;
-they cannot prevent it.
+Limits, plainly: the record lives in the browser it was made in, and each reviewer's name is typed
+in, not a verified login. It is a working record of who approved what, not a secure audit trail.
+Anyone who can edit the browser's storage could rebuild it, so keep the exported PDF with your files.
 
 ## Benchmarks
 
