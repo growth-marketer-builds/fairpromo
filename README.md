@@ -8,7 +8,7 @@ See what compliance would likely strike in your financial marketing copy, before
 
 - **55 rules from four rulebooks:** the UK FCA, the US SEC and FINRA, and the EU's MiCA, plus AI claims in every market. Each flag links to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
-- **Tested in the open:** 32 documents written for four marketer personas, 73 of 73 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
+- **Tested in the open:** on its own test set of 32 documents written for four marketer personas, 73 of 73 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
