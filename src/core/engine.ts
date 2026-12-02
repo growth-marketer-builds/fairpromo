@@ -65,6 +65,7 @@ function finding(rule: Rule, line: number, start: number, end: number, match: st
     match,
     suggestion: rule.fix.replace(/\{match\}/g, match),
     insert: rule.insert,
+    alsoCheck: rule.alsoCheck,
   };
 }
 
