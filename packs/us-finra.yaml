@@ -1,0 +1,230 @@
+id: us-finra
+name: US broker-dealer communications (FINRA)
+regulator: Financial Industry Regulatory Authority (FINRA)
+jurisdictions: [US]
+description: >-
+  Checks for US broker-dealer communications with the public under FINRA Rule 2210: promissory and
+  exaggerated claims, predictions of performance, tax-free claims, comparisons, testimonials and
+  references to FINRA. The rule applies to FINRA member firms. Pattern checks only catch wording.
+  They cannot judge whether a claim is true or whether the communication needed filing or approval
+  by a registered principal.
+
+rules:
+  - id: us-finra/promissory-claims
+    title: Promise of a guaranteed or risk-free result
+    check: promissory-language
+    severity: high
+    explanation: >-
+      FINRA does not allow false, exaggerated, unwarranted, promissory or misleading statements in
+      any communication. Calling an investment guaranteed, risk-free or impossible to lose on is a
+      promise the firm cannot keep.
+    source:
+      citation: FINRA Rule 2210(d)(1)(B)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        No member may make any false, exaggerated, unwarranted, promissory or misleading statement
+        or claim in any communication.
+    patterns:
+      - '\bguarantee(?:d|s)?\s+(?:returns?|income|profits?|gains?|growth|results?|yield|payouts?)\b'
+      - '\b(?:returns?|income|profits?|gains?|growth|results?)\s+(?:is|are)\s+guaranteed\b'
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
+      - '\bsure\s+thing\b'
+      - "\\b(?:can(?:'|’)?t|cannot)\\s+(?:go\\s+wrong|miss|fail)\\b"
+    unless:
+      - 'not\s+(?:be\s+)?guaranteed'
+      - 'no\s+guarantee'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
+      - '\bno\s+investment\s+is\s+risk[- ]free\b'
+      - '\bFDIC[- ]insured\b'
+    fix: >-
+      Remove "{match}". Describe what the product does without promising a result, and say plainly
+      that investing involves risk, including possible loss of the money invested.
+
+  - id: us-finra/predictions
+    title: Prediction or projection of performance
+    check: forward-looking
+    severity: high
+    explanation: >-
+      Communications may not predict or project performance or imply that past performance will
+      recur. A worked example of mathematical principles, an investment analysis tool that meets
+      Rule 2214 and a research price target with a reasonable basis are the exceptions.
+    source:
+      citation: FINRA Rule 2210(d)(1)(F)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        Communications may not predict or project performance, imply that past performance will
+        recur or make any exaggerated or unwarranted claim, opinion or forecast.
+    patterns:
+      - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:return|earn|make|grow|gain|double|triple|rise|soar|beat\s+the\s+market|outperform)\b'
+      - '\b(?:could|might|may)\s+be\s+worth\s+\d+(?:\.\d+)?\s*%\s+more\b'
+      - '\b(?:projected|expected|forecast|target(?:ed)?)\s+(?:annual\s+)?(?:returns?|yield|growth)\s+of\s+\d+(?:\.\d+)?\s*%'
+      - '\b(?:do|does|did)\s+it\s+again\b'
+      - '\b(?:keep|continue)s?\s+(?:to\s+)?(?:deliver|beat|outperform|return|grow)(?:ing)?\b'
+    fix: >-
+      Take out "{match}". Show only past figures with their period and source, and say that past
+      performance does not guarantee future results.
+
+  - id: us-finra/exaggerated-claims
+    title: Exaggerated or unwarranted claim
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      Superlatives such as "the best" or "number one" read as exaggerated or unwarranted unless the
+      communication backs them with a named, current and fair source.
+    source:
+      citation: FINRA Rule 2210(d)(1)(B) and (d)(1)(F)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        No member may make any false, exaggerated, unwarranted, promissory or misleading statement
+        or claim in any communication.
+    patterns:
+      - '\b(?:the\s+)?best\s+(?:investment|broker(?:age)?|fund|stock|returns?|rates?|app|platform|account|way\s+to\s+invest)\b'
+      - '\b(?:#\s?1|number\s+one|no\.\s?1)\b'
+      - '\bunbeatable\b'
+      - '\bskyrocket(?:s|ing)?\b'
+      - '\bto\s+the\s+moon\b'
+      - '\b(?:once\s+in\s+a\s+lifetime|life[- ]changing)\s+(?:opportunity|returns?|wealth)\b'
+    unless:
+      - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|awarded\s+by)\b'
+    fix: >-
+      Cut "{match}", or back it with the name of the ranking body, the date, the category and how
+      many firms or products were compared, next to the claim.
+
+  - id: us-finra/tax-free-claims
+    title: Tax-free claim without saying which taxes
+    check: tax-guaranteed-income
+    severity: medium
+    kind: requires
+    explanation: >-
+      A retail communication that calls income tax-free or tax-exempt must say which income taxes
+      apply or which do not, unless the income is free from every applicable tax. Returns that are
+      only tax-deferred may not be called tax-free.
+    source:
+      citation: FINRA Rule 2210(d)(4)(A) and (B)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        In retail communications and correspondence, references to tax-free or tax-exempt income
+        must indicate which income taxes apply, or which do not, unless income is free from all
+        applicable taxes.
+    audiences: [retail]
+    when:
+      - '\btax[- ](?:free|exempt)\b'
+      - '\bfree\s+(?:of|from)\s+(?:income\s+)?tax(?:es)?\b'
+    requires:
+      - '\b(?:federal|state|local)\b[^.\n]{0,40}\btax'
+      - '\btax(?:es)?\b[^.\n]{0,40}\b(?:federal|state|local)\b'
+      - '\bfree\s+(?:from|of)\s+all\s+(?:applicable\s+)?taxes\b'
+    fix: >-
+      Say exactly which taxes the income is free of (for example federal income tax) and which still
+      apply. If tax is only postponed until withdrawal, call it tax-deferred, not tax-free.
+    insert: 'Income is exempt from federal income tax. State and local taxes may apply.'
+
+  - id: us-finra/comparison-differences
+    title: Comparison that may not show the material differences
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      A retail communication that compares investments or services must disclose every material
+      difference between them, such as investment objectives, costs, liquidity, safety, guarantees
+      or insurance, volatility and tax features.
+    source:
+      citation: FINRA Rule 2210(d)(2)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        Any comparison in retail communications between investments or services must disclose all
+        material differences between them.
+    audiences: [retail]
+    patterns:
+      - '\b(?:better|higher|lower|cheaper|safer)\s+than\s+(?:a\s+|an\s+|your\s+|the\s+)?(?:bank|savings|CDs?|certificates?\s+of\s+deposit|bonds?|treasur(?:y|ies)|index\s+funds?|competitors?|other\s+(?:brokers?|banks?|funds?|apps?))\b'
+      - '\b(?:beats?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P\s*500|market|index|bank|savings|CDs?|competition)\b'
+      - '\bvs\.?\s+(?:a\s+|your\s+)?(?:bank|savings|CDs?)\b'
+    fix: >-
+      Next to "{match}", set out the material differences between the two, including risk, costs,
+      liquidity, insurance or guarantees and tax treatment.
+
+  - id: us-finra/testimonial-disclosures
+    title: Customer testimonial without the required statements
+    check: testimonials-endorsements
+    severity: medium
+    kind: requires
+    explanation: >-
+      A retail communication with a testimonial about the firm's advice or investment performance
+      must prominently say that the testimonial may not represent other customers' experience and
+      is no guarantee of future performance or success. A testimonial paid more than $100 in value
+      must also say it is paid.
+    source:
+      citation: FINRA Rule 2210(d)(6)(B)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        The fact that the testimonial may not be representative of the experience of other
+        customers. The fact that the testimonial is no guarantee of future performance or success.
+        If more than $100 in value is paid for the testimonial, the fact that it is a paid
+        testimonial.
+    audiences: [retail]
+    when:
+      - '\b(?:customer|client|investor|member)s?\s+(?:says?|said|told\s+us|reviews?|testimonials?|stor(?:y|ies))\b'
+      - '\btestimonials?\b'
+      - '["“][^"”\n]{15,}["”]\s*,?\s*(?:-|\u2013|\u2014|says|said)\s*\w+'
+    requires:
+      - 'not\s+(?:be\s+)?representative\s+of\s+(?:the\s+)?(?:experience|experiences)\s+of\s+other'
+    fix: >-
+      Add, prominently and next to the testimonial, that it may not be representative of other
+      customers' experience and is no guarantee of future performance or success. Say it is a paid
+      testimonial if more than $100 in value was paid.
+    insert: 'This testimonial may not be representative of the experience of other customers and is no guarantee of future performance or success.'
+
+  - id: us-finra/regulator-endorsement
+    title: Claim that FINRA or a regulator approves or backs the firm
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A firm may show that it is a FINRA member, but it may not state or imply that FINRA or any
+      other regulator endorses, indemnifies or guarantees its business, selling methods or any
+      security.
+    source:
+      citation: FINRA Rule 2210(e)(1)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        Neither states nor implies that FINRA, or any other corporate name or facility owned by
+        FINRA, or any other regulatory organization endorses, indemnifies, or guarantees the
+        member's business practices, selling methods, the class or type of securities offered, or
+        any specific security.
+    patterns:
+      - '\b(?:FINRA|SEC|regulator)[- ](?:approved|endorsed|backed|certified|guaranteed|insured)\b'
+      - '\b(?:approved|endorsed|backed|certified|guaranteed|vetted)\s+by\s+(?:the\s+)?(?:FINRA|SEC|Securities\s+and\s+Exchange\s+Commission|regulators?)\b'
+    fix: >-
+      Remove "{match}". You can say "Member FINRA/SIPC" in the approved format, but not that a
+      regulator approves, backs or guarantees the firm or a product.
+
+  - id: us-finra/member-name
+    title: Retail communication must name the member firm
+    check: missing-disclosure
+    severity: low
+    kind: reminder
+    explanation: >-
+      Every retail communication must prominently show the name of the member firm, or the name
+      under which it mainly does broker-dealer business as shown on its Form BD. PromoProof cannot tell which name is the
+      member's, so it reminds you to check.
+    source:
+      citation: FINRA Rule 2210(d)(3)(A)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-02'
+      basis: >-
+        All retail communications and correspondence must prominently disclose the name of the
+        member, or the name under which the member's broker-dealer business primarily is conducted
+        as disclosed on the member's Form BD.
+    audiences: [retail]
+    when:
+      - '\b(?:invest(?:ing|ment|ments|or|ors)?|stocks?|shares|securities|ETFs?|funds?|bonds?|options|brokerage|trading|portfolio|IRA|401\(k\))\b'
+    fix: >-
+      Make sure the member firm's name (as on its Form BD) appears prominently, not only in the fine
+      print.
