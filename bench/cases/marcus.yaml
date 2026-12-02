@@ -1,0 +1,68 @@
+persona: Marcus, campaign lead at a bank that markets investing in the UK and the US
+cases:
+  - id: marcus-uk-isa-email
+    settings: { contentType: email, audience: retail, countries: [GB], excludedCountries: [], channels: [email] }
+    text: |
+      Subject: The best Stocks and Shares ISA in the UK is back
+      Rated number one by thousands of customers, the Example Bank ISA lets you invest up to £20,000 a year.
+      Every penny of growth is tax-free.
+      Our Global Growth fund returned 22% last year.
+      Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
+    expect:
+      - { rule: uk-fca/comparisons-rankings, line: 1 }
+      - { rule: uk-fca/comparisons-rankings, line: 2 }
+      - { rule: uk-fca/tax-treatment, line: 3 }
+      - { rule: uk-fca/past-performance-warning, line: 4 }
+      - { rule: uk-fca/past-performance-period-source, line: 4 }
+
+  - id: marcus-us-landing
+    settings: { contentType: landing-page, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
+    text: |
+      Example Invest: the best brokerage account for new investors
+      Our managed portfolios beat the S&P 500 and are on track to return 11% a year.
+      "I finally feel in control of my money," says Jordan, an Example Invest customer.
+      Example Invest is SEC-approved and a member of FINRA.
+    expect:
+      - { rule: us-finra/exaggerated-claims, line: 1 }
+      - { rule: us-finra/comparison-differences, line: 2 }
+      - { rule: us-finra/predictions, line: 2 }
+      - { rule: us-sec/benefits-without-risks, line: 2 }
+      - { rule: us-finra/testimonial-disclosures, line: 3 }
+      - { rule: us-sec/testimonial-disclosures, line: 3 }
+      - { rule: us-finra/regulator-endorsement, line: 4 }
+      - { rule: us-sec/government-approval, line: 4 }
+      - { rule: us-finra/member-name, line: 0 }
+
+  - id: marcus-us-factsheet
+    settings: { contentType: deck, audience: professional, countries: [US], excludedCountries: [], channels: [email] }
+    text: |
+      Example Bank Wealth Core Equity Composite, for financial professionals only
+      Gross return of 14.2% in 2025.
+      Backtested to 2005, the strategy would have returned 12% a year.
+      We recommended Example Corp in March before it doubled.
+    expect:
+      - { rule: us-sec/gross-without-net, line: 2 }
+      - { rule: us-sec/benefits-without-risks, line: 2 }
+      - { rule: us-sec/hypothetical-performance, line: 3 }
+      - { rule: us-sec/hypothetical-performance, line: 3 }
+      - { rule: us-sec/specific-advice, line: 4 }
+
+  - id: marcus-us-tax-free
+    settings: { contentType: ad, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
+    text: |
+      Tax-free income from Example Municipal Bond Fund.
+      Investing involves risk, including possible loss of principal.
+      Example Bank Securities LLC, Member FINRA/SIPC.
+    expect:
+      - { rule: us-finra/tax-free-claims, line: 1 }
+      - { rule: us-finra/member-name, line: 0 }
+
+  - id: marcus-us-clean
+    settings: { contentType: landing-page, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
+    text: |
+      Example Invest: a simple way to start investing
+      Build a diversified portfolio of low-cost ETFs, with fees shown before you buy.
+      All investing involves risk, including the possible loss of the money you invest.
+      Example Invest is a brokerage service of Example Bank Securities LLC, Member FINRA/SIPC.
+    expect:
+      - { rule: us-finra/member-name, line: 0 }

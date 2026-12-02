@@ -44,8 +44,9 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
-| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; past and future performance; cryptoassets and other high-risk investments) and FCA guidance FG24/1 on social media and influencers | 24 | Ready |
-| `us-sec`, `us-finra` | SEC Marketing Rule, FINRA Rule 2210 | | Next |
+| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments) and FCA guidance FG24/1 on social media and influencers | 26 | Ready |
+| [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 7 | Ready |
+| [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
 | `eu-mica` | EU Markets in Crypto-Assets Regulation | | Next |
 | `ca-ciro` | Canada | | Next |
 | `apac` | Singapore, Hong Kong, Australia | | Next |
@@ -94,12 +95,14 @@ they cannot prevent it.
 
 ## Benchmarks
 
-Rules engine only, run on 2 December 2026 over 17 documents written for two of the six personas.
+Rules engine only, run on 2 December 2026 over 22 documents written for three of the six personas.
 `npm run bench` reproduces it.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| uk-fca | 31 | 30 | 96.8% | 31 | 1 (3.2%) | 1 of 4 |
+| uk-fca | 36 | 35 | 97.2% | 36 | 1 (2.8%) | 1 of 4 |
+| us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
+| us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
 
 Please read these with care. The maintainer wrote both the rules and the test documents, and the
 rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. An independent test
