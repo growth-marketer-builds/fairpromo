@@ -419,17 +419,15 @@ function setupStatic() {
   );
 
   const available = PACKS.map((p) => p.id);
-  const covered: string[] = [];
   const countries = $('countries');
   for (const [code, name] of REGIONS) {
     const codes = code === 'EU' ? ['FR'] : [code];
     const hasPack = packsForCountries(codes, available).some((p) => (COUNTRY_PACKS[codes[0]!] ?? []).includes(p));
-    if (hasPack) covered.push(name);
-    countries.append(
-      h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, disabled: !hasPack, onchange: readCountries }), name, hasPack ? null : h('span', { class: 'visually-hidden' }, ' (coming soon)')),
-    );
+    // Only places with rules are offered. The rest are named once in the note below.
+    if (!hasPack) continue;
+    countries.append(h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, onchange: readCountries }), name));
   }
-  $('packs-note').textContent = `Ready now: ${covered.join(', ')}. The places with dashed outlines are coming soon.`;
+  $('packs-note').textContent = 'Coming next: Canada, Asia Pacific and the Middle East.';
   const firm = $('us-firm');
   for (const [value, label] of [
     ['adviser', 'An investment adviser (SEC rules)'],

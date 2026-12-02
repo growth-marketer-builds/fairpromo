@@ -755,12 +755,6 @@ main.wrap {
   accent-color: var(--primary);
 }
 
-.chips label:has(input:disabled) {
-  cursor: not-allowed;
-  border-style: dashed;
-  color: var(--ink-2);
-}
-
 /* Step 3 */
 .result-head {
   display: flex;
@@ -821,8 +815,13 @@ main.wrap {
   margin-bottom: 10px;
 }
 
+.panel-head {
+  flex-wrap: wrap;
+}
+
 .panel-head h2 {
   margin: 0;
+  white-space: nowrap;
 }
 
 .note {
