@@ -3,6 +3,21 @@
 How PromoProof was tested, where it fails, and what changed because of it. Numbers come from
 `npm run bench`, rules engine only. The raw output is in [bench/results.json](../bench/results.json).
 
+## Run of 2 December 2026, AI claims pack
+
+28 documents. The AI pack runs on every document, whatever the market, so all 26 earlier documents
+are also a test of it: it raised nothing on any of them. Two new documents are Priya's: an AI
+investing app page with four planted problems, and a plain explanation of how an app uses machine
+learning, which should only get the low "needs proof" check.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
+
+The first run raised the "needs proof" check on every line that said "our AI", three times on one
+page. A claim that a product uses AI needs proof once, so that check now looks only for wording such
+as "AI-powered", "powered by AI" and "uses AI".
+
 ## Run of 2 December 2026, EU MiCA pack
 
 26 documents. Four new ones are EU versions of Lena's crypto posts: a token listing, a stablecoin

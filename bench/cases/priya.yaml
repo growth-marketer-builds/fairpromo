@@ -83,3 +83,26 @@ cases:
       Choose from three portfolios, from cautious to adventurous.
       Fees are 0.45% a year, all in. There is no charge to pay in or take money out.
     expect: []
+
+  - id: priya-ai-landing
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Meet Example Autopilot, the UK's first AI-powered investing app.
+      Our AI predicts market dips so you buy at the right time.
+      Let our AI invest for you while you get on with life.
+      Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
+    expect:
+      - { rule: ai-and-advertising-claims/first-or-only-ai, line: 1 }
+      - { rule: ai-and-advertising-claims/ai-use-proof, line: 1 }
+      - { rule: ai-and-advertising-claims/ai-forecasts, line: 2 }
+      - { rule: ai-and-advertising-claims/ai-money-claims, line: 3 }
+
+  - id: priya-ai-plain
+    clean: true
+    settings: { contentType: blog, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      How Example App sorts your spending
+      Example App uses machine learning to put each payment into a category, such as food or travel.
+      In our tests it picked the right category about nine times in ten, and you can change any it gets wrong.
+    expect:
+      - { rule: ai-and-advertising-claims/ai-use-proof, line: 2 }
