@@ -5,7 +5,7 @@ compliance or legal team would likely strike, why, the rule and official source 
 a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
 fingerprinted record of who signed off.
 
-![Picking an example crypto post, seeing five things to fix, and swapping in the required risk warning with one click](docs/images/demo.gif)
+![Picking an example press release, seeing four things to fix, and adding each required warning with one click until it reads All 4 fixed, ready for review](docs/images/demo.gif)
 
 - **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 53 rules in all.
 - **Every flag shows its source:** the rule, a link to the official text and the date it was checked.
@@ -110,7 +110,7 @@ decision, time, comments, the audience and distribution settings, the findings a
 optional first and last dates of use. Each entry stores a SHA-256 fingerprint of the exact text
 reviewed and of the entry before it, so an edit after approval shows up straight away.
 
-![An exported approval log PDF with two approvals and their fingerprints](docs/images/approval-log.png)
+![An exported approval log PDF with marketing, compliance and legal approvals over two days, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
 
 Limits, plainly: reviewer names are typed in, not verified logins. The fingerprints show tampering;
 they cannot prevent it.
