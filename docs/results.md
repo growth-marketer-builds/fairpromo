@@ -5,19 +5,35 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 10, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 11, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
 | ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 42 | 41 | 97.6% | 42 | 1 (2.4%) | 1 of 6 |
+| uk-fca | 42 | 42 | 100% | 42 | 0 | 0 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 11, 2 December 2026: the last miss and the last false alarm
+
+1. **Miss fixed.** "Your Growth Pot could be worth 20% more by next summer" never says invest, fund
+   or shares, so the capital at risk check did not run. A promise that a pot or balance "could be
+   worth" or "could grow by" a percentage now counts as investment copy.
+2. **False alarm fixed.** A quarterly statement email that mentions "how each fund has moved" was
+   asked for a capital at risk line. A statement, tax certificate or contract note sent to an
+   existing customer is a service message, not a promotion, so it is now left alone, unless it
+   also sells, for example "top up now".
+
+Each fix has two new tests with wording the 32 documents do not use. The benchmark is now 73 of 73
+planted problems caught with no false alarms. Read that with care: both fixes were written after
+seeing these two failures, so this set no longer shows how PromoProof does on copy it has never
+seen. Run 10 below shows fresh phrasing still slips through. An independent test set is the next
+honest measure.
 
 ## Run 10, 2 December 2026: two more rounds of final review
 

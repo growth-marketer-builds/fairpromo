@@ -146,7 +146,7 @@ Rules engine only, run on 2 December 2026 over 32 documents written for four of 
 | --- | --- | --- | --- | --- | --- | --- |
 | ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 42 | 41 | 97.6% | 42 | 1 (2.4%) | 1 of 6 |
+| uk-fca | 42 | 42 | 100% | 42 | 0 | 0 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
@@ -219,5 +219,5 @@ change. Claude Code wrote most of the code and first drafts. The commits show th
 It was built in a one-day sprint on 2 December 2026. That day, every rule's source was opened on the
 regulator's own site and its wording checked against the rule. Repeated reviews by AI agents
 playing compliance officers, marketers and first-time users found misses that were then fixed,
-recorded across ten runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
+recorded across eleven runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
 rules yet. That review is the next step, and its findings will be published here.

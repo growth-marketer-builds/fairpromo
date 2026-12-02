@@ -160,6 +160,8 @@ rules:
       # Job titles and bond grades ("chief investment officer", "investment grade") are not investing.
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team))'
       - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|staking|memecoins?|altcoins?)\b'
+      # A promise that a pot or balance will be worth more is an investment claim, whatever it is called.
+      - '\b(?:could|will|might|may|should)\s+(?:be\s+)?(?:worth|grow\s+(?:by\s+)?)\s*(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s*(?:more)?'
     requires:
       - 'capital\s+(?:is\s+)?at\s+risk'
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
@@ -169,6 +171,8 @@ rules:
     # does not put capital at risk.
     unless:
       - '^(?![\s\S]*\b(?:stocks|shares|funds?|invest(?:ing|ment|ments)?|portfolio|crypto|bonds?)\b)[\s\S]*\bcash\s+ISA\b'
+      # An account statement or service message to an existing customer is not a promotion.
+      - '^(?![\s\S]*\b(?:invest\s+(?:now|today)|top\s+up|sign\s+up|open\s+an?\s+account|join|buy|offer|bonus|returns?\s+of)\b)[\s\S]*\byour\s+(?:monthly\s+|quarterly\s+|annual\s+|yearly\s+)?(?:statement|tax\s+certificate|contract\s+note)\s+(?:is|for)\b'
     # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
     skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording]
     fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
