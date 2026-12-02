@@ -241,13 +241,11 @@ a:hover {
   }
 }
 
+/* On phones the button keeps its words: the people it is for need to find it. */
 @media (max-width: 420px) {
-  #comfort span {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
+  .comfort {
+    padding-inline: 10px;
+    font-size: 0.875rem;
   }
 }
 
@@ -317,14 +315,19 @@ a:hover {
   color: var(--go);
 }
 
+/* On phones every step keeps its name, in smaller type, so the map of the task never changes. */
 @media (max-width: 640px) {
-  .steps li:not(:has([aria-current='step'])) .label-long {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
+  .steps ol {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2px 4px;
+  }
+  .steps .label-long {
+    font-size: 0.8125rem;
+  }
+  .steps button {
+    gap: 6px;
+    padding: 4px 8px 4px 4px;
   }
 }
 
@@ -879,8 +882,6 @@ main.wrap {
   gap: 6px;
   font-weight: 700;
   font-size: 0.875rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
   white-space: nowrap;
 }
 
@@ -1153,8 +1154,6 @@ main.wrap {
   border-width: 4px;
   border-color: var(--go);
   color: var(--go);
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
 }
 
 .signoff {

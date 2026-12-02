@@ -31,7 +31,7 @@ export interface DocxOptions {
   date?: Date;
 }
 
-const SEV = { high: 'High', medium: 'Medium', low: 'Low' } as const;
+const SEV = { high: 'Must fix', medium: 'Should fix', low: 'Check' } as const;
 
 function commentText(f: Finding): string[] {
   return [
