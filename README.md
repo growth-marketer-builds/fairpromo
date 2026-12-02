@@ -4,7 +4,7 @@ A free pre-check for financial marketing copy. PromoProof flags the lines a comp
 would likely strike, explains why, cites the rule and the official source, and suggests a fix. Then
 it exports a Word file with tracked changes and keeps a fingerprinted record of who signed off.
 
-![PromoProof flagging a crypto social post: a sign-up bonus, time pressure and a reworded risk warning, each with the FCA rule behind it](docs/images/demo-findings.png)
+![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
 ## The problem
 
@@ -28,7 +28,7 @@ npm ci
 npm run demo
 ```
 
-Then open http://localhost:4173 and pick a sample. Everything runs in your browser. Nothing you paste
+Then open http://localhost:4173 and pick an example. Everything runs in your browser. Nothing you paste
 or upload leaves the page.
 
 ## Who it is for
@@ -36,6 +36,16 @@ or upload leaves the page.
 Marketing, content, social and PR teams at banks, fintechs, asset managers and crypto firms who want
 fewer rounds with compliance. And the compliance and legal reviewers who want issues pre-flagged with
 citations and a clean record of who approved what.
+
+## Made to be easy
+
+The demo is four steps: your copy, who it is for, fix what was found, sign-off. Each screen asks for
+one thing. Problems are listed in the order to fix them, marked in the copy with a shape as well as a
+colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
+the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
+with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
+The page uses Atkinson Hyperlegible Next, a typeface designed for low-vision readers, works with a
+keyboard and screen reader, and is checked with axe on desktop and phone, in light and dark mode.
 
 ## What it checks
 
