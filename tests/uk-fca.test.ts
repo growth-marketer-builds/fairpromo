@@ -29,6 +29,11 @@ describe('uk-fca: fair, clear and not misleading', () => {
     expect(ids('Returns are not guaranteed.')).not.toContain('uk-fca/guaranteed-protected-secure');
   });
 
+  it('does not flag a question about protection', () => {
+    expect(ids('Is my money protected?')).not.toContain('uk-fca/guaranteed-protected-secure');
+    expect(ids('Your investment is completely safe with us.')).toContain('uk-fca/guaranteed-protected-secure');
+  });
+
   it('does not flag a guarantee scheme', () => {
     expect(ids('Deposits are covered by a guarantee scheme up to a limit.')).not.toContain(
       'uk-fca/guaranteed-protected-secure',
@@ -95,6 +100,12 @@ describe('uk-fca: cryptoassets', () => {
 describe('uk-fca: performance', () => {
   it('asks for the past performance warning', () => {
     expect(ids('The fund returned 12% last year.')).toContain('uk-fca/past-performance-warning');
+    expect(ids('Our portfolios have grown by 9% a year over the past five years.')).toContain('uk-fca/past-performance-warning');
+  });
+
+  it('leaves past figures to the past performance rules, not the yield rule', () => {
+    expect(ids('Our portfolios have grown by 9% a year over the past five years.')).not.toContain('uk-fca/yield-balance');
+    expect(ids('Earn 7% a year on your savings pot.')).toContain('uk-fca/yield-balance');
   });
 });
 
