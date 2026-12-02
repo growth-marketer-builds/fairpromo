@@ -8,3 +8,4 @@ site/build/
 local-data/
 coverage/
 .DS_Store
+src/generated/
