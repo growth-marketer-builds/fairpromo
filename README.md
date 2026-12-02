@@ -61,7 +61,7 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 | `ca-ciro` | Canada | | Next |
 | `apac` | Singapore, Hong Kong, Australia | | Next |
 | `middle-east` | UAE (VARA, DFSA, FSRA) and Saudi Arabia | | Next |
-| `ai-and-advertising-claims` | AI and technology claims, runs everywhere | | Next |
+| [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof (SEC, FTC and CAP Code sources) | 5 | Ready |
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
@@ -105,13 +105,14 @@ they cannot prevent it.
 
 ## Benchmarks
 
-Rules engine only, run on 2 December 2026 over 26 documents written for three of the six personas.
+Rules engine only, run on 2 December 2026 over 28 documents written for three of the six personas.
 `npm run bench` reproduces it.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 36 | 35 | 97.2% | 36 | 1 (2.8%) | 1 of 4 |
+| uk-fca | 36 | 35 | 97.2% | 36 | 1 (2.8%) | 1 of 5 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
 

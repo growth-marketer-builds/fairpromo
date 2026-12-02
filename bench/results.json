@@ -1,8 +1,16 @@
 {
   "date": "2026-12-02",
   "engine": "rules only",
-  "documents": 26,
+  "documents": 28,
   "packs": {
+    "ai-and-advertising-claims": {
+      "planted": 5,
+      "caught": 5,
+      "findings": 5,
+      "falseAlarms": 0,
+      "cleanDocs": 6,
+      "cleanWithHigh": 0
+    },
     "eu-mica": {
       "planted": 8,
       "caught": 8,
@@ -16,7 +24,7 @@
       "caught": 35,
       "findings": 36,
       "falseAlarms": 1,
-      "cleanDocs": 4,
+      "cleanDocs": 5,
       "cleanWithHigh": 1
     },
     "us-finra": {
