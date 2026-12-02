@@ -1,0 +1,39 @@
+{
+  "name": "promoproof",
+  "version": "0.1.0",
+  "description": "A pre-check that flags the lines in financial and AI marketing copy that compliance or legal would likely strike, with the rule, the source and a suggested rewrite.",
+  "license": "SEE LICENSE IN LICENSE",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "promoproof": "dist/cli.js"
+  },
+  "scripts": {
+    "build:packs": "node scripts/build-packs.mjs",
+    "build:cli": "esbuild src/cli/main.ts --bundle --platform=node --format=esm --outfile=dist/cli.js --banner:js=\"#!/usr/bin/env node\"",
+    "build:site": "node scripts/build-site.mjs",
+    "build": "npm run build:packs && npm run build:cli && npm run build:site",
+    "typecheck": "tsc --noEmit",
+    "test": "npm run build:packs && vitest run",
+    "bench": "npm run build:packs && tsx scripts/bench.ts",
+    "scan": "bash scripts/scan.sh",
+    "lint": "tsc --noEmit && node scripts/lint-copy.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "docx": "^9.16.2",
+    "js-yaml": "^5.5.0",
+    "jspdf": "^4.2.1",
+    "mammoth": "^1.13.0"
+  }
+}

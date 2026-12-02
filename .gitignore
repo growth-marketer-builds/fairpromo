@@ -1,0 +1,10 @@
+node_modules/
+dist/
+site/build/
+.env
+.env.*
+*.local
+.private-terms
+local-data/
+coverage/
+.DS_Store
