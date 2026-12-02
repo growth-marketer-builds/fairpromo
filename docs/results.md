@@ -5,7 +5,7 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 9, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 10, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
@@ -18,6 +18,38 @@ Daniel.
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 10, 2 December 2026: two more rounds of final review
+
+The same final reviewer, Fable 5.2, came back twice with new copy of its own.
+
+The second round ran 30 risky lines and 13 fine ones. Fixed, each with a test:
+
+1. **False alarms.** "Past performance does not guarantee future results" and "is not a guarantee
+   of" no longer get a guarantee flag. A login "security token" is no longer read as crypto. "FINRA
+   endorses" no longer counts as a testimonial. Plain "authorised and regulated by the FCA" is no
+   longer flagged unless the copy also mentions something the FCA may not regulate.
+2. **Misses.** "Turn £100 into £1,000", "doubled their money", "FCA approved, so your crypto is in
+   safe hands", "loading up before the halving", "we expect the portfolio to grow by 8%" (UK),
+   "we told clients to buy at $40, now over $800", "22.4% gross", "10 straight years" (US), "early
+   buyers will see 50x", "passive income for life" and "low risk, high reward" (MiCA). The MiCA
+   warning check now needs words about losing money, not just the word "risk".
+
+The third round reran all of those and wrote 15 new lines. Fixed, each with a test: "your coins are
+insured" (UK and MiCA), "a steady 10%", "no catches", "paid out every single week" (UK, FINRA and
+MiCA), an
+Innovative Finance ISA "covered by the FSCS" (UK; cash ISAs still pass), "house prices only ever
+rise" (UK), "had you invested $10,000 in 2015, you would have $84,000" (UK and SEC), "clients who
+followed our picks made 43%" (SEC), "outperformed 99% of its peers" (FINRA), a token that "can
+never fall below 1 euro" (MiCA) and an AI adviser that "never makes mistakes" (AI claims). When
+PromoProof cannot tell what kind of copy it is, it now asks you to pick before it checks.
+
+Still open, and said here so nobody has to find it: "up 300% since launch" with nothing else gets
+no performance flag in the US, and a token that pays "a share of exchange profits" gets no flag,
+because that may make it a security, which is outside the MiCA pack. Every one of these rounds was
+an AI review. A review by a qualified compliance professional is still to come.
+
+The benchmark numbers did not change, because none of the 32 documents used these phrases.
 
 ## Run 9, 2 December 2026: a review from every side
 
@@ -47,18 +79,6 @@ and "it only goes up" (MiCA). The MiCA risk warning check is now "Should fix", b
 66(3) is a general duty to warn clients, not set wording for every advert. The same review doubted
 two citations, COBS 4.2.1R(3) and FINRA Rule 2210(d)(1)(F). Both were read again on the regulators'
 sites and are correct as cited.
-
-A second final review ran 30 more risky lines and 13 fine ones. Fixed, each with a test:
-
-1. **False alarms.** "Past performance does not guarantee future results" and "is not a guarantee
-   of" no longer get a guarantee flag. A login "security token" is no longer read as crypto. "FINRA
-   endorses" no longer counts as a testimonial. Plain "authorised and regulated by the FCA" is no
-   longer flagged unless the copy also mentions something the FCA may not regulate.
-2. **Misses.** "Turn £100 into £1,000", "doubled their money", "FCA approved, so your crypto is in
-   safe hands", "loading up before the halving", "we expect the portfolio to grow by 8%" (UK),
-   "we told clients to buy at $40, now over $800", "22.4% gross", "10 straight years" (US), "early
-   buyers will see 50x", "passive income for life" and "low risk, high reward" (MiCA). The MiCA
-   warning check now needs words about losing money, not just the word "risk".
 
 The benchmark numbers did not change, because none of the 32 documents used these phrases. These
 fixes are covered by tests, not by the benchmark.

@@ -164,7 +164,9 @@ node dist/cli.js packs
 ```
 
 It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
-can run in a pipeline. Formats: `text`, `json`, `docx` and `github`.
+can run in a pipeline. Formats: `text`, `json`, `docx` and `github`. For US copy the command line
+always adds a low-level reminder to check the FINRA member firm's name is prominent, because a
+text match cannot judge prominence. The demo shows it only when you say you are a broker-dealer.
 
 ## In a GitHub workflow
 
@@ -173,7 +175,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.1
+- uses: growth-marketer-builds/promoproof@v0.1.2
   with:
     files: copy/launch-email.md copy/landing.md
     type: email

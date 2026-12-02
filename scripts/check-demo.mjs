@@ -79,6 +79,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await page.click('#to-2');
     if ((await step(page)) !== '2') problems.push(`${where}: Next did not open the questions`);
     if (await wide(page)) problems.push(`${where}: step 2 scrolls sideways`);
+    // This copy gives no clue to its type, so the person has to pick one before the check runs.
+    await page.click('#to-3');
+    if ((await step(page)) !== '2') problems.push(`${where}: the check ran without a copy type`);
+    await page.selectOption('#type', 'landing-page');
     await page.click('#to-3');
     if ((await step(page)) !== '3') problems.push(`${where}: Check my copy did not open the results`);
     if (!/to fix/.test(await page.textContent('#s3-h'))) problems.push(`${where}: own copy headline is wrong`);
