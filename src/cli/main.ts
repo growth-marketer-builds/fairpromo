@@ -38,7 +38,8 @@ function list(value: string | undefined): string[] {
 
 async function readInput(file: string): Promise<string> {
   if (extname(file).toLowerCase() === '.docx') {
-    const mammoth = await import('mammoth');
+    // mammoth is CommonJS, so its functions live on the default export.
+    const mammoth = (await import('mammoth')).default;
     const { value } = await mammoth.extractRawText({ path: file });
     return value;
   }

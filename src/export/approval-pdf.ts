@@ -1,12 +1,12 @@
 import { jsPDF } from 'jspdf';
 import { DISCLAIMER, countryLabel } from '../core/engine.js';
+import { LOG_LIMITS } from '../core/approval.js';
 import type { ApprovalEntry, LogCheck } from '../core/approval.js';
+
+export { LOG_LIMITS };
 
 const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': 'Changes requested' } as const;
 const STAGE = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' } as const;
-
-export const LOG_LIMITS =
-  'Reviewer names and roles are typed in, not verified logins. Each entry stores a SHA-256 fingerprint of the exact text reviewed and of the entry before it, so a later change to the document or the log shows up. The fingerprints show tampering; they cannot prevent it.';
 
 /** A readable PDF of the approval log, for sharing with an auditor or regulator on request. */
 export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'Untitled document'): jsPDF {
