@@ -32,9 +32,13 @@ rules:
       - '\b(?:capital|money|funds|savings|investments?)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
+    # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
-      - 'not\s+guaranteed'
+      - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
+      - "(?:nothing|none\\s+of\\s+this)\\s+is\\s+guaranteed"
+      - "(?:is|are)n(?:'|’)?t\\s+guaranteed"
+      - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -61,6 +65,11 @@ rules:
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bwithout\s+(?:any\s+)?risk\b'
       - '\bsure\s+thing\b'
+    # A warning that something is not risk-free is the opposite of the claim this rule looks for.
+    unless:
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
+      - '\bno\s+investment\s+is\s+risk[- ]free\b'
+      - '\bnothing\s+is\s+risk[- ]free\b'
     fix: >-
       Remove "{match}". State plainly that the value of the investment can go down as well as up
       and that people may get back less than they put in.
