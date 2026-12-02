@@ -1,0 +1,234 @@
+import type { CheckSettings, Finding, Report, Rule, RulePack, Severity } from './types.js';
+import { readability } from './readability.js';
+
+export const DISCLAIMER =
+  "PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. 'No issues found by PromoProof' does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
+
+/** Which packs cover which countries. The AI and advertising claims pack runs everywhere. */
+export const COUNTRY_PACKS: Record<string, string[]> = {
+  GB: ['uk-fca'],
+  US: ['us-sec', 'us-finra'],
+  CA: ['ca-ciro'],
+  SG: ['apac'],
+  HK: ['apac'],
+  AU: ['apac'],
+  AE: ['middle-east'],
+  SA: ['middle-east'],
+};
+export const EU_COUNTRIES = [
+  'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',
+  'LV', 'LT', 'LU', 'MT', 'NL', 'PL', 'PT', 'RO', 'SK', 'SI', 'ES', 'SE',
+];
+for (const c of EU_COUNTRIES) COUNTRY_PACKS[c] = ['eu-mica'];
+export const ALWAYS_PACKS = ['ai-and-advertising-claims'];
+
+export function packsForCountries(countries: string[], available: string[]): string[] {
+  const wanted = new Set<string>(ALWAYS_PACKS);
+  for (const c of countries) for (const p of COUNTRY_PACKS[c.toUpperCase()] ?? []) wanted.add(p);
+  return [...wanted].filter((p) => available.includes(p));
+}
+
+const regexCache = new Map<string, RegExp>();
+function re(pattern: string, global = false): RegExp {
+  const key = (global ? 'g:' : '') + pattern;
+  let r = regexCache.get(key);
+  if (!r) {
+    r = new RegExp(pattern, global ? 'gi' : 'i');
+    regexCache.set(key, r);
+  }
+  r.lastIndex = 0;
+  return r;
+}
+
+function anyMatch(patterns: string[] | undefined, text: string): boolean {
+  return (patterns ?? []).some((p) => re(p).test(text));
+}
+
+function applies(rule: Rule, settings: CheckSettings): boolean {
+  if (rule.contentTypes && !rule.contentTypes.includes(settings.contentType)) return false;
+  if (rule.audiences && !rule.audiences.includes(settings.audience)) return false;
+  return true;
+}
+
+function finding(rule: Rule, line: number, start: number, end: number, match: string): Finding {
+  return {
+    ruleId: rule.id,
+    pack: rule.pack,
+    check: rule.check,
+    title: rule.title,
+    severity: rule.severity,
+    explanation: rule.explanation,
+    source: rule.source,
+    line,
+    start,
+    end,
+    match,
+    suggestion: rule.fix.replace(/\{match\}/g, match),
+    insert: rule.insert,
+  };
+}
+
+const LEGEND = {
+  professional: String.raw`(for|only for|intended for)\s+(use\s+by\s+)?professional\s+(clients|investors)\s+only|professional\s+(clients|investors)\s+only|not\s+for\s+(use\s+by\s+)?retail\s+(clients|investors)`,
+  institutional: String.raw`(for|only for|intended for)\s+institutional\s+(investors|clients|use)\s+only|institutional\s+(investors|clients|use)\s+only|not\s+for\s+(use\s+by\s+)?retail`,
+};
+
+const COUNTRY_NAMES: Record<string, string> = {
+  US: String.raw`(the\s+)?(united\s+states|u\.?s\.?a?\.?|us\s+persons)`,
+  GB: String.raw`(the\s+)?(united\s+kingdom|u\.?k\.?)`,
+  CA: String.raw`canada`,
+  AU: String.raw`australia`,
+  SG: String.raw`singapore`,
+  HK: String.raw`hong\s+kong`,
+  AE: String.raw`(the\s+)?(united\s+arab\s+emirates|u\.?a\.?e\.?)`,
+  SA: String.raw`saudi\s+arabia`,
+  JP: String.raw`japan`,
+};
+
+export function splitLines(text: string): string[] {
+  return text.replace(/\r\n?/g, '\n').split('\n');
+}
+
+export function check(text: string, allPacks: RulePack[], settings: CheckSettings): Report {
+  const available = allPacks.map((p) => p.id);
+  const packIds = settings.packs?.length ? settings.packs.filter((p) => available.includes(p)) : packsForCountries(settings.countries, available);
+  const packs = allPacks.filter((p) => packIds.includes(p.id));
+  const lines = splitLines(text);
+  const findings: Finding[] = [];
+
+  for (const pack of packs) {
+    for (const rule of pack.rules) {
+      if (!applies(rule, settings)) continue;
+      if (rule.when && !anyMatch(rule.when, text)) continue;
+      const kind = rule.kind ?? (rule.requires ? 'requires' : 'pattern');
+
+      if (kind === 'pattern') {
+        lines.forEach((lineText, i) => {
+          if (anyMatch(rule.unless, lineText)) return;
+          for (const h of lineMatches(rule.patterns ?? [], lineText)) {
+            findings.push(finding(rule, i, h.start, h.end, h.match));
+          }
+        });
+      } else if (kind === 'requires') {
+        if (!anyMatch(rule.requires, text)) {
+          const trigger = firstMatch(rule.when ?? [], lines);
+          findings.push(finding(rule, trigger?.line ?? -1, trigger?.start ?? 0, trigger?.end ?? 0, trigger?.match ?? ''));
+        }
+      } else if (kind === 'placement') {
+        const hit = placementProblem(rule, lines);
+        if (hit) findings.push(finding(rule, hit.line, hit.start, hit.end, hit.match));
+      } else if (kind === 'reminder') {
+        findings.push(finding(rule, -1, 0, 0, ''));
+      } else if (kind === 'audience-legend') {
+        if (settings.audience === 'retail') continue;
+        if (!anyMatch([LEGEND[settings.audience]], text)) findings.push(finding(rule, -1, 0, 0, ''));
+      } else if (kind === 'legend-channel-mismatch') {
+        const hasLegend = anyMatch([LEGEND.professional, LEGEND.institutional], text);
+        const publicChannel = settings.channels.includes('public-social');
+        const retail = settings.audience === 'retail';
+        if (hasLegend && (publicChannel || retail)) {
+          const hit = firstMatch([LEGEND.professional, LEGEND.institutional], lines);
+          findings.push(finding(rule, hit?.line ?? -1, hit?.start ?? 0, hit?.end ?? 0, hit?.match ?? ''));
+        }
+      } else if (kind === 'consumer-language') {
+        if (settings.audience === 'retail') continue;
+        lines.forEach((lineText, i) => {
+          for (const h of lineMatches(rule.patterns ?? [], lineText)) {
+            findings.push(finding(rule, i, h.start, h.end, h.match));
+          }
+        });
+      } else if (kind === 'distribution-legend') {
+        for (const country of settings.excludedCountries) {
+          const name = COUNTRY_NAMES[country.toUpperCase()] ?? country;
+          const legend = String.raw`not\s+(for|intended\s+for)\s+(distribution|release|publication|use)[^.\n]{0,40}\b(in|into|to|within)\s+` + name;
+          if (!anyMatch([legend], text)) {
+            findings.push({
+              ...finding(rule, -1, 0, 0, ''),
+              suggestion: rule.fix.replace(/\{country\}/g, countryLabel(country)),
+              insert: (rule.insert ?? '').replace(/\{country\}/g, countryLabel(country)),
+            });
+          }
+        }
+      }
+    }
+  }
+
+  findings.sort((a, b) => sevRank(a.severity) - sevRank(b.severity) || a.line - b.line || a.start - b.start);
+  const counts: Record<Severity, number> = { high: 0, medium: 0, low: 0 };
+  for (const f of findings) counts[f.severity]++;
+  const total = findings.length;
+  const summary =
+    total === 0
+      ? 'No issues found by PromoProof in the packs that ran.'
+      : `PromoProof found ${total} possible issue${total === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`;
+
+  return { settings, packs: packIds, findings, counts, readability: readability(text), summary, disclaimer: DISCLAIMER };
+}
+
+function firstMatch(patterns: string[], lines: string[]): { line: number; start: number; end: number; match: string } | undefined {
+  for (let i = 0; i < lines.length; i++) {
+    for (const p of patterns) {
+      const m = re(p).exec(lines[i] ?? '');
+      if (m) return { line: i, start: m.index, end: m.index + m[0].length, match: m[0] };
+    }
+  }
+  return undefined;
+}
+
+/**
+ * Every match of a rule's patterns on one line. When two patterns catch overlapping text, only the
+ * longer match is kept, so one problem is reported once.
+ */
+function lineMatches(patterns: string[], lineText: string): { start: number; end: number; match: string }[] {
+  const all: { start: number; end: number; match: string }[] = [];
+  for (const p of patterns) {
+    const g = re(p, true);
+    let m: RegExpExecArray | null;
+    while ((m = g.exec(lineText))) {
+      if (m[0].length === 0) {
+        g.lastIndex++;
+        continue;
+      }
+      all.push({ start: m.index, end: m.index + m[0].length, match: m[0] });
+    }
+  }
+  all.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);
+  const kept: typeof all = [];
+  for (const h of all) if (!kept.some((k) => h.start < k.end && k.start < h.end)) kept.push(h);
+  return kept.sort((a, b) => a.start - b.start);
+}
+
+type Hit = { line: number; start: number; end: number; match: string };
+const NO_HIT: Hit = { line: -1, start: 0, end: 0, match: '' };
+
+/** Returns where to report a placement problem, or undefined when the placement is fine. */
+function placementProblem(rule: Rule, lines: string[]): Hit | undefined {
+  const pl = rule.placement ?? {};
+  const filled = lines.flatMap((l, i) => (l.trim() ? [i] : []));
+  if (pl.minLines && filled.length < pl.minLines) return undefined;
+  const hit = firstMatch(rule.requires ?? [], lines);
+  if (!hit) return pl.missing ? NO_HIT : undefined;
+  const pos = filled.indexOf(hit.line);
+  const tooLow = pl.top !== undefined && pos >= pl.top;
+  const onlyAtEnd = pl.notOnlyInLast !== undefined && pos >= filled.length * (1 - pl.notOnlyInLast);
+  return tooLow || onlyAtEnd ? hit : undefined;
+}
+
+function sevRank(s: Severity): number {
+  return s === 'high' ? 0 : s === 'medium' ? 1 : 2;
+}
+
+const COUNTRY_LABELS: Record<string, string> = {
+  US: 'the United States',
+  GB: 'the United Kingdom',
+  CA: 'Canada',
+  AU: 'Australia',
+  SG: 'Singapore',
+  HK: 'Hong Kong',
+  AE: 'the United Arab Emirates',
+  SA: 'Saudi Arabia',
+  JP: 'Japan',
+};
+export function countryLabel(code: string): string {
+  return COUNTRY_LABELS[code.toUpperCase()] ?? code.toUpperCase();
+}

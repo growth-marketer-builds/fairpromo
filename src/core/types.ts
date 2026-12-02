@@ -1,0 +1,156 @@
+export type Severity = 'high' | 'medium' | 'low';
+
+export const CONTENT_TYPES = [
+  'press-release',
+  'blog',
+  'social-post',
+  'influencer-post',
+  'email',
+  'ad',
+  'landing-page',
+  'deck',
+  'video-script',
+  'faq',
+] as const;
+export type ContentType = (typeof CONTENT_TYPES)[number];
+
+export type Audience = 'retail' | 'professional' | 'institutional';
+
+export type Channel =
+  | 'public-social'
+  | 'website'
+  | 'app'
+  | 'email'
+  | 'print'
+  | 'broadcast'
+  | 'private-meeting';
+
+/** Named checks, so results can be compared line for line with other tools. */
+export const CHECKS = {
+  'promissory-language': 'Promissory or exaggerated language',
+  'performance-claims': 'Performance claims',
+  'comparisons-rankings': 'Comparisons and rankings',
+  'testimonials-endorsements': 'Testimonials and endorsements',
+  'tax-guaranteed-income': 'Tax-free or guaranteed income claims',
+  'missing-disclosure': 'Missing disclosures or risk warnings',
+  'incentives': 'Incentives to invest',
+  'audience-legend': 'Audience and distribution legends',
+  'forward-looking': 'Forward-looking statements',
+  'ai-claims': 'AI and technology claims',
+  'prominence': 'Prominence of required information',
+} as const;
+export type CheckId = keyof typeof CHECKS;
+
+export interface Source {
+  citation: string;
+  url: string;
+  /** ISO date the rule text was checked against the official source. */
+  checked: string;
+  /** Short quote or close paraphrase of the official text the rule relies on. */
+  basis: string;
+}
+
+export interface Rule {
+  id: string;
+  pack: string;
+  title: string;
+  regulator: string;
+  check: CheckId;
+  severity: Severity;
+  explanation: string;
+  source: Source;
+  /** Content types this rule applies to. Omit for all. */
+  contentTypes?: ContentType[];
+  /** Audiences this rule applies to. Omit for all. */
+  audiences?: Audience[];
+  /** The rule only runs when one of these patterns appears in the document. */
+  when?: string[];
+  /** Patterns that flag a line. Case-insensitive regular expressions. */
+  patterns?: string[];
+  /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
+  unless?: string[];
+  /** If the rule fires (via `when`) the document must contain one of these. */
+  requires?: string[];
+  /**
+   * How the rule runs. `pattern` (default) flags matching lines. `requires` flags a missing element
+   * when `when` matches. The legend kinds use the audience and distribution settings.
+   */
+  kind?:
+    | 'pattern'
+    | 'requires'
+    | 'placement'
+    | 'reminder'
+    | 'audience-legend'
+    | 'distribution-legend'
+    | 'legend-channel-mismatch'
+    | 'consumer-language';
+  /**
+   * For `placement`: where the text in `requires` must sit. `top` is how many non-empty lines from
+   * the start it must appear within. `notOnlyInLast` flags it when its first appearance is in the
+   * last share of the document (0.3 means the last 30%). `minLines` skips short pieces.
+   * `missing` also flags when the text is not there at all.
+   */
+  placement?: { top?: number; notOnlyInLast?: number; minLines?: number; missing?: boolean };
+  /** Suggested fix. `{match}` is replaced with the flagged text. */
+  fix: string;
+  /** Exact wording to add when something required is missing. */
+  insert?: string;
+}
+
+export interface RulePack {
+  id: string;
+  name: string;
+  regulator: string;
+  jurisdictions: string[];
+  description: string;
+  rules: Rule[];
+}
+
+export interface CheckSettings {
+  contentType: ContentType;
+  audience: Audience;
+  /** ISO country codes where the content will run. */
+  countries: string[];
+  /** ISO country codes it must not reach. */
+  excludedCountries: string[];
+  channels: Channel[];
+  /** Pack ids to run. Defaults to the packs matching `countries`, plus AI and advertising claims. */
+  packs?: string[];
+}
+
+export interface Finding {
+  ruleId: string;
+  pack: string;
+  check: CheckId;
+  title: string;
+  severity: Severity;
+  explanation: string;
+  source: Source;
+  /** Zero-based line index, or -1 for a whole-document finding. */
+  line: number;
+  start: number;
+  end: number;
+  match: string;
+  suggestion: string;
+  /** Text to insert for a missing element. */
+  insert?: string;
+}
+
+export interface Report {
+  settings: CheckSettings;
+  packs: string[];
+  findings: Finding[];
+  counts: Record<Severity, number>;
+  readability: Readability;
+  summary: string;
+  disclaimer: string;
+}
+
+export interface Readability {
+  /** Flesch reading ease, 0 to 100. Higher is easier. */
+  score: number;
+  /** Plain-English label for the score. */
+  label: string;
+  averageSentenceLength: number;
+  hardSentences: { line: number; text: string; words: number }[];
+}
