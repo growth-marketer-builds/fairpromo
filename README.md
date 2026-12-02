@@ -1,0 +1,141 @@
+# PromoProof
+
+A free pre-check for financial marketing copy. PromoProof flags the lines a compliance or legal team
+would likely strike, explains why, cites the rule and the official source, and suggests a fix. Then
+it exports a Word file with tracked changes and keeps a fingerprinted record of who signed off.
+
+![PromoProof flagging a crypto social post: a sign-up bonus, time pressure and a reworded risk warning, each with the FCA rule behind it](docs/images/demo-findings.png)
+
+## The problem
+
+- The UK Financial Conduct Authority (FCA) says 19,766 financial promotions were amended or
+  withdrawn in 2024 after it stepped in, a 97.5% increase on 2023.
+  ([FCA press release, February 2025](https://www.fca.org.uk/news/press-releases/fca-steps-action-against-misleading-financial-adverts))
+- In research by Saifr with US financial marketing and compliance leaders, more than half said a
+  single piece of content takes their team four to five days to clear.
+  ([FinTech Global, June 2026](https://fintech.global/2026/06/25/why-compliance-teams-are-losing-the-content-race/))
+
+Most of what gets bounced is the same handful of issues: a promise that sounds like a guarantee, a
+missing risk warning, a past return with no warning beside it. Writers can fix those themselves if
+they see them first, which leaves compliance free for the hard calls.
+
+## Try it
+
+The live demo goes up with the public release. To run it now:
+
+```sh
+npm ci
+npm run demo
+```
+
+Then open http://localhost:4173 and pick a sample. Everything runs in your browser. Nothing you paste
+or upload leaves the page.
+
+## Who it is for
+
+Marketing, content, social and PR teams at banks, fintechs, asset managers and crypto firms who want
+fewer rounds with compliance. And the compliance and legal reviewers who want issues pre-flagged with
+citations and a clean record of who approved what.
+
+## What it checks
+
+You tell PromoProof the content type, the audience (retail, professional or institutional), where it
+will run, where it must not reach and the channels. It runs the rule packs for those places.
+
+| Pack | Covers | Rules | Status |
+| --- | --- | --- | --- |
+| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; past and future performance; cryptoassets and other high-risk investments) and FCA guidance FG24/1 on social media and influencers | 24 | Ready |
+| `us-sec`, `us-finra` | SEC Marketing Rule, FINRA Rule 2210 | | Next |
+| `eu-mica` | EU Markets in Crypto-Assets Regulation | | Next |
+| `ca-ciro` | Canada | | Next |
+| `apac` | Singapore, Hong Kong, Australia | | Next |
+| `middle-east` | UAE (VARA, DFSA, FSRA) and Saudi Arabia | | Next |
+| `ai-and-advertising-claims` | AI and technology claims, runs everywhere | | Next |
+
+Every rule names its source, links to it and records the date it was checked against the official
+text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
+
+Findings are grouped into named checks so they can be compared line for line with paid tools:
+promissory or exaggerated language, performance claims, comparisons and rankings, testimonials and
+endorsements, tax-free or guaranteed income claims, missing disclosures or risk warnings, incentives,
+audience and distribution legends, forward-looking statements, AI claims, and prominence.
+
+Each document also gets a readability score (Flesch reading ease) with its longest sentences listed,
+as a guide for the FCA Consumer Duty expectation that people can understand what they are sent. It is
+a guide, not a rule.
+
+## How it works
+
+```mermaid
+flowchart LR
+  A[Your copy: paste, .docx, .pdf, .md, .txt, .html] --> B[Settings: type, audience, countries, channels]
+  B --> C[Rules engine: packs for those countries]
+  C --> D[Findings: rule, source, why, fix]
+  D --> E[Word file with comments and tracked changes]
+  D --> F[Sign-off: marketing, compliance, legal]
+  F --> G[Approval log: PDF and CSV]
+```
+
+The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
+and gives the same answer every time, which is what a reviewer needs to trust it. An optional AI
+review for context and tone is planned, off by default, and will only ever use your own key.
+
+## Sign-off and approval log
+
+Three stages: marketing, then compliance, then legal. Each decision records the reviewer, role,
+decision, time, comments, the audience and distribution settings, the findings at the time, and
+optional first and last dates of use. Each entry stores a SHA-256 fingerprint of the exact text
+reviewed and of the entry before it, so an edit after approval shows up straight away.
+
+![An exported approval log PDF with two approvals and their fingerprints](docs/images/approval-log.png)
+
+Limits, plainly: reviewer names are typed in, not verified logins. The fingerprints show tampering;
+they cannot prevent it.
+
+## Benchmarks
+
+Rules engine only, run on 2 December 2026 over 17 documents written for two of the six personas.
+`npm run bench` reproduces it.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| uk-fca | 31 | 30 | 96.8% | 31 | 1 (3.2%) | 1 of 4 |
+
+Please read these with care. The maintainer wrote both the rules and the test documents, and the
+rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. An independent test
+set would likely score lower. [docs/results.md](docs/results.md) lists every miss and false alarm.
+
+## Command line
+
+```sh
+npm ci && npm run build
+node dist/cli.js check examples/crypto-app-retail.txt --country GB
+node dist/cli.js check launch.docx --country GB --audience retail --type social-post --format docx
+node dist/cli.js packs
+```
+
+It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
+can run in a pipeline. Formats: `text`, `json` and `docx`.
+
+## Privacy
+
+The demo and the command line run entirely on your machine. There is no server, no account, no
+analytics and no tracking. The page's content security policy stops it loading anything from
+anywhere else. The approval log is kept in your browser's local storage until you clear it.
+
+## Disclaimer
+
+PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A
+qualified compliance or legal professional must review and approve every communication before it is
+published. 'No issues found by PromoProof' does not mean a communication is compliant. The software is
+provided as is, without warranty, under the PolyForm Shield License 1.0.0.
+
+## Licence
+
+Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
+for free, including at work, for anything except building a product that competes with PromoProof.
+
+## Built with Claude Code
+
+PromoProof was built with [Claude Code](https://claude.com/claude-code). The commits show the work as
+it happened.
