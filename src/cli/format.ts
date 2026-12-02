@@ -1,4 +1,4 @@
-import { splitLines } from '../core/engine.js';
+import { longDate, splitLines } from '../core/engine.js';
 import type { Report } from '../core/types.js';
 
 const SEV_LABEL = { high: 'HIGH', medium: 'MEDIUM', low: 'LOW' } as const;
@@ -23,7 +23,7 @@ export function formatText(report: Report, text: string, color: boolean): string
     out.push(`    Why: ${f.explanation}`);
     out.push(`    Fix: ${f.suggestion}`);
     if (f.insert) out.push(`    Add: ${f.insert}`);
-    out.push(`    Source: ${f.source.citation}, ${f.source.url} (checked ${f.source.checked})`);
+    out.push(`    Source: ${f.source.citation}, ${f.source.url} (checked ${longDate(f.source.checked)})`);
     out.push('');
   }
 

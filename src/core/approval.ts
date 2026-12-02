@@ -34,7 +34,7 @@ export interface ApprovalEntry extends ApprovalInput {
 export const GENESIS = '0'.repeat(64);
 
 export const LOG_LIMITS =
-  'Reviewer names and roles are typed in, not verified logins. Each entry stores a SHA-256 fingerprint of the exact text reviewed and of the entry before it, so a later change to the document or the log shows up. The fingerprints show tampering; they cannot prevent it.';
+  'Reviewer names and roles are typed in, not verified logins. Each entry stores a SHA-256 fingerprint of the exact text reviewed and of the entry before it, so a later change to the document shows up. The record is kept in the browser it was made in. It is a working record of who approved what, not a secure audit trail.';
 
 export function normalise(text: string): string {
   return text.replace(/\r\n?/g, '\n');
