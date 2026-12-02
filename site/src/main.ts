@@ -440,8 +440,10 @@ function renderPreview() {
   const first = musts.sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end)[0];
   const must = shown((f) => f.severity === 'high');
   const should = new Set(inline.filter((f) => f.severity === 'medium' && !musts.some((m) => m.line === f.line && m.start <= f.start && m.end >= f.start)).map((f) => `${f.line}:${f.start}`)).size;
+  const whole = check(s.text, PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) }).findings.length;
+  $('open-preview').textContent = `See all ${whole} things to fix`;
   $('preview-cap').replaceChildren(
-    h('span', {}, `Example: ${s.label.toLowerCase()}`),
+    h('span', {}, 'Three lines from an example email'),
     h('span', { class: 'preview-counts' }, h('span', { class: 'preview-count must' }, sevIcon('high', 'icon'), `${must} must fix`), should ? h('span', { class: 'preview-count should' }, sevIcon('medium', 'icon'), `${should} should fix`) : null),
   );
   if (!first) return;
@@ -675,7 +677,7 @@ function toStep2() {
       hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
     } else {
       $<HTMLSelectElement>('type').value = '';
-      hint.textContent = 'PromoProof could not tell what kind of copy this is. Please pick one, so the right rules run.';
+      hint.textContent = 'Pick the closest match. The rules change with the kind of copy.';
     }
   }
   goTo(2);
@@ -823,9 +825,8 @@ function renderHead() {
   lengthNote.replaceChildren(
     ...(over
       ? [
-          sevIcon('medium'),
-          h('span', { class: 'item-title' }, `Post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows`),
-          h('span', { class: 'status-word sev-should' }, h('span', { class: 'visually-hidden' }, ', '), 'Should fix'),
+          h('span', { class: 'also-label' }, 'Also worth knowing'),
+          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows.`),
           h('span', { class: 'length-advice' }, 'The end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.'),
         ]
       : []),
@@ -884,9 +885,14 @@ function renderDoc() {
         c = Math.max(rwEnd(rw), c + 1);
         continue;
       }
-      const o = owner[c];
+      // Touching or overlapping problems read as one phrase, so they get one mark, led by the strongest.
+      let o = owner[c];
       let end = c + 1;
-      while (end < text.length && owner[end] === o && !rewrites.some((f) => f.start === end)) end++;
+      while (end < text.length && (o ? !!owner[end] : !owner[end]) && !rewrites.some((f) => f.start === end)) {
+        const next = owner[end];
+        if (o && next && sevRank(next.severity) > sevRank(o.severity)) o = next;
+        end++;
+      }
       const chunk = text.slice(c, end);
       if (o) {
         const key = keyOf(o);
@@ -907,8 +913,9 @@ function renderDoc() {
                 }
               },
             },
-            icon(SEV[o.severity].shape, 'icon', true),
-            chunk,
+            // The icon stays on the same line as the first word.
+            h('span', { class: 'nw' }, icon(SEV[o.severity].shape, 'icon', true), chunk.split(/(?<=\S)(?=\s)/)[0] ?? chunk),
+            chunk.slice((chunk.split(/(?<=\S)(?=\s)/)[0] ?? chunk).length),
           ),
         );
       } else body.append(chunk);

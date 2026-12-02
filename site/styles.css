@@ -30,7 +30,7 @@
   --ink: #14233a;
   --ink-2: #4a5468;
   --rule: #e0dacd;
-  --rule-strong: #9a9384;
+  --rule-strong: #857e6f;
   --primary: #1b3558;
   --primary-hover: #254673;
   --primary-ink: #ffffff;
@@ -42,7 +42,7 @@
   --should-bg: #fdf0d9;
   --check: #2a5b94;
   --check-bg: #e6eef8;
-  --focus: #d98e04;
+  --focus: #a35f00;
   --ins: #16703e;
   --del: #b4231a;
   --shadow: 0 1px 2px rgb(40 30 10 / 6%), 0 8px 24px -8px rgb(40 30 10 / 14%);
@@ -87,9 +87,9 @@
     --ins: #7fd3a1;
     --del: #ff9d92;
     --shadow: 0 1px 2px rgb(0 0 0 / 30%), 0 10px 28px -10px rgb(0 0 0 / 60%);
-    --logo-tile: #ece8df;
-    --logo-mark: #1b3558;
-    --logo-tick: #16703e;
+    --logo-tile: #2b3038;
+    --logo-mark: #ece8df;
+    --logo-tick: #7fd3a1;
     color-scheme: dark;
   }
 }
@@ -99,6 +99,12 @@
   --leading: 1.85;
   --tracking: 0.02em;
   --word: 0.1em;
+  --ink-2: var(--ink);
+}
+
+/* In Easier reading, the small labels grow too, to at least 16px. */
+.easy-read :is(.hint, .status, .status-word, .item-body h3, .steps .label-long, .preview-cap, .preview-note, .source, .settings-summary, .example-text span, .length-advice, .why > summary, .small, .disclaimer) {
+  font-size: 1rem;
 }
 
 * {
@@ -504,6 +510,12 @@ a.button {
   color: var(--ink-2);
   text-decoration: underline;
   font-weight: 400;
+}
+
+.button.link.small,
+.settings-summary button {
+  min-height: 24px;
+  padding-block: 4px;
 }
 
 .button.small {
@@ -1150,37 +1162,25 @@ main.wrap {
 
 .note.length-note {
   display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
-  gap: 4px 10px;
-  margin: 0;
+  gap: 2px;
+  margin: 20px 0 0;
   border: 0;
-  border-bottom: 1px solid var(--rule);
   border-radius: 0;
   background: transparent;
-  padding: 14px 4px;
+  padding: 0 4px;
 }
 
 .note.length-note[hidden] {
   display: none;
 }
 
-.length-note .sev-icon {
-  align-self: start;
-  margin-top: 0.15em;
-}
-
-@media (max-width: 520px) {
-  .note.length-note {
-    grid-template-columns: auto minmax(0, 1fr);
-  }
-  .length-note .status-word {
-    grid-column: 2;
-  }
+.also-label {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--ink-2);
 }
 
 .length-advice {
-  grid-column: 2 / -1;
   color: var(--ink-2);
   font-size: 0.9375rem;
 }
@@ -1447,6 +1447,10 @@ main.wrap {
   text-decoration-style: dashed;
   text-decoration-color: var(--check);
   text-decoration-thickness: 1.5px;
+}
+
+.doc mark .nw {
+  white-space: nowrap;
 }
 
 .doc mark .icon {
