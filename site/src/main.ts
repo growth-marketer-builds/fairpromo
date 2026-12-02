@@ -1,5 +1,5 @@
 import { check, COUNTRY_PACKS, countryLabel, DISCLAIMER, insertAfterLine, longDate, PACKS, packsForCountries, splitLines } from '../../src/core/index.js';
-import { CONTENT_TYPES } from '../../src/core/types.js';
+import { CHANNEL_LABELS, CONTENT_TYPES } from '../../src/core/types.js';
 import type { Audience, Channel, CheckSettings, ContentType, Finding, Report, Severity } from '../../src/core/types.js';
 import { addApproval, formatWhen, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
 import type { ApprovalEntry, Decision, Stage } from '../../src/core/approval.js';
@@ -120,15 +120,7 @@ const AUDIENCES: [Audience, string, string][] = [
   ['professional', 'Professional investors', 'People who invest for a living or meet the tests to opt in.'],
   ['institutional', 'Institutions', 'Funds, banks and other firms, not individuals.'],
 ];
-const CHANNELS: [Channel, string][] = [
-  ['public-social', 'Public social media'],
-  ['website', 'Website'],
-  ['app', 'App'],
-  ['email', 'Email'],
-  ['print', 'Print'],
-  ['broadcast', 'TV, radio or podcast'],
-  ['private-meeting', 'Private meeting'],
-];
+const CHANNELS = Object.entries(CHANNEL_LABELS) as [Channel, string][];
 const REGIONS: [string, string][] = [
   ['GB', 'United Kingdom'],
   ['US', 'United States'],
@@ -615,6 +607,8 @@ function toStep2() {
       state.settings.contentType = guess;
       syncSettingsForm();
       hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
+    } else {
+      hint.textContent = 'PromoProof could not tell what kind of copy this is. Please pick one, so the right rules run.';
     }
   }
   goTo(2);
@@ -1154,17 +1148,26 @@ function openRewrite(body: HTMLElement, f: Finding, done: () => void) {
   };
   area.addEventListener('input', showPreview);
   showPreview();
+  const same = h('p', { class: 'error', role: 'alert' });
   const box = h(
     'div',
     { class: 'rewrite' },
     h('label', { for: id }, `Replace "${f.match}" with:`),
     area,
     preview,
+    same,
     h(
       'div',
       { class: 'item-actions' },
       h('button', { type: 'button', class: 'button primary small', onclick: () => {
-        state.rewrites[key] = area.value.replace(/\n/g, ' ');
+        const value = area.value.replace(/\n/g, ' ');
+        // The same words again is not a fix, so it is not saved as one.
+        if (value.trim() === f.match.trim()) {
+          same.textContent = 'That is the same as the original. Change the words, or press Cancel.';
+          area.focus();
+          return;
+        }
+        state.rewrites[key] = value;
         done();
       } }, 'Save rewrite'),
       h('button', { type: 'button', class: 'button ghost small', onclick: () => box.remove() }, 'Cancel'),
