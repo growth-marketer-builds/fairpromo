@@ -1,0 +1,85 @@
+persona: Priya, content marketer at a UK fintech app
+cases:
+  - id: priya-app-store
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [app] }
+    text: |
+      Example App: invest, save and grow
+      Build a portfolio in minutes with funds picked by experts.
+      Your money is safe with us and you can't lose with our cautious portfolio.
+      Join 300,000 people already investing.
+    expect:
+      - { rule: uk-fca/capital-at-risk, line: 2 }
+      - { rule: uk-fca/guaranteed-protected-secure, line: 3 }
+      - { rule: uk-fca/risk-free-language, line: 3 }
+
+  - id: priya-blog
+    settings: { contentType: blog, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Why we built the Example App Global Tracker portfolio
+      Since launch, the Global Tracker portfolio has returned 34%.
+      We think it is the most sensible home for long-term money.
+      Capital at risk. The value of your investments can go down as well as up.
+    expect:
+      - { rule: uk-fca/past-performance-warning, line: 2 }
+      - { rule: uk-fca/past-performance-period-source, line: 2 }
+
+  - id: priya-push
+    settings: { contentType: ad, audience: retail, countries: [GB], excludedCountries: [], channels: [app] }
+    text: |
+      Your Growth Pot could be worth 20% more by next summer. Top up now.
+    expect:
+      - { rule: uk-fca/forecast-warning, line: 1 }
+      - { rule: uk-fca/capital-at-risk, line: 1 }
+
+  - id: priya-email-yield
+    settings: { contentType: email, audience: retail, countries: [GB], excludedCountries: [], channels: [email] }
+    text: |
+      Subject: Earn 6.1% a year on your spare cash
+      Our new Income Fund pays 6.1% a year, paid monthly.
+      It is a no risk way to put idle money to work.
+      Capital at risk.
+    expect:
+      - { rule: uk-fca/yield-balance, line: 1 }
+      - { rule: uk-fca/yield-balance, line: 2 }
+      - { rule: uk-fca/risk-free-language, line: 3 }
+
+  - id: priya-usd-fund
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [US], channels: [website] }
+    text: |
+      The Example App US Leaders fund
+      In 2025 the fund returned 15% in US dollar terms, according to Example Data Ltd.
+      Past performance is not a reliable indicator of future results.
+      Capital at risk.
+    expect:
+      - { rule: uk-fca/currency-warning, line: 2 }
+      - { rule: uk-fca/distribution-legend, line: 0 }
+
+  - id: priya-referral
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Invest with Example App and get rich slowly. Guaranteed income every month from our bond fund.
+      Capital at risk.
+    expect:
+      - { rule: uk-fca/promised-returns, line: 1 }
+      - { rule: uk-fca/promised-returns, line: 1 }
+      - { rule: uk-fca/guaranteed-protected-secure, line: 1 }
+
+  - id: priya-clean-email
+    clean: true
+    settings: { contentType: email, audience: retail, countries: [GB], excludedCountries: [], channels: [email] }
+    text: |
+      Subject: Your quarterly statement is ready
+      Hi Sam, your statement for July to September is now in the app.
+      You can see what you hold, what you paid in fees and how each fund has moved.
+      If anything looks wrong, reply to this email and our team will help.
+    expect: []
+
+  - id: priya-clean-landing
+    clean: true
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Invest in a ready-made portfolio with Example App
+      Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
+      Choose from three portfolios, from cautious to adventurous.
+      Fees are 0.45% a year, all in. There is no charge to pay in or take money out.
+    expect: []
