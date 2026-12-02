@@ -211,7 +211,27 @@ function runSettings(): CheckSettings {
   const drop = usFirm === 'adviser' ? 'us-finra' : usFirm === 'broker' ? 'us-sec' : '';
   return { ...s, packs: all.filter((p) => p !== drop) };
 }
-let report: Report = check(state.text, PACKS, runSettings());
+// Run the packs, then tidy the result for this page: one card per problem, and the FINRA
+// "name the member firm" reminder only for people who said they are a broker-dealer.
+function runCheck(text: string): Report {
+  const r = check(text, PACKS, runSettings());
+  const kept: Finding[] = [];
+  for (const f of r.findings) {
+    if (f.ruleId === 'us-finra/member-name' && usFirm !== 'broker') continue;
+    const same = kept.find((k) => k.pack !== f.pack && !k.missing && !f.missing && k.line >= 0 && k.line === f.line && k.start === f.start && k.end === f.end);
+    if (same) {
+      same.also = [...(same.also ?? []), { ruleId: f.ruleId, title: f.title, source: f.source }];
+      const rank = (x: Severity) => ['low', 'medium', 'high'].indexOf(x);
+      if (rank(f.severity) > rank(same.severity)) same.severity = f.severity;
+      continue;
+    }
+    kept.push({ ...f });
+  }
+  const counts = { high: 0, medium: 0, low: 0 };
+  for (const f of kept) counts[f.severity]++;
+  return { ...r, findings: kept, counts };
+}
+let report: Report = runCheck(state.text);
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
 // so the page can say honestly which problems are now cleared.
@@ -246,7 +266,7 @@ function buildFixed(): Fixed {
     pushAdds(i);
   });
   const text = out.join('\n');
-  return { text, lineMap, report: text === state.text ? report : check(text, PACKS, runSettings()) };
+  return { text, lineMap, report: text === state.text ? report : runCheck(text) };
 }
 
 function isFixed(f: Finding) {
@@ -681,7 +701,7 @@ const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
 const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.ruleId && a.words === norm(f.match));
 
 function rerun() {
-  report = check(state.text, PACKS, runSettings());
+  report = runCheck(state.text);
   renderResults();
   void renderSignoff();
 }
@@ -735,9 +755,12 @@ function renderHead() {
   const over = social && chars > 280;
   count.hidden = !social;
   count.className = over ? 'over' : '';
-  count.textContent = social
-    ? `${over ? 'Should fix: ' : ''}${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` +
-      (over ? ' That is longer than the 280 characters a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.' : '')
+  count.textContent = social ? `${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` : '';
+  // Too long for X sits in the fix list, where people look, not only in the small print under the copy.
+  const lengthNote = $('length-note');
+  lengthNote.hidden = !over;
+  lengthNote.textContent = over
+    ? `Should fix: this post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, longer than the 280 a standard post on X allows, so the end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.`
     : '';
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('copy-fixed').hidden = fixed.text === state.text;
@@ -1083,6 +1106,9 @@ function item(f: Finding): HTMLElement {
       { class: 'source' },
       h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
       `. Checked against the official text on ${longDate(f.source.checked)}. ${where}.`,
+    ),
+    ...(f.also ?? []).map((a) =>
+      h('p', { class: 'source' }, 'The same words also break ', h('a', { href: a.source.url, target: '_blank', rel: 'noopener noreferrer' }, a.source.citation), ` (${a.title.charAt(0).toLowerCase()}${a.title.slice(1)}).`),
     ),
   );
 
