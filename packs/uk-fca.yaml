@@ -1,0 +1,612 @@
+id: uk-fca
+name: UK financial promotions (FCA)
+regulator: Financial Conduct Authority (FCA)
+jurisdictions: [GB]
+description: >-
+  Checks for UK financial promotions under the FCA Handbook, Conduct of Business sourcebook
+  chapter 4 (COBS 4): the fair, clear and not misleading rule, past and future performance,
+  and the rules for restricted mass market investments, including cryptoassets.
+  Pattern checks only catch wording. They cannot judge whether a claim is true or whether a
+  firm is allowed to communicate or approve the promotion.
+
+rules:
+  # Fair, clear and not misleading
+  - id: uk-fca/guaranteed-protected-secure
+    title: '"Guaranteed", "protected" or "secure" used to describe a product'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      The FCA says a promotion should not describe a feature as guaranteed, protected or secure,
+      or use a similar term, unless the word is a fair description and everything needed to make
+      it fair is shown clearly and prominently.
+    source:
+      citation: FCA Handbook COBS 4.2.5G
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A communication or a financial promotion should not describe a feature of a product or
+        service as "guaranteed", "protected" or "secure", or use a similar term unless that term
+        is capable of being a fair, clear and not misleading description of it.
+    patterns:
+      - '\bguarantee(?:d|s)?\b(?!\s+(?:scheme|fund))'
+      - '\b(?:capital|money|funds|savings|investment)\s+(?:is\s+|are\s+)?(?:fully\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
+      - '\bsafe\s+(?:investment|bet|haven\s+for\s+your\s+money)\b'
+    unless:
+      - 'not\s+guaranteed'
+      - 'no\s+guarantee'
+    fix: >-
+      Remove "{match}" unless it is literally true and you explain exactly what is covered, by
+      whom and on what terms, next to the claim. Otherwise describe the feature plainly.
+
+  - id: uk-fca/risk-free-language
+    title: Claim that an investment has no risk or cannot lose
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Saying an investment is risk-free or cannot lose money is unlikely to be fair, clear and not
+      misleading, and a promotion for a product that puts capital at risk should make that clear.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.4G(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading. A financial promotion for a product or service that places a client's capital
+        at risk should make this clear.
+    patterns:
+      - '\brisk[- ]free\b'
+      - '\bno\s+risk\b'
+      - '\bzero\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
+      - '\bwithout\s+(?:any\s+)?risk\b'
+      - '\bsure\s+thing\b'
+    fix: >-
+      Remove "{match}". State plainly that the value of the investment can go down as well as up
+      and that people may get back less than they put in.
+
+  - id: uk-fca/promised-returns
+    title: Promised or certain returns
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Promising a return, or presenting a future gain as certain, is unlikely to be fair, clear and
+      not misleading for an investment whose value can fall.
+    source:
+      citation: FCA Handbook COBS 4.2.1R
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: A firm must ensure that a communication or a financial promotion is fair, clear and not misleading.
+    patterns:
+      - '\b(?:guaranteed|certain|assured|promised)\s+(?:returns?|profits?|income|gains?|yield)\b'
+      - '\b(?:double|triple|10x|100x)\s+your\s+(?:money|investment|savings)\b'
+      - '\bwill\s+(?:definitely|certainly)\s+(?:grow|rise|increase|go\s+up)\b'
+      - '\b(?:get\s+rich|easy\s+money|passive\s+income\s+for\s+life)\b'
+      - '\bto\s+the\s+moon\b'
+    fix: >-
+      Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
+      next to the risks, and add a prominent warning that forecasts are not a reliable indicator of
+      future performance.
+
+  - id: uk-fca/capital-at-risk
+    title: Investment promotion with no capital at risk statement
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A promotion for a product or service that puts the client's capital at risk should make this
+      clear. This check runs when the copy talks about investing and finds no statement that capital
+      is at risk.
+    source:
+      citation: FCA Handbook COBS 4.2.4G(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm should ensure that a financial promotion for a product or service that places a
+        client's capital at risk makes this clear.
+    audiences: [retail]
+    when:
+      - '\binvest(?:ing|ment|ments|or|ors)?\b'
+      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|token)\b'
+    requires:
+      - 'capital\s+(?:is\s+)?at\s+risk'
+      - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
+      - 'may\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:invested|put\s+in)'
+      - "prepared\\s+to\\s+lose\\s+(?:all\\s+)?(?:the\\s+)?money"
+    fix: Add a clear capital at risk statement near the main benefit claim, not only in the footer.
+    insert: 'Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.'
+
+  - id: uk-fca/yield-balance
+    title: Yield or interest figure without a balanced view
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      A promotion that quotes a yield should give a balanced impression of both the short and long
+      term prospects. A headline yield with no mention of how it can change or what it depends on
+      is unlikely to be balanced.
+    source:
+      citation: FCA Handbook COBS 4.2.4G(2)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm should ensure that a financial promotion that quotes a yield figure gives a balanced
+        impression of both the short and long term prospects for the investment.
+    patterns:
+      - '\b\d+(?:\.\d+)?\s*%\s*(?:APY|APR|AER|yield|a\s+year|per\s+year|p\.a\.|annual(?:ly)?\s+(?:return|yield|interest)|returns?)\b'
+      - '\b(?:yield|earn|returns?)\s+(?:of\s+|up\s+to\s+)?\d+(?:\.\d+)?\s*%'
+    unless:
+      - '\b(?:variable|can\s+change|may\s+change|not\s+guaranteed|could\s+fall|depends\s+on)\b'
+    fix: >-
+      Next to "{match}", say whether the rate is fixed or variable, what it depends on, and that it
+      can fall. Avoid making the yield the only thing the reader sees.
+
+  - id: uk-fca/regulated-unregulated-mix
+    title: FCA regulation mentioned alongside products the FCA may not regulate
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      If a promotion names the FCA as regulator and also refers to things the FCA does not regulate,
+      such as most cryptoassets, it should make clear which parts are not regulated.
+    source:
+      citation: FCA Handbook COBS 4.2.4G(4)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A financial promotion that names the FCA, PRA or both as its regulator and refers to matters
+        not regulated by either should make clear that those matters are not regulated.
+    when:
+      - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+    requires:
+      - '\bnot\s+(?:regulated|covered)\b'
+      - '\bunregulated\b'
+      - '\bnot\s+protected\b'
+    fix: >-
+      Say clearly which products or services are not regulated by the FCA, for example
+      "Cryptoassets are not regulated by the FCA" if that applies.
+
+  # Past and future performance (retail)
+  - id: uk-fca/past-performance-warning
+    title: Past performance shown without the required warning
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      When a retail promotion shows past performance, it must carry a prominent warning that the
+      figures refer to the past and that past performance is not a reliable indicator of future
+      results.
+    source:
+      citation: FCA Handbook COBS 4.6.2R(4)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        The information contains a prominent warning that the figures refer to the past and that
+        past performance is not a reliable indicator of future results.
+    audiences: [retail]
+    when:
+      - '\b(?:returned|grew|gained|rose|up|outperformed|delivered|achieved)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\btrack\s+record\b'
+    requires:
+      - 'past\s+performance\s+is\s+not\s+a\s+(?:reliable\s+)?(?:indicator|guide)'
+    fix: Add a prominent warning next to the figures, not only in the footer.
+    insert: 'Past performance is not a reliable indicator of future results.'
+
+  - id: uk-fca/past-performance-period-source
+    title: Performance figure without a stated period or source
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      Past performance must state the reference period and the source of the figures, and should be
+      based on complete 12-month periods covering up to the last five years.
+    source:
+      citation: FCA Handbook COBS 4.6.2R(2) and (3)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        The reference period and the source of information are clearly stated. Performance
+        information must be based on complete 12-month periods.
+    audiences: [retail]
+    patterns:
+      - '\b(?:returned|grew|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
+    unless:
+      - '\bsource\b'
+      - '\b(?:19|20)\d{2}\b'
+    fix: >-
+      Give the exact period (for example "1 January 2021 to 31 December 2025") and the source of the
+      figures next to "{match}", using complete 12-month periods.
+
+  - id: uk-fca/currency-warning
+    title: Performance in a foreign currency without a currency warning
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      If performance figures are in a currency other than pounds sterling, the currency must be
+      stated with a warning that returns may rise or fall because of currency movements.
+    source:
+      citation: FCA Handbook COBS 4.6.2R(5)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        If the indication relies on figures denominated in a currency other than pounds sterling,
+        the currency is clearly stated, together with a warning that the return may increase or
+        decrease as a result of currency fluctuations.
+    audiences: [retail]
+    when:
+      - '(?:returned|grew|gained|return\s+of|performance\s+of)[^.\n]{0,60}(?:USD|US\s*\$|\$|EUR|€|in\s+(?:dollar|euro)s?)'
+      - '(?:USD|EUR|US\s*\$|€)\s*terms'
+    requires:
+      - 'currency\s+(?:fluctuations|movements|exchange\s+rate)'
+      - 'exchange\s+rates?\s+(?:may|can|could)'
+    fix: Add a warning about currency movements next to the figures.
+    insert: 'Returns may increase or decrease as a result of currency fluctuations.'
+
+  - id: uk-fca/simulated-performance-warning
+    title: Simulated or back-tested performance without the required warning
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      Simulated past performance needs a prominent warning that the figures are simulated and that
+      past performance is not a reliable indicator of future performance.
+    source:
+      citation: FCA Handbook COBS 4.6.6R(4)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        The information contains a prominent warning that the figures refer to simulated past
+        performance and that past performance is not a reliable indicator of future performance.
+    audiences: [retail]
+    when:
+      - '\b(?:back[- ]?test(?:ed|ing)?|simulated\s+(?:past\s+)?(?:performance|returns?)|hypothetical\s+(?:performance|returns?))\b'
+    requires:
+      - 'simulated[^.\n]{0,80}past\s+performance\s+is\s+not\s+a\s+reliable\s+indicator'
+    fix: Add a prominent warning next to the simulated figures.
+    insert: 'These figures refer to simulated past performance. Past performance is not a reliable indicator of future performance.'
+
+  - id: uk-fca/forecast-warning
+    title: Forecast or projected return without the required warning
+    check: forward-looking
+    severity: high
+    kind: requires
+    explanation: >-
+      A forecast of future performance must be based on reasonable assumptions and objective data,
+      show different market scenarios, and carry a prominent warning that forecasts are not a
+      reliable indicator of future performance.
+    source:
+      citation: FCA Handbook COBS 4.6.7R(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        It contains a prominent warning that such forecasts are not a reliable indicator of future
+        performance, and it is based on reasonable assumptions supported by objective data.
+    audiences: [retail]
+    when:
+      - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
+      - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
+    requires:
+      - 'forecasts?\s+(?:are|is)\s+not\s+a\s+reliable\s+indicator'
+    fix: >-
+      Add a prominent warning, show both positive and negative scenarios, and state the assumptions
+      behind the figure.
+    insert: 'Forecasts are not a reliable indicator of future performance.'
+
+  # Restricted mass market investments, including cryptoassets (retail)
+  - id: uk-fca/crypto-risk-warning
+    title: Cryptoasset promotion without the prescribed risk warning
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A UK promotion of qualifying cryptoassets to retail clients must contain the prescribed risk
+      warning, word for word. On platforms with a character limit set by a third party, the shorter
+      prescribed warning may be used instead.
+    source:
+      citation: FCA Handbook COBS 4.12A.10R and COBS 4.12A.11R(1)(d) and (2)(a)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk
+        investment and you should not expect to be protected if something goes wrong.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+    requires:
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
+    fix: >-
+      Add the prescribed risk warning exactly as written, near the top, in its own box and in bold.
+      Use the short version only where a third-party platform's character limit leaves no room.
+    insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.'
+
+  - id: uk-fca/crypto-warning-wording
+    title: Crypto risk warning reworded
+    check: missing-disclosure
+    severity: high
+    explanation: >-
+      The crypto risk warning is prescribed. Changing the wording, for example "you may lose money"
+      or "unlikely to be protected", means the prescribed warning is not there.
+    source:
+      citation: FCA Handbook COBS 4.12A.11R(1)(d)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        This is a high-risk investment and you should not expect to be protected if something goes
+        wrong.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|stablecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b'
+      - '\byou\s+(?:may|might|could)\s+lose\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment)\b'
+      - '\b(?:you\s+are\s+)?unlikely\s+to\s+be\s+protected\b'
+    unless:
+      - "don(?:'|’)?t\\s+invest\\s+unless"
+    fix: >-
+      Replace "{match}" with the prescribed warning, word for word. Note that the crypto version
+      says "you should not expect to be protected", not "unlikely to be protected".
+    insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.'
+
+  - id: uk-fca/learn-more-link
+    title: Digital crypto promotion without the "Take 2 mins to learn more" link
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      On a website, app or other digital medium, the risk warning must include a link with the text
+      "Take 2 mins to learn more" that opens the matching risk summary. The link can be left out only
+      where a third-party character limit or the medium does not allow it.
+    source:
+      citation: FCA Handbook COBS 4.12A.11R(3)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        The risk warning must also include a link in the form of the text: Take 2 mins to learn
+        more, which delivers an appropriate risk summary in a pop-up box.
+    audiences: [retail]
+    contentTypes: [landing-page, email, social-post, influencer-post, ad, blog, faq]
+    when:
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared"
+    requires:
+      - 'take\s+2\s+mins\s+to\s+learn\s+more'
+    fix: Add the link text "Take 2 mins to learn more" after the risk warning, linking to the risk summary.
+    insert: 'Take 2 mins to learn more'
+
+  - id: uk-fca/incentives
+    title: Incentive to invest in crypto or another restricted mass market investment
+    check: incentives
+    severity: high
+    explanation: >-
+      Retail promotions for restricted mass market investments, which include qualifying
+      cryptoassets, must not offer any monetary or non-monetary incentive. The FCA lists sign-up or
+      investing bonuses, refer-a-friend bonuses, cashback, volume-linked fee discounts, free gifts and
+      free investments as examples.
+    source:
+      citation: FCA Handbook COBS 4.12A.7R and COBS 4.12A.8G
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        A firm must not communicate or approve a financial promotion which relates to a restricted
+        mass market investment and which offers to a retail client any monetary or non-monetary
+        incentive.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|tokens?|stablecoins?|memecoins?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
+    patterns:
+      - '\b(?:sign[- ]?up|welcome|joining|deposit|trading|first[- ]trade)\s+bonus(?:es)?\b'
+      - '\brefer[- ]a[- ]friend\b|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
+      - '\bcash\s?back\b'
+      - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
+      - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
+      - '\bairdrops?\b'
+      - '\b(?:discount|rebate)s?\s+on\s+(?:fees|trading)\b[^.\n]{0,40}\b(?:volume|trade\s+more|the\s+more\s+you\s+trade)\b'
+    fix: >-
+      Remove the incentive "{match}". If it relates only to transferring an existing holding from
+      another provider, check the narrow exception in COBS 4.12A.7R(4) with your compliance team.
+
+  - id: uk-fca/time-pressure
+    title: Time pressure on a crypto or other high-risk investment promotion
+    check: incentives
+    severity: medium
+    explanation: >-
+      The FCA says a benefit available only for a fixed period is likely to count as an incentive,
+      and urgency can push people to invest without understanding the risks.
+    source:
+      citation: FCA Handbook COBS 4.12A.9AG(2)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        A benefit which is only available for a fixed period of time, or is contingent upon investing
+        in a restricted mass market investment in the future, is likely to constitute an incentive.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|staking|P2P|crowdfunding)\b'
+    patterns:
+      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in))\b'
+    fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
+
+  - id: uk-fca/warning-placement
+    title: Risk warning buried at the end of the copy
+    check: prominence
+    severity: medium
+    kind: placement
+    explanation: >-
+      The crypto risk warning must be prominent. The FCA gives placing it at the bottom of the
+      promotion, or inside legal small print, as an example of a design that reduces its prominence.
+      This check flags a warning that first appears in the last 30% of a piece of eight lines or more.
+    source:
+      citation: FCA Handbook COBS 4.12A.36R, 4.12A.38R and 4.12A.39G(4)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-02'
+      basis: >-
+        Placing the risk warning or risk summary at the bottom of the promotion or embedding it
+        within other standard information, for example legal information or the firm's contact
+        details, might reduce its visibility or prominence.
+    audiences: [retail]
+    requires:
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared"
+    placement:
+      notOnlyInLast: 0.3
+      minLines: 8
+    fix: Move the risk warning to the top of the piece, in its own box, in bold, at least as large as the body text.
+
+  # Social media and influencers (FCA FG24/1, March 2024)
+  - id: uk-fca/social-warning-upfront
+    title: Risk warning not in the opening lines of a social post
+    check: prominence
+    severity: medium
+    kind: placement
+    explanation: >-
+      On social media the promotion has to work on its own, before anyone clicks "see more" or a
+      link. The FCA says prescribed warnings should be visible without click-through and should not
+      be cut off by the platform. This check flags a crypto warning that first appears after the
+      third line of a social or influencer post, where most platforms truncate.
+    source:
+      citation: FCA FG24/1 Finalised guidance on financial promotions on social media, paras 2.21, 2.29 and 2.43
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-02'
+      basis: >-
+        The initial promotion needs to remain compliant in and of itself. Firms should make sure the
+        entire risk warning is clear and does not require click-through to access.
+    audiences: [retail]
+    contentTypes: [social-post, influencer-post]
+    requires:
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared"
+    placement:
+      top: 3
+    fix: >-
+      Put the risk warning in the first lines of the post, above where the platform cuts the text
+      off. If space is limited by the platform, use the prescribed short warning in full.
+
+  - id: uk-fca/influencer-ad-label
+    title: Paid influencer post not labelled as an advert at the start
+    check: testimonials-endorsements
+    severity: high
+    kind: placement
+    explanation: >-
+      The FCA says influencers who are paid in any form must label their content as an advert
+      upfront, including affiliate links. The CAP Code, enforced by the Advertising Standards
+      Authority, also requires ads to be obviously identifiable. This check flags an influencer post
+      with no ad label in its first two lines.
+    source:
+      citation: FCA FG24/1 Finalised guidance on financial promotions on social media, paras 1.9 and 4.7
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-02'
+      basis: >-
+        Influencers must label their content as an advertisement upfront (including affiliate links)
+        if they get any form of payment.
+    contentTypes: [influencer-post]
+    requires:
+      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+partnership\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b'
+    placement:
+      top: 2
+      missing: true
+    fix: Start the post with a clear label such as "Ad" or "#ad", before any other text.
+    insert: '#ad'
+
+  - id: uk-fca/influencer-approval
+    title: Influencer promotion needs approval by an FCA-authorised firm
+    check: testimonials-endorsements
+    severity: low
+    kind: reminder
+    explanation: >-
+      An influencer who is not FCA-authorised can only communicate a financial promotion if an
+      authorised firm with the right permission has approved it, or an exemption applies. Breaking
+      the restriction in section 21 of the Financial Services and Markets Act 2000 is a criminal
+      offence. PromoProof cannot see whether this post was approved, so it reminds you to check.
+    source:
+      citation: FCA FG24/1 Finalised guidance on financial promotions on social media, paras 1.7, 2.1 and 2.4
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-02'
+      basis: >-
+        A breach of s21 is a criminal offence which is punishable by up to 2 years imprisonment.
+    contentTypes: [influencer-post]
+    when:
+      - '\b(?:invest(?:ing|ment|ments|or|ors)?|crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|tokens?|stocks?|shares|trading|ISA|pension|fund|loans?|credit|mortgage|insurance)\b'
+    fix: >-
+      Before it goes out, confirm in writing that an FCA-authorised firm with permission to approve
+      financial promotions has approved this exact post, and keep the record with the approval log.
+
+  - id: uk-fca/professional-legend
+    title: Professional or institutional content without an audience legend
+    check: audience-legend
+    severity: medium
+    kind: audience-legend
+    explanation: >-
+      You set this piece as aimed at professional or institutional investors. Several FCA rules
+      apply when a promotion is addressed to, or likely to be received by, a retail client, and
+      what a professional piece needs differs from a retail one. A clear legend helps show who it is
+      for and stops it drifting to retail readers.
+    source:
+      citation: FCA Handbook COBS 4.2.2G and COBS 4.6.1R(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        A communication addressed to a professional client may not need to include the same
+        information, or be presented in the same way, as a communication addressed to a retail
+        client. COBS 4.6 applies where a promotion is likely to be received by a retail client.
+    fix: Add a visible audience legend at the top of the piece.
+    insert: 'For professional clients only. Not for retail investors.'
+
+  - id: uk-fca/legend-channel-mismatch
+    title: Professional-only legend on content aimed at the public
+    check: audience-legend
+    severity: high
+    kind: legend-channel-mismatch
+    explanation: >-
+      The copy says it is for professional or institutional investors only, but it is set to run on
+      a public channel or for a retail audience. A legend does not stop retail readers seeing it, so
+      the retail rules are likely to apply.
+    source:
+      citation: FCA Handbook COBS 4.6.1R(1) and COBS 4.12A.2R
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/6.html
+      checked: '2026-12-02'
+      basis: >-
+        The rules apply where a promotion is addressed to, or disseminated in such a way that it is
+        likely to be received by, a retail client.
+    fix: >-
+      Either move this piece to a channel that only reaches professional investors, or rewrite it to
+      meet the retail rules and remove the professional-only legend.
+
+  - id: uk-fca/consumer-language
+    title: Consumer sales language in professional or institutional copy
+    check: audience-legend
+    severity: low
+    kind: consumer-language
+    explanation: >-
+      Calls to action aimed at the general public sit oddly in a piece for professional investors and
+      suggest it may reach retail readers. If it does, the retail rules apply.
+    source:
+      citation: FCA Handbook COBS 4.2.1R(3) and COBS 4.6.1R(1)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        As part of complying with the fair, clear and not misleading rule, a firm must take into
+        account the nature of the client.
+    patterns:
+      - '\bstart\s+investing\s+today\b'
+      - '\banyone\s+can\s+(?:join|invest|start)\b'
+      - '\bdownload\s+the\s+app\b'
+      - '\bsign\s+up\s+in\s+(?:minutes|seconds)\b'
+      - '\bno\s+experience\s+(?:needed|required)\b'
+    fix: Replace "{match}" with wording aimed at professional investors, or treat the piece as retail.
+
+  - id: uk-fca/distribution-legend
+    title: Missing "not for distribution" legend for an excluded country
+    check: audience-legend
+    severity: medium
+    kind: distribution-legend
+    explanation: >-
+      You marked a country this piece must not reach, but the copy has no legend saying so. A legend
+      does not stop the piece travelling, but it records who it was meant for and warns anyone
+      forwarding it.
+    source:
+      citation: FCA Handbook COBS 4.2.1R(3)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-02'
+      basis: >-
+        As part of complying with the fair, clear and not misleading rule, a firm must take into
+        account the nature of the client.
+    fix: Add a "not for distribution in {country}" legend near the audience legend.
+    insert: 'Not for distribution in {country}.'
