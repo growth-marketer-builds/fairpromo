@@ -44,7 +44,7 @@ The Example App team`,
 
 LONDON. Example Asset Management today announced that its Global Income Fund returned 12.4% in 2025, outperforming its benchmark for the fourth year in a row.
 
-The fund is on track to deliver 8% next year as rates fall, said the chief investment officer. "Our track record speaks for itself. Investors who joined us early have seen their money double."
+The fund is on track to return 8% in 2026, though that depends on rates falling as expected, said the chief investment officer. "Higher rates have helped income funds, and we expect that to ease as rates come down."
 
 The fund is open to new investors from 1 February. Start investing today through your platform.
 
