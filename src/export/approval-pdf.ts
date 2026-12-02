@@ -5,7 +5,7 @@ import type { ApprovalEntry, LogCheck } from '../core/approval.js';
 
 export { LOG_LIMITS };
 
-const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': 'Changes requested' } as const;
+const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': 'Asked for changes' } as const;
 const STAGE = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' } as const;
 
 /** A readable PDF of the approval log, for sharing with an auditor or regulator on request. */
@@ -29,7 +29,7 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
     y += gap;
   };
 
-  write('PromoProof approval log', 18, 'bold', 6);
+  write('PromoProof approval record', 18, 'bold', 6);
   write(`Document: ${title}`, 11);
   write(`Exported: ${formatWhen(new Date().toISOString())}`, 9);
   write(
@@ -57,12 +57,12 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
         e.settings.countries.map(countryLabel).join(', ') || 'not set'
       }. Must not reach: ${e.settings.excludedCountries.map(countryLabel).join(', ') || 'none set'}. Channels: ${
         e.settings.channels.join(', ') || 'not set'
-      }. Type: ${e.settings.contentType}.`,
+      }. Type: ${e.settings.contentType.replace(/-/g, ' ')}.`,
       9,
       'normal',
       2,
     );
-    write(`PromoProof findings at review: ${e.findings.high} high, ${e.findings.medium} medium, ${e.findings.low} low.`, 9, 'normal', 2);
+    write(`Open in PromoProof at review: ${e.findings.high} must fix, ${e.findings.medium} should fix, ${e.findings.low} to check.`, 9, 'normal', 2);
     if (e.firstUse || e.lastUse) write(`First use: ${e.firstUse ?? 'not set'}. Last use: ${e.lastUse ?? 'not set'}.`, 9, 'normal', 2);
     if (e.comments) write(`Comments: ${e.comments}`, 10, 'normal', 2);
     write(`Document fingerprint: ${e.documentHash}`, 7, 'normal', 1);
