@@ -1,10 +1,20 @@
 # PromoProof
 
-A free pre-check for financial marketing copy. PromoProof flags the lines a compliance or legal team
-would likely strike, explains why, cites the rule and the official source, and suggests a fix. Then
-it exports a Word file with tracked changes and keeps a fingerprinted record of who signed off.
+A free pre-check for financial marketing copy. Paste a draft and PromoProof shows the lines a
+compliance or legal team would likely strike, why, the rule and official source behind each one, and
+a fix you can make in one click. Then it exports a Word file with tracked changes and keeps a
+fingerprinted record of who signed off.
 
-![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
+![Picking an example crypto post, seeing five things to fix, and swapping in the required risk warning with one click](docs/images/demo.gif)
+
+- **Checks against four rulebooks:** UK FCA, US SEC, US FINRA and EU MiCA, plus AI claims in every market. 53 rules in all.
+- **Every flag shows its source:** the rule, a link to the official text and the date it was checked.
+- **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, and every fix is re-checked as you go.
+- **Ready for sign-off:** a Word file with tracked changes for legal, and a tamper-evident approval log for compliance.
+- **Free and private:** it runs in your browser. Nothing you paste or upload leaves the page.
+
+It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
+always a human's.
 
 ## The problem
 
@@ -46,6 +56,8 @@ the missing warning and "Swap it in for me" replaces the wording. Every fix is r
 with a progress count. An "Easier reading" switch gives larger text and more space between lines, letters and words.
 The page uses Atkinson Hyperlegible Next, a typeface designed for low-vision readers, works with a
 keyboard and screen reader, and is checked with axe on desktop and phone, in light and dark mode.
+
+![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
 ## What it checks
 
