@@ -1,6 +1,5 @@
 #!/usr/bin/env bash
-# Blocks a push if the tracked files or history contain secrets or personal data.
-# Blocks a push that contains personal data or secrets, using patterns only.
+# Blocks a push if the tracked files contain secrets or personal data, using patterns only.
 # Optional: add words your own team never wants committed, such as client names, one per line, in an
 # untracked .private-terms file.
 set -euo pipefail

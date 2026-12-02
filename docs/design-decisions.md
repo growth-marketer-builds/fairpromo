@@ -48,8 +48,9 @@ headings such as "What's wrong" and "How to fix it".
 
 The demo uses Atkinson Hyperlegible Next, a typeface the Braille Institute made so that similar letters are easy to tell apart, and left-aligned text
 with generous spacing. An "Easier reading" switch makes text larger and adds space between lines,
-letters and words. Each step asks one question. Everything works with a keyboard and screen reader,
-and every release is checked with axe on desktop and phone, in light and dark mode. These choices
+letters and words. Each step asks one question. Everything works with a keyboard, controls have
+labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,
+in light and dark mode, before each release. It has not yet been tested by screen reader users. These choices
 came from writing for people with ADHD, autism and dyslexia, and they make it faster for everyone.
 
 ## A sign-off record that shows tampering
@@ -67,7 +68,8 @@ pack runs everywhere because regulators on both sides of the Atlantic have acted
 
 One known trade-off: US copy runs both the SEC pack (investment advisers) and the FINRA pack
 (broker-dealers), so a line such as "guaranteed returns" can be flagged once by each. That is right
-for a firm that is both and noisy for a firm that is one. A firm type question is planned.
+for a firm that is both and noisy for a firm that is one, so the demo asks which kind of firm it is
+and runs only the rules that apply.
 
 ## Source-available, not open source
 

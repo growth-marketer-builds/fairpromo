@@ -5,7 +5,7 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 7, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 8, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
@@ -18,6 +18,24 @@ Daniel.
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 8, 2 December 2026: a launch review
+
+A last review before the public release tried its own copy in the demo and checked citations against
+the rules. Fixed, each with a test:
+
+1. **False alarms.** Extra plain-English risk lines no longer count as a reworded crypto warning
+   when the prescribed warning is there in full. "A guaranteed rate for 12 months" on a fixed cash
+   savings account is no longer flagged.
+2. **Misses.** A testimonial signed with initials (SEC), "registered with the SEC, so you can trust
+   us" (section 208(a)), "never had a losing year" (SEC), "our machine learning model predicts..."
+   (AI claims), "the safe way to grow your savings" and "beating the FTSE 100" (UK).
+3. **Citations.** The forecast rule now cites COBS 4.6.7R(1)(b), (ca) and (d), the parts on
+   assumptions, good and bad scenarios, and the warning. The urgency rule now cites COBS 4.2.1R for
+   urgency and COBS 4.12A.9AG(2) for time-limited offers. The three AI rules that rested on SEC or
+   FTC press releases now cite the rule or statute those actions enforced.
+
+The benchmark numbers did not change.
 
 ## Run 7, 2 December 2026: a third review
 
@@ -181,7 +199,7 @@ and each fix was checked against the FCA text before it went in:
 | Missed the capital at risk statement on a staking post | "Staking" and "SOL" did not count as investment words | Added staking and common coin names |
 | Missed the currency warning on "returned 15% in US dollar terms" | Only symbols such as $ and USD were recognised | Added dollars and euros written as words |
 | False alarm on "Fees are 0.45% a year" as a yield claim | Any "% a year" figure counted as a yield | Fee and charge figures no longer count |
-| "Get rich slowly. Guaranteed income every month" flagged twice for promised returns | Both phrases are promises; the answer key only listed one | Added the second to the answer key. This is the only change made to the answer key after the first run |
+| "Get rich slowly. Guaranteed income every month" flagged twice for promised returns | Both phrases are promises; the answer key only listed one | Added the second to the answer key. At the time, this was the only change made to the answer key after the first run |
 
 ### What it still gets wrong
 
