@@ -83,3 +83,9 @@ describe('eu-mica: multiplying promises', () => {
     expect(ids('This token will 10x by summer.')).toContain('eu-mica/misleading-advantages');
   });
 });
+
+describe('eu-mica: guarantees after the figure', () => {
+  it('flags "12% APY, guaranteed"', () => {
+    expect(ids('Staking rewards of 12% APY, guaranteed.')).toContain('eu-mica/misleading-advantages');
+  });
+});

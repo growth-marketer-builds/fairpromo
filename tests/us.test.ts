@@ -119,3 +119,25 @@ describe('US packs: second review fixes', () => {
     ).not.toContain('us-sec/performance-periods');
   });
 });
+
+describe('US packs: third review fixes', () => {
+  it('catches guarantees with a figure in the middle', () => {
+    expect(ids('Guaranteed 8% returns.')).toContain('us-sec/misleading-promises');
+    expect(ids('Guaranteed 8% returns.')).toContain('us-finra/promissory-claims');
+  });
+
+  it('flags FDIC claims for crypto', () => {
+    expect(ids('Your crypto is FDIC-insured.')).toContain('us-finra/promissory-claims');
+    expect(ids('Earn 5% APY on USDC, FDIC-insured.')).toContain('us-finra/promissory-claims');
+  });
+
+  it('does not treat plain service promises as predictions', () => {
+    expect(ids('We will make investing simple.')).not.toContain('us-finra/predictions');
+    expect(ids('We will return your money within 14 days.')).not.toContain('us-finra/predictions');
+    expect(ids('This fund will return 9% next year.')).toContain('us-finra/predictions');
+  });
+
+  it('catches "made 40%" as performance for an adviser', () => {
+    expect(ids('Our clients made 40% last year.', { packs: ['us-sec'] })).toContain('us-sec/performance-periods');
+  });
+});
