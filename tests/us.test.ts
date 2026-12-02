@@ -201,3 +201,13 @@ describe('us: third final review', () => {
     expect(ids('Had you invested $10,000 with us in 2015, you would have $84,000 today.')).toContain('us-sec/performance-periods');
   });
 });
+
+describe('us: fourth final review', () => {
+  it('catches millionaire promises, typical returns, stocks that double, winning streaks and "as safe as a bank"', () => {
+    expect(ids('Retire a millionaire. Our clients typically see returns of 15% to 20% a year.')).toContain('us-finra/promissory-claims');
+    expect(ids('Our clients typically see returns of 15% to 20% a year.')).toContain('us-finra/predictions');
+    expect(ids('We pick stocks that double.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('Our last five recommendations all gained over 100%.')).toContain('us-sec/specific-advice');
+    expect(ids('Our bond fund is as safe as a bank deposit and pays three times the interest.')).toContain('us-finra/promissory-claims');
+  });
+});

@@ -44,6 +44,15 @@ followed our picks made 43%" (SEC), "outperformed 99% of its peers" (FINRA), a t
 never fall below 1 euro" (MiCA) and an AI adviser that "never makes mistakes" (AI claims). When
 PromoProof cannot tell what kind of copy it is, it now asks you to pick before it checks.
 
+A fourth round reran every earlier line with no misses or false alarms left, then tried 15 new ones.
+Seven new phrasings now get flagged, each with a test: "has never fallen in value", "the safest
+investment platform", "getting rich" and "free spins" (UK), "retire a millionaire", "typically see
+returns of 15%", "stocks that double", "our last five recommendations all gained" and "as safe as
+a bank deposit" (US), and "paid whatever the market does" (UK, FINRA and MiCA). The reviewer's own
+conclusion is the honest one: each round fixes the phrases it finds, and fresh phrasing still slips
+through about half the time. Pattern rules have that limit. An independent test set will measure
+it better than more rounds of the same reviewer.
+
 Still open, and said here so nobody has to find it: "up 300% since launch" with nothing else gets
 no performance flag in the US, and a token that pays "a share of exchange profits" gets no flag,
 because that may make it a security, which is outside the MiCA pack. Every one of these rounds was

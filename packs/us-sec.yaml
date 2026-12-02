@@ -198,6 +198,7 @@ rules:
     patterns:
       - '\b(?:we|our\s+(?:team|analysts?|advisers?|advisors?|clients?))\s+(?:recommended|picked|called|spotted|bought|flagged)\b[^.\n]{0,80}\b(?:before\s+it|rose|soared|jumped|gained|returned|doubled|tripled|up\s+\d)'
       - '\bour\s+(?:top|best|winning)\s+(?:pick|call|idea|recommendation)s?\b'
+      - '\b(?:recommendations|picks|calls|ideas)\s+(?:all\s+|each\s+)?(?:gained|rose|returned|doubled|tripled|soared)\b'
       - '\b(?:followed|used|took)\s+our\s+(?:picks|calls|signals|recommendations|trades|tips)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*%'
       - '\b(?:we|our\s+\w+)\s+(?:told|advised|urged)\s+(?:our\s+)?(?:clients|members|subscribers|readers|you)\s+to\s+buy\b[^\n]{0,120}\b(?:now|today)\s+(?:over|above|at|worth|trading\s+at)\s+[$£€]?\s?\d'
     fix: >-
