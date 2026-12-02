@@ -25,6 +25,40 @@ function h<K extends keyof HTMLElementTagNameMap>(
 }
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
+// Icons are drawn from fixed path data in this file, never from user text.
+const SVG = 'http://www.w3.org/2000/svg';
+function icon(paths: string[], cls = 'icon', filled = false): SVGSVGElement {
+  const svg = document.createElementNS(SVG, 'svg');
+  svg.setAttribute('class', cls);
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  for (const d of paths) {
+    const p = document.createElementNS(SVG, 'path');
+    p.setAttribute('d', d);
+    if (filled) p.setAttribute('fill', 'currentColor');
+    svg.append(p);
+  }
+  return svg;
+}
+const ICONS = {
+  check: ['M5 12.5l4.5 4.5L19 7.5'],
+  copy: ['M9 9h10v11H9z', 'M5 15V4h10'],
+  email: ['M3 6h18v12H3z', 'M3 7l9 6 9-6'],
+  release: ['M5 3h10l4 4v14H5z', 'M8 11h8M8 15h8M8 7h4'],
+  social: ['M4 5h16v11H9l-5 4z'],
+  page: ['M3 5h18v14H3z', 'M3 9h18', 'M6 7h.01M8.5 7h.01'],
+  faq: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7', 'M12 17h.01'],
+  person: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'],
+  ad: ['M4 10v4h3l6 4V6L7 10z', 'M17 9a4 4 0 0 1 0 6'],
+};
+// Severity has a word, a colour and a shape, so it never relies on colour alone.
+const SEV: Record<Severity, { word: string; cls: string; shape: string[] }> = {
+  high: { word: 'Must fix', cls: 'must', shape: ['M12 3.5 21.5 20h-19z'] },
+  medium: { word: 'Should fix', cls: 'should', shape: ['M12 2.5 21.5 12 12 21.5 2.5 12z'] },
+  low: { word: 'Check', cls: 'check', shape: ['M12 20.5a8.5 8.5 0 1 0 0-17 8.5 8.5 0 0 0 0 17z'] },
+};
+const sevIcon = (s: Severity, cls = 'sev-icon') => icon(SEV[s].shape, `${cls} sev-${SEV[s].cls}`, true);
+
 function store<T>(key: string, fallback: T): T {
   try {
     const raw = localStorage.getItem(`promoproof:${key}`);
@@ -37,7 +71,7 @@ function save(key: string, value: unknown) {
   try {
     localStorage.setItem(`promoproof:${key}`, JSON.stringify(value));
   } catch {
-    // Private windows can block storage. The page still works; the log just will not survive a reload.
+    // Private windows can block storage. The page still works; the record just will not survive a reload.
   }
 }
 
@@ -64,10 +98,19 @@ const TYPE_LABEL: Record<ContentType, string> = {
   'video-script': 'Video script',
   faq: 'FAQ',
 };
-const AUDIENCES: [Audience, string][] = [
-  ['retail', 'Retail (the public)'],
-  ['professional', 'Professional investors'],
-  ['institutional', 'Institutional investors'],
+const TYPE_ICON: Partial<Record<ContentType, string[]>> = {
+  email: ICONS.email,
+  'press-release': ICONS.release,
+  'social-post': ICONS.social,
+  'influencer-post': ICONS.person,
+  'landing-page': ICONS.page,
+  ad: ICONS.ad,
+  faq: ICONS.faq,
+};
+const AUDIENCES: [Audience, string, string][] = [
+  ['retail', 'The public', 'Anyone could see it. The strictest rules apply.'],
+  ['professional', 'Professional investors', 'People who invest for a living or meet the tests to opt in.'],
+  ['institutional', 'Institutions', 'Funds, banks and other firms, not individuals.'],
 ];
 const CHANNELS: [Channel, string][] = [
   ['public-social', 'Public social media'],
@@ -90,25 +133,33 @@ const REGIONS: [string, string][] = [
   ['SA', 'Saudi Arabia'],
 ];
 const EXCLUDABLE = ['US', 'GB', 'CA', 'AU', 'SG', 'HK', 'AE', 'SA', 'JP'];
-const SEV_TEXT: Record<Severity, string> = { high: 'High', medium: 'Medium', low: 'Low' };
-// Shapes as well as colour, so severity never relies on colour alone.
-const SEV_ICON: Record<Severity, string> = { high: '▲', medium: '◆', low: '●' };
 const STAGE_TEXT: Record<Stage, string> = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' };
 const DECISIONS: [Decision, string][] = [
   ['approve', 'Approve'],
-  ['request-changes', 'Request changes'],
+  ['request-changes', 'Ask for changes'],
   ['reject', 'Reject'],
 ];
+const LOGGED: Record<Decision, string> = { approve: 'Approved', 'request-changes': 'Asked for changes', reject: 'Rejected' };
 const DISMISS_REASONS = [
   'Not relevant to this piece',
   'Covered elsewhere in the communication',
   'Compliance has approved this wording',
   'False flag: the wording is accurate',
 ];
+const STEPS: [string, string][] = [
+  ['Your copy', 'Add your copy'],
+  ['Who it is for', 'Who it is for'],
+  ['Fix', 'Fix what was found'],
+  ['Sign-off', 'Sign-off'],
+];
+// The four examples most people will recognise go first; the rest sit behind "More examples".
+const MAIN_EXAMPLES = ['lena-post', 'priya-email', 'marcus-ad', 'daniel-release'];
 
 // ---------- State ----------
 
 interface State {
+  step: number;
+  reached: number;
   docId: string;
   title: string;
   text: string;
@@ -117,26 +168,105 @@ interface State {
   editing: boolean;
   dismissed: Record<string, string>;
   rewrites: Record<string, string>;
+  added: Record<string, true>;
   logs: Record<string, ApprovalEntry[]>;
-  active?: string;
+  typeTouched: boolean;
+  open?: string;
 }
 
-const first = SAMPLES[0]!;
+const DEFAULT_SETTINGS: CheckSettings = { contentType: 'social-post', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: [] };
 const state: State = {
-  docId: first.id,
-  title: first.label,
-  text: first.text,
-  settings: { ...first.settings },
+  step: 1,
+  reached: 1,
+  docId: 'custom',
+  title: 'Your copy',
+  text: '',
+  // Your own answers are remembered on this device, so the second check skips straight past them.
+  settings: { ...DEFAULT_SETTINGS, ...store<Partial<CheckSettings>>('settings', {}) },
   hasImages: false,
   editing: false,
   dismissed: {},
   rewrites: {},
+  added: {},
   logs: store<Record<string, ApprovalEntry[]>>('logs', {}),
+  typeTouched: false,
 };
 
 let report: Report = check(state.text, PACKS, state.settings);
+
+// The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
+// so the page can say honestly which problems are now cleared.
+interface Fixed {
+  text: string;
+  lineMap: number[];
+  report: Report;
+}
+let fixed: Fixed = { text: '', lineMap: [], report };
+
+function buildFixed(): Fixed {
+  const lines = splitLines(state.text);
+  const active = activeFindings();
+  const rewrites = active.filter((f) => isInline(f) && state.rewrites[keyOf(f)] !== undefined).sort((a, b) => b.start - a.start);
+  const adds = active.filter((f) => f.insert && state.added[keyOf(f)]);
+  const out: string[] = [];
+  const lineMap: number[] = [];
+  const pushAdds = (at: number) => {
+    for (const f of adds) if ((f.line >= 0 ? f.line : -1) === at) out.push(f.insert ?? '');
+  };
+  pushAdds(-1);
+  lines.forEach((text, i) => {
+    let line = text;
+    let limit = Infinity;
+    for (const f of rewrites) {
+      if (f.line !== i || rwEnd(f) > limit) continue;
+      line = line.slice(0, f.start) + (state.rewrites[keyOf(f)] ?? '') + line.slice(rwEnd(f));
+      limit = f.start;
+    }
+    lineMap[i] = out.length;
+    out.push(line);
+    pushAdds(i);
+  });
+  const text = out.join('\n');
+  return { text, lineMap, report: text === state.text ? report : check(text, PACKS, state.settings) };
+}
+
+function isFixed(f: Finding) {
+  if (fixed.report === report) return false;
+  const same = fixed.report.findings.filter((x) => x.ruleId === f.ruleId);
+  return isInline(f) ? !same.some((x) => x.line === fixed.lineMap[f.line]) : same.length === 0;
+}
+function raisedByFixes() {
+  if (fixed.report === report) return [];
+  const known = new Set(report.findings.map((f) => f.ruleId));
+  return fixed.report.findings.filter((f) => !known.has(f.ruleId));
+}
+const actedOn = (f: Finding) => state.rewrites[keyOf(f)] !== undefined || !!state.added[keyOf(f)];
+
+// A best guess at what the copy is, so most people never have to touch the first question.
+function guessType(text: string): ContentType | undefined {
+  if (/^\s*subject\s*:/im.test(text)) return 'email';
+  if (/(?:^|\s)#ad\b|paid\s+partnership|\bgifted\b/i.test(text)) return 'influencer-post';
+  if (/for immediate release|notes to editors|media (?:contact|enquiries)|press release/i.test(text)) return 'press-release';
+  if (/\bfaqs?\b|frequently asked/i.test(text) || (text.match(/\?\s*$/gm) ?? []).length >= 3) return 'faq';
+  if (text.length <= 700 && /(?:^|\s)[#@]\w/.test(text)) return 'social-post';
+  return undefined;
+}
 const keyOf = (f: Finding) => `${f.ruleId}@${f.line}:${f.start}`;
 const activeFindings = () => report.findings.filter((f) => !(keyOf(f) in state.dismissed));
+const sevRank = (s: Severity) => (s === 'high' ? 3 : s === 'medium' ? 2 : 1);
+const isInline = (f: Finding) => !f.missing && f.line >= 0 && f.end > f.start;
+// A swap of prescribed wording replaces the rest of the sentence, so no stray words are left behind.
+const rewriteEnds: Record<string, number> = {};
+const rwEnd = (f: Finding) => rewriteEnds[keyOf(f)] ?? f.end;
+function sentenceEnd(line: string, from: number) {
+  const m = /[.!?](?=\s|$)/.exec(line.slice(from));
+  return m ? from + m.index + 1 : line.length;
+}
+
+// Most serious first, then top to bottom through the copy, so the list is a running order.
+function ordered(findings: Finding[]) {
+  return [...findings].sort((a, b) => sevRank(b.severity) - sevRank(a.severity) || a.line - b.line || a.start - b.start);
+}
 
 function effectiveReport(): Report {
   const findings = activeFindings();
@@ -147,100 +277,238 @@ function effectiveReport(): Report {
   const summary =
     (n === 0
       ? 'No issues found by PromoProof in the packs that ran.'
-      : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`) +
-    (dismissed ? ` ${dismissed} dismissed with a reason.` : '');
+      : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`) +
+    (dismissed
+      ? ` Dismissed by the writer: ${report.findings
+          .filter((f) => keyOf(f) in state.dismissed)
+          .map((f) => `${f.title} (${state.dismissed[keyOf(f)]})`)
+          .join('; ')}.`
+      : '') +
+    // The reviewer sees what it was checked against, so nobody has to ask which market or audience.
+    ` ${settingsSentence()}`;
   return { ...report, findings, counts, summary };
+}
+
+// ---------- Steps ----------
+
+function goTo(step: number, focus = true) {
+  if (step > 1 && !state.text.trim()) {
+    step = 1;
+    $('file-status').textContent = 'Paste some copy first, or pick an example.';
+    $('editor').focus();
+    focus = false;
+  }
+  if (step >= 3) rerun();
+  state.step = step;
+  state.reached = Math.max(state.reached, step);
+  document.querySelectorAll<HTMLElement>('section.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
+  renderStepper();
+  if (focus) {
+    window.scrollTo({ top: 0 });
+    $(`s${step}-h`).focus();
+  }
+}
+
+function renderStepper() {
+  $('stepper').replaceChildren(
+    ...STEPS.map(([short, long], i) => {
+      const n = i + 1;
+      const current = n === state.step;
+      const reachable = n <= state.reached || (n <= 3 && state.text.trim() !== '' && n <= state.reached + 1);
+      return h(
+        'li',
+        { class: n < state.step || (n <= state.reached && !current) ? 'done' : '' },
+        h(
+          'button',
+          { type: 'button', 'aria-current': current ? 'step' : false, disabled: !reachable, onclick: () => goTo(n) },
+          h('span', { class: 'num', 'aria-hidden': 'true' }, String(n)),
+          h('span', { class: 'visually-hidden' }, `Step ${n}: `),
+          h('span', { class: 'label-long' }, current ? long : short),
+        ),
+      );
+    }),
+  );
 }
 
 // ---------- Setup ----------
 
+function exampleTile(id: string) {
+  const s = SAMPLES.find((x) => x.id === id);
+  if (!s) return null;
+  return h(
+    'button',
+    { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
+    icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
+    h('strong', {}, s.label),
+    h('span', {}, s.role),
+  );
+}
+
 function setupStatic() {
   $('disclaimer').textContent = DISCLAIMER;
-  $<HTMLInputElement>('file').accept = ACCEPT;
-
-  const samples = $('samples');
-  for (const s of SAMPLES) {
-    samples.append(
+  // Every rule, its severity and its official source, so anyone can see what is and is not checked.
+  const total = PACKS.reduce((n, p) => n + p.rules.length, 0);
+  $('all-rules').replaceChildren(
+    h('summary', {}, `Every rule PromoProof checks (${total}), with its source`),
+    ...PACKS.map((p) =>
       h(
-        'div',
-        { role: 'listitem' },
+        'section',
+        {},
+        h('h2', {}, p.name),
+        h('p', { class: 'hint' }, p.description),
         h(
-          'button',
-          { type: 'button', class: 'sample', 'data-id': s.id, 'aria-pressed': 'false', onclick: () => loadSample(s.id) },
-          h('strong', {}, `${s.persona}: ${s.label}`),
-          h('span', {}, s.role),
+          'ul',
+          { class: 'rule-list' },
+          ...p.rules.map((r) =>
+            h(
+              'li',
+              {},
+              sevIcon(r.severity, 'icon'),
+              h('span', {}, h('strong', {}, r.title), `. ${SEV[r.severity].word}. `, h('a', { href: r.source.url, target: '_blank', rel: 'noopener noreferrer' }, r.source.citation), `, checked ${r.source.checked}.`),
+            ),
+          ),
         ),
       ),
-    );
-  }
+    ),
+  );
+  $<HTMLInputElement>('file').accept = ACCEPT;
+  $('log-limits').textContent = LOG_LIMITS;
+
+  $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLButtonElement => !!x));
+  $('more-examples').replaceChildren(
+    ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLButtonElement => !!x),
+  );
 
   const type = $<HTMLSelectElement>('type');
   for (const t of CONTENT_TYPES) type.append(h('option', { value: t }, TYPE_LABEL[t]));
-  type.addEventListener('change', () => {
-    state.settings.contentType = type.value as ContentType;
-    rerun();
-  });
+  type.addEventListener('change', () => (state.settings.contentType = type.value as ContentType));
 
-  const audience = $('audience');
-  for (const [value, text] of AUDIENCES) {
-    audience.append(
-      h('label', {}, h('input', { type: 'radio', name: 'audience', value, onchange: () => {
-        state.settings.audience = value;
-        rerun();
-      } }), text),
-    );
-  }
+  $('audience').replaceChildren(
+    ...AUDIENCES.map(([value, label, help]) =>
+      h('label', {}, h('input', { type: 'radio', name: 'audience', value, onchange: () => (state.settings.audience = value) }), h('b', {}, label), h('span', {}, help)),
+    ),
+  );
 
   const available = PACKS.map((p) => p.id);
-  const countries = $('countries');
   const covered: string[] = [];
+  const countries = $('countries');
   for (const [code, name] of REGIONS) {
     const codes = code === 'EU' ? ['FR'] : [code];
     const hasPack = packsForCountries(codes, available).some((p) => (COUNTRY_PACKS[codes[0]!] ?? []).includes(p));
     if (hasPack) covered.push(name);
     countries.append(
-      h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, disabled: !hasPack, onchange: readCountries }), name),
+      h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, disabled: !hasPack, onchange: readCountries }), name, hasPack ? null : h('span', { class: 'visually-hidden' }, ' (coming soon)')),
     );
   }
-  $('packs-note').textContent = `Rule packs in this version: ${covered.join(', ')}, plus AI and advertising claims where added. Greyed-out regions are coming next.`;
+  $('packs-note').textContent = `Ready now: ${covered.join(', ')}. The places with dashed outlines are coming soon.`;
 
-  const excluded = $('excluded');
   for (const code of EXCLUDABLE) {
-    excluded.append(
-      h('label', {}, h('input', { type: 'checkbox', name: 'excluded', value: code, onchange: readExcluded }), countryLabel(code).replace(/^the /, '')),
+    $('excluded').append(
+      h('label', {}, h('input', { type: 'checkbox', name: 'excluded', value: code, onchange: () => (state.settings.excludedCountries = readChecked('excluded')) }), countryLabel(code).replace(/^the /, '')),
     );
   }
-
-  const channels = $('channels');
   for (const [value, text] of CHANNELS) {
-    channels.append(h('label', {}, h('input', { type: 'checkbox', name: 'channel', value, onchange: readChannels }), text));
+    $('channels').append(
+      h('label', {}, h('input', { type: 'checkbox', name: 'channel', value, onchange: () => (state.settings.channels = readChecked('channel') as Channel[]) }), text),
+    );
   }
-
-  const decision = $('decision');
   for (const [value, text] of DECISIONS) {
-    decision.append(h('label', {}, h('input', { type: 'radio', name: 'decision', value, checked: value === 'approve' }), text));
+    $('decision').append(h('label', {}, h('input', { type: 'radio', name: 'decision', value, checked: value === 'approve' }), text));
   }
 
-  $('edit').addEventListener('click', toggleEdit);
-  $('paste').addEventListener('click', () => {
-    setDocument('custom', 'Your copy', '', false);
-    if (!state.editing) toggleEdit();
+  // Step 1
+  const editor = $<HTMLTextAreaElement>('editor');
+  editor.addEventListener('input', () => {
+    if (state.docId !== 'custom') {
+      state.docId = 'custom';
+      state.title = 'Your copy';
+    }
+    setText(editor.value);
+    $('file-status').textContent = '';
   });
-  $<HTMLTextAreaElement>('editor').addEventListener('input', debounce(() => {
-    state.text = $<HTMLTextAreaElement>('editor').value;
-    state.dismissed = {};
-    state.rewrites = {};
-    rerun();
-  }, 250));
-  $<HTMLInputElement>('file').addEventListener('change', onFile);
+  // Control or Command and Enter moves on, for people who live on the keyboard.
+  editor.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter' && (e.ctrlKey || e.metaKey)) toStep2();
+  });
+  $<HTMLInputElement>('file').addEventListener('change', () => {
+    const input = $<HTMLInputElement>('file');
+    const file = input.files?.[0];
+    input.value = '';
+    if (file) void readFile(file);
+  });
+  // A file can also be dropped anywhere on the first step.
+  const drop = document.querySelector<HTMLElement>('section[data-step="1"]')!;
+  drop.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    drop.classList.add('dropping');
+  });
+  drop.addEventListener('dragleave', () => drop.classList.remove('dropping'));
+  drop.addEventListener('drop', (e) => {
+    e.preventDefault();
+    drop.classList.remove('dropping');
+    const file = e.dataTransfer?.files?.[0];
+    if (file) void readFile(file);
+  });
+  $('to-2').addEventListener('click', toStep2);
+
+  // Step 2
+  $('type').addEventListener('change', () => {
+    state.typeTouched = true;
+    $('type-hint').textContent = '';
+  });
+  $('to-3').addEventListener('click', () => {
+    if (!state.settings.countries.length) {
+      $('packs-note').textContent = 'Pick at least one place it will run.';
+      $('countries').querySelector<HTMLInputElement>('input:not(:disabled)')?.focus();
+      return;
+    }
+    if (!SAMPLES.some((s) => s.id === state.docId)) save('settings', state.settings);
+    goTo(3);
+  });
+
+  // Step 3
+  $('edit').addEventListener('click', toggleEdit);
+  $('copy-fixed').addEventListener('click', (e) => copyText(fixed.text, e.currentTarget as HTMLButtonElement, 'Copy fixed text'));
   $('export-docx').addEventListener('click', exportDocx);
   $('export-json').addEventListener('click', () =>
-    download('promoproof-report.json', JSON.stringify(effectiveReport(), null, 2), 'application/json'),
+    download(
+      `${fileBase()}.promoproof.json`,
+      JSON.stringify(
+        {
+          tool: 'PromoProof',
+          generatedAt: new Date().toISOString(),
+          ...effectiveReport(),
+          rulesChecked: rulesRun(),
+          rulePacks: PACKS.filter((p) => report.packs.includes(p.id)).map((p) => ({ id: p.id, name: p.name, rules: p.rules.length })),
+          dismissed: report.findings.filter((f) => keyOf(f) in state.dismissed).map((f) => ({ ruleId: f.ruleId, line: f.line + 1, match: f.match, reason: state.dismissed[keyOf(f)] })),
+          fixes: { rewrites: revisions().length, added: Object.keys(state.added).length },
+          disclaimer: DISCLAIMER,
+        },
+        null,
+        2,
+      ),
+      'application/json',
+    ),
   );
+  $('to-4').addEventListener('click', () => goTo(4));
+
+  // Step 4
   $('signoff').addEventListener('submit', onSignoff);
   $('export-pdf').addEventListener('click', exportPdf);
-  $('export-csv').addEventListener('click', exportCsv);
+  $('export-csv').addEventListener('click', () => download(`${fileBase()}.approval-record.csv`, logToCsv(log()), 'text/csv'));
   $('clear-log').addEventListener('click', clearLog);
+
+  document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
+
+  // Easier reading: bigger text and more space, remembered on this device.
+  const comfort = $('comfort');
+  const setComfort = (on: boolean) => {
+    document.documentElement.classList.toggle('easy-read', on);
+    comfort.setAttribute('aria-pressed', String(on));
+    save('comfort', on);
+  };
+  setComfort(store('comfort', false));
+  comfort.addEventListener('click', () => setComfort(comfort.getAttribute('aria-pressed') !== 'true'));
 }
 
 function readChecked(name: string): string[] {
@@ -248,15 +516,7 @@ function readChecked(name: string): string[] {
 }
 function readCountries() {
   state.settings.countries = readChecked('country').flatMap((c) => (c === 'EU' ? ['FR'] : [c]));
-  rerun();
-}
-function readExcluded() {
-  state.settings.excludedCountries = readChecked('excluded');
-  rerun();
-}
-function readChannels() {
-  state.settings.channels = readChecked('channel') as Channel[];
-  rerun();
+  if (state.settings.countries.length) $('packs-note').textContent = '';
 }
 
 function syncSettingsForm() {
@@ -269,189 +529,293 @@ function syncSettingsForm() {
   document.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((i) => (i.checked = s.channels.includes(i.value as Channel)));
 }
 
-function debounce(fn: () => void, ms: number) {
-  let t: ReturnType<typeof setTimeout> | undefined;
-  return () => {
-    clearTimeout(t);
-    t = setTimeout(fn, ms);
-  };
+// ---------- Loading copy ----------
+
+function toStep2() {
+  if (state.text.trim() && !state.typeTouched && !SAMPLES.some((s) => s.id === state.docId)) {
+    const guess = guessType(state.text);
+    const hint = $('type-hint');
+    hint.textContent = '';
+    if (guess) {
+      state.settings.contentType = guess;
+      syncSettingsForm();
+      hint.textContent = `Guessed from your copy: ${TYPE_LABEL[guess].toLowerCase()}. Change it if that is wrong.`;
+    }
+  }
+  goTo(2);
 }
 
-// ---------- Loading documents ----------
+function setText(text: string) {
+  state.text = text;
+  state.dismissed = {};
+  state.rewrites = {};
+  state.added = {};
+  for (const k of Object.keys(rewriteEnds)) delete rewriteEnds[k];
+  state.open = undefined;
+  state.reached = Math.min(state.reached, 2);
+  renderStepper();
+}
 
 function setDocument(id: string, title: string, text: string, hasImages: boolean, settings?: CheckSettings) {
   state.docId = id;
   state.title = title;
-  state.text = text;
   state.hasImages = hasImages;
-  state.dismissed = {};
-  state.rewrites = {};
-  state.active = undefined;
   if (settings) state.settings = { ...settings, countries: [...settings.countries], excludedCountries: [...settings.excludedCountries], channels: [...settings.channels] };
+  setText(text);
   $<HTMLTextAreaElement>('editor').value = text;
-  document.querySelectorAll<HTMLButtonElement>('.sample').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.id === id)));
   syncSettingsForm();
-  rerun();
 }
 
+// An example already knows who it is for, so it goes straight to the results.
 function loadSample(id: string) {
   const s = SAMPLES.find((x) => x.id === id);
   if (!s) return;
   if (state.editing) toggleEdit();
   setDocument(s.id, s.label, s.text, false, s.settings);
-  $('file-status').textContent = `Loaded the sample for ${s.persona}, ${s.role.toLowerCase()}. The company in it is made up.`;
+  state.reached = 3;
+  goTo(3);
 }
 
-async function onFile() {
-  const input = $<HTMLInputElement>('file');
-  const file = input.files?.[0];
-  if (!file) return;
+async function readFile(file: File) {
   const status = $('file-status');
-  status.textContent = `Reading ${file.name} in your browser...`;
+  status.textContent = `Reading ${file.name} on your device...`;
   try {
     const parsed = await parseFile(file);
-    if (!parsed.text.trim()) throw new Error('No text was found in that file. If it is a scanned PDF, its text is an image PromoProof cannot read.');
-    if (state.editing) toggleEdit();
+    if (!parsed.text.trim()) throw new Error('No text was found in that file. If it is a scanned PDF, its text is a picture PromoProof cannot read.');
+    state.typeTouched = false;
     setDocument(`file:${file.name}`, file.name, parsed.text, parsed.hasImages);
-    status.textContent = `Read ${file.name}. Nothing was uploaded.`;
+    status.textContent = `Read ${file.name}. Nothing was uploaded. The text is in the box below. Select Next when it looks right.`;
   } catch (e) {
     status.textContent = (e as Error).message;
-  } finally {
-    input.value = '';
   }
 }
 
+// Editing starts from the copy with your fixes in it, so nothing you did is lost.
+let editStart = '';
 function toggleEdit() {
+  const area = $<HTMLTextAreaElement>('editor2');
   state.editing = !state.editing;
-  $('editor').hidden = !state.editing;
+  area.hidden = !state.editing;
   $('doc').hidden = state.editing;
-  $('doc-help').hidden = state.editing;
-  $('edit').textContent = state.editing ? 'Done editing' : 'Edit text';
-  if (state.editing) $('editor').focus();
-  else renderDoc();
+  $('doc-hint').hidden = state.editing;
+  $('edit').textContent = state.editing ? 'Done editing' : 'Edit';
+  if (state.editing) {
+    editStart = fixed.text;
+    area.value = editStart;
+    area.rows = Math.min(24, Math.max(8, splitLines(editStart).length + 2));
+    area.focus();
+  } else {
+    if (area.value !== editStart) {
+      setText(area.value);
+      $<HTMLTextAreaElement>('editor').value = area.value;
+      state.reached = 3;
+    }
+    rerun();
+    $('edit').focus();
+  }
 }
 
 // ---------- Rendering ----------
 
+// Wording compliance has already approved is remembered on this device, so it is not flagged twice.
+interface Approved { ruleId: string; words: string; date: string }
+let approved = store<Approved[]>('approved', []);
+const APPROVED_REASON = 'Compliance has approved this wording';
+const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
+const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.ruleId && a.words === norm(f.match));
+
 function rerun() {
   report = check(state.text, PACKS, state.settings);
-  renderAll();
-}
-
-function renderAll() {
-  renderDoc();
-  renderFindings();
-  renderReadability();
+  for (const f of report.findings) {
+    const a = isInline(f) ? approvalFor(f) : undefined;
+    if (a && !(keyOf(f) in state.dismissed)) state.dismissed[keyOf(f)] = `${APPROVED_REASON} (remembered from ${a.date})`;
+  }
+  renderResults();
   void renderSignoff();
 }
 
-function sevRank(s: Severity) {
-  return s === 'high' ? 3 : s === 'medium' ? 2 : 1;
+function renderResults() {
+  fixed = buildFixed();
+  renderHead();
+  renderDoc();
+  renderChecklist();
+  renderReadability();
+}
+
+const rulesRun = () => PACKS.filter((p) => report.packs.includes(p.id)).reduce((n, p) => n + p.rules.length, 0);
+const REPO = 'https://github.com/growth-marketer-builds/promoproof';
+
+function settingsSentence() {
+  const s = state.settings;
+  const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
+  const places = s.countries.map((c) => countryLabel(c)).join(', ');
+  return `Checked as ${/^[aeiou]/i.test(TYPE_LABEL[s.contentType]) ? 'an' : 'a'} ${TYPE_LABEL[s.contentType].toLowerCase()} for ${aud} in ${places || 'no country'}.`;
+}
+
+function renderHead() {
+  const eff = effectiveReport();
+  const n = eff.findings.length;
+  const done = eff.findings.filter(isFixed).length;
+  const left = n - done + raisedByFixes().length;
+  $('s3-h').textContent =
+    n === 0
+      ? 'No issues found by PromoProof'
+      : left === 0
+        ? `All ${n} fixed. Ready for review.`
+        : done || left !== n
+          ? `${left} left to fix`
+          : `${n} thing${n === 1 ? '' : 's'} to fix before you send this`;
+  // A visible running total, so progress feels like progress.
+  const progress = $('progress');
+  progress.hidden = n === 0 || left === 0 && done === 0;
+  progress.replaceChildren(
+    h('progress', { max: String(done + left), value: String(done), 'aria-label': 'Fixes done' }),
+    h('span', {}, `${done} of ${done + left} done`),
+  );
+  const chars = [...fixed.text].length;
+  const social = ['social-post', 'influencer-post'].includes(state.settings.contentType);
+  $('char-count').textContent =
+    `${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` +
+    (social && chars > 280 ? ' That is longer than the 280 characters a standard post on X allows.' : '');
+  $('settings-summary').replaceChildren(
+    `${settingsSentence()} ${rulesRun()} rules checked. `,
+    h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
+  );
+  $('image-note').hidden = !state.hasImages;
 }
 
 function renderDoc() {
   const doc = $('doc');
   doc.replaceChildren();
-  $('image-note').hidden = !state.hasImages;
   const lines = splitLines(state.text);
-  const inline = activeFindings().filter((f) => !f.missing && f.line >= 0 && f.end > f.start);
+  // Problems your fixes have cleared stop being marked, so the copy shows only what is left.
+  const inline = activeFindings().filter((f) => isInline(f) && (!isFixed(f) || state.rewrites[keyOf(f)] !== undefined));
+  // Text you asked PromoProof to add shows in place, marked as added.
+  const added = activeFindings().filter((f) => f.insert && state.added[keyOf(f)]);
+  const addedAfter = (at: number) => {
+    for (const f of added) {
+      if ((f.line >= 0 ? f.line : -1) === at) {
+        doc.append(h('li', { class: 'added' }, h('span', { class: 'visually-hidden' }, 'Added: '), h('span', { class: 'line' }, h('ins', {}, f.insert ?? ''))));
+      }
+    }
+  };
+  addedAfter(-1);
 
   lines.forEach((text, i) => {
-    const li = h('li', { class: text ? '' : 'empty' });
-    // One wrapper per line, so the line number column stays separate from the text.
     const body = h('span', { class: 'line' });
     const onLine = inline.filter((f) => f.line === i);
     const rewrites = onLine.filter((f) => state.rewrites[keyOf(f)] !== undefined);
-    // Strongest severity per character, so overlapping findings show as one highlight.
-    const sev: (Severity | undefined)[] = Array.from({ length: text.length }, () => undefined);
+    // Strongest severity per character, so overlapping findings show as one mark.
     const owner: (Finding | undefined)[] = Array.from({ length: text.length }, () => undefined);
     for (const f of onLine) {
       for (let c = f.start; c < Math.min(f.end, text.length); c++) {
-        const cur = sev[c];
-        if (!cur || sevRank(f.severity) > sevRank(cur)) {
-          sev[c] = f.severity;
-          owner[c] = f;
-        }
+        const cur = owner[c];
+        if (!cur || sevRank(f.severity) > sevRank(cur.severity)) owner[c] = f;
       }
     }
     let c = 0;
     while (c < text.length) {
       const rw = rewrites.find((f) => f.start === c);
       if (rw) {
-        body.append(h('del', {}, text.slice(rw.start, rw.end)), h('ins', {}, state.rewrites[keyOf(rw)] ?? ''));
-        c = Math.max(rw.end, c + 1);
+        body.append(h('del', {}, text.slice(rw.start, rwEnd(rw))), h('ins', {}, state.rewrites[keyOf(rw)] ?? ''));
+        c = Math.max(rwEnd(rw), c + 1);
         continue;
       }
-      const s = sev[c];
       const o = owner[c];
       let end = c + 1;
-      while (end < text.length && sev[end] === s && !!owner[end] === !!o && !rewrites.some((f) => f.start === end)) end++;
+      while (end < text.length && owner[end] === o && !rewrites.some((f) => f.start === end)) end++;
       const chunk = text.slice(c, end);
-      if (s && o) {
+      if (o) {
         const key = keyOf(o);
         body.append(
           h(
             'mark',
             {
-              class: s,
+              class: SEV[o.severity].cls,
               tabindex: '0',
               role: 'button',
-              'aria-label': `${SEV_TEXT[s]} severity: ${o.title}. ${chunk}`,
-              onclick: () => focusFinding(key),
+              'aria-label': `${SEV[o.severity].word}: ${o.title}. Words: ${chunk}`,
+              onclick: () => openItem(key),
               onkeydown: (e: Event) => {
                 const k = (e as KeyboardEvent).key;
                 if (k === 'Enter' || k === ' ') {
                   e.preventDefault();
-                  focusFinding(key);
+                  openItem(key);
                 }
               },
             },
-            h('span', { class: 'sev-icon', 'aria-hidden': 'true' }, SEV_ICON[s]),
+            icon(SEV[o.severity].shape, 'icon', true),
             chunk,
           ),
         );
       } else body.append(chunk);
       c = end;
     }
-    li.append(body);
-    doc.append(li);
+    doc.append(h('li', {}, body));
+    addedAfter(i);
   });
 }
 
-function focusFinding(key: string) {
-  state.active = key;
-  document.querySelectorAll('.finding.active').forEach((el) => el.classList.remove('active'));
-  const card = document.querySelector<HTMLElement>(`.finding[data-key="${CSS.escape(key)}"]`);
-  if (card) {
-    card.classList.add('active');
-    card.scrollIntoView({ block: 'nearest' });
-    card.focus();
-  }
+// After a fix, the next open problem opens, so the writer never has to hunt for what is next.
+function openNext(after: string) {
+  const items = ordered(activeFindings());
+  const i = items.findIndex((f) => keyOf(f) === after);
+  const next = [...items.slice(i + 1), ...items.slice(0, i)].find((f) => !isFixed(f));
+  if (next) openItem(keyOf(next));
+  else $('s3-h').focus();
 }
 
-function renderFindings() {
-  const eff = effectiveReport();
-  $('summary').textContent = eff.summary;
-  const counts = $('counts');
-  counts.replaceChildren(
-    ...(['high', 'medium', 'low'] as Severity[]).map((s) =>
-      h('span', { class: `badge ${s}` }, h('span', { 'aria-hidden': 'true' }, SEV_ICON[s]), `${eff.counts[s]} ${SEV_TEXT[s].toLowerCase()}`),
-    ),
-  );
-  counts.append(h('span', { class: 'hint' }, `Packs run: ${report.packs.join(', ') || 'none'}`));
+function openItem(key: string) {
+  document.querySelectorAll<HTMLDetailsElement>('.item[open]').forEach((d) => {
+    if (d.dataset.key !== key) d.open = false;
+  });
+  state.open = key;
+  const item = document.querySelector<HTMLDetailsElement>(`.item[data-key="${CSS.escape(key)}"]`);
+  if (!item) return;
+  item.open = true;
+  item.scrollIntoView({ block: 'nearest' });
+  item.querySelector('summary')?.focus();
+}
 
-  const list = $('findings');
-  list.replaceChildren();
-  const isMissing = (f: Finding) => f.missing || f.check === 'prominence';
-  const missing = eff.findings.filter(isMissing);
-  const wording = eff.findings.filter((f) => !isMissing(f));
-  if (missing.length) list.append(h('h3', { class: 'group-title' }, 'Missing or misplaced'), ...missing.map(card));
-  if (wording.length) list.append(h('h3', { class: 'group-title' }, 'Wording to change'), ...wording.map(card));
+function renderChecklist() {
+  const eff = effectiveReport();
+  const list = $('checklist');
+  if (!eff.findings.length) {
+    list.replaceChildren(
+      h(
+        'div',
+        { class: 'all-clear' },
+        icon(ICONS.check),
+        h(
+          'div',
+          {},
+          h('p', {}, h('strong', {}, 'No issues found by PromoProof in the rule packs that ran.')),
+          h('p', {}, 'That is not the same as compliant. A qualified compliance professional still needs to review it.'),
+        ),
+      ),
+    );
+  } else {
+    const items = ordered(eff.findings);
+    if (!state.open || !items.some((f) => keyOf(f) === state.open)) state.open = keyOf(items[0]!);
+    list.replaceChildren(...items.map(item));
+  }
+
+  // A fix can raise something new, such as a warning that now sits too low. Say so, never hide it.
+  const raised = raisedByFixes();
+  const fresh = $('raised');
+  fresh.hidden = raised.length === 0;
+  fresh.replaceChildren(
+    h('strong', {}, `Your fixes raised ${raised.length === 1 ? 'one new thing' : `${raised.length} new things`} to check:`),
+    h('ul', {}, ...raised.map((f) => h('li', {}, `${f.title}. ${f.suggestion}`))),
+    h('button', { type: 'button', class: 'button secondary small', onclick: () => {
+      if (!state.editing) toggleEdit();
+    } }, 'Edit my copy'),
+  );
 
   const dismissedKeys = Object.keys(state.dismissed);
   const box = $<HTMLDetailsElement>('dismissed');
   box.hidden = dismissedKeys.length === 0;
-  box.querySelector('summary')!.textContent = `${dismissedKeys.length} dismissed`;
+  box.querySelector('summary')!.textContent = `${dismissedKeys.length} dismissed, with your reasons`;
   $('dismissed-list').replaceChildren(
     ...report.findings
       .filter((f) => keyOf(f) in state.dismissed)
@@ -460,113 +824,248 @@ function renderFindings() {
           'li',
           {},
           `${f.title}. Reason: ${state.dismissed[keyOf(f)]}. `,
-          h('button', { type: 'button', class: 'button quiet small', onclick: () => {
+          h('button', { type: 'button', class: 'button link small', onclick: () => {
             delete state.dismissed[keyOf(f)];
-            renderAll();
-          } }, 'Restore'),
+            // Bringing back remembered wording also forgets the approval, so it is flagged next time.
+            if (approvalFor(f)) {
+              approved = approved.filter((a) => a !== approvalFor(f));
+              save('approved', approved);
+            }
+            state.open = keyOf(f);
+            renderResults();
+          } }, approvalFor(f) ? 'Forget this approval' : 'Bring back'),
         ),
       ),
   );
 }
 
-function card(f: Finding): HTMLElement {
+function item(f: Finding): HTMLElement {
   const key = keyOf(f);
   const lines = splitLines(state.text);
-  const where = f.missing ? (f.line >= 0 ? `Whole document (triggered by line ${f.line + 1})` : 'Whole document') : `Line ${f.line + 1}`;
   const rewrite = state.rewrites[key];
-  const el = h(
-    'article',
-    { class: `finding ${f.severity}${state.active === key ? ' active' : ''}`, 'data-key': key, tabindex: '-1', 'aria-label': f.title },
-    h('span', { class: `badge ${f.severity}` }, h('span', { 'aria-hidden': 'true' }, SEV_ICON[f.severity]), `${SEV_TEXT[f.severity]}`),
-    h('h3', {}, f.title),
-    h('p', { class: 'where' }, `${where}. Check: ${f.check.replace(/-/g, ' ')}. Rule ${f.ruleId}.`),
-    f.match && f.line >= 0 ? h('blockquote', {}, lines[f.line] ?? f.match) : null,
-    h('p', {}, h('span', { class: 'label' }, 'Why: '), f.explanation),
-    h('p', {}, h('span', { class: 'label' }, 'Fix: '), f.suggestion),
-    f.insert
-      ? h('div', { class: 'insert' }, h('span', { class: 'label' }, 'Add this text: '), f.insert, ' ',
-          h('button', { type: 'button', class: 'button quiet small', onclick: (e: Event) => copyText(f.insert ?? '', e.target as HTMLButtonElement) }, 'Copy'))
+  const done = isFixed(f);
+  const acted = actedOn(f);
+  const stuck = acted && !done;
+  const sev = SEV[f.severity];
+  const where = f.missing ? 'Missing from the whole piece' : f.line >= 0 ? `Line ${f.line + 1}` : 'The whole piece';
+  const status = done ? (state.added[key] ? 'Added' : rewrite !== undefined ? 'Rewritten' : 'Fixed') : stuck ? 'Still flagged' : sev.word;
+  const refresh = () => {
+    state.open = key;
+    renderResults();
+    if (isFixed(f)) openNext(key);
+    else openItem(key);
+  };
+
+  const body = h(
+    'div',
+    { class: 'item-body' },
+    done && !acted ? h('p', { class: 'note ok-note' }, 'Your other fixes have cleared this one too.') : null,
+    stuck
+      ? h('p', { class: 'note warn' }, rewrite !== undefined
+          ? 'Your rewrite still trips this rule. Try other words, or use the fix below.'
+          : 'This is still flagged after adding the text. Use Edit to check where it sits in your copy.')
       : null,
-    rewrite !== undefined ? h('p', { class: 'your-rewrite' }, h('span', { class: 'label' }, 'Your rewrite: '), rewrite || '(delete these words)') : null,
+    h('h3', {}, "What's wrong"),
+    h('p', {}, f.explanation),
+    f.line >= 0 && !f.missing ? h('p', { class: 'quote' }, h('span', { class: 'visually-hidden' }, `${where}: `), lines[f.line] ?? f.match) : null,
+    h('h3', {}, 'How to fix it'),
+    h('p', {}, f.suggestion),
+    rewrite !== undefined ? h('p', { class: 'add-text' }, h('strong', {}, 'Your rewrite: '), rewrite || '(delete these words)') : null,
+  );
+
+  const actions = h('div', { class: 'item-actions' });
+  if (f.insert && isInline(f)) {
+    // Reworded prescribed text: swap the right wording in, rather than adding a second copy.
+    body.append(
+      h(
+        'div',
+        { class: 'add-text' },
+        h('p', {}, h('strong', {}, 'The right wording: '), f.insert),
+        h(
+          'div',
+          { class: 'item-actions' },
+          h('button', { type: 'button', class: 'button primary small', onclick: () => {
+            const line = splitLines(state.text)[f.line] ?? '';
+            rewriteEnds[key] = sentenceEnd(line, f.end);
+            state.rewrites[key] = f.insert ?? '';
+            refresh();
+          } }, icon(ICONS.check), 'Swap it in for me'),
+          h('button', { type: 'button', class: 'button secondary small', onclick: (e: Event) => copyText(f.insert ?? '', e.currentTarget as HTMLButtonElement, 'Copy text') }, icon(ICONS.copy), 'Copy text'),
+        ),
+      ),
+    );
+  } else if (f.insert) {
+    body.append(
+      h(
+        'div',
+        { class: 'add-text' },
+        h('p', {}, h('strong', {}, 'Text to add: '), f.insert),
+        h(
+          'div',
+          { class: 'item-actions' },
+          state.added[key]
+            ? h('button', { type: 'button', class: 'button ghost small', onclick: () => {
+                delete state.added[key];
+                refresh();
+              } }, 'Take it out again')
+            : h('button', { type: 'button', class: 'button primary small', onclick: () => {
+                state.added[key] = true;
+                refresh();
+              } }, icon(ICONS.check), 'Add it for me'),
+          h('button', { type: 'button', class: 'button secondary small', onclick: (e: Event) => copyText(f.insert ?? '', e.currentTarget as HTMLButtonElement, 'Copy text') }, icon(ICONS.copy), 'Copy text'),
+        ),
+      ),
+    );
+  }
+  if (isInline(f)) {
+    actions.append(h('button', { type: 'button', class: `button ${f.insert ? 'secondary' : 'primary'} small`, onclick: () => openRewrite(body, f, refresh) }, rewrite !== undefined ? 'Change my rewrite' : 'Rewrite these words'));
+    if (rewrite !== undefined) {
+      actions.append(h('button', { type: 'button', class: 'button ghost small', onclick: () => {
+        delete state.rewrites[key];
+        delete rewriteEnds[key];
+        refresh();
+      } }, 'Undo rewrite'));
+    }
+  } else if (!f.insert && !done) {
+    actions.append(h('button', { type: 'button', class: 'button secondary small', onclick: () => {
+      if (!state.editing) toggleEdit();
+    } }, 'Edit my copy'));
+  }
+
+  // Dismissing takes a reason, which goes into the Word file and the report so a reviewer can see it.
+  const selectId = `why-${key.replace(/[^a-z0-9]/gi, '-')}`;
+  const select = h('select', { id: selectId }, ...DISMISS_REASONS.map((r) => h('option', { value: r }, r)));
+  const why = h(
+    'div',
+    { class: 'dismiss-box', hidden: true },
+    h('label', { for: selectId }, 'Why is it not an issue?'),
+    select,
+    h('button', { type: 'button', class: 'button ghost small', onclick: () => {
+      state.dismissed[key] = select.value;
+      if (select.value === APPROVED_REASON && isInline(f) && !approvalFor(f)) {
+        approved = [...approved, { ruleId: f.ruleId, words: norm(f.match), date: new Date().toISOString().slice(0, 10) }];
+        save('approved', approved);
+      }
+      openNextAfterDismiss(key);
+    } }, 'Dismiss it'),
+    isInline(f) ? h('p', { class: 'hint' }, 'If compliance approved these exact words, PromoProof remembers them on this device and stops flagging them.') : null,
+    // Feedback on a rule goes to the public issue list. Only the rule's name is filled in, never your copy.
+    h(
+      'p',
+      { class: 'hint' },
+      'Think this rule is wrong? ',
+      h('a', {
+        href: `${REPO}/issues/new?title=${encodeURIComponent(`Rule feedback: ${f.ruleId}`)}&body=${encodeURIComponent('What did PromoProof flag, and why is it wrong? Please do not paste confidential copy.')}`,
+        target: '_blank',
+        rel: 'noopener noreferrer',
+      }, 'Tell us on GitHub'),
+      '.',
+    ),
+  );
+  actions.append(
+    h('button', { type: 'button', class: 'button link small', 'aria-expanded': 'false', onclick: (e: Event) => {
+      const b = e.currentTarget as HTMLButtonElement;
+      why.hidden = !why.hidden;
+      b.setAttribute('aria-expanded', String(!why.hidden));
+      if (!why.hidden) select.focus();
+    } }, 'Not an issue?'),
+  );
+  body.append(
+    actions,
+    why,
+    h('h3', {}, 'The rule behind it'),
     h(
       'p',
       { class: 'source' },
-      'Source: ',
       h('a', { href: f.source.url, target: '_blank', rel: 'noopener noreferrer' }, f.source.citation),
-      `. Checked ${f.source.checked}.`,
+      `. Checked against the official text on ${f.source.checked}. ${where}.`,
     ),
   );
 
-  const actions = h('div', { class: 'actions' });
-  if (!f.missing && f.line >= 0 && f.end > f.start) {
-    actions.append(
-      h('button', { type: 'button', class: 'button secondary small', onclick: () => openRewrite(el, f) }, rewrite !== undefined ? 'Edit rewrite' : 'Rewrite'),
-    );
-    if (rewrite !== undefined) {
-      actions.append(h('button', { type: 'button', class: 'button quiet small', onclick: () => {
-        delete state.rewrites[key];
-        renderAll();
-      } }, 'Undo rewrite'));
-    }
-  }
-  const selectId = `dismiss-${btoa(unescape(encodeURIComponent(key))).replace(/[^a-z0-9]/gi, '')}`;
-  const select = h('select', { id: selectId }, ...DISMISS_REASONS.map((r) => h('option', { value: r }, r)));
-  actions.append(
-    h('label', { for: selectId, class: 'visually-hidden' }, 'Reason for dismissing'),
-    select,
-    h('button', { type: 'button', class: 'button quiet small', onclick: () => {
-      state.dismissed[key] = select.value;
-      renderAll();
-    } }, 'Dismiss'),
+  const el = h(
+    'details',
+    { class: `item${done ? ' done' : ''}`, 'data-key': key, open: state.open === key },
+    h(
+      'summary',
+      {},
+      done ? icon(ICONS.check, 'sev-icon ok') : sevIcon(f.severity),
+      h('span', { class: 'item-title' }, f.title),
+      h('span', { class: 'leader', 'aria-hidden': 'true' }),
+      h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
+    ),
+    body,
   );
-  el.append(actions);
+  el.addEventListener('toggle', () => {
+    if (el.open) state.open = key;
+  });
   return el;
 }
 
-function openRewrite(el: HTMLElement, f: Finding) {
+function openNextAfterDismiss(key: string) {
+  const items = ordered(activeFindings());
+  const next = items.find((f) => keyOf(f) !== key && !isFixed(f));
+  renderResults();
+  void renderSignoff();
+  if (next) openItem(keyOf(next));
+  else $('s3-h').focus();
+}
+
+function openRewrite(body: HTMLElement, f: Finding, done: () => void) {
   const key = keyOf(f);
-  if (el.querySelector('.rewrite')) return;
-  const id = `rw-${Math.random().toString(36).slice(2)}`;
+  if (body.querySelector('.rewrite')) return;
+  const id = `rw-${key.replace(/[^a-z0-9]/gi, '-')}`;
   const area = h('textarea', { id, rows: '2' });
   area.value = state.rewrites[key] ?? f.match;
+  // Shows the whole sentence as it will read, so a rewrite never leaves stray words behind.
+  const line = splitLines(state.text)[f.line] ?? '';
+  const preview = h('p', { class: 'hint preview', 'aria-live': 'polite' });
+  const showPreview = () => {
+    preview.textContent = `It will read: ${line.slice(0, f.start)}${area.value.replace(/\n/g, ' ')}${line.slice(rwEnd(f))}`.trim();
+  };
+  area.addEventListener('input', showPreview);
+  showPreview();
   const box = h(
     'div',
     { class: 'rewrite' },
-    h('label', { for: id }, `Replace "${f.match}" with`),
+    h('label', { for: id }, `Replace "${f.match}" with:`),
     area,
-    h('div', { class: 'actions' },
-      h('button', { type: 'button', class: 'button small', onclick: () => {
+    preview,
+    h(
+      'div',
+      { class: 'item-actions' },
+      h('button', { type: 'button', class: 'button primary small', onclick: () => {
         state.rewrites[key] = area.value.replace(/\n/g, ' ');
-        renderAll();
-        focusFinding(key);
+        done();
       } }, 'Save rewrite'),
-      h('button', { type: 'button', class: 'button quiet small', onclick: () => box.remove() }, 'Cancel'),
+      h('button', { type: 'button', class: 'button ghost small', onclick: () => box.remove() }, 'Cancel'),
     ),
-    h('p', { class: 'hint' }, 'Saved rewrites show as tracked changes in the Word download. Your original text is not changed.'),
+    h('p', { class: 'hint' }, 'PromoProof checks your rewrite straight away. It shows as a tracked change in the Word file.'),
   );
-  el.querySelector('.actions')?.before(box);
+  body.querySelector(':scope > .item-actions')?.before(box);
   area.focus();
+  area.select();
 }
 
-async function copyText(text: string, button: HTMLButtonElement) {
+async function copyText(text: string, button: HTMLButtonElement, label: string) {
   try {
     await navigator.clipboard.writeText(text);
-    button.textContent = 'Copied';
+    button.replaceChildren(icon(ICONS.check), 'Copied');
   } catch {
-    button.textContent = 'Select and copy by hand';
+    button.textContent = 'Select the text and copy it by hand';
   }
+  setTimeout(() => button.replaceChildren(icon(ICONS.copy), label), 2500);
 }
 
 function renderReadability() {
   const r = report.readability;
   const hard = r.hardSentences.length
-    ? [h('ul', {}, ...r.hardSentences.map((s) => h('li', {}, `Line ${s.line + 1}: a ${s.words}-word sentence. Consider splitting it.`)))]
+    ? [h('ul', {}, ...r.hardSentences.map((s) => h('li', {}, `Line ${s.line + 1} has a ${s.words}-word sentence. Try splitting it.`)))]
     : [];
   $('readability').replaceChildren(
-    h('h3', {}, `Readability: ${r.score} out of 100`),
-    h('p', {}, `${r.label}. Average sentence length ${r.averageSentenceLength} words.`),
+    h('h3', {}, `How easy it is to read: ${r.score} out of 100`),
+    h('p', {}, `${r.label}. Sentences average ${r.averageSentenceLength} words.`),
     ...hard,
-    h('p', { class: 'hint' }, 'Flesch reading ease. A guide to help copy meet the FCA Consumer Duty expectation that people understand it, not a rule.'),
+    h('p', { class: 'hint' }, 'Flesch reading ease, a guide for the FCA Consumer Duty expectation that people understand what they are sent. It is a guide, not a rule.'),
   );
 }
 
@@ -575,7 +1074,7 @@ function renderReadability() {
 function revisions() {
   return activeFindings()
     .filter((f) => state.rewrites[keyOf(f)] !== undefined)
-    .map((f) => ({ line: f.line, start: f.start, end: f.end, replacement: state.rewrites[keyOf(f)] ?? '' }));
+    .map((f) => ({ line: f.line, start: f.start, end: rwEnd(f), replacement: state.rewrites[keyOf(f)] ?? '' }));
 }
 
 function fileBase() {
@@ -601,24 +1100,47 @@ async function renderSignoff() {
   const entries = log();
   const hash = await sha256(normalise(state.text));
   const next = nextStage(entries, hash);
-  const approvedNow = entries.filter((e) => e.documentHash === hash && e.decision === 'approve').map((e) => e.stage);
-  $('stages').replaceChildren(
-    ...STAGES.map((s) => {
-      const done = next === 'done' || (approvedNow.includes(s) && STAGES.indexOf(s) < STAGES.indexOf(next as Stage));
-      const current = next === s;
-      return h('li', { class: done ? 'done' : current ? 'current' : '', 'aria-current': current ? 'step' : false },
-        `${done ? '✓ ' : ''}${STAGE_TEXT[s]}${done ? ' approved' : current ? ': next' : ''}`);
-    }),
-  );
-  $('next-stage').textContent = next === 'done' ? 'All three stages have approved this version.' : `Recording the ${STAGE_TEXT[next].toLowerCase()} decision.`;
-  $('signoff').querySelector<HTMLButtonElement>('button[type="submit"]')!.disabled = next === 'done';
+  const cleared = next === 'done';
+
+  const stages: HTMLElement[] = STAGES.map((s) => {
+    const done = cleared || STAGES.indexOf(s) < STAGES.indexOf(next as Stage);
+    const current = next === s;
+    return h(
+      'li',
+      { class: done ? 'done' : current ? 'current' : '', 'aria-current': current ? 'step' : false },
+      done ? icon(ICONS.check) : h('span', { class: 'q-num', 'aria-hidden': 'true' }, String(STAGES.indexOf(s) + 1)),
+      `${STAGE_TEXT[s]}${done ? ' approved' : current ? ': up next' : ''}`,
+    );
+  });
+  if (cleared) stages.push(h('li', { class: 'cleared' }, icon(ICONS.check), 'Cleared by all three'));
+  $('stages').replaceChildren(...stages);
+
+  // Sign-off is never blocked, but open must-fix items are said out loud before anyone approves.
+  const openMust = activeFindings().filter((f) => f.severity === 'high' && !isFixed(f)).length;
+  const openNote = $('open-note');
+  openNote.hidden = cleared || openMust === 0;
+  openNote.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open in PromoProof. Each decision records the findings at that moment.`;
+
+  const form = $<HTMLFormElement>('signoff');
+  form.hidden = cleared;
+  if (!cleared) {
+    // When someone asks for changes, say plainly where it goes next and why.
+    const last = entries[entries.length - 1];
+    const sentBack = last && last.decision !== 'approve' && last.documentHash === hash;
+    $('next-stage').textContent = sentBack
+      ? `${STAGE_TEXT[last.stage]} ${last.decision === 'reject' ? 'rejected this version' : 'asked for changes'}. Make the changes, then ${STAGE_TEXT[next].toLowerCase()} signs off again.`
+      : `${STAGE_TEXT[next]}: record your decision`;
+  }
 
   const result = await verifyLog(entries, state.text);
-  const changed = $('changed-note');
   const lastApproval = [...entries].reverse().find((e) => e.decision === 'approve');
-  changed.hidden = !lastApproval || result.matchesLastApproval;
-  if (lastApproval && !result.matchesLastApproval) {
-    changed.textContent = `Changed after approval. This text no longer matches the version ${STAGE_TEXT[lastApproval.stage].toLowerCase()} approved at ${new Date(lastApproval.timestamp).toLocaleString()}. It needs sign-off again.`;
+  const changed = !!lastApproval && !result.matchesLastApproval;
+  const changedText = changed
+    ? `This copy has changed since ${STAGE_TEXT[lastApproval.stage].toLowerCase()} approved it on ${new Date(lastApproval.timestamp).toLocaleString()}. It needs sign-off again.`
+    : '';
+  for (const id of ['changed-note', 'changed-note-4']) {
+    $(id).hidden = !changed;
+    $(id).textContent = changedText;
   }
 
   const status = $('log-status');
@@ -626,32 +1148,40 @@ async function renderSignoff() {
   if (entries.length) {
     status.append(
       result.intact
-        ? h('span', { class: 'ok-text' }, '✓ Log intact: every entry matches its fingerprint and links to the one before it.')
-        : h('span', { class: 'bad-text' }, `Log problem: ${result.problems.filter((p) => p.startsWith('Entry')).join(' ')}`),
+        ? h('span', { class: 'ok' }, 'Record intact. Every entry matches its fingerprint and links to the one before it.')
+        : h('span', { class: 'bad' }, `Record problem: ${result.problems.filter((p) => p.startsWith('Entry')).join(' ')}`),
     );
-  }
+  } else status.textContent = 'No decisions yet. The first one will show here.';
+
   $('log').replaceChildren(
     ...entries.map((e) =>
       h(
         'li',
         {},
-        h('strong', {}, `${STAGE_TEXT[e.stage]}: ${DECISIONS.find((d) => d[0] === e.decision)?.[1] ?? e.decision}`),
-        ` by ${e.reviewer}, ${e.role}, ${new Date(e.timestamp).toLocaleString()}. Version ${e.documentVersion}. Findings at review: ${e.findings.high} high, ${e.findings.medium} medium, ${e.findings.low} low.`,
+        h('strong', {}, `${STAGE_TEXT[e.stage]}: ${LOGGED[e.decision] ?? e.decision}`),
+        ` by ${e.reviewer}, ${e.role}, ${new Date(e.timestamp).toLocaleString()}. Version ${e.documentVersion}. Open findings at the time: ${e.findings.high} must fix, ${e.findings.medium} should fix, ${e.findings.low} to check.`,
         e.comments ? h('div', {}, `Comments: ${e.comments}`) : null,
-        h('div', { class: 'fingerprint' }, `Document ${e.documentHash.slice(0, 16)}... Entry ${e.entryHash.slice(0, 16)}...`),
+        h('div', { class: 'fingerprint' }, `Text fingerprint ${e.documentHash.slice(0, 16)}... Entry fingerprint ${e.entryHash.slice(0, 16)}...`),
       ),
     ),
   );
+  for (const id of ['export-pdf', 'export-csv', 'clear-log']) $<HTMLButtonElement>(id).disabled = entries.length === 0;
 }
 
 async function onSignoff(e: Event) {
   e.preventDefault();
   const err = $('signoff-error');
   err.textContent = '';
+  const val = (id: string) => $<HTMLInputElement>(id).value.trim();
+  const missing = (['reviewer', 'role'] as const).find((id) => !val(id));
+  if (missing) {
+    err.textContent = missing === 'reviewer' ? 'Add your name.' : 'Add your role.';
+    $(missing).focus();
+    return;
+  }
   const hash = await sha256(normalise(state.text));
   const next = nextStage(log(), hash);
   if (next === 'done') return;
-  const val = (id: string) => $<HTMLInputElement>(id).value.trim();
   try {
     state.logs[state.docId] = await addApproval(log(), state.text, effectiveReport(), {
       stage: next,
@@ -665,6 +1195,7 @@ async function onSignoff(e: Event) {
     save('logs', state.logs);
     for (const id of ['reviewer', 'role', 'comments']) $<HTMLInputElement>(id).value = '';
     await renderSignoff();
+    $('log-h').focus();
   } catch (x) {
     err.textContent = (x as Error).message;
   }
@@ -673,11 +1204,7 @@ async function onSignoff(e: Event) {
 async function exportPdf() {
   const { approvalLogPdf } = await import('../../src/export/approval-pdf.js');
   const pdf = approvalLogPdf(log(), await verifyLog(log(), state.text), state.title);
-  download(`${fileBase()}.approval-log.pdf`, pdf.output('arraybuffer'), 'application/pdf');
-}
-
-async function exportCsv() {
-  download(`${fileBase()}.approval-log.csv`, logToCsv(log()), 'text/csv');
+  download(`${fileBase()}.approval-record.pdf`, pdf.output('arraybuffer'), 'application/pdf');
 }
 
 let clearArmed = false;
@@ -685,15 +1212,15 @@ function clearLog() {
   const btn = $('clear-log');
   if (!clearArmed) {
     clearArmed = true;
-    btn.textContent = 'Select again to clear the log for this document';
+    btn.textContent = 'Select again to clear it for good';
     setTimeout(() => {
       clearArmed = false;
-      btn.textContent = 'Clear this log';
-    }, 4000);
+      btn.textContent = 'Clear this record';
+    }, 5000);
     return;
   }
   clearArmed = false;
-  btn.textContent = 'Clear this log';
+  btn.textContent = 'Clear this record';
   delete state.logs[state.docId];
   save('logs', state.logs);
   void renderSignoff();
@@ -701,11 +1228,6 @@ function clearLog() {
 
 // ---------- Start ----------
 
-async function start() {
-  setupStatic();
-  $('log-limits').textContent = LOG_LIMITS;
-  loadSample(first.id);
-  $('file-status').textContent = '';
-}
-
-void start();
+setupStatic();
+syncSettingsForm();
+goTo(1, false);
