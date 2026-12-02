@@ -17,6 +17,18 @@ people it is for:
 
 A rule that real reviewers find noisy gets tuned or cut, and the results get published with the rest.
 
+## How it would spread, and what counts as working
+
+1. **Who starts:** one content marketer in a fintech or crypto team, on their own, because it is
+   free, private and needs no sign-up or approval from IT.
+2. **How it spreads:** they send compliance the Word file with tracked changes and the approval
+   record. Compliance sees cleaner first drafts and the sources behind each flag, and asks the rest
+   of the team to run copy through it first. Teams that keep copy in a repository add the GitHub
+   Action.
+3. **The number that matters:** rounds of review per piece. The first target is one round fewer on
+   average across the first ten pieces a team checks, measured by the team from their own
+   approval records.
+
 ## Planned
 
 1. **More rule packs:** Canada (CIRO and the Canadian Securities Administrators), Asia Pacific

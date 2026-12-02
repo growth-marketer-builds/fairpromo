@@ -5,22 +5,62 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 5, 2 December 2026. 28 documents written for three of the six personas: Priya, Lena and Marcus.
+Run 6, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 6 |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 34 | 33 | 97.1% | 34 | 1 (2.9%) | 1 of 5 |
+| uk-fca | 42 | 41 | 97.6% | 42 | 1 (2.4%) | 1 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
-| us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
+| us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
 
+## Run 6, 2 December 2026: a second outside review, and press releases
+
+A second outside review, played as a compliance officer, a hiring manager and a copy editor,
+tested PromoProof with its own risky copy. It found real gaps, and each fix below was checked
+against the regulator's text first:
+
+1. **US promises.** "Your money is safe with us" and "our token will 10x by summer" got no flag in
+   the US. The SEC and FINRA packs now catch "safe" money and "will 10x" or "will double", and so do
+   the UK and EU packs.
+2. **One good year.** A new SEC rule, 17 CFR 275.206(4)-1(d)(2), flags adviser performance shown
+   without one-, five- and ten-year results. The UK rule on performance periods had the five-year
+   test the wrong way round ("up to the last five years"). It now asks for at least five years, or
+   the whole time since launch, and no longer lets a single year pass.
+3. **False must-fix flags.** "We guarantee to answer your call within 2 minutes", "protected by the
+   FSCS" and a cash ISA with no investing in it were all flagged. They are not now, with tests.
+4. **The distribution legend.** It cited a rule that does not require it. It is now a low-severity
+   check that says plainly it is good practice, not an FCA rule.
+5. **Crypto posts on X.** The FCA allows the short crypto warning only when the full warning itself
+   is longer than the platform allows (COBS 4.12A.11R(2)). The advice now says to shorten your own
+   words, not the warning.
+
+The new rules found problems the answer keys had missed in two existing documents: a US factsheet
+with one year of gross performance, and a UK fund email with one year of returns. Both answer keys
+now list them. That is the third change to an answer key after a run, and like the others it
+follows a change in what a rule checks, not a wish for a higher score.
+
+**Daniel's press releases, first run.** Four new documents for Daniel, the PR manager at an asset
+manager: a record-year release, an outlook release, a professional-only note and a clean release
+about a hire. The first run caught 6 of 7 planted problems and raised 2 false alarms:
+
+| What happened | Why | Fix |
+| --- | --- | --- |
+| Missed "is expected to return 7% in 2026" as a forecast | The forecast patterns only knew "expected returns" as a noun | Added "expected to", "set to", "aims to" and "targets" before a return |
+| The same line flagged as a yield with no balance | A forecast return looked like a yield figure | The yield check now leaves forecasts to the forecast rule |
+| A release about a new hire asked for a capital at risk statement | "Chief investment officer" counted as talk about investing | Job titles and "investment grade" no longer count |
+
+After the fixes, every planted problem in Daniel's set is caught with no false alarms. The tuning was
+done on the same documents, so these numbers are kinder than a fresh set would be.
+
 ## Run 5, 2 December 2026: one warning for crypto, and "is the best" claims
 
-No new documents. Two changes came from an outside review of the demo:
+No new documents. Three changes came from an outside review of the demo:
 
 1. **One crypto warning, not two.** A crypto post with no warning was flagged twice: once for the
    prescribed crypto risk warning and once for a capital at risk statement. The prescribed warning
