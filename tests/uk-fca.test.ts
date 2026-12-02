@@ -29,6 +29,16 @@ describe('uk-fca: fair, clear and not misleading', () => {
     expect(ids('Returns are not guaranteed.')).not.toContain('uk-fca/guaranteed-protected-secure');
   });
 
+  it('does not flag warnings that deny a guarantee or say nothing is risk-free', () => {
+    for (const text of ['Nothing is guaranteed and your capital is at risk.', "Returns aren't guaranteed.", 'Future returns cannot be guaranteed.']) {
+      expect(ids(text)).not.toContain('uk-fca/guaranteed-protected-secure');
+    }
+    for (const text of ['This is not risk-free.', "Investing isn't risk-free.", 'No investment is risk-free.']) {
+      expect(ids(text)).not.toContain('uk-fca/risk-free-language');
+    }
+    expect(ids('Our fund is risk-free.')).toContain('uk-fca/risk-free-language');
+  });
+
   it('does not flag a question about protection', () => {
     expect(ids('Is my money protected?')).not.toContain('uk-fca/guaranteed-protected-secure');
     expect(ids('Your investment is completely safe with us.')).toContain('uk-fca/guaranteed-protected-secure');
