@@ -3,7 +3,30 @@
 How PromoProof was tested, where it fails, and what changed because of it. Numbers come from
 `npm run bench`, rules engine only. The raw output is in [bench/results.json](../bench/results.json).
 
-## Run of 2 December 2026
+## Run of 2 December 2026, US packs and a third persona
+
+22 documents for three personas. The new five are for Marcus, the campaign lead at a bank that
+markets investing in the UK and the US: a UK ISA email, a US brokerage landing page, a US performance
+factsheet for financial professionals, a US tax-free fund ad and one US page with nothing planted
+beyond the member name reminder.
+
+| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
+| --- | --- | --- | --- | --- | --- | --- |
+| uk-fca | 36 | 35 | 97.2% | 36 | 1 (2.8%) | 1 of 4 |
+| us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
+| us-sec | 8 | 8 | 100% | 8 | 0 | none in this set |
+
+The first run of the new documents missed "The best Stocks and Shares ISA in the UK", because the
+ranking pattern allowed only two words between "best" and "ISA". It now allows three. Reading the
+same pattern by hand showed it would also have flagged "Top up your ISA", so "top up" is now left
+alone, with a test. A 100% catch rate on nine planted problems says little: the US documents were
+written by the same person who wrote the US rules, on the same day.
+
+When a document runs for the US, both US packs run, so a line such as "guaranteed returns" can be
+flagged once by the SEC pack and once by the FINRA pack. That is correct for a firm that is both an
+adviser and a broker-dealer, and noise for one that is only one of them.
+
+## Run of 2 December 2026, first persona set
 
 17 documents for two personas: Priya, a content marketer at a UK fintech app, and Lena, the social
 lead at a crypto exchange. 13 documents have planted problems and 4 are clean.

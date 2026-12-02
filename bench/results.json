@@ -1,15 +1,31 @@
 {
   "date": "2026-12-02",
   "engine": "rules only",
-  "documents": 17,
+  "documents": 22,
   "packs": {
     "uk-fca": {
-      "planted": 31,
-      "caught": 30,
-      "findings": 31,
+      "planted": 36,
+      "caught": 35,
+      "findings": 36,
       "falseAlarms": 1,
       "cleanDocs": 4,
       "cleanWithHigh": 1
+    },
+    "us-finra": {
+      "planted": 9,
+      "caught": 9,
+      "findings": 9,
+      "falseAlarms": 0,
+      "cleanDocs": 0,
+      "cleanWithHigh": 0
+    },
+    "us-sec": {
+      "planted": 8,
+      "caught": 8,
+      "findings": 8,
+      "falseAlarms": 0,
+      "cleanDocs": 0,
+      "cleanWithHigh": 0
     }
   },
   "misses": [
