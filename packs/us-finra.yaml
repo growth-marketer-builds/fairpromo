@@ -86,6 +86,7 @@ rules:
       - '\b(?:the\s+)?best\s+(?:investment|broker(?:age)?|fund|stock|returns?|rates?|app|platform|account|way\s+to\s+invest)\b'
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\b'
       - '\bunbeatable\b'
+      - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
       - '\bskyrocket(?:s|ing)?\b'
       - '\bto\s+the\s+moon\b'
       - '\b(?:once\s+in\s+a\s+lifetime|life[- ]changing)\s+(?:opportunity|returns?|wealth)\b'

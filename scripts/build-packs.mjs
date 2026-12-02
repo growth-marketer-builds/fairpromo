@@ -87,6 +87,12 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
   packs.push(pack);
 }
 
+for (const pack of packs) {
+  for (const rule of pack.rules ?? []) {
+    for (const id of rule.skipIfFound ?? []) if (!ids.has(id)) fail(`packs/${pack.id}.yaml ${rule.id}`, `skipIfFound names unknown rule ${id}`);
+  }
+}
+
 if (errors.length) {
   console.error(`Rule packs failed validation:\n  ${errors.join('\n  ')}`);
   process.exit(1);

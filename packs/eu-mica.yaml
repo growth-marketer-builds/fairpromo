@@ -174,7 +174,7 @@ rules:
       - 'right\s+of\s+redemption'
       - 'redeem\b[^.\n]{0,80}\bat\s+par\b'
     fix: >-
-      Add a clear statement that holders have a right of redemption against the issuer at any time
+      Add a statement that holders have a right of redemption against the issuer at any time
       and at par value.
     insert: 'Holders of this e-money token have a right of redemption against the issuer at any time and at par value.'
 
