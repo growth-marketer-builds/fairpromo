@@ -85,6 +85,12 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
     rule.pack = pack.id;
     rule.regulator = pack.regulator;
   }
+  // Text people read gets curly quotes, so every screen quotes words the same way. Inserted text stays as written.
+  for (const rule of pack.rules ?? []) {
+    for (const key of ['title', 'plain', 'explanation', 'fix', 'alsoCheck']) {
+      if (typeof rule[key] === 'string') rule[key] = rule[key].replace(/"([^"\n]*)"/g, '\u201C$1\u201D');
+    }
+  }
   packs.push(pack);
 }
 

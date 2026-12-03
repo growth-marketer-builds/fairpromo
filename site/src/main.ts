@@ -550,25 +550,21 @@ function renderShow(i: number, focusTab = false) {
       return h('li', {}, ...parts);
     }),
   );
-  // Problems with no words to mark, such as a missing warning, get a plus sign instead of a pin.
-  // A second rule on words already marked shares that mark's pin.
+  // Every problem gets its own number, in order. Marked words carry a filled pin with that number.
+  // A problem with nothing to mark, such as a missing warning, gets an outlined pin, so 1, 2, 3 always mean the same thing.
   const same = (a: Finding, b: Finding) => a.ruleId === b.ruleId && a.line === b.line && a.start === b.start;
   const rest = all_.filter((f) => !marks.some((m) => same(m, f)));
-  const pinOf = (f: Finding) => {
-    const m = marks.findIndex((k) => !f.missing && k.line === f.line && f.start < k.end && f.end > k.start);
-    return m >= 0 ? String(m + 1) : '+';
-  };
-  const notes = [...marks.map((f, i) => [f, String(i + 1)] as const), ...rest.map((f) => [f, pinOf(f)] as const)];
+  const notes = [...marks.map((f) => [f, true] as const), ...rest.map((f) => [f, false] as const)];
   const toCheck = notes.filter(([f]) => f.severity === 'low').length;
   const n = notes.length - toCheck;
   $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found${toCheck ? `, and ${toCheck} ${toCheck === 1 ? 'thing' : 'things'} to check` : ''}`;
   $('show-notes').replaceChildren(
-    ...notes.map(([f, pin]) =>
+    ...notes.map(([f, marked], i) =>
       h(
         'li',
         {},
-        h('span', { class: `pin ${cls(f)}${pin === '+' ? ' add' : ''}`, 'aria-hidden': 'true' }, pin),
-        h('p', {}, pin === '+' ? h('span', { class: 'visually-hidden' }, 'Missing: ') : null, f.plain),
+        h('span', { class: `pin ${cls(f)}${marked ? '' : ' add'}`, 'aria-hidden': 'true' }, String(i + 1)),
+        h('p', {}, h('span', { class: 'visually-hidden' }, `${i + 1}. ${f.missing ? 'Missing: ' : ''}`), ...keepHyphens(f.plain)),
         h('span', { class: `tag ${cls(f)}` }, SEV[f.severity].word),
       ),
     ),
@@ -1080,8 +1076,8 @@ function renderHead() {
     ...(over
       ? [
           h('span', { class: 'also-label' }, 'Also check'),
-          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}. On X that is over the 280 a standard post allows.`),
-          h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before "see more". Keep any warning at the start, and shorten your own words, not the warning.'),
+          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}. That fits LinkedIn, but a standard post on X allows 280.`),
+          h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before \u201Csee more\u201D. Keep any warning at the start, and shorten your own words, not the warning.'),
         ]
       : []),
   );
@@ -1457,7 +1453,7 @@ function item(f: Finding): HTMLElement {
       h(
         'span',
         { class: 'item-title' },
-        h('span', { class: 'item-plain' }, f.plain),
+        h('span', { class: 'item-plain' }, ...keepHyphens(f.plain)),
         isInline(f) && f.match.trim() ? h('span', { class: 'item-quote' }, `“${f.match.trim().length > 48 ? `${f.match.trim().slice(0, 46).trimEnd()}…` : f.match.trim()}”`) : null,
       ),
       h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
@@ -1728,7 +1724,12 @@ async function onSignoff(e: Event) {
 
 async function exportPdf() {
   const { approvalLogPdf } = await import('../../src/export/approval-pdf.js');
-  const pdf = approvalLogPdf(log(), await verifyLog(log(), fixed.text), state.title, fixed.text);
+  // Every problem found in the first check, plus any an edit raised, each with what happened to it.
+  const outcome = (f: Finding) =>
+    keyOf(f) in state.dismissed ? `Marked not an issue. Reason: ${state.dismissed[keyOf(f)]}.` : isFixed(f) ? 'Fixed in this draft.' : 'Still open.';
+  const row = (f: Finding, out: string) => ({ title: f.title, severity: SEV[f.severity].word, source: f.source.citation, outcome: out });
+  const changes = [...report.findings.map((f) => row(f, outcome(f))), ...raisedByFixes().map((f) => row(f, 'Still open. Raised by an edit.'))];
+  const pdf = approvalLogPdf(log(), await verifyLog(log(), fixed.text), state.title, fixed.text, changes);
   download(`${fileBase()}.approval-record.pdf`, pdf.output('arraybuffer'), 'application/pdf');
 }
 

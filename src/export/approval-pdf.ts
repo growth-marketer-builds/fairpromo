@@ -9,8 +9,22 @@ export { LOG_LIMITS };
 const DECISION = { approve: 'Approved', reject: 'Rejected', 'request-changes': 'Asked for changes' } as const;
 const STAGE = { marketing: 'Marketing', compliance: 'Compliance', legal: 'Legal' } as const;
 
+/** One problem PromoProof flagged, and what the team did about it. */
+export interface ChangeRow {
+  title: string;
+  severity: string;
+  source: string;
+  outcome: string;
+}
+
 /** A readable PDF of the approval log, for sharing with an auditor or regulator on request. */
-export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'Untitled document', text?: string): jsPDF {
+export function approvalLogPdf(
+  log: ApprovalEntry[],
+  check: LogCheck,
+  title = 'Untitled document',
+  text?: string,
+  changes?: ChangeRow[],
+): jsPDF {
   const doc = new jsPDF({ unit: 'pt', format: 'a4' });
   const margin = 48;
   const width = doc.internal.pageSize.getWidth() - margin * 2;
@@ -69,6 +83,17 @@ export function approvalLogPdf(log: ApprovalEntry[], check: LogCheck, title = 'U
     write(`Document fingerprint: ${e.documentHash}`, 7, 'normal', 1);
     write(`Entry fingerprint: ${e.entryHash}`, 7, 'normal', 1);
     write(`Previous entry: ${e.previousHash}`, 7, 'normal', 10);
+  }
+
+  // What was flagged, the rule behind it and what happened, so a reviewer can see how the draft got here.
+  if (changes?.length) {
+    write('What PromoProof flagged and what happened', 12, 'bold', 4);
+    changes.forEach((c, i) => {
+      write(`${i + 1}. ${c.title} (${c.severity})`, 10, 'bold', 1);
+      write(`Rule: ${c.source}`, 9, 'normal', 1);
+      write(`Outcome: ${c.outcome}`, 9, 'normal', 6);
+    });
+    y += 4;
   }
 
   // Keep the words themselves with the record, not only their fingerprint.
