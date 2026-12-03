@@ -444,7 +444,7 @@ const SHOWS: Show[] = [
     sample: 'lena-post',
     open: 'Open this post in the checker',
     rules: 'Rules applied: UK FCA',
-    head: () => [h('span', { class: 'avatar', 'aria-hidden': 'true' }, 'E'), h('p', {}, h('b', {}, 'Example Exchange'), h('span', {}, '@exampleexchange · Post on X'))],
+    head: () => [h('span', { class: 'avatar', 'aria-hidden': 'true' }, 'K'), h('p', {}, h('b', {}, 'Kestrova'), h('span', {}, 'Crypto exchange · Post on LinkedIn'))],
     lines: [0, 1, 2, 3, 4],
   },
   {
@@ -452,7 +452,7 @@ const SHOWS: Show[] = [
     sample: 'newsletter',
     open: 'Open this newsletter in the checker',
     rules: 'Rules applied: UK FCA',
-    head: () => [h('p', {}, h('span', { class: 'email-key' }, 'From'), 'Example Wealth'), h('p', {}, h('span', { class: 'email-key' }, 'Subject'), h('b', {}, 'Your December update'))],
+    head: () => [h('p', {}, h('span', { class: 'email-key' }, 'From'), 'Brindlemark Wealth'), h('p', {}, h('span', { class: 'email-key' }, 'Subject'), h('b', {}, 'Your December update'))],
     lines: [4, 5],
   },
   {
@@ -460,7 +460,7 @@ const SHOWS: Show[] = [
     sample: 'adviser-blog',
     open: 'Open this blog post in the checker',
     rules: 'Rules applied: US SEC and FINRA',
-    head: () => [h('p', { class: 'show-kicker' }, 'Example Advisors blog'), h('p', { class: 'show-title' }, 'Why our clients never worry about the market')],
+    head: () => [h('p', { class: 'show-kicker' }, 'Larchwick Advisors blog'), h('p', { class: 'show-title' }, 'Why our clients never worry about the market')],
     lines: [2, 3],
   },
   {
@@ -468,7 +468,7 @@ const SHOWS: Show[] = [
     sample: 'token-release',
     open: 'Open this press release in the checker',
     rules: 'Rules applied: EU MiCA',
-    head: () => [h('p', { class: 'show-kicker' }, 'Press release · Berlin'), h('p', { class: 'show-title' }, 'Example Labs launches the EXT token across the EU')],
+    head: () => [h('p', { class: 'show-kicker' }, 'Press release · Berlin'), h('p', { class: 'show-title' }, 'Veltrano Labs launches the VTN token across the EU')],
     lines: [2, 3, 4],
   },
   {
@@ -476,7 +476,7 @@ const SHOWS: Show[] = [
     sample: 'marcus-ad',
     open: 'Open this web page in the checker',
     rules: 'Rules applied: UK FCA',
-    head: () => [h('p', { class: 'show-url' }, 'examplebank.co.uk/isa'), h('p', { class: 'show-title' }, 'The Example Bank Stocks and Shares ISA')],
+    head: () => [h('p', { class: 'show-url' }, 'hollowmerebank.co.uk/isa'), h('p', { class: 'show-title' }, 'The Hollowmere Bank Stocks and Shares ISA')],
     lines: [2, 3, 4],
   },
 ];
@@ -1080,8 +1080,8 @@ function renderHead() {
     ...(over
       ? [
           h('span', { class: 'also-label' }, 'Also check'),
-          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows.`),
-          h('span', { class: 'length-advice' }, 'The end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.'),
+          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}. On X that is over the 280 a standard post allows.`),
+          h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before "see more". Keep any warning at the start, and shorten your own words, not the warning.'),
         ]
       : []),
   );
