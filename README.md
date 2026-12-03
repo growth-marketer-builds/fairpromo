@@ -72,7 +72,7 @@ The page uses Lexend, a typeface designed and tested to make reading easier, wit
 Each problem leads with what to do in everyday words, then the exact words flagged; the formal rule and its source sit one click away.
 It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, on the paper page and the optional dark page. It has not yet been tested by screen reader users.
 
-![PromoProof on a crypto social post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
+![PromoProof on a crypto LinkedIn post: four things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
 ## What it checks
 
@@ -172,7 +172,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.3
+- uses: growth-marketer-builds/promoproof@v0.1.4
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
