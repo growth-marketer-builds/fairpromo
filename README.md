@@ -63,7 +63,7 @@ citations and a clean record of who approved what.
 
 ## Made to be easy
 
-The demo is four steps: your copy, who it is for, fix what was found, sign-off. Each screen asks for
+The demo is four steps: your copy, three quick questions, fix what was found, sign-off. Each screen asks for
 one thing. Problems are listed in the order to fix them, one open at a time with the fix first and the rule one click away, marked in the copy with a shape as well as a
 colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
