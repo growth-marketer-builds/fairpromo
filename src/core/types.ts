@@ -1,15 +1,17 @@
 export type Severity = 'high' | 'medium' | 'low';
 
 export const CONTENT_TYPES = [
-  'press-release',
-  'blog',
   'social-post',
   'influencer-post',
   'email',
+  'app-message',
   'ad',
   'landing-page',
-  'deck',
+  'blog',
+  'press-release',
   'video-script',
+  'event',
+  'deck',
   'faq',
 ] as const;
 export type ContentType = (typeof CONTENT_TYPES)[number];

@@ -5,28 +5,47 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 12, 3 December 2026. 48 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 13, 3 December 2026. 51 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
 | ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 13 |
 | au-asic | 6 | 6 | 100% | 6 | 0 | 0 of 1 |
-| ca-ciro | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
+| ca-ciro | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
 | hk-sfc | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
 | saudi-cma | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
 | sg-mas | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
 | uae | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 42 | 42 | 100% | 42 | 0 | 0 of 6 |
-| us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
-| us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
+| uk-fca | 51 | 51 | 100% | 51 | 0 | 0 of 6 |
+| us-finra | 12 | 12 | 100% | 12 | 0 | none in this set |
+| us-sec | 10 | 10 | 100% | 10 | 0 | none in this set |
 
 The six new packs have only five to eight planted problems and one clean document each, so their
 numbers say the rules work on the cases written for them, not much more.
 
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 13, 3 December 2026: the Canadian mutual fund warning and more formats
+
+Canada's securities rules for mutual funds, National Instrument 81-102, say every sales
+communication for a mutual fund must carry a set warning about commissions, fees, the prospectus,
+no guarantee and past performance (section 15.4(3)), and a longer version when it shows returns
+(section 15.4(6)). The pack only checked how returns were shown, not the warning itself. Both rules
+were read in the consolidated text published by the Financial and Consumer Services Commission of
+New Brunswick, consolidated to 22 April 2026, and added with the official wording as the fix.
+Money market funds are left out, since they carry a different warning. Daniel's Toronto fund post
+now gets the longer warning flagged, and his clean version carries the short one.
+
+The same run added three kinds of copy marketers send every week but the tool did not name: text and
+app messages, webinar and event invites, and factsheets alongside decks. Video scripts were already
+checked, and are now called video or podcast scripts. Three documents were added, one for each: a
+30-second video ad script, a text message about an ISA and a US webinar invite. Writing them found
+one miss. "Our managers expect it to keep paying 8% a year" was not read as a prediction under FINRA
+Rule 2210. It now is, while "expect to pay a 0.25% fee" and "we expect to keep paying our partners"
+still pass.
 
 ## Run 12, 3 December 2026: six new countries
 

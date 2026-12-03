@@ -59,6 +59,33 @@ describe('ca-ciro: NI 81-102 fund performance', () => {
   });
 });
 
+const MF_WARNING =
+  'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.';
+const MF_PERF_WARNING =
+  'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. The indicated rates of return are the historical annual compounded total returns including changes in unit value and reinvestment of all distributions and do not take into account sales, redemption, distribution or optional charges or income taxes payable by any securityholder that would have reduced returns. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.';
+
+describe('ca-ciro: NI 81-102 mutual fund warnings', () => {
+  it('asks a fund ad for the standard warning, and accepts it', () => {
+    const ad = 'The Northcairn Balanced Fund is now available through your adviser.';
+    expect(ids(ad)).toContain('ca-ciro/mutual-fund-warning');
+    expect(ids(`${ad}\n${MF_WARNING}`)).toEqual([]);
+  });
+
+  it('asks for the longer warning when performance is shown', () => {
+    const ad = 'Northcairn Balanced Fund, Series A. 1-year 14.0%, 3-year 7.2%, 5-year 6.1%, 10-year 5.8%.';
+    const found = ids(ad);
+    expect(found).toContain('ca-ciro/mutual-fund-performance-warning');
+    expect(found).not.toContain('ca-ciro/mutual-fund-warning');
+    expect(ids(`${ad}\n${MF_WARNING}`)).toContain('ca-ciro/mutual-fund-performance-warning');
+    expect(ids(`${ad}\n${MF_PERF_WARNING}`)).toEqual([]);
+  });
+
+  it('leaves money market funds and "fund your account" alone', () => {
+    expect(ids('The Northcairn Money Market Fund pays interest monthly.')).not.toContain('ca-ciro/mutual-fund-warning');
+    expect(ids('Fund your account by e-transfer in minutes.')).toEqual([]);
+  });
+});
+
 describe('ca-ciro: CSA crypto trading platform notices', () => {
   it('flags a claim of regulator approval', () => {
     expect(ids('Northcairn is approved by the OSC to sell crypto.')).toContain('ca-ciro/crypto-approval-claim');

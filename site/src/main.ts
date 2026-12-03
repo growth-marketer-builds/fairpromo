@@ -53,6 +53,8 @@ const ICONS = {
   pen: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
   deck: ['M3 4h18v12H3z', 'M12 16v4M8 20h8'],
   video: ['M3 6h13v12H3z', 'M16 10l5-3v10l-5-3'],
+  phone: ['M7 2h10v20H7z', 'M11 18h2'],
+  event: ['M4 5h16v15H4z', 'M4 10h16', 'M8 3v4M16 3v4'],
 };
 // Severity has a word, a colour and a shape, so it never relies on colour alone.
 const SEV: Record<Severity, { word: string; cls: string; shape: string[] }> = {
@@ -95,10 +97,12 @@ const TYPE_LABEL: Record<ContentType, string> = {
   'social-post': 'Social post',
   'influencer-post': 'Influencer post',
   email: 'Email or newsletter',
+  'app-message': 'Text or app message',
   ad: 'Ad',
   'landing-page': 'Web page',
-  deck: 'Deck',
-  'video-script': 'Video script',
+  deck: 'Deck or factsheet',
+  'video-script': 'Video or podcast script',
+  event: 'Webinar or event',
   faq: 'FAQ',
 };
 /** "a press release", "an FAQ": lower case except acronyms, with the article that sounds right. */
@@ -111,6 +115,8 @@ function typePhrase(t: ContentType): string {
 }
 const TYPE_ICON: Record<ContentType, string[]> = {
   email: ICONS.email,
+  'app-message': ICONS.phone,
+  event: ICONS.event,
   blog: ICONS.pen,
   deck: ICONS.deck,
   'video-script': ICONS.video,
@@ -301,6 +307,9 @@ function guessType(text: string): ContentType | undefined {
   if (/^\s*subject\s*:/im.test(text)) return 'email';
   if (/(?:^|\s)#ad\b|paid\s+partnership|\bgifted\b/i.test(text)) return 'influencer-post';
   if (/for immediate release|notes to editors|media (?:contact|enquiries)|press release/i.test(text)) return 'press-release';
+  if (/^\s*(?:VO|V\/O|voice-?over|narrator|host|presenter|SFX|music|super|on screen)\s*:|^\s*\[(?:scene|music|sfx|cut to|open on)|^\s*(?:INT|EXT)\.\s/im.test(text)) return 'video-script';
+  if (/\b(?:webinar|seminar|roundtable|fireside chat|live (?:session|q&a|event))\b/i.test(text)) return 'event';
+  if (/\b(?:reply|text|txt)\s+stop\b|\bstop\s+to\s+(?:opt|unsub|end)/i.test(text)) return 'app-message';
   if (/\bfaqs?\b|frequently asked/i.test(text) || (text.match(/\?\s*$/gm) ?? []).length >= 3) return 'faq';
   if (text.length <= 700 && /(?:^|\s)[#@]\w/.test(text)) return 'social-post';
   return undefined;
@@ -462,6 +471,14 @@ const SHOWS: Show[] = [
     lines: [4, 5],
   },
   {
+    tab: 'Script',
+    sample: 'video-script',
+    open: 'Open this script in the checker',
+    rules: 'Rules applied: UK FCA',
+    head: () => [h('p', { class: 'show-kicker' }, 'Video ad script · 30 seconds'), h('p', { class: 'show-title' }, 'Moorvane Growth Pot')],
+    lines: [2, 3, 4, 5, 6],
+  },
+  {
     tab: 'Blog',
     sample: 'institutional-blog',
     open: 'Open this blog post in the checker',
@@ -497,6 +514,13 @@ let fitShow = () => {};
 function keepHyphens(text: string): (string | HTMLElement)[] {
   return text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? h('span', { class: 'nw' }, t) : t));
 }
+// In a script, the speaker or cue at the start of a line ("VO:", "ON SCREEN:") reads as a label, and stage directions as directions.
+function scriptLine(text: string, first: boolean): (string | HTMLElement)[] {
+  if (!first) return keepHyphens(text);
+  if (/^\[.*\]$/.test(text.trim())) return [h('span', { class: 'cue-direction' }, ...keepHyphens(text))];
+  const cue = /^([A-Z][A-Z /]{1,20}:)(\s*)/.exec(text);
+  return cue ? [h('span', { class: 'cue' }, cue[1] ?? ''), cue[2] ?? '', ...keepHyphens(text.slice(cue[0].length))] : keepHyphens(text);
+}
 
 function renderShow(i: number, focusTab = false) {
   showAt = (i + SHOWS.length) % SHOWS.length;
@@ -531,6 +555,8 @@ function renderShow(i: number, focusTab = false) {
     ...show.lines.map((li) => {
       const line = all[li] ?? '';
       const parts: (string | HTMLElement)[] = [];
+      const script = s.settings.contentType === 'video-script';
+      const plain = (from: number, to?: number) => (script ? scriptLine(line.slice(from, to), from === 0) : keepHyphens(line.slice(from, to)));
       let at = 0;
       for (const f of marks.filter((m) => m.line === li)) {
         const n = marks.indexOf(f) + 1;
@@ -540,7 +566,7 @@ function renderShow(i: number, focusTab = false) {
         const text = line.slice(f.start, f.end);
         const cut = text.search(/\S+$/);
         const lead = cut > 0 ? text.slice(0, cut) : '';
-        parts.push(...keepHyphens(line.slice(at, f.start)));
+        parts.push(...plain(at, f.start));
         if (lead) parts.push(h('mark', { class: `${cls(f)} lead` }, lead));
         parts.push(
           h(
@@ -552,7 +578,7 @@ function renderShow(i: number, focusTab = false) {
         );
         at = f.end + tail.length;
       }
-      parts.push(...keepHyphens(line.slice(at)));
+      parts.push(...plain(at));
       return h('li', {}, ...parts);
     }),
   );
@@ -1069,12 +1095,15 @@ function renderHead() {
   );
   const chars = [...fixed.text].length;
   const social = ['social-post', 'influencer-post'].includes(state.settings.contentType);
-  // Length only matters where a platform cuts the post off.
+  const texted = state.settings.contentType === 'app-message';
+  // Length only matters where a platform cuts the post off: 280 on X, 160 in a single text.
+  const limit = social ? 280 : texted ? 160 : 0;
   const count = $('char-count');
-  const over = social && chars > 280;
-  count.hidden = !social;
+  const over = limit > 0 && chars > limit;
+  const withFixes = fixed.text !== state.text ? ' with your fixes' : '';
+  count.hidden = !limit;
   count.className = over ? 'over' : '';
-  count.textContent = social ? `${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}.` : '';
+  count.textContent = limit ? `${chars.toLocaleString()} characters${withFixes}.` : '';
   // Too long for X sits in the fix list, where people look, not only in the small print under the copy.
   const lengthNote = $('length-note');
   lengthNote.hidden = !over;
@@ -1082,8 +1111,15 @@ function renderHead() {
     ...(over
       ? [
           h('span', { class: 'also-label' }, 'Also check'),
-          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}. That fits LinkedIn, but a standard post on X allows 280.`),
-          h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before \u201Csee more\u201D. Keep any warning at the start, and shorten your own words, not the warning.'),
+          ...(texted
+            ? [
+                h('span', { class: 'item-title' }, `This message is ${chars.toLocaleString()} characters${withFixes}. A single text allows 160, so it would arrive in parts.`),
+                h('span', { class: 'length-advice' }, 'Phones and app alerts show only the first part. Keep any warning in it, and shorten your own words, not the warning.'),
+              ]
+            : [
+                h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${withFixes}. That fits LinkedIn, but a standard post on X allows 280.`),
+                h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before \u201Csee more\u201D. Keep any warning at the start, and shorten your own words, not the warning.'),
+              ]),
         ]
       : []),
   );

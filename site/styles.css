@@ -822,7 +822,7 @@ section.panel[aria-labelledby='log-h'] {
 .show-tabs {
   display: flex;
   flex-wrap: wrap;
-  gap: 0 18px;
+  gap: 0 16px;
   flex: 1;
   min-width: 0;
   position: relative;
@@ -1008,6 +1008,15 @@ section.panel[aria-labelledby='log-h'] {
 
 .show-url {
   font-variant-numeric: tabular-nums;
+}
+
+.cue {
+  font-weight: 700;
+  color: var(--primary);
+}
+
+.cue-direction {
+  color: var(--shell-soft);
 }
 
 .show-title {
@@ -1516,7 +1525,8 @@ section.panel[aria-labelledby='log-h'] {
 /* Content type as picture buttons: an icon and a short name, the radio hidden but still focusable. */
 .type-cards {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  /* At most four across, so the twelve kinds always fill whole rows: 4, 3 or 2 to a row. */
+  grid-template-columns: repeat(auto-fill, minmax(max(150px, calc((100% - 24px) / 4)), 1fr));
   gap: 8px;
 }
 
