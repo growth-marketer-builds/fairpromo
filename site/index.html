@@ -90,9 +90,11 @@
             </div>
           </section>
           <ul class="proof">
-            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" /><path d="M14 4v5h5M8.5 13.5l2 2 4-4.5" /></svg><span><b><span id="rule-total">55</span> rules</b>, each linked to the official source</span></li>
-            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" /><path d="M14 7l3 3" /></svg><span><b>Most fixes in one click</b>, plus a Word file with tracked changes</span></li>
-            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>Private</b>: nothing you paste leaves your browser</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" /><path d="M14 4v5h5M8.5 13.5l2 2 4-4.5" /></svg><span><b><span id="rule-total">55</span> rules</b>, each linked to its UK, US or EU source</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" /><path d="M14 7l3 3" /></svg><span><b>Required warnings added for you</b>, word for word</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M9 12h7M9 16h5" /></svg><span><b>Edits tracked in Word</b>, with the reason for each one</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" /><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></svg><span><b>Audit-ready sign-off</b>: who approved what, and when</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>Private and free</b>: nothing you paste leaves your browser</span></li>
           </ul>
         </div>
 
@@ -213,7 +215,7 @@
           <button type="button" class="button ghost" data-go="2">Back</button>
           <button id="export-docx" type="button" class="button secondary">
             <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 4v12M7 11l5 5 5-5M5 20h14" /></svg>
-            Word file with tracked changes
+            Download edits for Word
           </button>
           <button id="to-4" type="button" class="button primary">Next: sign-off</button>
         </div>
@@ -263,8 +265,8 @@
           <p id="log-status" class="status" role="status" aria-live="polite"></p>
           <ol id="log" class="log"></ol>
           <div class="actions-row">
-            <button id="export-pdf" type="button" class="button secondary">Download record (PDF)</button>
-            <button id="export-csv" type="button" class="button ghost">Download record (spreadsheet)</button>
+            <button id="export-pdf" type="button" class="button secondary">Download audit record (PDF)</button>
+            <button id="export-csv" type="button" class="button ghost">Download audit record (spreadsheet)</button>
             <button id="clear-log" type="button" class="button link">Delete this record</button>
           </div>
           <details class="small-print">
@@ -280,12 +282,25 @@
 
     <footer class="footer">
       <div class="wrap">
-        <p id="disclaimer" class="disclaimer"></p>
+        <div class="foot-grid">
+          <div class="foot-about">
+            <p class="foot-brand">
+              <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
+                <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.5" fill="var(--logo-tile)" stroke="var(--logo-edge)" stroke-width="1.5" />
+                <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="var(--logo-mark)" stroke-width="6.5" stroke-linejoin="round" />
+                <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="var(--logo-tick)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+              <span class="wordmark">Promo<b>Proof</b></span>
+            </p>
+            <p class="foot-credit">Designed, written and built by a senior marketing leader with Claude Code, to show how marketing and compliance can move faster together.</p>
+            <a class="button secondary foot-link" href="https://github.com/growth-marketer-builds/promoproof">See the code on GitHub</a>
+          </div>
+          <div class="foot-legal">
+            <h2 class="foot-h">Before you publish</h2>
+            <p id="disclaimer" class="disclaimer"></p>
+          </div>
+        </div>
         <details id="all-rules" class="all-rules"></details>
-        <p class="small">
-          Designed, written and built by a senior marketing leader with Claude Code, to show how marketing and compliance can move faster together.
-          <a href="https://github.com/growth-marketer-builds/promoproof">Code, rule sources and licence on GitHub</a>.
-        </p>
       </div>
     </footer>
     <script type="module" src="app.js"></script>

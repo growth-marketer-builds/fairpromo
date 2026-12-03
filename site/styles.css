@@ -316,13 +316,6 @@ a:hover {
   }
 }
 
-/* Footer links are at least 24px tall, so they are easy to tap. */
-.footer .small a {
-  display: inline-block;
-  min-height: 24px;
-  padding-block: 2px;
-}
-
 /* Stepper */
 .steps {
   border-top: 1px solid var(--rule);
@@ -672,6 +665,32 @@ main.wrap {
   margin-left: auto;
 }
 
+/* The buttons under the three questions line up with the questions, not the far edge of the page. */
+.step[data-step='2'] .next-row {
+  max-width: 820px;
+}
+
+/* No single word left alone on the last line of a paragraph. */
+p {
+  text-wrap: pretty;
+}
+
+.signoff {
+  margin-top: 28px;
+}
+
+/* Sign-off keeps the same reading width as the questions, so fields and buttons never stretch across the page. */
+.step[data-step='4'] > * {
+  max-width: 820px;
+}
+
+/* The record sits apart from the form above it. */
+section.panel[aria-labelledby='log-h'] {
+  margin-top: 40px;
+  padding-top: 28px;
+  border-top: 1px solid var(--rule);
+}
+
 @media (max-width: 640px) {
   .next-row .button {
     flex: 1 1 100%;
@@ -747,7 +766,7 @@ main.wrap {
   padding: 0;
   display: grid;
   gap: 12px;
-  max-width: 46ch;
+  max-width: 56ch;
 }
 
 .proof li {
@@ -761,8 +780,24 @@ main.wrap {
 .proof .icon {
   width: 22px;
   height: 22px;
-  margin-top: 1px;
+  margin-top: 3px;
   color: var(--go);
+}
+
+/* Each icon sits in a box one line tall, so it is centred on the first line at any text size. */
+@supports not (height: 1lh) {
+  .rule-list .icon {
+    margin-top: 0.25em;
+  }
+}
+
+@supports (height: 1lh) {
+  .proof .icon,
+  .rule-list .icon,
+  .item > summary .sev-icon {
+    height: 1lh;
+    margin-top: 0;
+  }
 }
 
 .proof b {
@@ -897,13 +932,13 @@ main.wrap {
   outline: none;
 }
 
-/* The notes area grows to fill the steady height, so shorter examples leave no blank strip. */
+/* The copy area grows to fill the steady height, so the list of problems always sits snug at the bottom. */
 .show-sheet {
   display: flex;
   flex-direction: column;
 }
 
-.show-sheet > .review {
+.show-sheet > .preview-doc {
   flex: 1;
 }
 
@@ -987,6 +1022,7 @@ main.wrap {
   padding: 18px 26px 20px;
   display: grid;
   gap: 8px;
+  align-content: start;
   font-size: 1.0625rem;
   line-height: 1.75;
 }
@@ -999,7 +1035,9 @@ main.wrap {
 }
 
 /* A marked phrase may wrap, but its last word, pin and punctuation stay together. */
-.preview-doc .nw {
+.preview-doc .nw,
+.review-notes .nw,
+.item-plain .nw {
   white-space: nowrap;
 }
 
@@ -1071,8 +1109,8 @@ main.wrap {
 }
 
 .review-sum {
-  margin: 0 0 10px;
-  font-weight: 600;
+  margin: 0 0 4px;
+  font-weight: 700;
   font-size: 0.9375rem;
 }
 
@@ -1080,23 +1118,47 @@ main.wrap {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: grid;
-  gap: 10px;
 }
 
+/* One row per problem: its number, what to do, how serious. A thin line between rows keeps them apart. */
 .review-notes li {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: start;
+  gap: 14px;
+  align-items: baseline;
+  padding: 10px 0;
+}
+
+.review-notes li + li {
+  border-top: 1px solid var(--rule);
 }
 
 .review-notes .pin {
+  align-self: start;
   vertical-align: baseline;
-  margin: 0;
+  margin: 1px 0 0;
   width: 1.5rem;
   height: 1.5rem;
   font-size: 0.8125rem;
+}
+
+/* Nothing in the copy to mark, so the pin is an outline rather than a filled circle. */
+.review-notes .pin.add {
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: inset 0 0 0 2px currentColor;
+}
+
+.review-notes .pin.add.must {
+  color: var(--must);
+}
+
+.review-notes .pin.add.should {
+  color: var(--should);
+}
+
+.review-notes .pin.add.check {
+  color: var(--check);
 }
 
 .review-notes p {
@@ -1106,7 +1168,14 @@ main.wrap {
   line-height: 1.5;
 }
 
+/* In the list the severity is plain coloured words, the same as on the results screen. */
 .review-notes .tag {
+  padding: 0;
+  background: none;
+  text-align: right;
+}
+
+.tag {
   margin-top: 1px;
 }
 
@@ -1674,7 +1743,7 @@ main.wrap {
 .item > summary {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
-  align-items: baseline;
+  align-items: start;
   gap: 10px;
   padding: 14px 4px;
   list-style: none;
@@ -1687,7 +1756,6 @@ main.wrap {
 
 .item > summary .sev-icon {
   align-self: start;
-  margin-top: 0.15em;
 }
 
 .item-title {
@@ -1713,6 +1781,10 @@ main.wrap {
 
 .item[open] > summary .item-title {
   text-decoration: none;
+}
+
+.item > summary .status-word {
+  margin-top: 0.2em;
 }
 
 .status-word {
@@ -2104,18 +2176,67 @@ main.wrap {
   font-weight: 700;
 }
 
-/* Footer */
+/* Footer: who made it on the left, the small print on the right, every rule underneath. */
 .footer {
-  padding: 28px 0 44px;
+  margin-top: 24px;
+  padding: 48px 0 56px;
   border-top: 1px solid var(--rule);
+  background: var(--surface-2);
   color: var(--ink-2);
 }
 
+.foot-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 32px 64px;
+  align-items: start;
+}
+
+.foot-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 14px;
+  color: var(--ink);
+}
+
+.foot-brand svg {
+  display: block;
+  flex: none;
+}
+
+.foot-brand .wordmark {
+  font-size: 1.1875rem;
+}
+
+.foot-credit {
+  margin: 0 0 20px;
+  max-width: 44ch;
+  color: var(--ink);
+}
+
+.foot-h {
+  font-family: var(--font);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 4px 0 10px;
+}
+
 .disclaimer {
-  margin: 0 0 10px;
-  max-width: 80ch;
+  margin: 0;
   font-size: 0.9375rem;
   color: var(--ink);
+}
+
+@media (max-width: 800px) {
+  .foot-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .foot-legal {
+    padding-top: 28px;
+    border-top: 1px solid var(--rule);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -2231,14 +2352,45 @@ section.step.dropping {
   padding-left: 20px;
 }
 
-/* Every rule, in the footer */
+/* Every rule, in the footer: one bar that opens into the full list, grouped by rule book. */
 .all-rules {
-  margin: 0 0 16px;
+  margin: 40px 0 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+
+.all-rules > summary {
+  padding: 16px 20px;
+  font-weight: 700;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.all-rules[open] > summary {
+  border-bottom: 1px solid var(--rule);
+}
+
+.all-rules > section {
+  padding: 20px 20px 4px;
+}
+
+.all-rules > section + section {
+  border-top: 1px solid var(--rule);
 }
 
 .all-rules h2 {
-  font-size: 1.0625rem;
-  margin: 12px 0 4px;
+  font-size: 1.25rem;
+  margin: 0 0 4px;
+}
+
+.all-rules section > .hint {
+  max-width: 80ch;
+  margin: 0 0 12px;
+}
+
+.all-rules .rule-list {
+  padding-bottom: 16px;
 }
 
 .rule-list {
@@ -2256,10 +2408,6 @@ section.step.dropping {
   align-items: start;
   font-size: 0.9375rem;
   color: var(--ink);
-}
-
-.rule-list .icon {
-  margin-top: 0.25em;
 }
 
 #char-count.over {
