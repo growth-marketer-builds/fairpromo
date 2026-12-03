@@ -160,7 +160,7 @@ const STEPS: [string, string][] = [
   ['Sign-off', 'Sign-off'],
 ];
 // The four examples most people will recognise go first; the rest sit behind "More examples".
-const MAIN_EXAMPLES = ['lena-post', 'newsletter', 'adviser-blog', 'token-release', 'marcus-ad', 'daniel-release'];
+const MAIN_EXAMPLES = ['lena-post', 'newsletter', 'institutional-blog', 'token-release', 'marcus-ad', 'daniel-release'];
 
 // ---------- State ----------
 
@@ -304,6 +304,12 @@ function guessType(text: string): ContentType | undefined {
   if (/\bfaqs?\b|frequently asked/i.test(text) || (text.match(/\?\s*$/gm) ?? []).length >= 3) return 'faq';
   if (text.length <= 700 && /(?:^|\s)[#@]\w/.test(text)) return 'social-post';
   return undefined;
+}
+// The copy panel numbers only lines with words on them, so every "Line N" here matches the number you see.
+function lineNo(i: number): number {
+  return splitLines(state.text)
+    .slice(0, i + 1)
+    .filter((t) => t.trim()).length;
 }
 const keyOf = (f: Finding) => `${f.ruleId}@${f.line}:${f.start}`;
 const activeFindings = () => report.findings.filter((f) => !(keyOf(f) in state.dismissed));
@@ -457,11 +463,11 @@ const SHOWS: Show[] = [
   },
   {
     tab: 'Blog',
-    sample: 'adviser-blog',
+    sample: 'institutional-blog',
     open: 'Open this blog post in the checker',
-    rules: 'Rules applied: US SEC and FINRA',
-    head: () => [h('p', { class: 'show-kicker' }, 'Larchwick Advisors blog'), h('p', { class: 'show-title' }, 'Why our clients never worry about the market')],
-    lines: [2, 3],
+    rules: 'Rules applied: UK FCA, for professional clients',
+    head: () => [h('p', { class: 'show-kicker' }, 'Halvexa blog · For funds and banks'), h('p', { class: 'show-title' }, 'Halvexa Prime: portfolio management and execution in one platform')],
+    lines: [2, 4, 5],
   },
   {
     tab: 'Press release',
@@ -1171,7 +1177,8 @@ function renderDoc() {
       } else body.append(chunk);
       c = end;
     }
-    doc.append(h('li', {}, body));
+    // A blank line is a gap between paragraphs, not a numbered line.
+    doc.append(text.trim() ? h('li', {}, body) : h('li', { class: 'blank', 'aria-hidden': 'true' }));
     addedAfter(i);
   });
 }
@@ -1268,7 +1275,7 @@ function item(f: Finding): HTMLElement {
   const acted = actedOn(f);
   const stuck = acted && !done;
   const sev = SEV[f.severity];
-  const where = f.missing ? 'Missing from the whole piece' : f.line >= 0 ? `Line ${f.line + 1}` : 'The whole piece';
+  const where = f.missing ? 'Missing from the whole piece' : f.line >= 0 ? `Line ${lineNo(f.line)}` : 'The whole piece';
   const status = done ? (state.added[key] ? 'Added' : rewrite !== undefined ? 'Rewritten' : 'Fixed') : stuck ? 'Still flagged' : sev.word;
   const refresh = () => {
     state.open = key;
@@ -1536,7 +1543,7 @@ async function copyText(text: string, button: HTMLButtonElement, label: string) 
 function renderReadability() {
   const r = report.readability;
   const hard = r.hardSentences.length
-    ? [h('ul', {}, ...r.hardSentences.map((s) => h('li', {}, `Line ${s.line + 1} has a ${s.words}-word sentence. Try splitting it.`)))]
+    ? [h('ul', {}, ...r.hardSentences.map((s) => h('li', {}, `Line ${lineNo(s.line)} has a ${s.words}-word sentence. Try splitting it.`)))]
     : [];
   // One line by default. The method and any long sentences sit one click away.
   $('readability').replaceChildren(

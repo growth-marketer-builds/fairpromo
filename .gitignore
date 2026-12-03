@@ -11,3 +11,6 @@ coverage/
 src/generated/
 .impeccable/
 design/
+
+# Local screenshots
+/*.png
