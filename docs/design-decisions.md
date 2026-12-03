@@ -48,7 +48,7 @@ headings. Each item leads with the fix, and the reason and the rule sit one clic
 
 The demo uses Lexend, a typeface designed and tested to make reading easier, with wide, open letters
 and plain zeros, and left-aligned text with generous spacing. An earlier version used Atkinson
-Hyperlegible Next, whose slashed zero made figures such as 2026 look like code in a marketing tool. An "Easier reading" switch makes text larger and adds space between lines,
+Hyperlegible Next, whose slashed zero made figures such as 2026 look like code in a marketing tool. A "Larger text" button makes text bigger and adds space between lines,
 letters and words. Each step asks one question. Everything works with a keyboard, controls have
 labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,
 on the paper page and the optional dark page, before each release. It has not yet been tested by screen reader users. These choices
@@ -90,10 +90,15 @@ favicon size, and deliberately not a seal or stamp, because PromoProof does not 
 
 The page looks like a draft on a desk: warm paper, navy ink, a red pen for what must change, amber
 for what should, green for what is fixed. There is one page colour, and the draft is the only white
-sheet on it, so the eye knows where the copy is. The first screen shows a real draft already checked,
-with the rule behind the first problem, because a tool that only describes itself reads as a landing
-page. The examples are a plain list rather than a grid of matching cards, and the logo is the
+sheet on it, so the eye knows where the copy is. The first screen shows the tool at work instead of
+describing it: a sheet that rotates through a social post, a newsletter, a blog, a press release and a
+web page, each already marked up. Each problem has a numbered pin in the text and a matching note
+below in everyday words, with its severity. The tabs name the copy types, so a visitor knows in
+seconds what they can check. The rotation pauses on hover or focus, has a pause button, and does not
+move at all for anyone who has asked their device to reduce motion. Headlines are set in Newsreader,
+a serif made for reading on screens, which gives the page the feel of an edited document; everything
+else stays in Lexend. The examples are a plain list rather than a grid of matching cards, and the logo is the
 same navy tile, white P and green tick on every page, light or dark, because a mark that changes
 colour is not a mark. Everyone sees the paper page first, even on a
-device set to dark, because the desk is the design; a sun and moon button beside Easier reading switches to a dark page
+device set to dark, because the desk is the design; a labelled "Dark mode" button beside "Larger text" switches to a dark page
 and is remembered on that device.

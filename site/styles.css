@@ -1,4 +1,20 @@
 @font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: 'Newsreader';
+  font-style: normal;
+  font-weight: 200 800;
+  font-display: swap;
+  src: url('fonts/newsreader-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1E00-1E9F, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
   font-family: 'Lexend';
   font-style: normal;
   font-weight: 100 900;
@@ -49,8 +65,10 @@
   --radius: 10px;
   --radius-sm: 6px;
   --logo-tile: #1b3558;
+  --logo-edge: #1b3558;
   --logo-mark: #ffffff;
   --logo-tick: #3ccf86;
+  --display: 'Newsreader', 'Iowan Old Style', Georgia, serif;
   --font: 'Lexend', system-ui, -apple-system, 'Segoe UI', sans-serif;
   --size: 1.0625rem;
   --leading: 1.65;
@@ -91,6 +109,8 @@
   --logo-tile: #1b3558;
   --logo-mark: #fff;
   --logo-tick: #3ccf86;
+  /* A thin lighter edge, so the same navy tile still stands out on the dark page. */
+  --logo-edge: #5a7aa6;
   color-scheme: dark;
 }
 
@@ -98,12 +118,12 @@
   --size: 1.25rem;
   --leading: 1.85;
   --tracking: 0.02em;
-  --word: 0.1em;
+  --word: 0.06em;
   --ink-2: var(--ink);
 }
 
 /* In Easier reading, the small labels grow too, to at least 16px. */
-.easy-read :is(.hint, .status, .status-word, .item-body h3, .steps .label-long, .preview-cap, .preview-note, .source, .settings-summary, .example-text span, .length-advice, .why > summary, .small, .disclaimer) {
+.easy-read :is(.hint, .status, .status-word, .item-body h3, .steps .label-long, .show-head, .review-notes p, .show-rules, .tag, .show-tab, .source, .settings-summary, .example-text span, .length-advice, .why > summary, .small, .disclaimer) {
   font-size: 1rem;
 }
 
@@ -285,9 +305,6 @@ a:hover {
     font-size: 0.875rem;
     white-space: nowrap;
   }
-  .comfort:not(.theme) .icon {
-    display: none;
-  }
   .topbar-inner {
     gap: 12px;
   }
@@ -372,19 +389,33 @@ a:hover {
   color: var(--go);
 }
 
-/* On phones every step keeps its name, in smaller type, so the map of the task never changes. */
+/* On phones every step keeps its name, in smaller type under its number, all on one row. */
 @media (max-width: 640px) {
   .steps ol {
     display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 2px 4px;
-  }
-  .steps .label-long {
-    font-size: 0.8125rem;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 2px;
+    padding-top: 6px;
+    padding-bottom: 6px;
   }
   .steps button {
-    gap: 6px;
-    padding: 4px 8px 4px 4px;
+    flex-direction: column;
+    justify-content: center;
+    gap: 2px;
+    width: 100%;
+    padding: 4px 2px;
+    border-radius: 12px;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.15;
+  }
+  .steps .label-long {
+    font-size: 0.75rem;
+  }
+  .steps .num {
+    width: 24px;
+    height: 24px;
+    font-size: 0.75rem;
   }
 }
 
@@ -394,11 +425,18 @@ main {
   padding-bottom: 48px;
 }
 
+/* Headings are set like an editor's page: Newsreader for the headline voice, Lexend for reading. */
+h1,
+h2 {
+  font-family: var(--display);
+  font-optical-sizing: auto;
+}
+
 h1 {
-  font-size: 2.25rem;
-  font-weight: 650;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
+  font-size: 2.5rem;
+  font-weight: 560;
+  line-height: 1.1;
+  letter-spacing: -0.015em;
   margin: 0 0 10px;
   max-width: 24ch;
   text-wrap: balance;
@@ -409,9 +447,10 @@ h1:focus {
 }
 
 h2 {
-  font-size: 1.25rem;
-  font-weight: 600;
-  line-height: 1.3;
+  font-size: 1.5rem;
+  font-weight: 560;
+  line-height: 1.25;
+  letter-spacing: -0.005em;
   margin: 0 0 12px;
 }
 
@@ -516,6 +555,15 @@ a.button {
 .settings-summary button {
   min-height: 24px;
   padding-block: 4px;
+}
+
+/* Text links line up with the text around them. */
+.button.link.small {
+  padding-inline: 0;
+}
+
+.field legend {
+  padding-inline: 0;
 }
 
 .button.small {
@@ -638,18 +686,48 @@ main.wrap {
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
-  gap: 48px;
-  align-items: center;
+  /* The words sit centred beside the showcase; on phones the showcase follows the intro. */
+  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-areas:
+    '. show'
+    'title show'
+    'lede show'
+    'cta show'
+    'proof show'
+    '. show';
+  column-gap: 48px;
   padding-bottom: 48px;
 }
 
 .hero h1 {
-  font-size: clamp(2rem, 1.2rem + 2.4vw, 2.875rem);
-  line-height: 1.12;
-  letter-spacing: -0.025em;
-  font-weight: 650;
-  max-width: 17ch;
-  margin-bottom: 18px;
+  grid-area: title;
+}
+
+.hero .lede {
+  grid-area: lede;
+}
+
+.hero .showcase {
+  grid-area: show;
+  align-self: center;
+}
+
+.hero .proof {
+  grid-area: proof;
+  margin-top: 28px;
+}
+
+.hero .hero-actions {
+  grid-area: cta;
+}
+
+.hero h1 {
+  font-size: clamp(2.375rem, 1.4rem + 3vw, 3.5rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  font-weight: 540;
+  max-width: 15ch;
+  margin-bottom: 20px;
 }
 
 .hero .lede {
@@ -663,152 +741,461 @@ main.wrap {
   margin-top: 26px;
 }
 
-.hero-note {
-  display: none;
-  margin: 14px 0 0;
-  font-size: 0.9375rem;
-  color: var(--ink-2);
-}
-
-/* On small phones the header keeps the logo and Easier reading; the privacy promise moves here. */
-@media (max-width: 440px) {
-  .topbar .private {
-    display: none;
-  }
-  .hero-note {
-    display: block;
-  }
-}
-
-.preview {
-  margin: 0;
-}
-
-.preview-cap {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  align-items: center;
+.proof {
+  list-style: none;
+  margin: 24px 0 0;
+  padding: 0;
+  display: grid;
   gap: 12px;
-  margin-bottom: 10px;
-  font-size: 0.875rem;
+  max-width: 46ch;
+}
+
+.proof li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
   color: var(--ink-2);
 }
 
-.preview-counts {
-  display: inline-flex;
-  gap: 14px;
+.proof .icon {
+  width: 22px;
+  height: 22px;
+  margin-top: 1px;
+  color: var(--go);
 }
 
-.preview-count {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
+.proof b {
+  color: var(--ink);
   font-weight: 600;
+}
+
+/* The showcase: tabs name the kinds of copy, the sheet shows one of them marked up. */
+.showcase {
+  min-width: 0;
+}
+
+.show-bar {
+  display: flex;
+  align-items: flex-end;
+  gap: 12px;
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 18px;
+}
+
+.show-tabs {
+  display: flex;
+  gap: 4px 22px;
+  flex: 1;
+  min-width: 0;
+  position: relative;
+}
+
+/* Tabs read like the sections of a document: words, with a line under the one you are on. */
+.show-tab {
+  position: relative;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  color: var(--ink-2);
+  background: none;
+  border: 0;
+  padding: 10px 0 12px;
+  min-height: 44px;
+  cursor: pointer;
   white-space: nowrap;
 }
 
-.preview-count.must {
-  color: var(--must);
+.show-tab::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  background: transparent;
 }
 
-.preview-count.should {
-  color: var(--should);
+.show-tab:hover {
+  color: var(--ink);
 }
 
-.preview-count .icon {
+.show-tab[aria-selected='true'] {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.show-tab[aria-selected='true']::after {
+  background: var(--rule-strong);
+}
+
+/* While the examples play, a line fills under the chosen tab until the next one. */
+.tab-fill {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 2px;
+  z-index: 1;
+  transform-origin: left;
+  transform: scaleX(0);
+  background: var(--primary);
+}
+
+.show-tab[aria-selected='true'] .tab-fill {
+  transform: scaleX(1);
+}
+
+.running .show-tab[aria-selected='true'] .tab-fill {
+  transform: scaleX(0);
+  animation: fill var(--show-ms, 7000ms) linear forwards;
+}
+
+@keyframes fill {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.show-pause {
+  flex: none;
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  margin-bottom: 4px;
+  border-radius: 50%;
+  border: 1px solid var(--rule-strong);
+  background: transparent;
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.show-pause .icon {
   width: 16px;
   height: 16px;
 }
 
-/* The draft is the one white sheet on the desk. */
+.show-pause .play-i,
+.show-pause[aria-pressed='true'] .pause-i {
+  display: none;
+}
+
+.show-pause[aria-pressed='true'] .play-i {
+  display: block;
+}
+
 .sheet {
   background: var(--paper);
   border: 1px solid var(--rule);
-  border-radius: var(--radius-sm);
+  border-radius: var(--radius);
   box-shadow: var(--shadow);
-  padding: 22px 26px;
+  overflow: hidden;
+}
+
+.show-sheet:focus {
+  outline: none;
+}
+
+/* The notes area grows to fill the steady height, so shorter examples leave no blank strip. */
+.show-sheet {
+  display: flex;
+  flex-direction: column;
+}
+
+.show-sheet > .review {
+  flex: 1;
+}
+
+.show-sheet.swap > * {
+  animation: swap-in 360ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes swap-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.show-head {
+  padding: 16px 26px 14px;
+  border-bottom: 1px solid var(--rule);
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+  display: grid;
+  gap: 2px;
+  min-height: 78px;
+  align-content: center;
+}
+
+.show-head p {
+  margin: 0;
+}
+
+.show-head b {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.head-lena-post {
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 12px;
+  align-items: center;
+}
+
+.head-lena-post p {
+  display: grid;
+}
+
+.avatar {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: var(--primary);
+  color: var(--paper);
+  font-weight: 700;
+}
+
+.email-key {
+  display: inline-block;
+  min-width: 4.75em;
+}
+
+.show-kicker,
+.show-url {
+  font-size: 0.8125rem;
+}
+
+.show-url {
+  font-variant-numeric: tabular-nums;
+}
+
+.show-title {
+  font-family: var(--display);
+  font-size: 1.3125rem;
+  font-weight: 560;
+  line-height: 1.25;
+  color: var(--ink);
 }
 
 .preview-doc {
   list-style: none;
   margin: 0;
-  padding: 0;
+  padding: 18px 26px 20px;
   display: grid;
-  gap: 10px;
+  gap: 8px;
   font-size: 1.0625rem;
-  line-height: 1.7;
+  line-height: 1.75;
+}
+
+.preview-doc mark {
+  color: inherit;
+  border-radius: 3px;
+  padding: 1px 3px;
+  text-decoration-skip-ink: none;
+}
+
+/* A marked phrase may wrap, but its last word, pin and punctuation stay together. */
+.preview-doc .nw {
+  white-space: nowrap;
+}
+
+.preview-doc mark.lead {
+  border-radius: 3px 0 0 3px;
+  padding-right: 0;
+}
+
+.preview-doc mark.end {
+  border-radius: 0 3px 3px 0;
+  padding-left: 0;
 }
 
 .preview-doc mark.must {
   background: var(--must-bg);
-  color: inherit;
   text-decoration: underline wavy var(--must);
   text-decoration-thickness: 1.5px;
   text-underline-offset: 0.28em;
-  text-decoration-skip-ink: none;
-  border-radius: 2px;
-  padding: 0 2px;
 }
 
 .preview-doc mark.should {
   background: var(--should-bg);
-  color: inherit;
   text-decoration: underline dotted var(--should);
   text-decoration-thickness: 2px;
   text-underline-offset: 0.3em;
-  border-radius: 2px;
-  padding: 0 2px;
 }
 
-.preview-note {
-  display: grid;
-  grid-template-columns: auto 1fr;
-  gap: 2px 10px;
-  margin: 16px 4px 0;
+/* A numbered pin ties each mark to its note below. */
+.pin {
+  display: inline-grid;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  border-radius: 50%;
+  font-size: 0.75rem;
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: 0;
+  color: var(--paper);
+  vertical-align: 0.45em;
+  margin-left: 4px;
+  text-decoration: none;
+  flex: none;
+}
+
+.pin.must {
+  background: var(--must);
+}
+
+.pin.should {
+  background: var(--should);
+}
+
+.pin.check {
+  background: var(--check);
+}
+
+.preview-doc mark.check {
+  background: var(--check-bg);
+  text-decoration: underline dashed var(--check);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 0.3em;
+}
+
+.review {
+  background: var(--surface-2);
+  border-top: 1px solid var(--rule);
+  padding: 14px 26px 18px;
+}
+
+.review-sum {
+  margin: 0 0 10px;
+  font-weight: 600;
   font-size: 0.9375rem;
 }
 
-.preview-note > .icon {
-  grid-row: span 2;
+.review-notes {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.review-notes li {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 12px;
+  align-items: start;
+}
+
+.review-notes .pin {
+  vertical-align: baseline;
+  margin: 0;
+  width: 1.5rem;
+  height: 1.5rem;
+  font-size: 0.8125rem;
+}
+
+.review-notes p {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+.review-notes .tag {
+  margin-top: 1px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  line-height: 1;
+  padding: 4px 8px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.tag.must {
+  color: var(--must);
+  background: var(--must-bg);
+}
+
+.tag.should {
+  color: var(--should);
+  background: var(--should-bg);
+}
+
+.tag.check {
+  color: var(--check);
+  background: var(--check-bg);
+}
+
+.show-foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin-top: 10px;
+}
+
+.show-rules {
+  margin: 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
+}
+
+#show-open {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-weight: 600;
+}
+
+#show-open .icon {
   width: 18px;
   height: 18px;
-  margin-top: 3px;
 }
 
-.preview-note p {
-  margin: 0;
-}
-
-.preview-title {
-  font-weight: 500;
-}
-
-.sev-word {
-  font-weight: 700;
-  margin-right: 4px;
-}
-
-.sev-word.sev-must {
-  color: var(--must);
-}
-
-.preview-source {
-  color: var(--ink-2);
-  margin-top: 4px !important;
+@media (prefers-reduced-motion: reduce) {
+  .show-sheet.swap > *,
+  .running .show-tab[aria-selected='true'] .tab-fill {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {
   .hero {
-    grid-template-columns: 1fr;
-    gap: 28px;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas: 'title' 'lede' 'cta' 'show' 'proof';
     padding-bottom: 36px;
   }
-  .sheet {
-    padding: 16px 18px;
+  .hero .showcase {
+    margin-top: 24px;
   }
-  .preview-note {
-    margin-left: 12px;
+  .show-head,
+  .preview-doc,
+  .review {
+    padding-inline: 18px;
+  }
+}
+
+/* On phones the tabs wrap onto a second row, so every kind of copy is named and nothing slides. */
+@media (max-width: 560px) {
+  .show-tabs {
+    flex-wrap: wrap;
+    gap: 0 18px;
+  }
+  .show-tab {
+    flex: none;
+    min-height: 40px;
+    padding: 8px 0 10px;
   }
 }
 
@@ -820,6 +1207,30 @@ main.wrap {
 
 .examples-block {
   margin-top: 40px;
+}
+
+/* Upload and Next sit together under the paste box, Next on the right. */
+.own-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin-top: 14px;
+}
+
+.own-row .button.primary {
+  margin-left: auto;
+}
+
+@media (max-width: 640px) {
+  .own-row .button {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+  .own-row .button.primary {
+    order: -1;
+    margin-left: 0;
+  }
 }
 
 .own h2,
@@ -1031,6 +1442,65 @@ main.wrap {
   background: color-mix(in srgb, var(--primary) 7%, var(--paper));
 }
 
+/* Content type as picture buttons: an icon and a short name, the radio hidden but still focusable. */
+.type-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.type-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 10px 12px;
+  border: 2px solid var(--rule);
+  border-radius: var(--radius-sm);
+  background: var(--surface);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  line-height: 1.25;
+  cursor: pointer;
+}
+
+.type-card input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  margin: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.type-card .icon {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: var(--ink-2);
+}
+
+.type-card:hover {
+  border-color: var(--ink-2);
+}
+
+.type-card:has(input:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.type-card:has(input:checked) {
+  border-color: var(--primary);
+  background: color-mix(in srgb, var(--primary) 7%, var(--paper));
+  font-weight: 600;
+}
+
+.type-card:has(input:checked) .icon {
+  color: var(--primary);
+}
+
 .chips,
 .choice-row {
   display: flex;
@@ -1222,6 +1692,18 @@ main.wrap {
 
 .item-title {
   font-weight: 600;
+}
+
+.item-quote {
+  display: block;
+  margin-top: 2px;
+  font-weight: 400;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.rule-name {
+  margin-bottom: 4px;
 }
 
 .item > summary:hover .item-title {
@@ -1482,9 +1964,17 @@ main.wrap {
   border-top: 1px solid var(--rule);
 }
 
-.readability h3 {
-  font-size: 1rem;
-  margin: 0 0 2px;
+.readability summary {
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+.readability .read-label {
+  font-weight: 400;
+}
+
+.readability details[open] summary {
+  margin-bottom: 6px;
 }
 
 .readability p,
@@ -1783,50 +2273,38 @@ section.step.dropping {
   gap: 8px;
 }
 
-/* Light or dark page: one round button, a moon on paper and a sun on the dark page. */
-.comfort.theme {
-  width: 44px;
-  padding: 0;
-  justify-content: center;
+/* On phones the two reading buttons move to their own row, so both keep their words. */
+@media (max-width: 600px) {
+  .topbar-inner {
+    flex-wrap: wrap;
+    row-gap: 4px;
+    padding-bottom: 10px;
+  }
+  .top-actions {
+    order: 3;
+    width: 100%;
+  }
+  .top-actions .comfort {
+    flex: 1;
+    justify-content: center;
+  }
 }
 
-.comfort.theme[aria-pressed='true'] {
-  background: transparent;
-  color: var(--shell-ink);
+.small-print {
+  margin-top: 14px;
 }
 
-.theme .sun,
-.theme[aria-pressed='true'] .moon {
+.small-print summary {
+  font-size: 0.9375rem;
+  cursor: pointer;
+}
+
+/* While a rewrite is open, its own Save and Cancel are the only buttons, so there is one next step. */
+.item-body:has(> .rewrite) > .item-actions {
   display: none;
 }
 
-.theme[aria-pressed='true'] .sun {
-  display: block;
-}
-
-/* The smallest phones: everything in the header shrinks a little so nothing is pushed off the side. */
-@media (max-width: 374px) {
-  .topbar-inner {
-    gap: 6px;
-  }
-  .top-actions {
-    gap: 6px;
-  }
-  .brand {
-    gap: 6px;
-  }
-  .brand svg {
-    width: 28px;
-    height: 28px;
-  }
-  .wordmark {
-    font-size: 1rem;
-  }
-  .comfort {
-    padding-inline: 8px;
-    font-size: 0.8125rem;
-  }
-  .comfort.theme {
-    width: 40px;
-  }
+.hint.error {
+  color: var(--must);
+  font-weight: 600;
 }

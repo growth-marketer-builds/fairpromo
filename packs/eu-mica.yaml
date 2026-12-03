@@ -13,6 +13,7 @@ description: >-
 rules:
   - id: eu-mica/misleading-advantages
     title: Crypto promise that overstates gains or hides risk
+    plain: 'Don''t overstate crypto gains or play down the risk.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -72,6 +73,7 @@ rules:
 
   - id: eu-mica/risk-warning
     title: Crypto promotion with no risk warning
+    plain: 'Add a crypto risk warning.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -102,6 +104,7 @@ rules:
 
   - id: eu-mica/not-approved-statement
     title: Token offer or listing without the "not reviewed or approved" statement
+    plain: 'Say that no EU regulator has reviewed or approved this.'
     check: missing-disclosure
     severity: high
     kind: requires
@@ -134,6 +137,7 @@ rules:
 
   - id: eu-mica/white-paper-details
     title: Token offer or listing without the white paper and contact details
+    plain: 'Link the white paper and give contact details.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -164,6 +168,7 @@ rules:
 
   - id: eu-mica/emt-interest
     title: Interest or rewards offered on a stablecoin
+    plain: 'Don''t offer interest or rewards on a stablecoin.'
     check: incentives
     severity: high
     explanation: >-
@@ -188,6 +193,7 @@ rules:
 
   - id: eu-mica/emt-redemption
     title: E-money token marketing without the redemption statement
+    plain: 'Explain how holders can cash out the token.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -214,6 +220,7 @@ rules:
 
   - id: eu-mica/identify-as-marketing
     title: Influencer post not identified as marketing
+    plain: 'Make clear the post is marketing.'
     check: testimonials-endorsements
     severity: medium
     kind: requires

@@ -21,5 +21,5 @@ Each persona was played end to end through the demo by the maintainer before rel
 - a note when a fix raises a new issue, such as a warning that is now too far down a post
 - a guessed content type, remembered settings and drag and drop for files
 - "Copy fixed text" and a length note for posts on X
-- dismissal reasons that carry into the Word file, the JSON report and the approval record
+- dismissal reasons that carry into the Word file, the findings data file and the approval record
 - a plain explanation in sign-off when a reviewer sends copy back, and a count of open must-fix items
