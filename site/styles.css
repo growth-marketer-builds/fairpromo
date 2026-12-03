@@ -557,6 +557,15 @@ a.button {
   padding-block: 4px;
 }
 
+/* Text links line up with the text around them. */
+.button.link.small {
+  padding-inline: 0;
+}
+
+.field legend {
+  padding-inline: 0;
+}
+
 .button.small {
   min-height: 40px;
   padding: 6px 14px;
