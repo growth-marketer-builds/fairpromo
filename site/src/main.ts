@@ -155,7 +155,7 @@ const DISMISS_REASONS = [
 // The same names on every screen, so the steps never change shape as you move through them.
 const STEPS: [string, string][] = [
   ['Your copy', 'Your copy'],
-  ['Who it is for', 'Who it is for'],
+  ['Questions', 'Questions'],
   ['Fix', 'Fix'],
   ['Sign-off', 'Sign-off'],
 ];
