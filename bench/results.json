@@ -1,7 +1,7 @@
 {
   "date": "2026-12-03",
   "engine": "rules only",
-  "documents": 48,
+  "documents": 51,
   "packs": {
     "ai-and-advertising-claims": {
       "planted": 5,
@@ -20,9 +20,9 @@
       "cleanWithHigh": 0
     },
     "ca-ciro": {
-      "planted": 7,
-      "caught": 7,
-      "findings": 7,
+      "planted": 8,
+      "caught": 8,
+      "findings": 8,
       "falseAlarms": 0,
       "cleanDocs": 1,
       "cleanWithHigh": 0
@@ -68,25 +68,25 @@
       "cleanWithHigh": 0
     },
     "uk-fca": {
-      "planted": 42,
-      "caught": 42,
-      "findings": 42,
+      "planted": 51,
+      "caught": 51,
+      "findings": 51,
       "falseAlarms": 0,
       "cleanDocs": 6,
       "cleanWithHigh": 0
     },
     "us-finra": {
-      "planted": 9,
-      "caught": 9,
-      "findings": 9,
+      "planted": 12,
+      "caught": 12,
+      "findings": 12,
       "falseAlarms": 0,
       "cleanDocs": 0,
       "cleanWithHigh": 0
     },
     "us-sec": {
-      "planted": 9,
-      "caught": 9,
-      "findings": 9,
+      "planted": 10,
+      "caught": 10,
+      "findings": 10,
       "falseAlarms": 0,
       "cleanDocs": 0,
       "cleanWithHigh": 0

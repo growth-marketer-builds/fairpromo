@@ -21,8 +21,8 @@ const KINDS = [
 ];
 const SEVERITIES = ['high', 'medium', 'low'];
 const CONTENT_TYPES = [
-  'press-release', 'blog', 'social-post', 'influencer-post', 'email', 'ad', 'landing-page', 'deck',
-  'video-script', 'faq',
+  'social-post', 'influencer-post', 'email', 'app-message', 'ad', 'landing-page', 'blog',
+  'press-release', 'video-script', 'event', 'deck', 'faq',
 ];
 const AUDIENCES = ['retail', 'professional', 'institutional'];
 

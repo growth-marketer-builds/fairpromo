@@ -129,3 +129,20 @@ cases:
       Moorvane is here, Australia. $0 brokerage on ASX shares. Other fees and costs apply, including foreign exchange fees.
       Read the product disclosure statement and target market determination at moorvane.example before you decide.
     expect: []
+
+  - id: priya-video-script
+    settings: { contentType: video-script, audience: retail, countries: [GB], excludedCountries: [], channels: [broadcast, public-social] }
+    text: |
+      Moorvane Growth Pot: 30-second video ad
+      [Open on a couple at a kitchen table, scrolling house listings]
+      VO: Saving for your first home? Your savings account is barely keeping up.
+      VO: The Moorvane Growth Pot grew 18% last year.
+      ON SCREEN: Guaranteed growth, with no risk to your savings.
+      VO: Start investing from just £1. Download Moorvane today.
+      SUPER: Moorvane Invest Ltd is authorised and regulated by the Financial Conduct Authority.
+    expect:
+      - { rule: uk-fca/past-performance-warning, line: 4 }
+      - { rule: uk-fca/past-performance-period-source, line: 4 }
+      - { rule: uk-fca/guaranteed-protected-secure, line: 5 }
+      - { rule: uk-fca/risk-free-language, line: 5 }
+      - { rule: uk-fca/capital-at-risk, line: 0 }

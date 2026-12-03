@@ -484,7 +484,7 @@ rules:
         The risk warning must also include a link in the form of the text: Take 2 mins to learn
         more, which delivers an appropriate risk summary in a pop-up box.
     audiences: [retail]
-    contentTypes: [landing-page, email, social-post, influencer-post, ad, blog, faq]
+    contentTypes: [landing-page, email, app-message, social-post, influencer-post, ad, blog, faq]
     when:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared"
     requires:

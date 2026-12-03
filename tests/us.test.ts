@@ -38,6 +38,13 @@ describe('us-finra: Rule 2210', () => {
     expect(ids('The fund returned 8.2% in 2025, net of fees.')).not.toContain('us-finra/predictions');
   });
 
+  it('flags an expected payout, as in a webinar invite, but not ordinary expectations', () => {
+    expect(ids('Our managers expect it to keep paying 8% a year.')).toContain('us-finra/predictions');
+    expect(ids('We expect the fund to yield 5.5% next year.')).toContain('us-finra/predictions');
+    expect(ids('We expect to keep paying our partners on time.')).not.toContain('us-finra/predictions');
+    expect(ids('Expect to pay a 0.25% annual fee.')).not.toContain('us-finra/predictions');
+  });
+
   it('flags unsourced superlatives but not sourced ones', () => {
     expect(ids('The best brokerage app in America.')).toContain('us-finra/exaggerated-claims');
     expect(ids('Rated #1 for mobile trading by Example Reviews, 2026.')).not.toContain('us-finra/exaggerated-claims');

@@ -9,7 +9,7 @@ description: >-
   (Rule 2.7.2): no false or misleading content, no unjustified promise of specific results and no
   unlabelled forecasts. The investment dealer rules (Rule 3600) say much the same; their numbering
   will change as CIRO merges its two rulebooks. Fund performance rules come from National Instrument
-  81-102, Part 15. Crypto trading platform rules come from CSA and CIRO staff notices 21-330 and
+  81-102, Part 15, including the warning every mutual fund sales communication must carry. Crypto trading platform rules come from CSA and CIRO staff notices 21-330 and
   21-333. Pattern checks only catch wording. They cannot tell how long a fund has been offered or
   whether a platform is registered.
 
@@ -107,7 +107,7 @@ rules:
       good period shown alone does not meet this.
     source:
       citation: National Instrument 81-102 Investment Funds, paragraph 15.6(1)(b) and subsection 15.8(2)
-      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/amendments-ni-81-102-mutual-funds-1
+      url: https://fcnb.ca/sites/default/files/2026-04/81-102-NI-CONS-2026-04-22-E.pdf
       checked: '2026-12-03'
       basis: >-
         The sales communication includes standard performance data of the investment fund and, in
@@ -135,7 +135,7 @@ rules:
       offered under a prospectus for at least 12 consecutive months.
     source:
       citation: National Instrument 81-102 Investment Funds, paragraph 15.6(1)(a)
-      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/amendments-ni-81-102-mutual-funds-1
+      url: https://fcnb.ca/sites/default/files/2026-04/81-102-NI-CONS-2026-04-22-E.pdf
       checked: '2026-12-03'
       basis: >-
         A sales communication pertaining to an investment fund must not contain performance data
@@ -146,6 +146,78 @@ rules:
       - '\bsince\s+(?:its|our)\s+launch\s+(?:in|last|this)\s+\w+[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
       - '\b(?:new|newly\s+launched)\s+(?:fund|ETF)\b[^.\n]{0,60}\b(?:returned|gained|up|delivered)\s+\d+(?:\.\d+)?\s*%'
     fix: Remove "{match}" unless the fund has been offered for at least 12 consecutive months.
+
+  - id: ca-ciro/mutual-fund-warning
+    title: Mutual fund sales communication without the required warning
+    plain: 'Add the standard mutual fund warning.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A sales communication for a mutual fund that is not a money market fund, other than a report
+      to existing securityholders, must carry a set warning about fees, the prospectus and the fact
+      that mutual funds are not guaranteed.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(3)
+      url: https://fcnb.ca/sites/default/files/2026-04/81-102-NI-CONS-2026-04-22-E.pdf
+      checked: '2026-12-03'
+      basis: >-
+        A sales communication, other than a report to securityholders, of a mutual fund that is not
+        a money market fund and that does not contain performance data must contain a warning in
+        substantially the following words: Commissions, trailing commissions, management fees and
+        expenses all may be associated with mutual fund investments. Please read the prospectus
+        before investing. Mutual funds are not guaranteed, their values change frequently and past
+        performance may not be repeated.
+    audiences: [retail]
+    when:
+      - '\bmutual\s+funds?\b'
+      - '\b(?:funds?|ETFs?)\b(?!\s+(?:your|my|their|an?\s+account|it|them|transfers?|manager\s+for\s+hire))'
+    unlessAnywhere:
+      - '\bmoney\s+market\b'
+      - '\b(?:returned|gained|grew|delivered|earned|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%|[+]\s?\d+(?:\.\d+)?\s*%|\b(?:1|one|3|three|5|five|10|ten)[- ]year\s+(?:return\s+)?(?:of\s+)?\d+(?:\.\d+)?\s*%'
+    requires:
+      - 'past\s+performance\s+may\s+not\s+be\s+repeated'
+    fix: Add the warning in substantially these words.
+    insert: 'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.'
+    alsoCheck: A money market fund, a fund that is not a mutual fund and a report to existing securityholders each have their own wording or none.
+
+  - id: ca-ciro/mutual-fund-performance-warning
+    title: Mutual fund performance shown without the required warning
+    plain: 'Add the mutual fund warning for performance figures.'
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      When a mutual fund sales communication shows performance data, the warning must also say that
+      the rates of return are historical, compounded and before sales charges and taxes.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(6)
+      url: https://fcnb.ca/sites/default/files/2026-04/81-102-NI-CONS-2026-04-22-E.pdf
+      checked: '2026-12-03'
+      basis: >-
+        A sales communication, other than a report to securityholders, of a mutual fund that is not
+        a money market fund and that contains performance data must contain a warning in
+        substantially the following words: Commissions, trailing commissions, management fees and
+        expenses all may be associated with mutual fund investments. Please read the prospectus
+        before investing. The indicated rate[s] of return is [are] the historical annual compounded
+        total return[s] including changes in [share or unit] value and reinvestment of all
+        [dividends or distributions] and does [do] not take into account sales, redemption,
+        distribution or optional charges or income taxes payable by any securityholder that would
+        have reduced returns. Mutual funds are not guaranteed, their values change frequently and
+        past performance may not be repeated.
+    audiences: [retail]
+    when:
+      - '\bmutual\s+funds?\b'
+      - '\b(?:funds?|ETFs?)\b(?!\s+(?:your|my|their|an?\s+account|it|them|transfers?|manager\s+for\s+hire))'
+    alsoWhen:
+      - '\b(?:returned|gained|grew|delivered|earned|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%|[+]\s?\d+(?:\.\d+)?\s*%|\b(?:1|one|3|three|5|five|10|ten)[- ]year\s+(?:return\s+)?(?:of\s+)?\d+(?:\.\d+)?\s*%'
+    unlessAnywhere:
+      - '\bmoney\s+market\b'
+    requires:
+      - 'historical\s+annual\s+compounded\s+total\s+returns?[\s\S]*past\s+performance\s+may\s+not\s+be\s+repeated'
+    fix: Add the warning in substantially these words, next to the figures.
+    insert: 'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. The indicated rates of return are the historical annual compounded total returns including changes in unit value and reinvestment of all distributions and do not take into account sales, redemption, distribution or optional charges or income taxes payable by any securityholder that would have reduced returns. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.'
+    alsoCheck: If the fund issues shares or pays dividends, change "unit value" and "distributions" to match.
 
   - id: ca-ciro/crypto-approval-claim
     title: Crypto platform claiming regulator approval

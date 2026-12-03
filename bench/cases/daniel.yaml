@@ -97,6 +97,7 @@ cases:
       - { rule: ca-ciro/fund-standard-periods, line: 2 }
       - { rule: ca-ciro/promise-of-results, line: 3 }
       - { rule: ca-ciro/unlabelled-forecast, line: 3 }
+      - { rule: ca-ciro/mutual-fund-performance-warning, line: 0 }
 
   - id: daniel-canada-clean
     clean: true
@@ -105,6 +106,7 @@ cases:
       Ravensholt Balanced Fund comes to Canada
       TORONTO. Ravensholt Asset Management has opened an office in Toronto with a team of 12.
       In our opinion, Canadian bond yields may stay higher for longer.
+      Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.
     expect: []
 
   - id: daniel-riyadh-clean
@@ -115,3 +117,16 @@ cases:
       RIYADH. Ravensholt Asset Management has hired a team of eight to serve institutional clients in Saudi Arabia.
       Ravensholt Capital, King Fahd Road, Riyadh, is licensed by the Capital Market Authority.
     expect: []
+
+  - id: daniel-us-webinar
+    settings: { contentType: event, audience: retail, countries: [US], excludedCountries: [], channels: [email, website] }
+    text: |
+      Live webinar: Income that keeps coming in
+      Join Ravensholt Asset Management on Thursday 15 January at 12pm ET for a 45-minute live session with our portfolio managers.
+      You will learn how the Global Income Fund beat the market in 2025, and why our managers expect it to keep paying 8% a year with no surprises.
+      Every attendee gets a free copy of our 2026 income outlook. Register now. Seats are limited.
+    expect:
+      - { rule: us-finra/predictions, line: 3 }
+      - { rule: us-finra/comparison-differences, line: 3 }
+      - { rule: us-sec/benefits-without-risks, line: 0 }
+      - { rule: us-finra/member-name, line: 0 }

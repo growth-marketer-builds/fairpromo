@@ -67,3 +67,13 @@ cases:
       Fernhollow is a brokerage service of Hollowmere Bank Securities LLC, Member FINRA/SIPC.
     expect:
       - { rule: us-finra/member-name, line: 0 }
+
+  - id: marcus-isa-text
+    settings: { contentType: app-message, audience: retail, countries: [GB], excludedCountries: [], channels: [app] }
+    text: |
+      Hollowmere Bank: Use your £20,000 ISA allowance before 5 April. Our Stocks and Shares ISA returned 11% last year, all tax-free. Open yours in the app today. Reply STOP to opt out.
+    expect:
+      - { rule: uk-fca/capital-at-risk, line: 0 }
+      - { rule: uk-fca/past-performance-warning, line: 1 }
+      - { rule: uk-fca/past-performance-period-source, line: 1 }
+      - { rule: uk-fca/tax-treatment, line: 0 }

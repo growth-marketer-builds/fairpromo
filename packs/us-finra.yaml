@@ -98,6 +98,7 @@ rules:
       - '\babout\s+to\s+(?:explode|skyrocket|take\s+off|soar|moon|pop)\b'
       - '\b(?:typically|usually|normally|can\s+expect\s+to)\s+(?:see|earn|get|make)\s+(?:returns?\s+of\s+)?\d+(?:\.\d+)?\s*%'
       - '\b(?:keep|continue)s?\s+(?:to\s+)?(?:deliver|beat|outperform|return|grow)(?:ing)?\b'
+      - '\bexpect(?:s|ed|ing)?\s+(?:(?!you\b|to\b)\w+\s+){1,3}to\s+(?:keep\s+|continue\s+)?(?:pay|return|earn|yield|deliver|grow)(?:s|ing)?\s+(?:an?\s+)?(?:\d+(?:\.\d+)?\s*%|[$£€]\s?\d)'
     fix: >-
       Take out "{match}". Show only past figures with their period and source, and say that past
       performance does not guarantee future results.

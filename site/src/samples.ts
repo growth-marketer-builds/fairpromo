@@ -239,4 +239,41 @@ Investors can look forward to a safe income every month.`,
 Our growth portfolio returned 11.3% last year.
 Perfect for everyone. Terms in the link in bio.`,
   },
+  {
+    id: 'video-script',
+    persona: 'Priya',
+    role: 'Content marketer, UK fintech app',
+    label: '30-second video ad script',
+    settings: { contentType: 'video-script', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['broadcast', 'public-social'] },
+    text: `Moorvane Growth Pot: 30-second video ad
+
+[Open on a couple at a kitchen table, scrolling house listings]
+VO: Saving for your first home? Your savings account is barely keeping up.
+VO: The Moorvane Growth Pot grew 18% last year.
+ON SCREEN: Guaranteed growth, with no risk to your savings.
+VO: Start investing from just £1. Download Moorvane today.
+SUPER: Moorvane Invest Ltd is authorised and regulated by the Financial Conduct Authority.`,
+  },
+  {
+    id: 'isa-text',
+    persona: 'Marcus',
+    role: 'Campaigns lead, bank',
+    label: 'Text message about an ISA',
+    settings: { contentType: 'app-message', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['app'] },
+    text: `Hollowmere Bank: Use your £20,000 ISA allowance before 5 April. Our Stocks and Shares ISA returned 11% last year, all tax-free. Open yours in the app today. Reply STOP to opt out.`,
+  },
+  {
+    id: 'us-webinar',
+    persona: 'Daniel',
+    role: 'PR manager, asset manager',
+    label: 'Webinar invite for US investors',
+    settings: { contentType: 'event', audience: 'retail', countries: ['US'], excludedCountries: [], channels: ['email', 'website'] },
+    text: `Live webinar: Income that keeps coming in
+
+Join Ravensholt Asset Management on Thursday 15 January at 12pm ET for a 45-minute live session with our portfolio managers.
+
+You will learn how the Global Income Fund beat the market in 2025, and why our managers expect it to keep paying 8% a year with no surprises.
+
+Every attendee gets a free copy of our 2026 income outlook. Register now. Seats are limited.`,
+  },
 ];
