@@ -1,0 +1,234 @@
+id: ca-ciro
+name: Canada fund, dealer and crypto platform advertising (CIRO and CSA)
+regulator: >-
+  Canada: Canadian Investment Regulatory Organization (CIRO) and the Canadian Securities
+  Administrators (CSA)
+jurisdictions: [CA]
+description: >-
+  Checks for marketing in Canada. The dealer rules come from CIRO's Mutual Fund Dealer Rules
+  (Rule 2.7.2): no false or misleading content, no unjustified promise of specific results and no
+  unlabelled forecasts. The investment dealer rules (Rule 3600) say much the same; their numbering
+  will change as CIRO merges its two rulebooks. Fund performance rules come from National Instrument
+  81-102, Part 15. Crypto trading platform rules come from CSA and CIRO staff notices 21-330 and
+  21-333. Pattern checks only catch wording. They cannot tell how long a fund has been offered or
+  whether a platform is registered.
+
+rules:
+  - id: ca-ciro/promise-of-results
+    title: Unjustified promise of specific results
+    plain: 'Don''t promise specific results.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      An advertisement or sales communication must not contain an unjustified promise of specific
+      results, such as a set return, doubling your money or beating the market.
+    source:
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(b)
+      url: https://www.ciro.ca/media/21/download
+      checked: '2026-12-03'
+      basis: >-
+        No Member shall issue to the public, participate in or knowingly allow its name to be used
+        in respect of any advertisement or sales communication in connection with its business which
+        contains an unjustified promise of specific results.
+    patterns:
+      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|distributions?|payouts?)\b'
+      - '\b(?:returns?|income|profits?|gains?|yield|distributions?)\b[^.\n]{0,25}\bguaranteed\b'
+      - '\b(?:you\s+)?will\s+(?:double|triple)\s+your\s+(?:money|savings|investment)\b'
+      - '\b(?:you\s+will|you(?:''|’)ll)\s+(?:earn|make|get)\s+(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:will|guaranteed\s+to)\s+(?:beat|outperform)\s+the\s+(?:market|index|TSX)\b'
+      - '\bearn\s+\d+(?:\.\d+)?\s*%\s+every\s+(?:year|month)\b'
+      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise)\s+(?:by\s+)?(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+    unless:
+      - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+      - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)(?:the\s+)?[A-Z]'
+    fix: Remove "{match}". Describe what the product aims to do and the risks, without promising an outcome.
+
+  - id: ca-ciro/misleading-safety
+    title: Misleading claim that there is no risk
+    plain: 'Don''t say it has no risk.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      An advertisement must not be false or misleading, and must fairly present the potential risks.
+      Calling an investment risk-free, or as safe as a guaranteed investment certificate (GIC), does
+      neither.
+    source:
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(a) and (e)
+      url: https://www.ciro.ca/media/21/download
+      checked: '2026-12-03'
+      basis: >-
+        No Member shall issue any advertisement or sales communication which (a) contains any untrue
+        statement or omission of a material fact or is otherwise false or misleading; or (e) fails to
+        fairly present the potential risks to the client.
+    patterns:
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
+      - '\bas\s+safe\s+as\s+(?:a\s+)?(?:GICs?|bank\s+deposits?|savings\s+accounts?|cash)\b'
+      - '\b(?:capital|principal)\s+(?:is\s+)?(?:fully\s+|100%\s+)?(?:protected|safe)\b'
+      - '\b(?:100%|completely|totally)\s+safe\b'
+      - '\b(?:your\s+)?(?:money|savings|investment)\s+is\s+(?:always\s+|completely\s+|100%\s+)?safe\b'
+    unless:
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|safe)\\b"
+    fix: Remove "{match}" and set out the main risks plainly.
+
+  - id: ca-ciro/unlabelled-forecast
+    title: Forecast not labelled as a forecast or opinion
+    plain: 'Label the forecast as an opinion.'
+    check: forward-looking
+    severity: medium
+    explanation: >-
+      An advertisement must not contain an opinion or forecast of future events that is not clearly
+      labelled as such. A flat statement that a market or price will move reads as fact.
+    source:
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(d)
+      url: https://www.ciro.ca/media/21/download
+      checked: '2026-12-03'
+      basis: >-
+        No Member shall issue any advertisement or sales communication which contains any opinion or
+        forecast of future events which is not clearly labelled as such.
+    patterns:
+      - '\b(?:the\s+)?(?:TSX|S&P(?:\s+500)?|markets?|stocks|shares|rates|gold|oil|bitcoin|BTC|prices?|the\s+loonie|the\s+dollar|this\s+(?:fund|stock))\s+(?:will|is\s+going\s+to|are\s+going\s+to)\s+(?:hit|reach|rise|fall|drop|climb|soar|double|recover|top|be\s+(?:up|down|higher|lower))\b'
+      - '\b(?:rates|prices|markets)\s+will\s+(?:fall|rise|drop|climb)\s+in\s+20\d\d\b'
+    unless:
+      - '\b(?:we\s+(?:believe|think|expect)|in\s+our\s+(?:opinion|view)|our\s+(?:forecast|view|outlook)|forecasts?\s+(?:is|are)|opinion)\b'
+    fix: Label "{match}" clearly as your opinion or forecast, for example "In our opinion", and say what it is based on.
+
+  - id: ca-ciro/fund-standard-periods
+    title: Fund performance without the standard periods
+    plain: 'Show the 1, 3, 5 and 10 year returns.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      A sales communication that shows an investment fund's performance must include its standard
+      performance data, calculated for 10, 5, 3 and one year periods, or since inception for a fund
+      offered for less than 10 years, in type at least as large as any other performance figure. One
+      good period shown alone does not meet this.
+    source:
+      citation: National Instrument 81-102 Investment Funds, paragraph 15.6(1)(b) and subsection 15.8(2)
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/amendments-ni-81-102-mutual-funds-1
+      checked: '2026-12-03'
+      basis: >-
+        The sales communication includes standard performance data of the investment fund and, in
+        the case of a written sales communication, the standard performance data is presented in type
+        size that is equal to or larger than that used to present the other performance data. The
+        standard performance data has been calculated for 10, 5, 3 and one year periods, or since
+        the inception of a mutual fund offered for more than one and less than 10 years.
+    when:
+      - '\b(?:fund|ETF|portfolio)\b[^.\n]{0,60}\b(?:returned|gained|grew|delivered|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|gained|grew|delivered)\s+\d+(?:\.\d+)?\s*%[^.\n]{0,60}\b(?:fund|ETF)\b'
+      - '[+]\s?\d+(?:\.\d+)?\s*%\s+(?:YTD|year[- ]to[- ]date|this\s+(?:quarter|year))'
+    requires:
+      - '\b(?:1|one)[- ]year\b[\s\S]{0,160}\b(?:3|three)[- ]year\b[\s\S]{0,160}\b(?:5|five)[- ]year\b[\s\S]{0,160}\b(?:10|ten)[- ]year\b'
+      - '\bsince\s+inception\b'
+    fix: Show the fund's 1, 3, 5 and 10 year returns, or since inception for a younger fund, at least as large as any other figure.
+    alsoCheck: A fund offered for less than 12 months may not show performance at all.
+
+  - id: ca-ciro/new-fund-performance
+    title: Performance for a fund offered for less than 12 months
+    plain: 'Remove performance figures for a fund under a year old.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      A sales communication must not show a mutual fund's performance unless the fund has been
+      offered under a prospectus for at least 12 consecutive months.
+    source:
+      citation: National Instrument 81-102 Investment Funds, paragraph 15.6(1)(a)
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/amendments-ni-81-102-mutual-funds-1
+      checked: '2026-12-03'
+      basis: >-
+        A sales communication pertaining to an investment fund must not contain performance data
+        unless, in the case of a mutual fund, it has distributed securities under a prospectus in a
+        jurisdiction for a period of at least 12 consecutive months.
+    patterns:
+      - '\b(?:in\s+its|in\s+our|in\s+the)\s+first\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven)\s+months?\b[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
+      - '\bsince\s+(?:its|our)\s+launch\s+(?:in|last|this)\s+\w+[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
+      - '\b(?:new|newly\s+launched)\s+(?:fund|ETF)\b[^.\n]{0,60}\b(?:returned|gained|up|delivered)\s+\d+(?:\.\d+)?\s*%'
+    fix: Remove "{match}" unless the fund has been offered for at least 12 consecutive months.
+
+  - id: ca-ciro/crypto-approval-claim
+    title: Crypto platform claiming regulator approval
+    plain: 'Don''t say a regulator approved or endorsed you.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Crypto trading platforms must not suggest they are registered when they are not, or that a
+      securities regulator has approved or endorsed the platform, its products or its claims.
+      Saying assets are safe because the platform meets all regulatory requirements is given as an
+      example of a misleading claim.
+    source:
+      citation: Joint CSA/IIROC Staff Notice 21-330, section 4 and Appendix A
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/2/21-330/csa-iiroc-staff-notice-21-330-guidance-crypto-trading-platforms-requirements-relating-advertising
+      checked: '2026-12-03'
+      basis: >-
+        These prohibitions can apply to statements that suggest that a CTP is registered under
+        securities legislation where this is not the case, or that suggest that a securities
+        regulatory authority or regulator has approved or endorsed the CTP, any products offered on
+        the CTP or any disclosure or other representation made by the CTP.
+    patterns:
+      - '\b(?:approved|endorsed|backed|certified)\s+by\s+(?:the\s+)?(?:CSA|OSC|CIRO|IIROC|BCSC|ASC|AMF|Canadian\s+Securities\s+Administrators|Ontario\s+Securities\s+Commission|regulators?)\b'
+      - '\b(?:CSA|OSC|CIRO|IIROC|regulator)[- ](?:approved|endorsed)\b'
+      - '\b(?:we\s+)?meet\s+all\s+regulatory\s+requirements\b'
+      - '\b(?:safe|protected)\s+(?:with\s+us\s+)?because\s+we(?:''|’)?re\s+regulated\b'
+    fix: >-
+      Remove "{match}". You can state your registration accurately, but not suggest a regulator
+      approves or endorses you or your products.
+
+  - id: ca-ciro/crypto-unbalanced-claims
+    title: Crypto platform superlative, "no commission" or fear of missing out
+    plain: 'Back up "best" and "no fees" claims, and drop the pressure.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      Crypto platform marketing must be fair, balanced and not misleading, with evidence for its
+      claims. Staff give "cheapest and best source for Bitcoin", "we never charge any commissions"
+      when the platform earns a spread, and "Don't get left behind!" as examples that may mislead
+      or pressure investors. A disclaimer does not fix an unbalanced claim.
+    source:
+      citation: Joint CSA/IIROC Staff Notice 21-330, Appendix A and sections 3 and 5
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/2/21-330/csa-iiroc-staff-notice-21-330-guidance-crypto-trading-platforms-requirements-relating-advertising
+      checked: '2026-12-03'
+      basis: >-
+        CTPs should not make statements in advertising and marketing materials without sufficient
+        evidence to verify these claims, or adequate support to substantiate these general
+        statements. Statements in advertising and marketing materials should be fair, balanced and
+        not misleading.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:cheapest|safest|best|most\s+trusted|#\s?1|number\s+one|leading)\s+(?:\w+\s+){0,2}(?:place|source|platform|exchange|app|way)\s+(?:to\s+(?:buy|sell|trade|invest|hold|stake|store)|for\s+(?:bitcoin|crypto|BTC|ETH|trading|investing)|in\s+Canada)\b'
+      - '\b(?:never|don(?:''|’)?t|do\s+not)\s+charge\s+(?:any\s+)?(?:commissions?|fees)\b'
+      - '\b(?:zero|no|0)\s+(?:commissions?|trading\s+fees)\b'
+      - "\\bdon(?:'|’)?t\\s+(?:get\\s+left\\s+behind|miss\\s+out)\\b"
+      - '\b(?:act\s+(?:now|fast)|last\s+chance|FOMO)\b'
+      - '\btrade\s+[$]?\d[\d,]*\s*(?:CAD|USD|\$)?[^.\n]{0,20}\bget\s+[$]?\d'
+    fix: >-
+      Remove "{match}", or back it up with evidence in the copy itself. If the platform earns a
+      spread or markup, say so next to any "no commission" claim.
+
+  - id: ca-ciro/stablecoin-statement
+    title: '"Stablecoin" used without the CSA statement'
+    plain: 'Add the CSA statement about stablecoins.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Crypto trading platforms that use the word "stablecoin" in any communication, ad or social
+      media post aimed at or reachable by Canadian investors must include a set statement, or link
+      to it where including it is impractical.
+    source:
+      citation: CSA Staff Notice 21-333, Appendix A, term (4)
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-2/21333-CSA-Staff-Notice-October-5-2023.pdf
+      checked: '2026-12-03'
+      basis: >-
+        If the CTP uses the term "stablecoin" or "stablecoins" in any information, communication,
+        advertising or social media related to the CTP's platform and targeted at or accessible by
+        Canadian investors, the CTP will also include the following statement (or a link to the
+        following statement when impractical to include).
+    when:
+      - '\bstablecoins?\b'
+    requires:
+      - 'there\s+is\s+no\s+guarantee\s+that\s+the\s+asset\s+will\s+maintain\s+a\s+stable\s+value'
+    fix: Add the statement word for word, or a link to it where space is too tight.
+    insert: 'Although the term "stablecoin" is commonly used, there is no guarantee that the asset will maintain a stable value in relation to the value of the reference asset when traded on secondary markets or that the reserve of assets, if there is one, will be adequate to satisfy all redemptions.'

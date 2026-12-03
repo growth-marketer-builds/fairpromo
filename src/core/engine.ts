@@ -9,11 +9,11 @@ export const COUNTRY_PACKS: Record<string, string[]> = {
   GB: ['uk-fca'],
   US: ['us-sec', 'us-finra'],
   CA: ['ca-ciro'],
-  SG: ['apac'],
-  HK: ['apac'],
-  AU: ['apac'],
-  AE: ['middle-east'],
-  SA: ['middle-east'],
+  SG: ['sg-mas'],
+  HK: ['hk-sfc'],
+  AU: ['au-asic'],
+  AE: ['uae'],
+  SA: ['saudi-cma'],
 };
 export const EU_COUNTRIES = [
   'AT', 'BE', 'BG', 'HR', 'CY', 'CZ', 'DK', 'EE', 'FI', 'FR', 'DE', 'GR', 'HU', 'IE', 'IT',

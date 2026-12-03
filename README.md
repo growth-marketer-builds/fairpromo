@@ -6,9 +6,9 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 ![Picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
-- **55 rules from four rulebooks:** the UK FCA, the US SEC and FINRA, and the EU's MiCA, plus AI claims in every market. Each flag links to the official text and the date it was checked.
+- **99 rules across nine markets:** the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
-- **Tested in the open:** on its own test set of 32 documents written for four marketer personas, 73 of 73 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
+- **Tested in the open:** on its own test set of 48 documents written for four marketer personas, 111 of 111 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
@@ -85,15 +85,19 @@ will run, where it must not reach and the channels. It runs the rule packs for t
 | [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 8 | Ready |
 | [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
 | [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA): misleading advantages, risk warnings, the set statement and white paper details for token offers and listings, interest on stablecoins, e-money token redemption, labelling influencer posts | 7 | Ready |
-| `ca-ciro` | Canada | | Next |
-| `apac` | Singapore, Hong Kong, Australia | | Next |
-| `middle-east` | UAE (VARA, DFSA, FSRA) and Saudi Arabia | | Next |
+| [`ca-ciro`](packs/ca-ciro.yaml) | Canada: CIRO Mutual Fund Dealer Rules (promises, safety claims, unlabelled forecasts), NI 81-102 fund performance, and CSA staff notices on crypto trading platforms (claims of approval, unbalanced claims, the stablecoin statement) | 8 | Ready |
+| [`sg-mas`](packs/sg-mas.yaml) | Singapore: MAS guidelines on crypto (no public marketing, playing down risk, incentives) and the advertising rules for capital markets products (the "not reviewed by MAS" statement, guarantees, past performance) | 6 | Ready |
+| [`hk-sfc`](packs/hk-sfc.yaml) | Hong Kong: SFC Advertising Guidelines for funds (no "cannot lose", the risk and past performance warnings, SFC authorisation is not a recommendation) and its rules for virtual asset trading platforms (no ads for a specific coin) | 5 | Ready |
+| [`au-asic`](packs/au-asic.yaml) | Australia: ASIC Regulatory Guide 234 ("free", "guaranteed" and "safe", past performance, warnings left to a link, returns after fees, "only one fee", "suits everyone") | 7 | Ready |
+| [`uae`](packs/uae.yaml) | UAE: VARA marketing regulations for virtual assets (safety and guarantee claims, urgency, calls to buy, the risk disclaimer, paid posts, incentives) and the DFSA and FSRA rules on financial promotions (firm status, professional-only material, past performance) | 11 | Ready |
+| [`saudi-cma`](packs/saudi-cma.yaml) | Saudi Arabia: CMA Capital Market Institutions Regulations and Investment Funds Regulations (licence statement, forecasts, guarantees, past performance and its source, the value may fall, paid promotions) | 7 | Ready |
 | [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof. It cites US and UK cases (SEC Marketing Rule, FTC Act and CAP Code) as examples of how regulators treat these claims, not as the law in every market | 5 | Ready |
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
-All 55 rules were read against the regulators' own pages on 2 December 2026, and a weekly rule
-watch that flags changes is on the [next steps](docs/next-steps.md) list.
+The first 55 rules were read against the regulators' own pages on 2 December 2026, and the 44 for
+the six newer markets on 3 December. A weekly rule watch that flags changes is on the
+[next steps](docs/next-steps.md) list.
 
 Findings are grouped into named checks so they can be compared line for line with paid tools:
 promissory or exaggerated language, performance claims, comparisons and rankings, testimonials and
@@ -128,20 +132,27 @@ Anyone who can edit the browser's storage could rebuild it, so keep the exported
 
 ## Benchmarks
 
-Rules engine only, run on 2 December 2026 over 32 documents written for four of the six personas.
+Rules engine only, run on 3 December 2026 over 48 documents written for four of the six personas.
 `npm run bench` reproduces it.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 13 |
+| au-asic | 6 | 6 | 100% | 6 | 0 | 0 of 1 |
+| ca-ciro | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
+| hk-sfc | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
+| saudi-cma | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
+| sg-mas | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
+| uae | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
 | uk-fca | 42 | 42 | 100% | 42 | 0 | 0 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
 Please read these with care. The maintainer wrote both the rules and the test documents, and the
-rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. An independent test
-set would likely score lower. [docs/results.md](docs/results.md) lists every miss and false alarm.
+rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. The six newest packs
+have only a few test documents each. An independent test set would likely score lower.
+[docs/results.md](docs/results.md) lists every miss and false alarm.
 
 ## Command line
 
@@ -164,7 +175,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.5
+- uses: growth-marketer-builds/promoproof@v0.1.6
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
@@ -205,8 +216,8 @@ PromoProof was built with [Claude Code](https://claude.com/claude-code). The mai
 problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
 
-It was built in a one-day sprint on 2 December 2026. That day, every rule's source was opened on the
+It was built in a two-day sprint on 2 and 3 December 2026. Every rule's source was opened on the
 regulator's own site and its wording checked against the rule. Repeated reviews by AI agents
 playing compliance officers, marketers and first-time users found misses that were then fixed,
-recorded across eleven runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
+recorded across twelve runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
 rules yet. That review is the next step, and its findings will be published here.

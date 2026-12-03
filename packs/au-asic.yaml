@@ -1,0 +1,201 @@
+id: au-asic
+name: Australia financial product advertising (ASIC)
+regulator: Australia, Australian Securities and Investments Commission (ASIC)
+jurisdictions: [AU]
+description: >-
+  Checks for advertising of financial products and services in Australia, based on ASIC
+  Regulatory Guide 234 (reissued June 2026), which sets out how ASIC reads the bans on misleading
+  conduct in the ASIC Act and the Corporations Act: careful use of "free", "guaranteed" and "safe",
+  past performance warnings, warnings in the ad itself rather than behind a link, returns net of
+  fees, no "only one fee" claims and no "suits everyone" claims. ASIC's digital asset guidance
+  (INFO 225) points crypto marketing to the same rules. Pattern checks only catch wording. They
+  cannot see a product's fees or its target market determination.
+
+rules:
+  - id: au-asic/free
+    title: '"Free" used where a charge may apply'
+    plain: 'Only say "free" if there is no charge at all.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      ASIC says "free" gives a strong impression and should not be used where there is any charge
+      to use the product, such as account-keeping, platform, foreign exchange or spread costs.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.120 and Example 32
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        The word "free" conveys a strong impression and should not be used where there is any charge
+        to use the product. Care should be taken with terms such as "free", "secure" and
+        "guaranteed".
+    patterns:
+      - '\bfree\s+(?:trading|trades|transactions|brokerage|account|transfers|investing|deposits|withdrawals)\b(?!\s+(?:course|class|guide|webinar|workshop|e-?book|tool|calculator|tips))'
+      - '\b(?:trade|invest|transact)\s+(?:for\s+)?free\b'
+      - '(?:\$0|\bzero|\bno)\s+(?:brokerage|account[- ]keeping\s+fees?|trading\s+fees?)\b'
+    unless:
+      - '\b(?:other|some)\s+(?:fees|costs|charges)(?:\s+and\s+(?:fees|costs|charges))?\s+(?:may\s+|still\s+|will\s+)?apply\b'
+    fix: >-
+      Remove "{match}" unless there is truly no charge to use the product, or say plainly next to it
+      which fees and costs still apply.
+
+  - id: au-asic/safety-guarantee
+    title: Safety overstated, or "guaranteed", "pre-approved" or "no risk" used loosely
+    plain: 'Don''t overstate safety or call it guaranteed.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      ASIC says the safety or security of a product should not be overstated, very few products can
+      claim to be fully insured or guaranteed, and credit ads should not say "guaranteed acceptance"
+      or "pre-approved". A false claim about a guarantee breaches the ban on misleading
+      representations.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.30 and RG 234.141; ASIC Act 2001 section 12DB(1)(i)
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        The safety or security of a product should not be overstated. There are very few products
+        that can claim that they are fully insured or guaranteed (RG 234.30). Credit advertisements
+        should not use terms such as "guaranteed acceptance" or "pre-approved" (RG 234.141).
+    patterns:
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
+      - '\b(?:100%|completely|totally)\s+(?:safe|secure)\b'
+      - '\bfully\s+(?:insured|protected|guaranteed)\b'
+      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|capital|approval|acceptance)\b'
+      - '\b(?:capital|principal|returns?|income)\s+(?:is\s+|are\s+)?guaranteed\b'
+      - '\bpre[- ]approved\b'
+      - '\bno\s+applications?\s+(?:refused|declined|rejected)\b'
+    unless:
+      - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)(?:the\s+)?[A-Z]'
+      - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|guaranteed)\\b"
+    fix: >-
+      Remove "{match}", or explain exactly what is protected or guaranteed, by whom and on what terms.
+
+  - id: au-asic/past-performance
+    title: Past performance without the warning
+    plain: 'Add that past performance is not indicative of future performance.'
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      An ad that shows past performance should point out, plainly and without qualification, that
+      past performance is not indicative of future performance.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.83 and RG 234.86
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        An advertisement for a product with information about past performance should draw attention
+        (unambiguously and without reservation) to the fact that the past performance is not
+        indicative of future performance.
+    audiences: [retail]
+    when:
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\btrack\s+record\b'
+    requires:
+      - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?(?:indicative|an?\s+(?:reliable\s+)?(?:indicator|guide))'
+    fix: Add the warning next to the figures, in the ad itself.
+    insert: 'Past performance is not indicative of future performance.'
+
+  - id: au-asic/warning-behind-link
+    title: Key terms left to a link, the comments or small print
+    plain: 'Put the key warnings in the ad itself.'
+    check: prominence
+    severity: medium
+    explanation: >-
+      ASIC says a headline claim must not mislead on its own, a qualification must appear at the
+      same time as the claim, and a link, QR code or later post cannot fix a misleading overall
+      impression. Small formats such as social posts are no excuse.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.34, RG 234.39, RG 234.173 and RG 234.175
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        If a qualification is required, it must be published at the same time as the original
+        message. Providing a facility for a consumer to access additional information cannot be used
+        to correct a misleading overall impression in the advertisement. Promoters should not over
+        rely on click through links or QR codes to provide consumers with warnings, disclaimers and
+        qualifications.
+    patterns:
+      - '\b(?:terms|T&Cs|T\s*&\s*Cs|conditions|risks|fees)\s+(?:and\s+\w+\s+)?(?:in|at)\s+(?:the\s+)?(?:link\s+in\s+(?:my\s+)?bio|comments|next\s+post|first\s+comment)\b'
+      - '\b(?:see|check|read)\s+(?:the\s+)?(?:link\s+in\s+(?:my\s+)?bio|comments)\s+for\s+(?:the\s+)?(?:terms|T&Cs|risks|fees|conditions)\b'
+      - '\bscan\s+(?:the\s+)?QR(?:\s+code)?\s+(?:for|to\s+(?:see|read))\s+(?:the\s+)?(?:terms|T&Cs|risks|fees|conditions|disclaimers?)\b'
+    fix: >-
+      Put the warnings and conditions that balance the claim in the ad itself, next to the claim,
+      and use "{match}" only for extra detail.
+
+  - id: au-asic/returns-net-of-fees
+    title: Return or yield figure not shown net of fees
+    plain: 'Show returns after fees and costs.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      ASIC says an ad should state clearly the effect fees and costs may have on returns, and
+      returns should be shown net of fees and costs as far as practicable.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.47(a)
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        The effect that the fees and costs may have on returns for a financial product should be
+        clearly stated in an advertisement. For example, returns should be net of fees and costs to
+        the greatest extent practicable.
+    audiences: [retail]
+    when:
+      - '\b(?:returned|earned|delivered|yielded|achieved)\s+(?:an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:earn|returns?\s+of|yield\s+of|yields?)\s+(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s*(?:p\.?a\.?|a\s+year|per\s+annum)?'
+    requires:
+      - '\b(?:net|after)\s+(?:of\s+)?(?:all\s+)?(?:fees|costs|charges)\b'
+      - '\bbefore\s+(?:fees|costs)\b'
+    fix: Say whether the figure is before or after fees and costs, and show it after fees where you can.
+    insert: 'Returns are shown after fees and costs.'
+    alsoCheck: Check the figure really is net of fees and costs before you add this line.
+
+  - id: au-asic/only-one-fee
+    title: '"Only one fee" or "no hidden fees" claim'
+    plain: 'Don''t say there is only one fee if other costs apply.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      An ad should not say there is only one fee if consumers will incur other costs, and an ad that
+      mentions fees should say plainly whether other costs apply.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.45
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        An advertisement should not state that there is only one fee if there are other costs
+        associated with the product that consumers will incur. If an advertisement refers to the
+        fees that apply, it will generally need to positively state whether or not other costs apply.
+    patterns:
+      - '\b(?:only|just)\s+one\s+(?:simple\s+|low\s+|flat\s+)?fee\b'
+      - '\bone\s+(?:simple|low|flat)\s+fee\b'
+      - '\bno\s+(?:hidden|other|extra)\s+(?:fees|costs|charges)\b'
+    unless:
+      - '\b(?:other|some)\s+(?:fees|costs|charges)(?:\s+and\s+(?:fees|costs|charges))?\s+(?:may\s+|still\s+|will\s+)?apply\b'
+    fix: Remove "{match}" or list the other costs that apply, such as spreads, foreign exchange and fund costs.
+
+  - id: au-asic/suits-everyone
+    title: Claim that a product suits everyone
+    plain: 'Don''t say it suits everyone.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Statements about who a product suits should match its target market determination, and an ad
+      should not overstate the benefits. Very few financial products suit everyone.
+    source:
+      citation: ASIC Regulatory Guide 234, RG 234.135 and RG 234.17
+      url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
+      checked: '2026-12-03'
+      basis: >-
+        Any statements in advertising about the consumers for whom a product is suited should also
+        be consistent with the product's target market determination (TMD).
+    patterns:
+      - '\b(?:suitable|perfect|ideal|right|great)\s+for\s+(?:all\s+investors|everyone|everybody|any\s+investor|anyone(?!\s+(?:who|starting|new|looking|wanting|keen|curious))|all\s+ages)\b'
+      - '\bwhatever\s+your\s+(?:age|goals?|situation)\b'
+    fix: Remove "{match}" and describe who the product is designed for, in line with its target market determination.

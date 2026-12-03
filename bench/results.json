@@ -1,17 +1,65 @@
 {
   "date": "2026-12-03",
   "engine": "rules only",
-  "documents": 32,
+  "documents": 48,
   "packs": {
     "ai-and-advertising-claims": {
       "planted": 5,
       "caught": 5,
       "findings": 5,
       "falseAlarms": 0,
-      "cleanDocs": 7,
+      "cleanDocs": 13,
+      "cleanWithHigh": 0
+    },
+    "au-asic": {
+      "planted": 6,
+      "caught": 6,
+      "findings": 6,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
+    "ca-ciro": {
+      "planted": 7,
+      "caught": 7,
+      "findings": 7,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
       "cleanWithHigh": 0
     },
     "eu-mica": {
+      "planted": 8,
+      "caught": 8,
+      "findings": 8,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
+    "hk-sfc": {
+      "planted": 5,
+      "caught": 5,
+      "findings": 5,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
+    "saudi-cma": {
+      "planted": 5,
+      "caught": 5,
+      "findings": 5,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
+    "sg-mas": {
+      "planted": 7,
+      "caught": 7,
+      "findings": 7,
+      "falseAlarms": 0,
+      "cleanDocs": 1,
+      "cleanWithHigh": 0
+    },
+    "uae": {
       "planted": 8,
       "caught": 8,
       "findings": 8,

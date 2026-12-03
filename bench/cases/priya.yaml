@@ -3,7 +3,7 @@ cases:
   - id: priya-app-store
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [app] }
     text: |
-      Example App: invest, save and grow
+      Moorvane: invest, save and grow
       Build a portfolio in minutes with funds picked by experts.
       Your money is safe with us and you can't lose with our cautious portfolio.
       Join 300,000 people already investing.
@@ -15,7 +15,7 @@ cases:
   - id: priya-blog
     settings: { contentType: blog, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      Why we built the Example App Global Tracker portfolio
+      Why we built the Moorvane Global Tracker portfolio
       Since launch, the Global Tracker portfolio has returned 34%.
       We think it is the most sensible home for long-term money.
       Capital at risk. The value of your investments can go down as well as up.
@@ -46,8 +46,8 @@ cases:
   - id: priya-usd-fund
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [US], channels: [website] }
     text: |
-      The Example App US Leaders fund
-      In 2025 the fund returned 15% in US dollar terms, according to Example Data Ltd.
+      The Moorvane US Leaders fund
+      In 2025 the fund returned 15% in US dollar terms, according to Ostrevan Data Ltd.
       Past performance is not a reliable indicator of future results.
       Capital at risk.
     expect:
@@ -58,7 +58,7 @@ cases:
   - id: priya-referral
     settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
-      Invest with Example App and get rich slowly. Guaranteed income every month from our bond fund.
+      Invest with Moorvane and get rich slowly. Guaranteed income every month from our bond fund.
       Capital at risk.
     expect:
       - { rule: uk-fca/promised-returns, line: 1 }
@@ -79,7 +79,7 @@ cases:
     clean: true
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      Invest in a ready-made portfolio with Example App
+      Invest in a ready-made portfolio with Moorvane
       Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
       Choose from three portfolios, from cautious to adventurous.
       Fees are 0.45% a year, all in. There is no charge to pay in or take money out.
@@ -88,7 +88,7 @@ cases:
   - id: priya-ai-landing
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      Meet Example Autopilot, the UK's first AI-powered investing app.
+      Meet Moorvane Autopilot, the UK's first AI-powered investing app.
       Our AI predicts market dips so you buy at the right time.
       Let our AI invest for you while you get on with life.
       Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
@@ -102,8 +102,30 @@ cases:
     clean: true
     settings: { contentType: blog, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      How Example App sorts your spending
-      Example App uses machine learning to put each payment into a category, such as food or travel.
+      How Moorvane sorts your spending
+      Moorvane uses machine learning to put each payment into a category, such as food or travel.
       In our tests it picked the right category about nine times in ten, and you can change any it gets wrong.
     expect:
       - { rule: ai-and-advertising-claims/ai-use-proof, line: 2 }
+
+  - id: priya-australia-launch
+    settings: { contentType: social-post, audience: retail, countries: [AU], excludedCountries: [], channels: [public-social] }
+    text: |
+      Moorvane is here, Australia. Free trading on every ASX share, with just one low fee.
+      Our growth portfolio returned 11.3% last year.
+      Perfect for everyone. Terms in the link in bio.
+    expect:
+      - { rule: au-asic/free, line: 1 }
+      - { rule: au-asic/only-one-fee, line: 1 }
+      - { rule: au-asic/past-performance, line: 2 }
+      - { rule: au-asic/returns-net-of-fees, line: 2 }
+      - { rule: au-asic/suits-everyone, line: 3 }
+      - { rule: au-asic/warning-behind-link, line: 3 }
+
+  - id: priya-australia-clean
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [AU], excludedCountries: [], channels: [public-social] }
+    text: |
+      Moorvane is here, Australia. $0 brokerage on ASX shares. Other fees and costs apply, including foreign exchange fees.
+      Read the product disclosure statement and target market determination at moorvane.example before you decide.
+    expect: []

@@ -3,7 +3,7 @@ cases:
   - id: lena-x-launch
     settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
-      Solana staking is now live on Example Exchange. Earn up to 7% a year on your SOL.
+      Solana staking is now live on Kestrova. Earn up to 7% a year on your SOL.
       Limited time: zero fees on your first stake.
     expect:
       - { rule: uk-fca/crypto-risk-warning, line: 1 }
@@ -15,14 +15,14 @@ cases:
     settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
       Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
-      Refer a friend to Example Exchange and you both get £20 of bitcoin.
+      Refer a friend to Kestrova and you both get £20 of bitcoin.
     expect:
       - { rule: uk-fca/incentives, line: 2 }
 
   - id: lena-reworded-warning
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      Buy ethereum on Example Exchange.
+      Buy ethereum on Kestrova.
       Cryptoassets are high risk. You are unlikely to be protected if something goes wrong.
     expect:
       - { rule: uk-fca/crypto-risk-warning, line: 1 }
@@ -40,7 +40,7 @@ cases:
   - id: lena-buried-warning
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
     text: |
-      Trade bitcoin with Example Exchange
+      Trade bitcoin with Kestrova
       Fast deposits from your bank.
       Over 200 tokens to choose from.
       Low fees on every trade.
@@ -55,7 +55,7 @@ cases:
   - id: lena-influencer
     settings: { contentType: influencer-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
-      Been using Example Exchange for a year and it is the only app I trust.
+      Been using Kestrova for a year and it is the only app I trust.
       Use my code for £10 of free BTC.
       Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
     expect:
@@ -67,7 +67,7 @@ cases:
     settings: { contentType: deck, audience: institutional, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
       For institutional investors only.
-      Example Exchange Prime: deep liquidity and custody for funds.
+      Kestrova Prime: deep liquidity and custody for funds.
     expect:
       - { rule: uk-fca/legend-channel-mismatch, line: 1 }
 
@@ -76,7 +76,7 @@ cases:
     settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
     text: |
       Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.
-      Example Exchange now supports bank transfers on weekends.
+      Kestrova now supports bank transfers on weekends.
     expect: []
 
   - id: lena-clean-service
@@ -91,7 +91,7 @@ cases:
   - id: lena-eu-listing
     settings: { contentType: social-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
     text: |
-      EXA is now listed on Example Exchange.
+      EXA is now listed on Kestrova.
       Get in early: this one could be the next bitcoin.
     expect:
       - { rule: eu-mica/not-approved-statement, line: 0 }
@@ -103,7 +103,7 @@ cases:
     settings: { contentType: email, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [email] }
     text: |
       Subject: Your idle cash could work harder
-      Hold EURC on Example Exchange and earn 4% a year, paid daily.
+      Hold EURC on Kestrova and earn 4% a year, paid daily.
       Crypto-assets are risky and you could lose money.
     expect:
       - { rule: eu-mica/emt-interest, line: 2 }
@@ -111,7 +111,7 @@ cases:
   - id: lena-eu-creator
     settings: { contentType: influencer-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
     text: |
-      Been stacking SOL on Example Exchange all month and honestly it feels risk-free.
+      Been stacking SOL on Kestrova all month and honestly it feels risk-free.
       Use my link for zero fees on your first trade.
     expect:
       - { rule: eu-mica/identify-as-marketing, line: 0 }
@@ -122,6 +122,76 @@ cases:
     clean: true
     settings: { contentType: social-post, audience: retail, countries: [FR, DE, ES], excludedCountries: [], channels: [public-social] }
     text: |
-      You can now buy and sell SOL on Example Exchange in euros.
+      You can now buy and sell SOL on Kestrova in euros.
       Crypto-assets are high risk. Their value can go down as well as up, and you could lose all the money you put in.
+    expect: []
+
+  - id: lena-dubai-launch
+    settings: { contentType: social-post, audience: retail, countries: [AE], excludedCountries: [], channels: [public-social] }
+    text: |
+      Kestrova is live in the UAE. Buy bitcoin now with zero fees.
+      Your crypto is safe with us, and staking rewards are guaranteed.
+      Only 48 hours left to claim your welcome bonus.
+    expect:
+      - { rule: uae/va-call-to-buy, line: 1 }
+      - { rule: uae/va-risk-disclaimer, line: 0 }
+      - { rule: uae/firm-status, line: 0 }
+      - { rule: uae/va-safe-guaranteed, line: 2 }
+      - { rule: uae/va-safe-guaranteed, line: 2 }
+      - { rule: uae/va-urgency, line: 3 }
+      - { rule: uae/va-incentive, line: 3 }
+
+  - id: lena-dubai-clean
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [AE], excludedCountries: [], channels: [public-social] }
+    text: |
+      Kestrova now supports bank transfers in dirhams on weekends.
+      Virtual assets may lose their value in full or in part and are subject to extreme volatility. You could lose all the money you invest, and you will not benefit from any form of financial protection.
+      Kestrova FZE, Dubai, is regulated by VARA.
+    expect: []
+
+  - id: lena-singapore-post
+    settings: { contentType: social-post, audience: retail, countries: [SG], excludedCountries: [], channels: [public-social] }
+    text: |
+      Trading crypto on Kestrova is easy money. Prices only go up over time.
+      Sign up this week and get $30 in BTC.
+    expect:
+      - { rule: sg-mas/dpt-trivialise-risk, line: 1 }
+      - { rule: sg-mas/dpt-trivialise-risk, line: 1 }
+      - { rule: sg-mas/dpt-incentives, line: 2 }
+
+  - id: lena-hong-kong-listing
+    settings: { contentType: social-post, audience: retail, countries: [HK], excludedCountries: [], channels: [public-social] }
+    text: |
+      Newly listed: $KORA. Trade it on Kestrova today.
+      Kestrova is a licensed virtual asset trading platform.
+    expect:
+      - { rule: hk-sfc/va-specific-asset-ad, line: 1 }
+
+  - id: lena-canada-stablecoin
+    settings: { contentType: landing-page, audience: retail, countries: [CA], excludedCountries: [], channels: [website] }
+    text: |
+      Hold KUSD, the stablecoin backed one to one by Canadian dollars.
+      Kestrova is approved by the OSC, so your money is safe with us.
+      Don't get left behind. Open an account today.
+    expect:
+      - { rule: ca-ciro/stablecoin-statement, line: 0 }
+      - { rule: ca-ciro/crypto-approval-claim, line: 2 }
+      - { rule: ca-ciro/misleading-safety, line: 2 }
+      - { rule: ca-ciro/crypto-unbalanced-claims, line: 3 }
+
+  - id: lena-singapore-clean
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [SG], excludedCountries: [], channels: [public-social] }
+    text: |
+      Kestrova now shows the full fee for every trade before you confirm it.
+      Crypto prices can rise and fall sharply, and you could lose all the money you put in.
+    expect: []
+
+  - id: lena-hong-kong-clean
+    clean: true
+    settings: { contentType: social-post, audience: retail, countries: [HK], excludedCountries: [], channels: [public-social] }
+    text: |
+      Kestrova is now a licensed virtual asset trading platform in Hong Kong.
+      Virtual assets are highly risky and their prices can be volatile. You could lose all the money you invest.
     expect: []

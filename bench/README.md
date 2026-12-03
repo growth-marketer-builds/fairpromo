@@ -14,4 +14,4 @@ numbers are likely better than an independent test would show. And a finding tha
 rule on the right line counts as a catch even if a human would word the fix differently. Independent
 test documents are very welcome.
 
-All companies in the samples are invented and named "Example" so no real firm is shown making these claims.
+All companies in the samples are invented, with made-up names checked against web searches, so no real firm is shown making these claims.

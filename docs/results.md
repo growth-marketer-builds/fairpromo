@@ -5,19 +5,66 @@ How PromoProof was tested, where it fails, and what changed because of it. Numbe
 
 ## Current results
 
-Run 11, 2 December 2026. 32 documents written for four of the six personas: Priya, Lena, Marcus and
+Run 12, 3 December 2026. 48 documents written for four of the six personas: Priya, Lena, Marcus and
 Daniel.
 
 | Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
 | --- | --- | --- | --- | --- | --- | --- |
-| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 7 |
+| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 13 |
+| au-asic | 6 | 6 | 100% | 6 | 0 | 0 of 1 |
+| ca-ciro | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
 | eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
+| hk-sfc | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
+| saudi-cma | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
+| sg-mas | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
+| uae | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
 | uk-fca | 42 | 42 | 100% | 42 | 0 | 0 of 6 |
 | us-finra | 9 | 9 | 100% | 9 | 0 | none in this set |
 | us-sec | 9 | 9 | 100% | 9 | 0 | none in this set |
 
+The six new packs have only five to eight planted problems and one clean document each, so their
+numbers say the rules work on the cases written for them, not much more.
+
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
+
+## Run 12, 3 December 2026: six new countries
+
+Sixteen documents were added for the new packs: Lena's exchange launching in the UAE, Singapore,
+Hong Kong and Canada, Daniel's funds in Hong Kong, Singapore, Riyadh, the DIFC and Toronto, and
+Priya's app in Australia. Writing them and the tests turned up six problems, all fixed before this
+run:
+
+1. **Missed forecasts.** "Will deliver 10% next year" and "will rise 10%" were not caught in Saudi
+   Arabia or Canada. A "will" followed by a return figure now counts as a promise.
+2. **Missed safety claim.** "Your money is safe" was not caught in Canada. It now is.
+3. **Missed crypto claim.** "Prices only go up" was not caught in Singapore, only "goes up". Both are
+   caught now.
+4. **False alarm.** "$0 brokerage. Other fees and costs apply" was still flagged in Australia, because
+   the check only knew "other fees apply". Both wordings now clear it.
+5. **Double flag.** "No risk" in Singapore crypto copy was flagged twice, once under the crypto rules
+   and once under the fund rules. It now shows once, under the crypto rule.
+6. **A fix that did not clear its own flag.** The UAE professional-only line did not satisfy the
+   check when the audience was set to institutional. It now says "not for retail clients" as well.
+
+A separate review then ran about 70 clean sentences through the new packs and read each rule
+against its source. It found more, all fixed with a test for each:
+
+1. **Fixes that did not clear their own flag.** The UAE firm status line kept its flag while its
+   placeholder was still in, and VARA's risk disclaimer was cleared by "extremely volatile" alone.
+   The line now clears the check, and the disclaimer must cover losing value in full or in part,
+   extreme volatility and losing all the money invested.
+2. **False alarms on ordinary copy.** "We promise to reply within one business day", "secure income
+   planning tool", "free investing course", "great for anyone starting out", "see the comments for
+   details of our next event", "get your bitcoin wallet now", "account tokens", "investor relations",
+   "the economy's expected growth" and "the best place to learn about crypto" no longer flag. Crypto-only
+   copy in Singapore is no longer asked for the fund statement.
+3. **Misses.** "Earned 9.1%" now counts as past performance, "5% APY, guaranteed" is caught with the
+   guarantee after the figure, a Canadian forecast followed by "you could profit" is no longer
+   excused by the word "could", and Canadian fund performance needs the 1, 3, 5 and 10 year figures
+   rather than the first two.
+4. **Wording that went beyond the source.** Three explanations said more than the quoted rule. They
+   now match it, and the Hong Kong platform rule links to the platform guidelines themselves.
 
 ## Run 11, 2 December 2026: the last miss and the last false alarm
 
