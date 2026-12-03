@@ -57,6 +57,9 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:investment|option|choice|(?:way|route|path|approach)\s+to\s+(?:grow|invest|build|save))\b'
+      - '\bnever\s+(?:have\s+to\s+|need\s+to\s+)?worry\b'
+      - '\bworry[- ]free\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -187,7 +190,7 @@ rules:
     audiences: [retail]
     patterns:
       - '\b(?:better|higher|lower|cheaper|safer)\s+than\s+(?:a\s+|an\s+|your\s+|the\s+)?(?:bank|savings|CDs?|certificates?\s+of\s+deposit|bonds?|treasur(?:y|ies)|index\s+funds?|competitors?|other\s+(?:brokers?|banks?|funds?|apps?))\b'
-      - '\b(?:beats?|outperform(?:s|ed)?)\s+(?:the\s+)?(?:S&P\s*500|market|index|bank|savings|CDs?|competition)\b'
+      - '\b(?:beat(?:s|ing)?|outperform(?:s|ed|ing)?)\s+(?:the\s+)?(?:S&P\s*500|market|index|bank|savings|CDs?|competition)\b'
       - '\bvs\.?\s+(?:a\s+|your\s+)?(?:bank|savings|CDs?)\b'
     fix: >-
       Next to "{match}", set out the material differences between the two, including risk, costs,

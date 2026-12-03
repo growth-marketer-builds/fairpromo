@@ -16,7 +16,7 @@ rules out selling a competing product.
 
 **What this is, and what it isn't.** A fast first pass that catches the common reasons copy gets
 struck, before it reaches your compliance team. It is not a full compliance review and it will miss
-things. If it misses something it should catch, or flags something it shouldn't, please
+things. It does not cover credit promotions yet (loans, credit cards, buy now pay later). If it misses something it should catch, or flags something it shouldn't, please
 [say so in Discussions](https://github.com/growth-marketer-builds/promoproof/discussions) with the wording.
 
 ## The problem
@@ -218,7 +218,7 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 
 1. **Local review of the newer packs** by a compliance professional in each market, with the
    findings published here.
-2. **More markets:** Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
+2. **More markets and products:** credit promotions (loans, cards, buy now pay later), Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
 3. **More formats:** app store listings and event slides.
 4. **Re-review only what changed,** so compliance sees just the lines edited since they last looked.
 5. **Optional AI review** with your own key, off by default. The rules engine stays first and free.

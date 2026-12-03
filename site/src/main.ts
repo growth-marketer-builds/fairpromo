@@ -252,6 +252,8 @@ function tidy(r: Report): Report {
   for (const f of kept) counts[f.severity]++;
   return { ...r, findings: kept, counts };
 }
+// Credit promotions follow their own rules, which PromoProof does not cover yet.
+const CREDIT_WORDS = /\b(?:pay\s+(?:later|in\s+(?:3|4|three|four))|buy\s+now,?\s+pay\s+later|BNPL|interest[- ]free\s+(?:payments|instalments|installments|credit)|credit\s+(?:card|check|limit|score)|personal\s+loans?|APR|representative\s+example|overdraft)\b/i;
 let report: Report = runCheck(state.text);
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
@@ -1308,6 +1310,9 @@ function renderChecklist() {
           {},
           h('p', {}, h('strong', {}, 'No issues found by PromoProof in the rule packs that ran.')),
           h('p', {}, 'PromoProof looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
+          ...(CREDIT_WORDS.test(state.text)
+            ? [h('p', {}, h('strong', {}, 'This looks like a credit promotion. '), 'PromoProof does not check the rules for loans, credit cards or buy now, pay later yet, so a clean result here tells you less.')]
+            : []),
         ),
       ),
     );
