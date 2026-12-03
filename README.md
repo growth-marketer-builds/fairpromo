@@ -4,7 +4,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 **[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
 
-![Picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
+![The front page switching between a video script and a web page, each marked up, then picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
 - **101 rules across nine markets:** the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
@@ -57,15 +57,22 @@ Then open http://localhost:4173.
 
 ## Who it is for
 
-Marketing, content, social and PR teams at banks, fintechs, asset managers and crypto firms who want
-fewer rounds with compliance. And the compliance and legal reviewers who want issues pre-flagged with
-citations and a clean record of who approved what.
+Marketing, content, social and PR teams who want fewer rounds with compliance, at:
+
+- hedge funds, asset managers and wealth managers
+- banks, brokers and trading apps
+- crypto exchanges, token issuers and stablecoin firms
+- payments firms and fintechs
+- the PR, content and social agencies that write for them
+
+And the compliance and legal reviewers who want issues pre-flagged with citations and a clean record of
+who approved what.
 
 ## Made to be easy
 
 The demo is four steps: your copy, three quick questions, fix what was found, sign-off. Each screen asks for
 one thing. Problems are listed in the order to fix them, one open at a time with the fix first and the rule one click away, marked in the copy with a shape as well as a
-colour (Must fix, Should fix, Check), and most can be fixed with one click: "Add it for me" puts in
+colour (Must fix, Should fix, Check). A missing warning shows as a dashed line in the copy, at the spot where it belongs. Most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,
 with a progress count. A "Larger text" button gives bigger text and more space between lines, letters and words.
 The page uses Lexend, a typeface designed and tested to make reading easier, with plain zeros and wide, open letters, and Newsreader for headlines.
@@ -81,6 +88,8 @@ and app messages, ads, web pages, blog posts, press releases, video and podcast 
 event invites, decks and factsheets, and FAQs. You tell PromoProof what it is, the audience (retail,
 professional or institutional), where it will run, where it must not reach and the channels. It runs
 the rule packs for those places.
+
+![The front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing](docs/images/formats.gif)
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
@@ -178,7 +187,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.7
+- uses: growth-marketer-builds/promoproof@v0.1.8
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
