@@ -54,10 +54,23 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     if (colorScheme === 'dark') await page.click('#theme');
     if (await wide(page)) problems.push(`${where}: step 1 scrolls sideways`);
 
+    // The rotating showcase: every tab shows marked copy with notes, and pause stops the rotation.
+    const tabs = await page.$$('#show-tabs [role=tab]');
+    for (let i = 0; i < tabs.length; i++) {
+      await page.click(`#show-tab-${i}`);
+      const marks = await page.$$eval('#show-doc mark', (m) => m.length);
+      const notes = await page.$$eval('#show-notes li', (n) => n.length);
+      if (!marks || !notes) problems.push(`${where}: showcase tab ${i + 1} shows no marked problems`);
+      if (await wide(page)) problems.push(`${where}: showcase tab ${i + 1} scrolls sideways`);
+    }
+    await page.click('#show-pause');
+    if ((await page.getAttribute('#show-pause', 'aria-pressed')) !== 'true') problems.push(`${where}: the pause button did not pause the examples`);
+    await page.click('#show-pause');
+
     // Every example goes straight to its results.
     const ids = await page.$$eval('.example', (b) => b.map((x) => x.dataset.id));
     for (const id of ids) {
-      await page.click('#stepper li:first-child button');
+      if (await page.isVisible('#stepper li:first-child button')) await page.click('#stepper li:first-child button');
       if (!(await page.isVisible(`.example[data-id="${id}"]`))) await page.click('.more-examples summary');
       await page.click(`.example[data-id="${id}"]`);
       if ((await step(page)) !== '3') problems.push(`${where}: example ${id} did not open the results`);
@@ -66,11 +79,11 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     }
 
     // One-click fixes: swapping in the prescribed crypto warning clears it and the checks it satisfies.
-    await page.click('#stepper li:first-child button');
+    if (await page.isVisible('#stepper li:first-child button')) await page.click('#stepper li:first-child button');
     await page.click('.example[data-id="lena-post"]');
-    await page.locator('details.item:has(.item-title:has-text("reworded")) > summary').click();
+    await page.locator('details.item:has(.item-title:has-text("exactly as written")) > summary').click();
     await page.click('details.item[open] button:has-text("Swap it in for me")');
-    if (!/2 of 7 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear two items and count the two it raised`);
+    if (!/1 of 5 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear it and count the one it raised`);
     if (await page.isHidden('#raised')) problems.push(`${where}: a warning placed too low after a fix was not reported`);
 
     // A marked word opens its item in the list.
@@ -78,7 +91,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     if ((await page.locator('details.item[open]').count()) === 0) problems.push(`${where}: selecting a marked word opened nothing`);
 
     // Own copy: paste, answer the questions, check.
-    await page.click('#stepper li:first-child button');
+    if (await page.isVisible('#stepper li:first-child button')) await page.click('#stepper li:first-child button');
     await page.fill('#editor', 'Guaranteed returns of 9% a year with zero risk. Join today.');
     await page.click('#to-2');
     if ((await step(page)) !== '2') problems.push(`${where}: Next did not open the questions`);
@@ -86,7 +99,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     // This copy gives no clue to its type, so the person has to pick one before the check runs.
     await page.click('#to-3');
     if ((await step(page)) !== '2') problems.push(`${where}: the check ran without a copy type`);
-    await page.selectOption('#type', 'landing-page');
+    await page.check(`input[name="type"][value="landing-page"]`);
     await page.click('#to-3');
     if ((await step(page)) !== '3') problems.push(`${where}: Check my copy did not open the results`);
     if (!/to fix/.test(await page.textContent('#s3-h'))) problems.push(`${where}: own copy headline is wrong`);
@@ -106,18 +119,18 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       await page.click('#signoff button[type=submit]');
       await page.waitForTimeout(100);
     }
-    if (!(await page.textContent('#log-status')).includes('Record intact')) problems.push(`${where}: approval record not intact`);
+    if (!(await page.textContent('#log-status')).includes('nothing has changed')) problems.push(`${where}: approval record not intact`);
     if ((await page.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: no cleared mark after three approvals`);
     for (const button of ['#export-pdf', '#export-csv']) {
       const [d] = await Promise.all([page.waitForEvent('download'), page.click(button)]);
       if (!d.suggestedFilename()) problems.push(`${where}: ${button} gave no file`);
     }
 
-    // Easier reading must not break the layout.
+    // Larger text must not break the layout.
     await page.click('#comfort');
     for (const n of ['1', '2', '3', '4']) {
       await page.click(`#stepper li:nth-child(${n}) button`);
-      if (await wide(page)) problems.push(`${where}: step ${n} scrolls sideways in easier reading`);
+      if (await wide(page)) problems.push(`${where}: step ${n} scrolls sideways with larger text`);
     }
     await ctx.close();
 
@@ -140,16 +153,21 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       );
       for (const v of violations) problems.push(`${where} ${label}: accessibility ${v}`);
     };
+    // Pause the rotating examples and let the swap animation finish, so contrast is measured at rest.
+    await axePage.click('#show-pause');
+    await axePage.waitForTimeout(500);
     await runAxe('step 1');
     await axePage.click(`.example[data-id="${ids[0]}"]`);
     await axePage.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
     await runAxe('step 3');
-    await axePage.click('#stepper li:first-child button');
+    if (await axePage.isVisible('#stepper li:first-child button')) await axePage.click('#stepper li:first-child button');
     await axePage.click('.example[data-id="lena-post"]');
-    await axePage.locator('details.item:has(.item-title:has-text("reworded")) > summary').click();
+    await axePage.locator('details.item:has(.item-title:has-text("exactly as written")) > summary').click();
     await axePage.click('details.item[open] button:has-text("Swap it in for me")');
-    await axePage.click('details.item[open] button:has-text("Rewrite these words")');
     await axePage.click('details.item[open] button:has-text("Not an issue?")');
+    await axePage.click('details.item[open] button:has-text("Rewrite these words")');
+    // While a rewrite is open, Save and Cancel are the only buttons in that item.
+    if (await axePage.isVisible('details.item[open] button:has-text("Not an issue?")')) problems.push(`${where}: other buttons still show while a rewrite is open`);
     await runAxe('step 3 after fixes');
     await axePage.click('[data-go="2"]');
     await axePage.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
@@ -158,7 +176,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.click('#to-4');
     await runAxe('step 4');
     await axePage.click('#comfort');
-    await runAxe('step 4 easier reading');
+    await runAxe('step 4 larger text');
     await axeCtx.close();
     console.log(`Checked ${where}.`);
   }

@@ -50,6 +50,9 @@ const ICONS = {
   faq: ['M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z', 'M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .8-1 1.5v.7', 'M12 17h.01'],
   person: ['M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z', 'M4 21a8 8 0 0 1 16 0'],
   ad: ['M4 10v4h3l6 4V6L7 10z', 'M17 9a4 4 0 0 1 0 6'],
+  pen: ['M4 20h4L19 9l-4-4L4 16z', 'M13 7l4 4'],
+  deck: ['M3 4h18v12H3z', 'M12 16v4M8 20h8'],
+  video: ['M3 6h13v12H3z', 'M16 10l5-3v10l-5-3'],
 };
 // Severity has a word, a colour and a shape, so it never relies on colour alone.
 const SEV: Record<Severity, { word: string; cls: string; shape: string[] }> = {
@@ -90,10 +93,10 @@ const TYPE_LABEL: Record<ContentType, string> = {
   'press-release': 'Press release',
   blog: 'Blog post',
   'social-post': 'Social post',
-  'influencer-post': 'Paid creator or influencer post',
-  email: 'Email',
+  'influencer-post': 'Influencer post',
+  email: 'Email or newsletter',
   ad: 'Ad',
-  'landing-page': 'Landing page or web page',
+  'landing-page': 'Web page',
   deck: 'Deck',
   'video-script': 'Video script',
   faq: 'FAQ',
@@ -106,8 +109,11 @@ function typePhrase(t: ContentType): string {
   const an = acronym ? /^[AEFHILMNORSX]/.test(label) : /^[aeiou]/i.test(label);
   return `${an ? 'an' : 'a'} ${words}`;
 }
-const TYPE_ICON: Partial<Record<ContentType, string[]>> = {
+const TYPE_ICON: Record<ContentType, string[]> = {
   email: ICONS.email,
+  blog: ICONS.pen,
+  deck: ICONS.deck,
+  'video-script': ICONS.video,
   'press-release': ICONS.release,
   'social-post': ICONS.social,
   'influencer-post': ICONS.person,
@@ -154,7 +160,7 @@ const STEPS: [string, string][] = [
   ['Sign-off', 'Sign-off'],
 ];
 // The four examples most people will recognise go first; the rest sit behind "More examples".
-const MAIN_EXAMPLES = ['lena-post', 'priya-email', 'marcus-ad', 'daniel-release'];
+const MAIN_EXAMPLES = ['lena-post', 'newsletter', 'adviser-blog', 'token-release', 'marcus-ad', 'daniel-release'];
 
 // ---------- State ----------
 
@@ -205,10 +211,13 @@ function runSettings(): CheckSettings {
   const drop = usFirm === 'adviser' ? 'us-finra' : usFirm === 'broker' ? 'us-sec' : '';
   return { ...s, packs: all.filter((p) => p !== drop) };
 }
+const COVERS: [string, string][] = [['uk-fca/crypto-warning-wording', 'uk-fca/crypto-risk-warning']];
 // Run the packs, then tidy the result for this page: one card per problem, and the FINRA
 // "name the member firm" reminder only for people who said they are a broker-dealer.
 function runCheck(text: string): Report {
-  const r = check(text, PACKS, runSettings());
+  return tidy(check(text, PACKS, runSettings()));
+}
+function tidy(r: Report): Report {
   const kept: Finding[] = [];
   for (const f of r.findings) {
     if (f.ruleId === 'us-finra/member-name' && usFirm !== 'broker') continue;
@@ -220,6 +229,18 @@ function runCheck(text: string): Report {
       continue;
     }
     kept.push({ ...f });
+  }
+  // A reworded crypto warning and a missing crypto warning are one problem with one fix (swap in
+  // the exact wording), so they show as one card. Both rules still run and both stay cited.
+  for (const [shown, folded] of COVERS) {
+    const keep = kept.find((k) => k.ruleId === shown);
+    const i = kept.findIndex((k) => k.ruleId === folded);
+    if (!keep || i < 0) continue;
+    const [f] = kept.splice(i, 1);
+    keep.also = [...(keep.also ?? []), { ruleId: f!.ruleId, title: f!.title, source: f!.source }];
+    // Swap in the full prescribed text, link line included, so the one fix covers both rules.
+    if (f!.insert) keep.insert = f!.insert;
+    if (f!.alsoCheck) keep.alsoCheck = f!.alsoCheck;
   }
   const counts = { high: 0, medium: 0, low: 0 };
   for (const f of kept) counts[f.severity]++;
@@ -363,7 +384,10 @@ function goTo(step: number, focus = true) {
   state.step = step;
   state.reached = Math.max(state.reached, step);
   document.querySelectorAll<HTMLElement>('section.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
-  if (step === 1) fitEditor();
+  if (step === 1) {
+    fitEditor();
+    fitShow();
+  }
   renderStepper();
   if (focus) {
     window.scrollTo({ top: 0 });
@@ -372,6 +396,8 @@ function goTo(step: number, focus = true) {
 }
 
 function renderStepper() {
+  // A first-time visitor sees the pitch, not an app halfway through. The steps appear once they start.
+  document.querySelector<HTMLElement>('.steps')!.hidden = state.step === 1 && state.reached <= 1;
   $('stepper').replaceChildren(
     ...STEPS.map(([short, long], i) => {
       const n = i + 1;
@@ -403,56 +429,241 @@ function exampleTile(id: string) {
     h(
       'button',
       { type: 'button', class: 'example', 'data-id': s.id, onclick: () => loadSample(s.id) },
-      icon(TYPE_ICON[s.settings.contentType] ?? ICONS.release),
+      icon(TYPE_ICON[s.settings.contentType]),
       h('span', { class: 'example-text' }, h('strong', {}, s.label), h('span', {}, s.role)),
       icon(['M9 6l6 6-6 6'], 'icon chevron'),
     ),
   );
 }
 
-// The first screen shows PromoProof working on a real draft, so nobody has to click to see what it does.
-// These lines come from the email example and are checked by the same engine as everything else.
-const PREVIEW_ID = 'priya-email';
-const PREVIEW_LINES = 3;
-function renderPreview() {
-  const s = SAMPLES.find((x) => x.id === PREVIEW_ID);
-  if (!s) return;
-  const lines = splitLines(s.text).filter((l) => l.trim() && !/^(subject:|hi |the example app team)/i.test(l.trim())).slice(0, PREVIEW_LINES);
-  const r = check(lines.join('\n'), PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) });
-  const inline = r.findings.filter((f) => !f.missing && f.line >= 0 && f.end > f.start && f.severity !== 'low');
-  const doc = $('preview-doc');
-  doc.replaceChildren(
-    ...lines.map((line, i) => {
-      // Longest mark first, and no overlaps, so each problem is underlined once.
-      const marks = inline.filter((f) => f.line === i).sort((a, b) => a.start - b.start || b.end - a.end);
+// The first screen cycles through the kinds of copy PromoProof checks, each one already marked up.
+type Show = { tab: string; sample: string; open: string; rules: string; head: () => HTMLElement[]; lines: number[] };
+const SHOWS: Show[] = [
+  {
+    tab: 'Social post',
+    sample: 'lena-post',
+    open: 'Open this post in the checker',
+    rules: 'Rules applied: UK FCA',
+    head: () => [h('span', { class: 'avatar', 'aria-hidden': 'true' }, 'K'), h('p', {}, h('b', {}, 'Kestrova'), h('span', {}, 'Crypto exchange · Post on LinkedIn'))],
+    lines: [0, 1, 2, 3, 4],
+  },
+  {
+    tab: 'Newsletter',
+    sample: 'newsletter',
+    open: 'Open this newsletter in the checker',
+    rules: 'Rules applied: UK FCA',
+    head: () => [h('p', {}, h('span', { class: 'email-key' }, 'From'), 'Brindlemark Wealth'), h('p', {}, h('span', { class: 'email-key' }, 'Subject'), h('b', {}, 'Your December update'))],
+    lines: [4, 5],
+  },
+  {
+    tab: 'Blog',
+    sample: 'adviser-blog',
+    open: 'Open this blog post in the checker',
+    rules: 'Rules applied: US SEC and FINRA',
+    head: () => [h('p', { class: 'show-kicker' }, 'Larchwick Advisors blog'), h('p', { class: 'show-title' }, 'Why our clients never worry about the market')],
+    lines: [2, 3],
+  },
+  {
+    tab: 'Press release',
+    sample: 'token-release',
+    open: 'Open this press release in the checker',
+    rules: 'Rules applied: EU MiCA',
+    head: () => [h('p', { class: 'show-kicker' }, 'Press release · Berlin'), h('p', { class: 'show-title' }, 'Veltrano Labs launches the VTN token across the EU')],
+    lines: [2, 3, 4],
+  },
+  {
+    tab: 'Web page',
+    sample: 'marcus-ad',
+    open: 'Open this web page in the checker',
+    rules: 'Rules applied: UK FCA',
+    head: () => [h('p', { class: 'show-url' }, 'hollowmerebank.co.uk/isa'), h('p', { class: 'show-title' }, 'The Hollowmere Bank Stocks and Shares ISA')],
+    lines: [2, 3, 4],
+  },
+];
+const SHOW_MS = 7000;
+let showAt = 0;
+let showTimer = 0;
+let showPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let showHeld = false;
+let fitShow = () => {};
+
+// Words like "lock-in" never break at their hyphen.
+function keepHyphens(text: string): (string | HTMLElement)[] {
+  return text.split(/(\S+-\S+)/).map((t, i) => (i % 2 ? h('span', { class: 'nw' }, t) : t));
+}
+
+function renderShow(i: number, focusTab = false) {
+  showAt = (i + SHOWS.length) % SHOWS.length;
+  const show = SHOWS[showAt];
+  const s = show && SAMPLES.find((x) => x.id === show.sample);
+  if (!show || !s) return;
+  const all = splitLines(s.text);
+  const settings = { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) };
+  // The same tidy list the checker shows, so the count here matches what opens there.
+  const all_ = tidy(check(s.text, PACKS, settings)).findings;
+  // A mark that stops inside a word such as "AI-driven" runs on to the end of the word, so a pin never splits it.
+  const found = all_
+    .filter((f) => !f.missing && show.lines.includes(f.line) && f.end > f.start)
+    .map((f) => ({ ...f, end: f.end + (/^[-\w]+/.exec((all[f.line] ?? '').slice(f.end))?.[0].length ?? 0) }));
+  // One mark per phrase: the longest span wins, then the most serious finding on it.
+  const marks: Finding[] = [];
+  for (const f of [...found].sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end || sevRank(b.severity) - sevRank(a.severity))) {
+    if (marks.some((m) => m.line === f.line && f.start < m.end && f.end > m.start)) continue;
+    marks.push(f);
+  }
+  const cls = (f: Finding) => (f.severity === 'high' ? 'must' : f.severity === 'medium' ? 'should' : 'check');
+  document.querySelectorAll<HTMLButtonElement>('#show-tabs [role=tab]').forEach((t, n) => {
+    const on = n === showAt;
+    t.setAttribute('aria-selected', String(on));
+    t.tabIndex = on ? 0 : -1;
+    if (on && focusTab) t.focus();
+  });
+  $('show-panel').setAttribute('aria-labelledby', `show-tab-${showAt}`);
+  $('show-head').className = `show-head head-${show.sample}`;
+  $('show-head').replaceChildren(...show.head());
+  $('show-doc').replaceChildren(
+    ...show.lines.map((li) => {
+      const line = all[li] ?? '';
       const parts: (string | HTMLElement)[] = [];
       let at = 0;
-      for (const f of marks) {
-        if (f.start < at) continue;
-        parts.push(line.slice(at, f.start), h('mark', { class: f.severity === 'high' ? 'must' : 'should' }, line.slice(f.start, f.end), h('span', { class: 'visually-hidden' }, ` (${SEV[f.severity].word.toLowerCase()})`)));
-        at = f.end;
+      for (const f of marks.filter((m) => m.line === li)) {
+        const n = marks.indexOf(f) + 1;
+        // Punctuation right after a mark stays on the same line as its pin.
+        const tail = /^[.,;:!?)"']+/.exec(line.slice(f.end))?.[0] ?? '';
+        // Long phrases may wrap, but the last word, its pin and any punctuation never part.
+        const text = line.slice(f.start, f.end);
+        const cut = text.search(/\S+$/);
+        const lead = cut > 0 ? text.slice(0, cut) : '';
+        parts.push(...keepHyphens(line.slice(at, f.start)));
+        if (lead) parts.push(h('mark', { class: `${cls(f)} lead` }, lead));
+        parts.push(
+          h(
+            'span',
+            { class: 'nw' },
+            h('mark', { class: lead ? `${cls(f)} end` : cls(f) }, text.slice(lead.length), h('span', { class: `pin ${cls(f)}`, 'aria-hidden': 'true' }, String(n)), h('span', { class: 'visually-hidden' }, ` (problem ${n}, ${SEV[f.severity].word.toLowerCase()})`)),
+            tail,
+          ),
+        );
+        at = f.end + tail.length;
       }
-      parts.push(line.slice(at));
+      parts.push(...keepHyphens(line.slice(at)));
       return h('li', {}, ...parts);
     }),
   );
-  const shown = (sev: (f: Finding) => boolean) => new Set(inline.filter(sev).map((f) => `${f.line}:${f.start}`)).size;
-  const musts = inline.filter((f) => f.severity === 'high');
-  const first = musts.sort((a, b) => a.line - b.line || a.start - b.start || b.end - a.end)[0];
-  const must = shown((f) => f.severity === 'high');
-  const should = new Set(inline.filter((f) => f.severity === 'medium' && !musts.some((m) => m.line === f.line && m.start <= f.start && m.end >= f.start)).map((f) => `${f.line}:${f.start}`)).size;
-  const whole = check(s.text, PACKS, { ...s.settings, packs: packsForCountries(s.settings.countries, PACKS.map((p) => p.id)) }).findings.length;
-  $('open-preview').textContent = `See all ${whole} things to fix`;
-  $('preview-cap').replaceChildren(
-    h('span', {}, 'Three lines from an example email'),
-    h('span', { class: 'preview-counts' }, h('span', { class: 'preview-count must' }, sevIcon('high', 'icon'), `${must} must fix`), should ? h('span', { class: 'preview-count should' }, sevIcon('medium', 'icon'), `${should} should fix`) : null),
+  // Problems with no words to mark, such as a missing warning, get a plus sign instead of a pin.
+  // A second rule on words already marked shares that mark's pin.
+  const same = (a: Finding, b: Finding) => a.ruleId === b.ruleId && a.line === b.line && a.start === b.start;
+  const rest = all_.filter((f) => !marks.some((m) => same(m, f)));
+  const pinOf = (f: Finding) => {
+    const m = marks.findIndex((k) => !f.missing && k.line === f.line && f.start < k.end && f.end > k.start);
+    return m >= 0 ? String(m + 1) : '+';
+  };
+  const notes = [...marks.map((f, i) => [f, String(i + 1)] as const), ...rest.map((f) => [f, pinOf(f)] as const)];
+  const toCheck = notes.filter(([f]) => f.severity === 'low').length;
+  const n = notes.length - toCheck;
+  $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found${toCheck ? `, and ${toCheck} ${toCheck === 1 ? 'thing' : 'things'} to check` : ''}`;
+  $('show-notes').replaceChildren(
+    ...notes.map(([f, pin]) =>
+      h(
+        'li',
+        {},
+        h('span', { class: `pin ${cls(f)}${pin === '+' ? ' add' : ''}`, 'aria-hidden': 'true' }, pin),
+        h('p', {}, pin === '+' ? h('span', { class: 'visually-hidden' }, 'Missing: ') : null, f.plain),
+        h('span', { class: `tag ${cls(f)}` }, SEV[f.severity].word),
+      ),
+    ),
   );
-  if (!first) return;
-  $('preview-note').replaceChildren(
-    sevIcon('high', 'icon'),
-    h('p', { class: 'preview-title' }, h('span', { class: 'sev-word sev-must' }, 'Must fix'), ` \u201c${first.match}\u201d: ${first.title.toLowerCase()}.`),
-    h('p', { class: 'preview-source' }, 'Rule: ', h('a', { href: first.source.url, target: '_blank', rel: 'noopener noreferrer' }, first.source.citation), `, checked ${longDate(first.source.checked)}.`),
+  $('show-rules').textContent = show.rules;
+  $('show-open').replaceChildren(show.open, icon(['M9 6l6 6-6 6'], 'icon chevron'));
+  const panel = $('show-panel');
+  panel.classList.remove('swap');
+  void panel.offsetWidth;
+  panel.classList.add('swap');
+  armShow();
+}
+
+function armShow() {
+  clearTimeout(showTimer);
+  const bar = $('show-tabs');
+  bar.classList.toggle('running', !showPaused && !showHeld);
+  bar.style.setProperty('--show-ms', `${SHOW_MS}ms`);
+  bar.querySelectorAll('.tab-fill').forEach((f) => {
+    const el = f as HTMLElement;
+    el.style.animation = 'none';
+    void el.offsetWidth;
+    el.style.animation = '';
+  });
+  if (!showPaused && !showHeld) showTimer = window.setTimeout(() => renderShow(showAt + 1), SHOW_MS);
+}
+
+function setupShow() {
+  const tabs = $('show-tabs');
+  tabs.replaceChildren(
+    ...SHOWS.map((show, i) =>
+      h(
+        'button',
+        { type: 'button', role: 'tab', id: `show-tab-${i}`, 'aria-controls': 'show-panel', class: 'show-tab', onclick: () => renderShow(i) },
+        show.tab,
+        h('span', { class: 'tab-fill', 'aria-hidden': 'true' }),
+      ),
+    ),
   );
+  tabs.addEventListener('keydown', (e) => {
+    const k = (e as KeyboardEvent).key;
+    const step = k === 'ArrowRight' ? 1 : k === 'ArrowLeft' ? -1 : 0;
+    if (k === 'Home' || k === 'End') {
+      e.preventDefault();
+      renderShow(k === 'Home' ? 0 : SHOWS.length - 1, true);
+    } else if (step) {
+      e.preventDefault();
+      renderShow(showAt + step, true);
+    }
+  });
+  const pause = $('show-pause');
+  const setPaused = (on: boolean) => {
+    showPaused = on;
+    pause.setAttribute('aria-pressed', String(on));
+    // One fixed name with a pressed state, so screen readers hear "Pause the examples, pressed".
+    pause.title = on ? 'Paused. Press to play the examples again' : 'Pause the examples';
+    armShow();
+  };
+  pause.addEventListener('click', () => setPaused(!showPaused));
+  // Hovering or tabbing into the examples holds them still, so nothing moves while someone reads.
+  const area = pause.closest('.showcase') as HTMLElement;
+  const hold = (on: boolean) => {
+    showHeld = on;
+    armShow();
+  };
+  area.addEventListener('mouseenter', () => hold(true));
+  area.addEventListener('mouseleave', () => hold(false));
+  area.addEventListener('focusin', () => hold(true));
+  area.addEventListener('focusout', (e) => {
+    if (!area.contains((e as FocusEvent).relatedTarget as Node)) hold(false);
+  });
+  document.addEventListener('visibilitychange', () => hold(document.hidden));
+  $('show-open').addEventListener('click', () => loadSample(SHOWS[showAt]?.sample ?? 'lena-post'));
+  // The sheet keeps the height of its tallest example, so the page never jumps as they change.
+  const sheet = $('show-panel');
+  const fit = (fitShow = () => {
+    if (!sheet.offsetParent) return;
+    const keep = showAt;
+    sheet.style.minHeight = '';
+    let tallest = 0;
+    for (let i = 0; i < SHOWS.length; i++) {
+      renderShow(i);
+      tallest = Math.max(tallest, sheet.offsetHeight);
+    }
+    sheet.style.minHeight = `${tallest}px`;
+    renderShow(keep);
+  });
+  let resizeTimer = 0;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(fit, 150);
+  });
+  setPaused(showPaused);
+  renderShow(0);
+  void document.fonts.ready.then(fit);
 }
 
 function setupStatic() {
@@ -486,8 +697,7 @@ function setupStatic() {
   $('log-limits').textContent = LOG_LIMITS;
 
   $('rule-total').textContent = String(total);
-  renderPreview();
-  $('open-preview').addEventListener('click', () => loadSample(PREVIEW_ID));
+  setupShow();
   $('start-own').addEventListener('click', (e) => {
     e.preventDefault();
     $('own-h').scrollIntoView({ block: 'start' });
@@ -498,10 +708,24 @@ function setupStatic() {
     ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLLIElement => !!x),
   );
 
-  const type = $<HTMLSelectElement>('type');
-  type.append(h('option', { value: '', disabled: true, hidden: true }, 'Pick one'));
-  for (const t of CONTENT_TYPES) type.append(h('option', { value: t }, TYPE_LABEL[t]));
-  type.addEventListener('change', () => (state.settings.contentType = type.value as ContentType));
+  // Picture buttons, so the kinds of copy can be seen at a glance instead of hidden in a menu.
+  $('type').replaceChildren(
+    ...CONTENT_TYPES.map((t) =>
+      h(
+        'label',
+        { class: 'type-card' },
+        h('input', { type: 'radio', name: 'type', value: t, onchange: () => {
+          state.settings.contentType = t;
+          state.typeTouched = true;
+          state.typeNeeded = false;
+          $('type-hint').textContent = '';
+          $('type-hint').classList.remove('error');
+        } }),
+        icon(TYPE_ICON[t]),
+        h('span', {}, TYPE_LABEL[t]),
+      ),
+    ),
+  );
 
   $('audience').replaceChildren(
     ...AUDIENCES.map(([value, label, help]) =>
@@ -552,6 +776,7 @@ function setupStatic() {
     }
     setText(editor.value);
     $('file-status').textContent = '';
+    $('file-status').classList.remove('error');
   });
   // Control or Command and Enter moves on, for people who live on the keyboard.
   editor.addEventListener('keydown', (e) => {
@@ -579,22 +804,17 @@ function setupStatic() {
   $('to-2').addEventListener('click', toStep2);
 
   // Step 2
-  $('type').addEventListener('change', () => {
-    state.typeTouched = true;
-    state.typeNeeded = false;
-    $('type-hint').textContent = '';
-  });
   $('to-3').addEventListener('click', () => {
-    if (!state.settings.countries.length) {
-      $('packs-note').textContent = 'Pick at least one place it will run.';
-      $('countries').querySelector<HTMLInputElement>('input:not(:disabled)')?.focus();
-      return;
-    }
-    if (state.typeNeeded) {
-      $('type-hint').textContent = 'Pick the kind of copy first, so the right rules run.';
-      $('type').focus();
-      return;
-    }
+    // A missing answer is said in red next to its question, and the page goes to it.
+    const ask = (hintId: string, text: string, group: string) => {
+      const hint = $(hintId);
+      hint.textContent = text;
+      hint.classList.add('error');
+      $(group).closest('fieldset')?.scrollIntoView({ block: 'center', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+      $(group).querySelector<HTMLInputElement>('input:not(:disabled)')?.focus({ preventScroll: true });
+    };
+    if (state.typeNeeded) return ask('type-hint', 'Choose what kind of copy this is.', 'type');
+    if (!state.settings.countries.length) return ask('packs-note', 'Choose at least one place it will run.', 'countries');
     if (!SAMPLES.some((s) => s.id === state.docId)) save('settings', state.settings);
     goTo(3);
   });
@@ -633,10 +853,11 @@ function setupStatic() {
 
   document.querySelectorAll<HTMLButtonElement>('[data-go]').forEach((b) => b.addEventListener('click', () => goTo(Number(b.dataset.go))));
 
-  // Easier reading: bigger text and more space, remembered on this device.
+  // Larger text: bigger text and more space, remembered on this device.
   const comfort = $('comfort');
   const setComfort = (on: boolean) => {
     document.documentElement.classList.toggle('easy-read', on);
+    fitShow();
     comfort.setAttribute('aria-pressed', String(on));
     save('comfort', on);
   };
@@ -660,12 +881,15 @@ function readChecked(name: string): string[] {
 function readCountries() {
   state.settings.countries = readChecked('country').flatMap((c) => (c === 'EU' ? ['FR'] : [c]));
   $('us-firm-q').hidden = !state.settings.countries.includes('US');
-  if (state.settings.countries.length) $('packs-note').textContent = COMING_NEXT;
+  if (state.settings.countries.length) {
+    $('packs-note').textContent = COMING_NEXT;
+    $('packs-note').classList.remove('error');
+  }
 }
 
 function syncSettingsForm() {
   const s = state.settings;
-  $<HTMLSelectElement>('type').value = s.contentType;
+  document.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((i) => (i.checked = i.value === s.contentType));
   document.querySelectorAll<HTMLInputElement>('input[name="audience"]').forEach((i) => (i.checked = i.value === s.audience));
   const shown = s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'EU' : c));
   document.querySelectorAll<HTMLInputElement>('input[name="country"]').forEach((i) => (i.checked = shown.includes(i.value)));
@@ -677,6 +901,16 @@ function syncSettingsForm() {
 // ---------- Loading copy ----------
 
 function toStep2() {
+  // Too little copy to check is said up front, rather than letting it through to an empty result.
+  const words = state.text.trim().split(/\s+/).filter(Boolean).length;
+  if (!SAMPLES.some((s) => s.id === state.docId) && words < 3) {
+    const status = $('file-status');
+    status.textContent = words ? 'That is very short. Paste the full copy so nothing is missed.' : 'Paste your copy first, or upload a file.';
+    status.classList.add('error');
+    $('editor').focus();
+    return;
+  }
+  $('file-status').classList.remove('error');
   state.typeNeeded = false;
   if (state.text.trim() && !state.typeTouched && !SAMPLES.some((s) => s.id === state.docId)) {
     const guess = guessType(state.text);
@@ -688,7 +922,7 @@ function toStep2() {
       syncSettingsForm();
       hint.textContent = `Guessed from your copy: ${typePhrase(guess)}. Change it if that is wrong.`;
     } else {
-      $<HTMLSelectElement>('type').value = '';
+      document.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((i) => (i.checked = false));
       hint.textContent = 'Pick the closest match. The rules change with the kind of copy.';
     }
   }
@@ -845,16 +1079,16 @@ function renderHead() {
   lengthNote.replaceChildren(
     ...(over
       ? [
-          h('span', { class: 'also-label' }, 'Also worth knowing'),
-          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}, over the 280 a standard post on X allows.`),
-          h('span', { class: 'length-advice' }, 'The end may be cut off. Shorten your own words, not a required warning, and keep any warning at the start.'),
+          h('span', { class: 'also-label' }, 'Also check'),
+          h('span', { class: 'item-title' }, `This post is ${chars.toLocaleString()} characters${fixed.text !== state.text ? ' with your fixes' : ''}. On X that is over the 280 a standard post allows.`),
+          h('span', { class: 'length-advice' }, 'On LinkedIn only the first lines show before "see more". Keep any warning at the start, and shorten your own words, not the warning.'),
         ]
       : []),
   );
   $('mark-hint').hidden = !openFindings().some(isInline);
   $('copy-fixed').hidden = fixed.text === state.text;
   $('settings-summary').replaceChildren(
-    `${settingsSentence()} ${rulesRun()} rules checked. `,
+    `${settingsSentence()} ${rulesRun()} of ${PACKS.reduce((n, p) => n + p.rules.length, 0)} rules apply to this copy. `,
     h('button', { type: 'button', onclick: () => goTo(2) }, 'Change'),
   );
   $('image-note').hidden = !state.hasImages;
@@ -997,7 +1231,7 @@ function renderChecklist() {
   fresh.hidden = raised.length === 0;
   fresh.replaceChildren(
     h('strong', {}, `Your fixes raised ${raised.length === 1 ? 'one new thing' : `${raised.length} new things`} to check:`),
-    h('ul', {}, ...raised.map((f) => h('li', {}, `${f.title}. ${f.suggestion}`))),
+    h('ul', {}, ...raised.map((f) => h('li', {}, `${f.plain} ${f.suggestion}`))),
     h('button', { type: 'button', class: 'button secondary small', onclick: () => {
       if (!state.editing) toggleEdit();
     } }, 'Edit my copy'),
@@ -1014,7 +1248,7 @@ function renderChecklist() {
         h(
           'li',
           {},
-          `${f.title}. Reason: ${state.dismissed[keyOf(f)]}. `,
+          `${f.plain} Reason: ${state.dismissed[keyOf(f)]}. `,
           h('button', { type: 'button', class: 'button link small', onclick: () => {
             delete state.dismissed[keyOf(f)];
             // Bringing back remembered wording also forgets the approval, so it is flagged next time.
@@ -1198,6 +1432,7 @@ function item(f: Finding): HTMLElement {
       'details',
       { class: 'why' },
       h('summary', {}, 'Why it is flagged, and the rule'),
+      h('p', { class: 'rule-name' }, h('strong', {}, f.title)),
       h('p', {}, f.explanation),
       h(
         'p',
@@ -1218,7 +1453,13 @@ function item(f: Finding): HTMLElement {
       'summary',
       {},
       done ? icon(ICONS.check, 'sev-icon ok') : sevIcon(f.severity),
-      h('span', { class: 'item-title' }, f.title),
+      // Everyday words first, then the flagged words themselves, so repeats of one rule are easy to tell apart.
+      h(
+        'span',
+        { class: 'item-title' },
+        h('span', { class: 'item-plain' }, f.plain),
+        isInline(f) && f.match.trim() ? h('span', { class: 'item-quote' }, `“${f.match.trim().length > 48 ? `${f.match.trim().slice(0, 46).trimEnd()}…` : f.match.trim()}”`) : null,
+      ),
       h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
     ),
     body,
@@ -1274,7 +1515,10 @@ function openRewrite(body: HTMLElement, f: Finding, done: () => void) {
         state.rewrites[key] = value;
         done();
       } }, 'Save rewrite'),
-      h('button', { type: 'button', class: 'button ghost small', onclick: () => box.remove() }, 'Cancel'),
+      h('button', { type: 'button', class: 'button ghost small', onclick: () => {
+        box.remove();
+        body.querySelector<HTMLButtonElement>(':scope > .item-actions button')?.focus();
+      } }, 'Cancel'),
     ),
     h('p', { class: 'hint' }, 'PromoProof checks your rewrite straight away. It shows as a tracked change in the Word file.'),
   );
@@ -1298,11 +1542,16 @@ function renderReadability() {
   const hard = r.hardSentences.length
     ? [h('ul', {}, ...r.hardSentences.map((s) => h('li', {}, `Line ${s.line + 1} has a ${s.words}-word sentence. Try splitting it.`)))]
     : [];
+  // One line by default. The method and any long sentences sit one click away.
   $('readability').replaceChildren(
-    h('h3', {}, `How easy it is to read: ${r.score} out of 100`),
-    h('p', {}, `${r.label}. Sentences average ${r.averageSentenceLength} words.`),
-    ...hard,
-    h('p', { class: 'hint' }, `Flesch reading ease${state.settings.countries.includes('GB') ? ', a guide for the FCA Consumer Duty expectation that people understand what they are sent' : ''}. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.`),
+    h(
+      'details',
+      {},
+      h('summary', {}, h('span', {}, h('strong', {}, `Reading ease: ${r.score} out of 100.`), ' ', h('span', { class: 'read-label' }, `${r.label}.`))),
+      h('p', {}, `Sentences average ${r.averageSentenceLength} words.`),
+      ...hard,
+      h('p', { class: 'hint' }, `Flesch reading ease${state.settings.countries.includes('GB') ? ', a guide for the FCA Consumer Duty expectation that people understand what they are sent' : ''}. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.`),
+    ),
   );
 }
 
@@ -1392,7 +1641,7 @@ async function renderSignoff() {
   if (entries.length) {
     status.append(
       result.intact
-        ? h('span', { class: 'ok' }, 'Record intact. Every entry matches its fingerprint and links to the one before it.')
+        ? h('span', { class: 'ok' }, 'Record checked: nothing has changed since each decision was saved.')
         : h('span', { class: 'bad' }, `Record problem: ${result.problems.filter((p) => p.startsWith('Entry')).join(' ')}`),
     );
   } else status.textContent = 'No decisions yet. The first one will show here.';
@@ -1416,10 +1665,15 @@ async function onSignoff(e: Event) {
   e.preventDefault();
   const err = $('signoff-error');
   err.textContent = '';
+  // Errors scroll into view, so a message under the fold is never missed.
+  const say = (m: string) => {
+    err.textContent = m;
+    err.scrollIntoView({ block: 'nearest' });
+  };
   const val = (id: string) => $<HTMLInputElement>(id).value.trim();
   const missing = (['reviewer', 'role'] as const).find((id) => !val(id));
   if (missing) {
-    err.textContent = missing === 'reviewer' ? 'Add your name.' : 'Add your role.';
+    say(missing === 'reviewer' ? 'Add your name.' : 'Add your role.');
     $(missing).focus();
     return;
   }
@@ -1428,24 +1682,24 @@ async function onSignoff(e: Event) {
   if (next === 'done') return;
   const decision = readChecked('decision')[0] as Decision | undefined;
   if (!decision) {
-    err.textContent = 'Choose your decision: approve, ask for changes or reject.';
+    say('Choose your decision: approve, ask for changes or reject.');
     document.querySelector<HTMLInputElement>('input[name="decision"]')?.focus();
     return;
   }
   const last = log()[log().length - 1];
   if (decision === 'approve' && last && last.decision !== 'approve' && last.documentHash === hash) {
-    err.textContent = `${STAGE_TEXT[last.stage]} sent this version back, and it has not changed since. Make the changes first, then approve the new version.`;
+    say(`${STAGE_TEXT[last.stage]} sent this version back, and it has not changed since. Make the changes first, then approve the new version.`);
     return;
   }
   const sameName = log().find((x) => x.decision === 'approve' && x.documentHash === hash && x.reviewer.trim().toLowerCase() === val('reviewer').toLowerCase());
   if (decision === 'approve' && sameName) {
-    err.textContent = `${sameName.reviewer} already approved this version for ${STAGE_TEXT[sameName.stage].toLowerCase()}. Each stage needs a different person.`;
+    say(`${sameName.reviewer} already approved this version for ${STAGE_TEXT[sameName.stage].toLowerCase()}. Each stage needs a different person.`);
     $('reviewer').focus();
     return;
   }
   const openMust = openFindings().filter((f) => f.severity === 'high').length;
   if (decision === 'approve' && openMust > 0 && val('comments').split(/\s+/).filter(Boolean).length < 5) {
-    err.textContent = `${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open. To approve anyway, explain why in Comments, in a full sentence of at least five words.`;
+    say(`${openMust} must-fix ${openMust === 1 ? 'item is' : 'items are'} still open. To approve anyway, explain why in Comments, in a full sentence of at least five words.`);
     $('comments').focus();
     return;
   }
@@ -1461,10 +1715,14 @@ async function onSignoff(e: Event) {
     });
     save('logs', state.logs);
     for (const id of ['reviewer', 'role', 'comments']) $<HTMLInputElement>(id).value = '';
+    // The next reviewer starts with a clean choice, never the last person's decision.
+    document.querySelectorAll<HTMLInputElement>('input[name="decision"]').forEach((i) => (i.checked = false));
     await renderSignoff();
+    const status = $('log-status');
+    status.prepend(h('strong', {}, `${STAGE_TEXT[next]} decision saved. `));
     $('log-h').focus();
   } catch (x) {
-    err.textContent = (x as Error).message;
+    say((x as Error).message);
   }
 }
 

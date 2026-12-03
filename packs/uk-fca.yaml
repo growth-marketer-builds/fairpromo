@@ -12,7 +12,8 @@ description: >-
 rules:
   # Fair, clear and not misleading
   - id: uk-fca/guaranteed-protected-secure
-    title: '"Guaranteed", "protected" or "secure" used to describe a product'
+    title: '"Guaranteed", "protected", "secure" or "FCA approved" used to describe a product'
+    plain: 'Don''t call it guaranteed, safe, secure or FCA approved.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -64,6 +65,7 @@ rules:
 
   - id: uk-fca/risk-free-language
     title: Claim that an investment has no risk or cannot lose
+    plain: 'Don''t say it has no risk.'
     check: promissory-language
     severity: high
     explanation: >-
@@ -84,6 +86,7 @@ rules:
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
       - '\bwithout\s+(?:any\s+)?risk\b'
       - '\bsure\s+thing\b'
+      - '\bnothing\s+to\s+lose\b'
       - "\\b(?:can(?:'|’)?t|cannot)\\s+go\\s+wrong\\b"
       - '\b(?:no|zero)\s+downside\b'
     # A warning that something is not risk-free is the opposite of the claim this rule looks for.
@@ -97,6 +100,7 @@ rules:
 
   - id: uk-fca/promised-returns
     title: Promised or certain returns
+    plain: 'Don''t promise returns.'
     check: performance-claims
     severity: high
     explanation: >-
@@ -119,7 +123,9 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      - "\\b(?:has|have)(?:\\s+not|n(?:'|’)t)\\s+(?:had|made|posted)\\s+a\\s+(?:losing|down|negative)\\s+(?:day|week|month|quarter|year)\\b"
       - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
+      - '\bpast\s+performance\s+is\s+an?\s+(?:good|reliable|strong|great)\s+(?:guide|indicator)\b'
       - '\bnever\s+(?:fallen|dropped|lost\s+value|gone\s+down)\b'
       - '\b(?:whatever|no\s+matter\s+what)\s+(?:the\s+)?markets?\s+(?:does|do)\b|\bregardless\s+of\s+(?:the\s+)?markets?\b'
       - '\bas\s+safe\s+as\s+(?:a\s+)?(?:bank|cash|savings|deposits?|government\s+bonds?)\b'
@@ -140,6 +146,7 @@ rules:
 
   - id: uk-fca/capital-at-risk
     title: Investment promotion with no capital at risk statement
+    plain: 'Add a "capital at risk" warning.'
     check: missing-disclosure
     severity: high
     kind: requires
@@ -180,6 +187,7 @@ rules:
 
   - id: uk-fca/yield-balance
     title: Yield or interest figure without a balanced view
+    plain: 'Show the risks next to the rate or return.'
     check: performance-claims
     severity: medium
     explanation: >-
@@ -214,6 +222,7 @@ rules:
 
   - id: uk-fca/regulated-unregulated-mix
     title: FCA regulation mentioned alongside products the FCA may not regulate
+    plain: 'Don''t imply the FCA covers products it may not regulate.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -228,7 +237,7 @@ rules:
         A financial promotion that names the FCA, PRA or both as its regulator and refers to matters
         not regulated by either should make clear that those matters are not regulated.
     when:
-      - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+      - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed|registered)\b|\b(?:registered|regulated|authori[sz]ed)\s+with\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
     # Only when the copy also mentions something the FCA may not regulate.
     alsoWhen:
       - '\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|NFTs?|DeFi|staking|memecoins?|altcoins?|property\s+development|loan\s+notes?|mini[- ]bonds?|unregulated)\b'
@@ -243,6 +252,7 @@ rules:
   # Past and future performance (retail)
   - id: uk-fca/past-performance-warning
     title: Past performance shown without the required warning
+    plain: 'Add the past performance warning next to past returns.'
     check: performance-claims
     severity: high
     kind: requires
@@ -272,8 +282,9 @@ rules:
 
   - id: uk-fca/past-performance-period-source
     title: Performance figure without five years of history, a period or a source
+    plain: 'Show each of the last five years, with dates and the source.'
     check: performance-claims
-    severity: medium
+    severity: high
     explanation: >-
       Past performance must cover at least the five years before, or the whole time since launch if
       that is shorter, in complete 12-month periods, and must state the period and the source. One
@@ -302,6 +313,7 @@ rules:
 
   - id: uk-fca/currency-warning
     title: Performance in a foreign currency without a currency warning
+    plain: 'Warn that currency moves can change returns.'
     check: performance-claims
     severity: medium
     kind: requires
@@ -328,6 +340,7 @@ rules:
 
   - id: uk-fca/simulated-performance-warning
     title: Simulated or back-tested performance without the required warning
+    plain: 'Label simulated results and add the warning.'
     check: performance-claims
     severity: high
     kind: requires
@@ -351,6 +364,7 @@ rules:
 
   - id: uk-fca/forecast-warning
     title: Forecast or projected return without the required warning
+    plain: 'Add the warning that forecasts are not reliable.'
     check: forward-looking
     severity: high
     kind: requires
@@ -370,6 +384,7 @@ rules:
     audiences: [retail]
     when:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
+      - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate|forecast)\s+(?:annual\s+)?(?:returns?|growth|yields?|gains?)\s+of\b'
       - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
       - '\b(?:expect|predict|anticipate|forecast|project)s?\s+(?:the\s+|our\s+|your\s+|it\s+|this\s+)?(?:\w+\s+){0,2}to\s+(?:return|deliver|grow|yield|earn|make|rise|gain)\b[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
@@ -387,6 +402,7 @@ rules:
   # Restricted mass market investments, including cryptoassets (retail)
   - id: uk-fca/crypto-risk-warning
     title: Cryptoasset promotion without the prescribed risk warning
+    plain: 'Add the FCA''s crypto risk warning, word for word.'
     check: missing-disclosure
     severity: high
     kind: requires
@@ -414,9 +430,13 @@ rules:
       platforms whose limit is shorter than the full warning itself.
     insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.'
     insertFirst: true
+    alsoCheck: >-
+      Make "Take 2 mins to learn more" a working link to your risk summary. Plain text does not meet
+      the rule.
 
   - id: uk-fca/crypto-warning-wording
     title: Crypto risk warning reworded
+    plain: 'Use the FCA''s crypto warning exactly as written.'
     check: missing-disclosure
     severity: high
     explanation: >-
@@ -433,7 +453,7 @@ rules:
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking)\b'
     patterns:
-      - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b'
+      - '\b(?:crypto(?:assets?)?|this)\s+is\s+(?:a\s+)?(?:high|very\s+high)[- ]risk(?:\s+investment)?\s+and\s+you\s+(?:may|might|could)\s+lose\b(?:\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment))?'
       - '\byou\s+(?:may|might|could)\s+lose\s+(?:some\s+or\s+)?all\s+(?:of\s+)?your\s+(?:money|investment)\b'
       - '\b(?:you\s+are\s+)?unlikely\s+to\s+be\s+protected\b'
     unless:
@@ -448,6 +468,7 @@ rules:
 
   - id: uk-fca/learn-more-link
     title: Digital crypto promotion without the "Take 2 mins to learn more" link
+    plain: 'Add the "Take 2 mins to learn more" link.'
     check: missing-disclosure
     severity: medium
     kind: requires
@@ -477,6 +498,7 @@ rules:
   # Comparisons and tax
   - id: uk-fca/comparisons-rankings
     title: Comparison or "best" claim with no source or basis
+    plain: 'Back up "best", "easiest" and other comparisons with a source.'
     check: comparisons-rankings
     severity: medium
     explanation: >-
@@ -493,7 +515,8 @@ rules:
         and (c) the key facts and assumptions used to make the comparison are included.
     patterns:
       - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest|safest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
-      - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
+      - '\b(?:rated?|rates|ranked|voted)\s+(?:us\s+|it\s+)?(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
+      - "\\b(?:the\\s+)?(?:(?:UK|world|country|nation|Britain|America)(?:'|’)s\\s+)?most\\s+(?:trusted|popular|secure|reliable|recommended)\\b(?:\\s+[\\w-]+){0,3}"
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
       - '\b(?:beat(?:s|en|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+|every\s+|all\s+(?:the\s+)?)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street(?:\s+banks?)?|FTSE(?:\s+100)?|market|competitors?|index)\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
@@ -505,6 +528,7 @@ rules:
 
   - id: uk-fca/tax-treatment
     title: Tax benefit mentioned without the tax treatment warning
+    plain: 'Say that tax treatment depends on personal circumstances.'
     check: tax-guaranteed-income
     severity: medium
     kind: requires
@@ -536,6 +560,7 @@ rules:
 
   - id: uk-fca/incentives
     title: Incentive to invest in crypto or another restricted mass market investment
+    plain: 'Remove the reward for investing in crypto.'
     check: incentives
     severity: high
     explanation: >-
@@ -556,7 +581,7 @@ rules:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
     patterns:
       - '\b(?:sign[- ]?up|welcome|joining|deposit|trading|first[- ]trade)\s+bonus(?:es)?\b'
-      - '\brefer[- ]a[- ]friend\b|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
+      - '\brefer[- ]a[- ]friend\b[^.!?\n]{0,80}|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
       - '\bcash\s?back\b'
       - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
       - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
@@ -570,6 +595,7 @@ rules:
 
   - id: uk-fca/time-pressure
     title: Urgency or a time-limited offer on a crypto or other high-risk investment promotion
+    plain: 'Remove the pressure to act fast on a high-risk investment.'
     check: incentives
     severity: medium
     explanation: >-
@@ -596,6 +622,7 @@ rules:
 
   - id: uk-fca/crypto-derivatives-retail
     title: Crypto derivatives or leverage marketed to retail customers
+    plain: 'Crypto derivatives can''t be marketed to the public in the UK.'
     check: restricted-products
     severity: high
     explanation: >-
@@ -626,6 +653,7 @@ rules:
 
   - id: uk-fca/warning-placement
     title: Risk warning buried at the end of the copy
+    plain: 'Move the risk warning up, next to the claim.'
     check: prominence
     severity: medium
     kind: placement
@@ -652,6 +680,7 @@ rules:
   # Social media and influencers (FCA FG24/1, March 2024)
   - id: uk-fca/social-warning-upfront
     title: Risk warning not in the opening lines of a social post
+    plain: 'Put the risk warning in the opening lines.'
     check: prominence
     severity: medium
     kind: placement
@@ -679,6 +708,7 @@ rules:
 
   - id: uk-fca/influencer-ad-label
     title: Paid influencer post not labelled as an advert at the start
+    plain: 'Start the post with "Ad".'
     check: testimonials-endorsements
     severity: high
     kind: placement
@@ -705,6 +735,7 @@ rules:
 
   - id: uk-fca/influencer-approval
     title: Influencer promotion needs approval by an FCA-authorised firm
+    plain: 'An FCA-authorised firm must approve this post.'
     check: testimonials-endorsements
     severity: medium
     kind: reminder
@@ -728,6 +759,7 @@ rules:
 
   - id: uk-fca/professional-legend
     title: Professional or institutional content without an audience legend
+    plain: 'Say who it is for, such as professional investors only.'
     check: audience-legend
     severity: medium
     kind: audience-legend
@@ -749,6 +781,7 @@ rules:
 
   - id: uk-fca/legend-channel-mismatch
     title: Professional-only legend on content aimed at the public
+    plain: 'It says professionals only, but it is going to the public.'
     check: audience-legend
     severity: high
     kind: legend-channel-mismatch
@@ -769,6 +802,7 @@ rules:
 
   - id: uk-fca/consumer-language
     title: Consumer sales language in professional or institutional copy
+    plain: 'Tone down the consumer sales language.'
     check: audience-legend
     severity: low
     kind: consumer-language
@@ -792,6 +826,7 @@ rules:
 
   - id: uk-fca/distribution-legend
     title: No "not for distribution" legend for a country it must not reach
+    plain: 'Add "not for distribution in" the countries it must not reach.'
     check: audience-legend
     severity: low
     kind: distribution-legend

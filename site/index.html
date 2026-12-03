@@ -6,19 +6,20 @@
     <title>PromoProof: check financial marketing copy before compliance does</title>
     <meta
       name="description"
-      content="Paste your marketing copy. PromoProof shows what compliance would likely strike, why, and how to fix it, with the official source for every flag. Runs in your browser."
+      content="Paste your marketing copy. PromoProof shows what compliance would likely flag, why, and how to fix it, with the official source for every flag. Runs in your browser."
     />
     <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://growth-marketer-builds.github.io/promoproof/" />
     <meta property="og:title" content="PromoProof: check financial marketing copy before compliance does" />
-    <meta property="og:description" content="See which lines compliance would likely strike, why, and how to fix them, with the official source for every flag. Free, and runs in your browser." />
+    <meta property="og:description" content="See which lines compliance would likely flag, why, and how to fix them, with the official source for every flag. Free, and runs in your browser." />
     <meta property="og:image" content="https://growth-marketer-builds.github.io/promoproof/social-preview.png" />
-    <meta property="og:image:alt" content="PromoProof strikes a risky line in a sample draft and shows the fix and its source." />
+    <meta property="og:image:alt" content="PromoProof marks a risky line in a sample draft and shows the fix and its source." />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="color-scheme" content="light" />
     <link rel="icon" href="logo.svg" type="image/svg+xml" />
+    <link rel="preload" href="fonts/newsreader-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="fonts/lexend-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="styles.css" />
   </head>
@@ -29,7 +30,7 @@
       <div class="wrap topbar-inner">
         <a class="brand" href="./" aria-label="PromoProof home">
           <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
-            <rect width="64" height="64" rx="14" fill="var(--logo-tile)" />
+            <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.5" fill="var(--logo-tile)" stroke="var(--logo-edge)" stroke-width="1.5" />
             <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="var(--logo-mark)" stroke-width="6.5" stroke-linejoin="round" />
             <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="var(--logo-tick)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
           </svg>
@@ -40,13 +41,13 @@
           <span class="private-long">Private. Runs in your browser.</span><span class="private-short" aria-hidden="true">Private</span>
         </p>
         <div class="top-actions">
-        <button id="comfort" class="comfort" type="button" aria-pressed="false">
+        <button id="comfort" class="comfort" type="button" aria-pressed="false" title="Make the text bigger and easier to read">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 18 9 5l5 13M6 13h6M15 18l3-8 3 8M16 16h4" /></svg>
-          <span>Easier reading</span>
+          <span>Larger text</span>
         </button>
-        <button id="theme" class="comfort theme" type="button" aria-pressed="false" aria-label="Dark page" title="Dark page">
-          <svg class="icon moon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
-          <svg class="icon sun" aria-hidden="true" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4" /><path d="M12 2.5v2.5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8" /></svg>
+        <button id="theme" class="comfort theme" type="button" aria-pressed="false" title="Switch to a dark background">
+          <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5Z" /></svg>
+          <span>Dark mode</span>
         </button>
         </div>
       </div>
@@ -60,46 +61,60 @@
       <!-- Step 1 -->
       <section class="step" data-step="1" aria-labelledby="s1-h">
         <div class="hero">
-          <div class="hero-copy">
-            <h1 id="s1-h" tabindex="-1">See what compliance would likely strike, before you send it.</h1>
-            <p class="lede">PromoProof checks financial marketing copy against <span id="rule-total">55</span> rules from the UK FCA, the US SEC and FINRA, and the EU's MiCA. Every flag links to the official rule and comes with a fix.</p>
-            <div class="hero-actions">
-              <button type="button" class="button primary" id="open-preview">See the full example</button>
-              <a class="button secondary" href="#own-h" id="start-own">Check your own copy</a>
-            </div>
-            <p class="hero-note">Private: it runs in your browser, and nothing you paste leaves this page.</p>
+          <h1 id="s1-h" tabindex="-1">See what compliance would likely flag, before you send it.</h1>
+          <p class="lede">Paste a social post, newsletter, blog, press release, ad or web page. PromoProof marks what UK, US and EU regulators would likely object to, shows you the rule, and gives you the fix.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="#own-h" id="start-own">Check your copy</a>
           </div>
-          <figure class="preview" aria-labelledby="preview-cap">
-            <figcaption id="preview-cap" class="preview-cap"></figcaption>
-            <div class="sheet">
-              <ol id="preview-doc" class="preview-doc"></ol>
+          <section class="showcase" aria-labelledby="show-h">
+            <h2 id="show-h" class="visually-hidden">Examples of copy PromoProof has checked</h2>
+            <div class="show-bar">
+              <div class="show-tabs" role="tablist" aria-label="Kind of copy" id="show-tabs"></div>
+              <button type="button" class="show-pause" id="show-pause" aria-pressed="false">
+                <svg class="icon pause-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg>
+                <svg class="icon play-i" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 5.5v13l10-6.5z" /></svg>
+                <span class="visually-hidden">Pause the examples</span>
+              </button>
             </div>
-            <div id="preview-note" class="preview-note"></div>
-          </figure>
+            <div class="sheet show-sheet" role="tabpanel" id="show-panel" tabindex="-1">
+              <div class="show-head" id="show-head"></div>
+              <ol class="preview-doc" id="show-doc"></ol>
+              <div class="review">
+                <p class="review-sum" id="show-sum"></p>
+                <ol class="review-notes" id="show-notes"></ol>
+              </div>
+            </div>
+            <div class="show-foot">
+              <p class="show-rules" id="show-rules"></p>
+              <button type="button" class="button link" id="show-open"></button>
+            </div>
+          </section>
+          <ul class="proof">
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M5 4h10l4 4v12H5z" /><path d="M14 4v5h5M8.5 13.5l2 2 4-4.5" /></svg><span><b><span id="rule-total">55</span> rules</b>, each linked to the official source</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" /><path d="M14 7l3 3" /></svg><span><b>Most fixes in one click</b>, plus a Word file with tracked changes</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>Private</b>: nothing you paste leaves your browser</span></li>
+          </ul>
         </div>
 
         <section class="own" aria-labelledby="own-h">
-          <h2 id="own-h" tabindex="-1">Check your own copy</h2>
-          <label for="editor" class="field-label">Paste an email, post, ad, press release, web page or FAQ</label>
+          <h2 id="own-h" tabindex="-1">Check your copy</h2>
+          <label for="editor" class="field-label">Paste it here, or upload a file</label>
           <textarea id="editor" class="editor" rows="4" spellcheck="true" aria-describedby="editor-hint"></textarea>
-          <p id="editor-hint" class="hint">English only for now.</p>
-          <div class="actions-row">
+          <p id="editor-hint" class="hint">Word, PDF, Markdown, text and web page files work too, or drop one here. English only for now.</p>
+          <p id="file-status" class="status" role="status" aria-live="polite"></p>
+          <div class="own-row">
             <label class="button ghost file-button">
               <input id="file" type="file" class="visually-hidden" />
               <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
               Upload a file
             </label>
-            <span class="hint">Word, PDF, Markdown, text or a web page. You can also drop a file here. It stays on your device.</span>
-          </div>
-          <p id="file-status" class="status" role="status" aria-live="polite"></p>
-          <div class="next-row">
             <button id="to-2" type="button" class="button primary">Next: who it is for</button>
           </div>
         </section>
 
         <section class="examples-block" aria-labelledby="ex-h">
-          <h2 id="ex-h">Or open an example</h2>
-          <p class="hint">Made-up companies, real rules. Each opens straight on its results.</p>
+          <h2 id="ex-h">Or try an example</h2>
+          <p class="hint">Made-up companies, real rules. Each one opens on its results.</p>
           <ul id="examples" class="examples"></ul>
           <details class="more-examples">
             <summary>More examples</summary>
@@ -113,10 +128,9 @@
         <h1 id="s2-h" tabindex="-1">Three quick questions</h1>
         <p class="lede">Rules change with the audience and the country, so PromoProof needs to know.</p>
         <form id="settings" class="questions" novalidate>
-          <fieldset class="question">
+          <fieldset class="question" aria-describedby="type-hint">
             <legend><span class="q-num" aria-hidden="true">1</span>What is it?</legend>
-            <label for="type" class="visually-hidden">Content type</label>
-            <select id="type" name="type" aria-describedby="type-hint"></select>
+            <div id="type" class="type-cards"></div>
             <p id="type-hint" class="hint" role="status"></p>
           </fieldset>
           <fieldset class="question">
@@ -174,7 +188,7 @@
               <summary></summary>
               <ul id="dismissed-list"></ul>
             </details>
-            <p class="hint report-link"><button id="export-json" type="button" class="button link small">Download the full report (JSON)</button></p>
+            <p class="hint report-link"><button id="export-json" type="button" class="button link small">Download the findings as a data file</button></p>
           </section>
           <section class="panel copy-panel" aria-labelledby="copy-h">
             <div class="panel-head">
@@ -208,9 +222,9 @@
       <!-- Step 4 -->
       <section class="step" data-step="4" aria-labelledby="s4-h" hidden>
         <h1 id="s4-h" tabindex="-1">Sign-off</h1>
-        <p class="lede">Marketing, then compliance, then legal. Each decision is fingerprinted with the exact text, so any later edit shows up. The record is kept in this browser, so export the PDF to share it.</p>
+        <p class="lede">Marketing signs off first, then compliance, then legal. Each sign-off is tied to the exact words, so any later edit shows up.</p>
         <ol id="stages" class="stages"></ol>
-        <p id="open-note" class="note" hidden></p>
+        <p id="open-note" class="note should" hidden></p>
         <p id="changed-note-4" class="note warn" hidden></p>
 
         <form id="signoff" class="panel signoff" novalidate>
@@ -250,10 +264,13 @@
           <ol id="log" class="log"></ol>
           <div class="actions-row">
             <button id="export-pdf" type="button" class="button secondary">Download record (PDF)</button>
-            <button id="export-csv" type="button" class="button ghost">Download record (CSV)</button>
+            <button id="export-csv" type="button" class="button ghost">Download record (spreadsheet)</button>
             <button id="clear-log" type="button" class="button link">Delete this record</button>
           </div>
-          <p class="hint" id="log-limits"></p>
+          <details class="small-print">
+            <summary>What this record can and cannot prove</summary>
+            <p class="hint" id="log-limits"></p>
+          </details>
         </section>
         <div class="next-row">
           <button type="button" class="button ghost" data-go="3">Back to fixes</button>
@@ -266,8 +283,8 @@
         <p id="disclaimer" class="disclaimer"></p>
         <details id="all-rules" class="all-rules"></details>
         <p class="small">
-          Source-available under the PolyForm Shield License 1.0.0. Built with Claude Code.
-          <a href="https://github.com/growth-marketer-builds/promoproof">Code and rule sources on GitHub</a>.
+          Designed, written and built by a senior marketing leader with Claude Code, to show how marketing and compliance can move faster together.
+          <a href="https://github.com/growth-marketer-builds/promoproof">Code, rule sources and licence on GitHub</a>.
         </p>
       </div>
     </footer>
