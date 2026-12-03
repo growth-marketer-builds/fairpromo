@@ -17,7 +17,7 @@ rules out selling a competing product.
 **What this is, and what it isn't.** A fast first pass that catches the common reasons copy gets
 struck, before it reaches your compliance team. It is not a full compliance review and it will miss
 things. If it misses something it should catch, or flags something it shouldn't, please
-[open an issue](https://github.com/growth-marketer-builds/promoproof/issues) with the wording.
+[say so in Discussions](https://github.com/growth-marketer-builds/promoproof/discussions) with the wording.
 
 ## The problem
 
@@ -204,6 +204,18 @@ Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use
 for free, including at work, for anything except building a product that competes with PromoProof.
 
 Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/growth-marketer-builds)
+
+## Roadmap
+
+1. **Local review of the newer packs** by a compliance professional in each market, with the
+   findings published here.
+2. **More markets:** Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
+3. **More formats:** app store listings and event slides.
+4. **Re-review only what changed,** so compliance sees just the lines edited since they last looked.
+5. **Optional AI review** with your own key, off by default. The rules engine stays first and free.
+6. **Weekly rule watch** that flags when a regulator changes a rule or guidance note.
+
+The full list, and what was cut, is in [next steps](docs/next-steps.md).
 
 ## More about the project
 

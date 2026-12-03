@@ -1448,13 +1448,13 @@ function item(f: Finding): HTMLElement {
       openNextAfterDismiss(key);
     } }, 'Dismiss it'),
     isInline(f) ? h('p', { class: 'hint' }, 'If compliance approved these exact words, PromoProof remembers them on this device and stops flagging them.') : null,
-    // Feedback on a rule goes to the public issue list. Only the rule's name is filled in, never your copy.
+    // Feedback on a rule goes to the project's public Discussions. Only the rule's name is filled in, never your copy.
     h(
       'p',
       { class: 'hint' },
       'Think this rule is wrong? ',
       h('a', {
-        href: `${REPO}/issues/new?title=${encodeURIComponent(`Rule feedback: ${f.ruleId}`)}&body=${encodeURIComponent('What did PromoProof flag, and why is it wrong? Please do not paste confidential copy.')}`,
+        href: `${REPO}/discussions/new?category=general&title=${encodeURIComponent(`Rule feedback: ${f.ruleId}`)}&body=${encodeURIComponent('What did PromoProof flag, and why is it wrong? Please do not paste confidential copy.')}`,
         target: '_blank',
         rel: 'noopener noreferrer',
       }, 'Tell us on GitHub'),
