@@ -44,6 +44,11 @@ rules:
       - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|backed|guaranteed|endorsed)\b'
       - '\b(?:safe|secure)\s+and\s+regulated\b'
       - '\b(?:exchange|platform|app|wallet|custody)\s+is\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?(?:safe|secure)\b'
+      # Similar terms: "low risk", "kept safe" and "never worry" tell people the same thing.
+      - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:investment|option|choice|(?:way|route|path|approach)\s+to\s+(?:grow|invest|build|save))\b'
+      - '\b(?:coins?|crypto(?:assets?)?|bitcoin|BTC|money|funds|savings|investments?)\s+(?:is|are)\s+(?:kept|held|stored)\s+(?:safe(?:ly)?|secure(?:ly)?)\b'
+      - '\bnever\s+(?:have\s+to\s+|need\s+to\s+)?worry\b'
+      - '\bworry[- ]free\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
@@ -269,7 +274,8 @@ rules:
         past performance is not a reliable indicator of future results.
     audiences: [retail]
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|risen|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?(?:(?:more\s+than|over|nearly|almost|around|about|roughly)\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%[^.\n]{0,30}\b(?:in|over)\s+the\s+(?:last|past|previous)\s+(?:\d+|one|two|three|five|ten|twelve)\s+(?:years?|months?)\b'
       - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
       - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
       - '\btrack\s+record\b'

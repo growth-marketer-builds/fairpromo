@@ -28,6 +28,20 @@ numbers say the rules work on the cases written for them, not much more.
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
 
+## Run 14, 4 December 2026: fresh copy from three new marketers
+
+Three pieces were written the way a marketer would, without looking at the rules first: a UK crypto
+welcome email, a US robo-adviser landing page and a UK buy now, pay later social post. They found
+five misses. "A low-risk way to build wealth", "your coins are kept safe" and "so you never have to
+worry" were not read as safety claims, which the FCA treats like "secure" or "protected" (COBS
+4.2.5G) and FINRA as promissory (Rule 2210(d)(1)(B)). "Gone up more than 100% in the last two years"
+was not read as past performance in the UK, and "beating the market" was not read as a comparison
+in the US. All five are now caught, with tests, and "our lower-risk portfolio holds more bonds"
+still passes. The test set numbers above did not change.
+
+The buy now, pay later post came back clean because PromoProof does not check credit promotions.
+That is now said on the page when copy looks like credit, and credit rules are on the roadmap.
+
 ## Run 13, 3 December 2026: the Canadian mutual fund warning and more formats
 
 Canada's securities rules for mutual funds, National Instrument 81-102, say every sales
