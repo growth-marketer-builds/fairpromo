@@ -818,9 +818,11 @@ section.panel[aria-labelledby='log-h'] {
   margin-bottom: 18px;
 }
 
+/* Tabs wrap onto a second row whenever they run out of room, so none ever slides under the play button. */
 .show-tabs {
   display: flex;
-  gap: 4px 22px;
+  flex-wrap: wrap;
+  gap: 0 18px;
   flex: 1;
   min-width: 0;
   position: relative;
