@@ -551,15 +551,52 @@ function renderShow(i: number, focusTab = false) {
   $('show-panel').setAttribute('aria-labelledby', `show-tab-${showAt}`);
   $('show-head').className = `show-head head-${show.sample}`;
   $('show-head').replaceChildren(...show.head());
+  const same = (a: Finding, b: Finding) => a.ruleId === b.ruleId && a.line === b.line && a.start === b.start;
+  const rest = all_.filter((f) => !marks.some((m) => same(m, f)));
+  // A problem about words that are already marked shares that mark, with its own number beside the first.
+  const sharers = (m: Finding) => rest.filter((f) => !f.missing && f.line === m.line && f.start < m.end && f.end > m.start);
+  const shared = new Set(marks.flatMap(sharers));
+  // Anything else, such as a missing warning, gets a dashed line in the copy where it belongs, so every number can be found.
+  const missingRows = rest.filter((f) => !shared.has(f));
+  const rowAfter = (f: Finding) => {
+    const at = insertAfterLine(f, all[0] ?? '');
+    let j = -1;
+    show.lines.forEach((li, k) => {
+      if (li <= at) j = k;
+    });
+    return at < 0 ? -1 : j;
+  };
+  // Problems are numbered in reading order, top to bottom, so 1, 2, 3 run down the copy and the list alike.
+  const markOf = (f: Finding) => marks.find((m) => same(m, f) || sharers(m).includes(f));
+  const posOf = (f: Finding) => {
+    const m = markOf(f);
+    if (m) return 2 * show.lines.indexOf(m.line) + 1 + m.start / 1e5 + (same(m, f) ? 0 : 1e-6);
+    return 2 * rowAfter(f) + 2;
+  };
+  const notes = [...all_].sort((a, b) => posOf(a) - posOf(b));
+  const num = (f: Finding) => notes.findIndex((g) => same(g, f)) + 1;
+  const missingRow = (f: Finding) =>
+    h(
+      'li',
+      { class: `missing-line ${cls(f)}` },
+      h('span', { class: `pin ${cls(f)} add`, 'aria-hidden': 'true' }, String(num(f))),
+      h('span', { class: 'visually-hidden' }, `Problem ${num(f)}, ${SEV[f.severity].word.toLowerCase()}. `),
+      h('span', { class: 'missing-label' }, f.missing ? 'Missing here' : 'About this copy'),
+      h('span', { class: 'missing-text' }, ...keepHyphens(f.plain)),
+    );
+  const rowsAt = (k: number) => missingRows.filter((f) => rowAfter(f) === k).map(missingRow);
+  const script = s.settings.contentType === 'video-script';
   $('show-doc').replaceChildren(
-    ...show.lines.map((li) => {
+    ...rowsAt(-1),
+    ...show.lines.flatMap((li, k) => [renderShowLine(li), ...rowsAt(k)]),
+  );
+  function renderShowLine(li: number) {
+    {
       const line = all[li] ?? '';
       const parts: (string | HTMLElement)[] = [];
-      const script = s.settings.contentType === 'video-script';
       const plain = (from: number, to?: number) => (script ? scriptLine(line.slice(from, to), from === 0) : keepHyphens(line.slice(from, to)));
       let at = 0;
       for (const f of marks.filter((m) => m.line === li)) {
-        const n = marks.indexOf(f) + 1;
         // Punctuation right after a mark stays on the same line as its pin.
         const tail = /^[.,;:!?)"']+/.exec(line.slice(f.end))?.[0] ?? '';
         // Long phrases may wrap, but the last word, its pin and any punctuation never part.
@@ -568,30 +605,23 @@ function renderShow(i: number, focusTab = false) {
         const lead = cut > 0 ? text.slice(0, cut) : '';
         parts.push(...plain(at, f.start));
         if (lead) parts.push(h('mark', { class: `${cls(f)} lead` }, lead));
-        parts.push(
-          h(
-            'span',
-            { class: 'nw' },
-            h('mark', { class: lead ? `${cls(f)} end` : cls(f) }, text.slice(lead.length), h('span', { class: `pin ${cls(f)}`, 'aria-hidden': 'true' }, String(n)), h('span', { class: 'visually-hidden' }, ` (problem ${n}, ${SEV[f.severity].word.toLowerCase()})`)),
-            tail,
-          ),
-        );
+        const pins = [f, ...sharers(f)].flatMap((g) => [
+          h('span', { class: `pin ${cls(g)}`, 'aria-hidden': 'true' }, String(num(g))),
+          h('span', { class: 'visually-hidden' }, ` (problem ${num(g)}, ${SEV[g.severity].word.toLowerCase()})`),
+        ]);
+        parts.push(h('span', { class: 'nw' }, h('mark', { class: lead ? `${cls(f)} end` : cls(f) }, text.slice(lead.length), ...pins), tail));
         at = f.end + tail.length;
       }
       parts.push(...plain(at));
       return h('li', {}, ...parts);
-    }),
-  );
-  // Every problem gets its own number, in order. Marked words carry a filled pin with that number.
-  // A problem with nothing to mark, such as a missing warning, gets an outlined pin, so 1, 2, 3 always mean the same thing.
-  const same = (a: Finding, b: Finding) => a.ruleId === b.ruleId && a.line === b.line && a.start === b.start;
-  const rest = all_.filter((f) => !marks.some((m) => same(m, f)));
-  const notes = [...marks.map((f) => [f, true] as const), ...rest.map((f) => [f, false] as const)];
-  const toCheck = notes.filter(([f]) => f.severity === 'low').length;
+    }
+  }
+  // Marked words carry a filled pin. A missing warning gets an outlined pin, in the list and in the copy, so 1, 2, 3 always mean the same thing.
+  const toCheck = notes.filter((f) => f.severity === 'low').length;
   const n = notes.length - toCheck;
   $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found${toCheck ? `, and ${toCheck} ${toCheck === 1 ? 'thing' : 'things'} to check` : ''}`;
   $('show-notes').replaceChildren(
-    ...notes.map(([f, marked], i) =>
+    ...notes.map((f, i) => [f, !missingRows.includes(f)] as const).map(([f, marked], i) =>
       h(
         'li',
         {},
@@ -1146,6 +1176,7 @@ function renderHead() {
   $('coverage-note').textContent = gaps.join(' ');
 }
 
+const shownAdded = new Set<string>();
 function renderDoc() {
   const doc = $('doc');
   doc.replaceChildren();
@@ -1154,10 +1185,26 @@ function renderDoc() {
   const inline = activeFindings().filter((f) => isInline(f) && (!isFixed(f) || state.rewrites[keyOf(f)] !== undefined));
   // Text you asked PromoProof to add shows in place, marked as added.
   const added = activeFindings().filter((f) => f.insert && state.added[keyOf(f)]);
+  // A missing warning shows as a dashed gap where it belongs, until it is added. Selecting it opens its fix.
+  const missing = activeFindings().filter((f) => f.missing && !state.added[keyOf(f)] && !isFixed(f));
   const addedAfter = (at: number) => {
     for (const f of added) {
       if (insertAfterLine(f, splitLines(state.text)[0]) === at) {
-        doc.append(h('li', { class: 'added' }, h('span', { class: 'visually-hidden' }, 'Added: '), h('span', { class: 'line' }, h('ins', {}, f.insert ?? ''))));
+        // Text added a moment ago settles into place once. Later redraws leave it still.
+        const fresh = !shownAdded.has(keyOf(f));
+        shownAdded.add(keyOf(f));
+        doc.append(h('li', { class: fresh ? 'added fresh' : 'added' }, h('span', { class: 'visually-hidden' }, 'Added: '), h('span', { class: 'line' }, h('ins', {}, f.insert ?? ''))));
+      }
+    }
+    for (const f of missing) {
+      if (insertAfterLine(f, splitLines(state.text)[0]) === at) {
+        doc.append(
+          h(
+            'li',
+            { class: `missing-here ${SEV[f.severity].cls}` },
+            h('button', { type: 'button', onclick: () => openItem(keyOf(f)) }, h('b', {}, 'Missing here: '), h('span', {}, f.plain)),
+          ),
+        );
       }
     }
   };

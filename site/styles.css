@@ -706,13 +706,14 @@ section.panel[aria-labelledby='log-h'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   /* The words sit centred beside the showcase; on phones the showcase follows the intro. */
-  grid-template-rows: 1fr auto auto auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto auto auto 1fr;
   grid-template-areas:
     '. show'
     'title show'
     'lede show'
     'cta show'
     'proof show'
+    'for show'
     '. show';
   column-gap: 48px;
   padding-bottom: 48px;
@@ -734,6 +735,21 @@ section.panel[aria-labelledby='log-h'] {
 .hero .proof {
   grid-area: proof;
   margin-top: 28px;
+}
+
+.hero .made-for {
+  grid-area: for;
+  margin: 22px 0 0;
+  padding-top: 18px;
+  border-top: 1px solid var(--rule);
+  max-width: 36rem;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: var(--ink-2);
+}
+
+.hero .made-for b {
+  color: var(--ink);
 }
 
 .hero .hero-actions {
@@ -1154,22 +1170,72 @@ section.panel[aria-labelledby='log-h'] {
 }
 
 /* Nothing in the copy to mark, so the pin is an outline rather than a filled circle. */
-.review-notes .pin.add {
+.pin.add {
   background: var(--paper);
   color: var(--ink);
   box-shadow: inset 0 0 0 2px currentColor;
 }
 
-.review-notes .pin.add.must {
+.pin.add.must {
   color: var(--must);
 }
 
-.review-notes .pin.add.should {
+.pin.add.should {
   color: var(--should);
 }
 
-.review-notes .pin.add.check {
+.pin.add.check {
   color: var(--check);
+}
+
+/* Where a missing warning belongs: a dashed gap in the copy carrying the same number as its note. */
+.preview-doc .missing-line {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 2px 8px;
+  padding: 5px 12px 6px;
+  border: 1.5px dashed currentColor;
+  border-radius: var(--radius-sm);
+  font-size: 0.875rem;
+  line-height: 1.45;
+  color: var(--must);
+  background: color-mix(in srgb, var(--must-bg) 45%, transparent);
+}
+
+.preview-doc .missing-line.should {
+  color: var(--should);
+  background: color-mix(in srgb, var(--should-bg) 45%, transparent);
+}
+
+.preview-doc .missing-line.check {
+  color: var(--check);
+  background: color-mix(in srgb, var(--check-bg) 45%, transparent);
+}
+
+.missing-line .pin {
+  margin: 0;
+  vertical-align: baseline;
+  align-self: center;
+}
+
+.missing-label {
+  font-weight: 700;
+}
+
+.missing-text {
+  color: var(--ink);
+}
+
+.show-sheet.swap .missing-line {
+  animation: missing-in 520ms 260ms cubic-bezier(0.16, 1, 0.3, 1) backwards;
+}
+
+@keyframes missing-in {
+  from {
+    opacity: 0;
+    transform: scaleX(0.96);
+  }
 }
 
 .review-notes p {
@@ -1243,6 +1309,7 @@ section.panel[aria-labelledby='log-h'] {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .show-sheet.swap .missing-line,
   .show-sheet.swap > *,
   .running .show-tab[aria-selected='true'] .tab-fill {
     animation: none;
@@ -1253,7 +1320,7 @@ section.panel[aria-labelledby='log-h'] {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'title' 'lede' 'cta' 'show' 'proof';
+    grid-template-areas: 'title' 'lede' 'cta' 'show' 'proof' 'for';
     padding-bottom: 36px;
   }
   .hero .showcase {
@@ -2313,8 +2380,71 @@ section.panel[aria-labelledby='log-h'] {
 }
 
 .doc li.added,
+.doc li.missing-here,
 .doc li.blank {
   counter-increment: none;
+}
+
+.doc li.missing-here::before {
+  content: '+';
+  font-weight: 700;
+}
+
+.doc li.missing-here {
+  color: var(--must);
+  margin: 4px 0;
+}
+
+.doc li.missing-here.should {
+  color: var(--should);
+}
+
+.doc li.missing-here.check {
+  color: var(--check);
+}
+
+.doc li.missing-here button {
+  font: inherit;
+  font-size: 0.875rem;
+  line-height: 1.45;
+  text-align: left;
+  color: inherit;
+  background: transparent;
+  border: 1.5px dashed currentColor;
+  border-color: inherit;
+  border-radius: var(--radius-sm);
+  padding: 5px 10px 6px;
+  cursor: pointer;
+}
+
+.doc li.missing-here button span {
+  color: var(--ink);
+}
+
+.doc li.missing-here button:hover {
+  background: var(--surface-2);
+}
+
+.doc li.missing-here {
+  border-color: currentColor;
+}
+
+.doc li.added.fresh ins {
+  animation: settle 480ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+    background: var(--go-bg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doc li.added.fresh ins {
+    animation: none;
+  }
 }
 
 .doc li.blank {
