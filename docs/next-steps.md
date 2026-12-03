@@ -39,11 +39,13 @@ A rule that real reviewers find noisy gets tuned or cut, and the results get pub
    looked, with earlier findings marked fixed, open or new.
 3. **Optional AI review:** off by default, using the user's own key, adding judgment on context, tone
    and implied claims that patterns cannot see. The rules engine stays first and free.
-4. **Weekly rule watch:** a scheduled workflow that checks regulators' publication pages and opens an
-   issue when a rule or guidance note changes.
+4. **Weekly rule watch:** a scheduled workflow that checks regulators' publication pages and opens a
+   pull request marking any rule whose source changed, for a person to review.
 5. **Team playbook:** approved wording and dismissed patterns saved for a team and applied on the
    next check, kept on the team's own machine.
-6. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
+6. **More formats:** app store listings and event slides, each with its own example and benchmark
+   documents.
+7. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
    internal tools. The GitHub Action already exists.
 
 ## Cut, and why
