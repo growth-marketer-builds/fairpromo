@@ -2302,8 +2302,18 @@ section.panel[aria-labelledby='log-h'] {
   font-weight: 700;
 }
 
-.doc li.added {
+.doc li.added,
+.doc li.blank {
   counter-increment: none;
+}
+
+.doc li.blank {
+  height: 0.75em;
+  padding: 0;
+}
+
+.doc li.blank::before {
+  content: none;
 }
 
 .dismiss-box {

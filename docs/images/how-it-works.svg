@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 22 960 320" role="img" aria-labelledby="t d">
+  <title id="t">How PromoProof works</title>
+  <desc id="d">Your copy goes in, you answer three questions, PromoProof runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to an audit record.</desc>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#1B2A4A"/>
+    </marker>
+    <style>
+      text { font-family: Lexend, "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; fill: #1B2A4A; }
+      .h { font-size: 15px; font-weight: 700; }
+      .s { font-size: 13px; fill: #3F4A5C; }
+      .n { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
+      .box { fill: #FFFFFF; stroke: #D8D0C0; stroke-width: 1.5; }
+      .out { fill: #FFFFFF; stroke: #1F7A4D; stroke-width: 1.5; }
+      .l { stroke: #1B2A4A; stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect y="22" width="960" height="320" rx="16" fill="#F6F2EA"/>
+
+  <!-- Row 1 -->
+  <rect class="box" x="20" y="42" width="200" height="110" rx="10"/>
+  <circle cx="42" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="42" y="72" text-anchor="middle">1</text>
+  <text class="h" x="62" y="73">Your copy</text>
+  <text class="s" x="20" y="100"><tspan x="36">Paste it, or upload a</tspan><tspan x="36" dy="18">Word, PDF, Markdown,</tspan><tspan x="36" dy="18">text or HTML file</tspan></text>
+
+  <rect class="box" x="260" y="42" width="200" height="110" rx="10"/>
+  <circle cx="282" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="282" y="72" text-anchor="middle">2</text>
+  <text class="h" x="302" y="73">Three questions</text>
+  <text class="s"><tspan x="276" y="100">Type of copy, audience,</tspan><tspan x="276" dy="18">countries and channels</tspan></text>
+
+  <rect class="box" x="500" y="42" width="200" height="110" rx="10"/>
+  <circle cx="522" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="522" y="72" text-anchor="middle">3</text>
+  <text class="h" x="542" y="73">Rules check</text>
+  <text class="s"><tspan x="516" y="100">Only the rules for the</tspan><tspan x="516" dy="18">countries you picked</tspan></text>
+
+  <rect class="box" x="740" y="42" width="200" height="110" rx="10"/>
+  <circle cx="762" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="762" y="72" text-anchor="middle">4</text>
+  <text class="h" x="782" y="73">Findings</text>
+  <text class="s"><tspan x="756" y="100">The rule, its source,</tspan><tspan x="756" dy="18">why it matters and</tspan><tspan x="756" dy="18">how to fix it</tspan></text>
+
+  <line class="l" x1="220" y1="97" x2="258" y2="97" marker-end="url(#a)"/>
+  <line class="l" x1="460" y1="97" x2="498" y2="97" marker-end="url(#a)"/>
+  <line class="l" x1="700" y1="97" x2="738" y2="97" marker-end="url(#a)"/>
+
+  <!-- Branch to what you get -->
+  <path class="l" d="M840 152 V180 H120 V208" marker-end="url(#a)"/>
+  <line class="l" x1="360" y1="180" x2="360" y2="208" marker-end="url(#a)"/>
+
+  <!-- Row 2 -->
+  <rect class="out" x="20" y="210" width="200" height="110" rx="10"/>
+  <text class="h" x="36" y="241">Edits for Word</text>
+  <text class="s"><tspan x="36" y="268">Tracked changes, with</tspan><tspan x="36" dy="18">the reason for each one</tspan></text>
+
+  <rect class="out" x="260" y="210" width="200" height="110" rx="10"/>
+  <text class="h" x="276" y="241">Sign-off</text>
+  <text class="s"><tspan x="276" y="268">Marketing, then</tspan><tspan x="276" dy="18">compliance, then legal</tspan></text>
+
+  <rect class="out" x="500" y="210" width="200" height="110" rx="10"/>
+  <text class="h" x="516" y="241">Audit record</text>
+  <text class="s"><tspan x="516" y="268">Who approved what and</tspan><tspan x="516" dy="18">when, as a PDF or</tspan><tspan x="516" dy="18">spreadsheet</tspan></text>
+
+  <line class="l" x1="460" y1="265" x2="498" y2="265" marker-end="url(#a)"/>
+
+  <text class="s"><tspan x="740" y="252">Runs in your browser.</tspan><tspan x="740" dy="18">Nothing you paste leaves</tspan><tspan x="740" dy="18">your computer.</tspan></text>
+</svg>

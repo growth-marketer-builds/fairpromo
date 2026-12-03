@@ -40,10 +40,25 @@ Hi Sam,
 
 Our Global Growth Fund returned 14% this year, beating the FTSE 100.
 Your savings are safe with us.
-Top up before 31 December to use this year's allowance.
+Top up your ISA before 5 April to use this tax year's £20,000 allowance.
 Read our 2027 outlook on the Brindlemark Wealth blog.
 
 The Brindlemark Wealth team`,
+  },
+  {
+    id: 'institutional-blog',
+    persona: 'Hannah',
+    role: 'Marketing lead, institutional crypto platform',
+    label: 'Trading platform blog for funds and banks',
+    settings: { contentType: 'blog', audience: 'institutional', countries: ['GB'], excludedCountries: [], channels: ['website'] },
+    text: `Halvexa Prime: portfolio management and execution in one platform
+
+Most crypto desks at funds, banks and family offices still manage portfolios in one system, trade in another and reconcile in a spreadsheet. Halvexa Prime puts all three on one screen, connected to 30 exchanges and OTC desks.
+
+Our smart order router guarantees best execution on every order.
+We offer the lowest trading costs in the market, and clients cut their costs by 40% in their first year.
+
+Book a demo with our London team.`,
   },
   {
     id: 'adviser-blog',
@@ -53,9 +68,12 @@ The Brindlemark Wealth team`,
     settings: { contentType: 'blog', audience: 'retail', countries: ['US'], excludedCountries: [], channels: ['website'] },
     text: `Why our clients never worry about the market
 
+When markets fell sharply in March, our inbox filled with questions. Here is why our clients stayed calm.
+
 Our flagship portfolio returned 22% last year and has never had a losing year.
 Our AI predicts market turns before they happen, so you never miss a rally.
-Book a free call with a Larchwick Advisors planner.`,
+
+Want the same peace of mind? Book a free call with a Larchwick Advisors planner.`,
   },
   {
     id: 'token-release',
@@ -65,11 +83,14 @@ Book a free call with a Larchwick Advisors planner.`,
     settings: { contentType: 'press-release', audience: 'retail', countries: ['DE', 'FR'], excludedCountries: [], channels: ['website'] },
     text: `Veltrano Labs launches the VTN token across the EU
 
-BERLIN. Veltrano Labs today launched VTN, a token that can only go up in value.
+BERLIN, 2 December 2026. Veltrano Labs today launched VTN, a token that can only go up in value.
 Holders of its VTE euro stablecoin will earn 8% a year in rewards, paid daily.
 Built on the first AI-driven trading engine, VTN lists on major exchanges from 1 March.
 
-Ends.`,
+Ends.
+
+About Veltrano Labs
+Veltrano Labs builds trading tools for digital assets. It was founded in 2021 and is based in Berlin.`,
   },
   {
     id: 'daniel-release',
@@ -85,13 +106,16 @@ Ends.`,
     },
     text: `Ravensholt Asset Management's Global Income Fund reaches its five-year mark
 
-LONDON. Ravensholt Asset Management today announced that its Global Income Fund returned 6.1% a year over the five years to 31 December 2025, after fees. Source: Ravensholt Asset Management.
+LONDON, 2 December 2026. Ravensholt Asset Management today announced that its Global Income Fund returned 6.1% a year over the five years to 31 December 2025, after fees. Source: Ravensholt Asset Management.
 
-"Income funds have had a good few years as rates rose," said the chief investment officer. "We expect that to ease as rates come down, so we will keep the fund spread across many issuers."
+“Income funds have had a good few years as rates rose,” said the chief investment officer. “We expect that to ease as rates come down, so we will keep the fund spread across many issuers.”
 
 The fund is open to new investors from 1 February. Start investing today through your platform.
 
-Ends.`,
+Ends.
+
+Notes to editors
+Ravensholt Asset Management is an independent investment manager based in London, looking after £4.2 billion for 60,000 clients.`,
   },
   {
     id: 'lena-post',

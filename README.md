@@ -106,15 +106,7 @@ a guide, not a rule.
 
 ## How it works
 
-```mermaid
-flowchart LR
-  A[Your copy: paste, .docx, .pdf, .md, .txt, .html] --> B[Settings: type, audience, countries, channels]
-  B --> C[Rules engine: packs for those countries]
-  C --> D[Findings: rule, source, why, fix]
-  D --> E[Word file with comments and tracked changes]
-  D --> F[Sign-off: marketing, compliance, legal]
-  F --> G[Approval record: PDF and CSV]
-```
+![How PromoProof works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to an audit record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
 
 The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
 and gives the same answer every time, which is what a reviewer needs to trust it. An optional AI
@@ -128,7 +120,7 @@ optional first and last dates of use. Each entry stores a SHA-256 fingerprint of
 reviewed and of the entry before it, so an edit after approval shows up straight away. The exported
 PDF prints the fingerprint of the approved text, so anyone can check a copy against it later.
 
-![An exported approval record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, followed by the approved text](docs/images/approval-log.png)
+![An exported approval record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, then what PromoProof flagged and how each one was resolved, then the approved text](docs/images/approval-log.png)
 
 Limits, plainly: the record lives in the browser it was made in, and each reviewer's name is typed
 in, not a verified login. It is a working record of who approved what, not a secure audit trail.
@@ -189,7 +181,7 @@ anywhere else. The approval record is kept in your browser's local storage until
 
 PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A
 qualified compliance or legal professional must review and approve every communication before it is
-published. 'No issues found by PromoProof' does not mean a communication is compliant. The software is
+published. “No issues found by PromoProof” does not mean a communication is compliant. The software is
 provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 
 ## Licence

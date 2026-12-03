@@ -498,7 +498,7 @@ rules:
   # Comparisons and tax
   - id: uk-fca/comparisons-rankings
     title: Comparison or "best" claim with no source or basis
-    plain: 'Back up "best", "easiest" and other comparisons with a source.'
+    plain: 'Back up any "best", "lowest" or "easiest" claim with a source.'
     check: comparisons-rankings
     severity: medium
     explanation: >-
@@ -520,6 +520,7 @@ rules:
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'
       - '\b(?:beat(?:s|en|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+|every\s+|all\s+(?:the\s+)?)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street(?:\s+banks?)?|FTSE(?:\s+100)?|market|competitors?|index)\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
+      - '\b(?:the\s+)?lowest\s+(?:\w+\s+){0,2}(?:fees?|costs?|spreads?|prices?|charges?|commissions?)\s+(?:in|on)\s+the\s+(?:market|industry|UK)\b'
     unless:
       - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
     fix: >-
@@ -826,7 +827,7 @@ rules:
 
   - id: uk-fca/distribution-legend
     title: No "not for distribution" legend for a country it must not reach
-    plain: 'Add "not for distribution in" the countries it must not reach.'
+    plain: 'Say it is not for distribution where it must not reach.'
     check: audience-legend
     severity: low
     kind: distribution-legend

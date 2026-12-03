@@ -212,6 +212,8 @@ describe('uk-fca: comparisons and tax', () => {
     expect(ids('Top up your ISA before 5 April.')).not.toContain('uk-fca/comparisons-rankings');
     expect(ids('Example Exchange is the easiest place to buy it.')).toContain('uk-fca/comparisons-rankings');
     expect(ids('Our fund is the best in the market.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('We offer the lowest trading costs in the market.')).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Our fees are the lowest in five years.')).not.toContain('uk-fca/comparisons-rankings');
   });
 
   it('asks for the tax treatment warning', () => {

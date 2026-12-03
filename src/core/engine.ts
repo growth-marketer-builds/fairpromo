@@ -2,7 +2,7 @@ import type { CheckSettings, Finding, Report, Rule, RulePack, Severity } from '.
 import { readability } from './readability.js';
 
 export const DISCLAIMER =
-  "PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. 'No issues found by PromoProof' does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
+  "PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. “No issues found by PromoProof” does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
 
 /** Which packs cover which countries. The AI and advertising claims pack runs everywhere. */
 export const COUNTRY_PACKS: Record<string, string[]> = {
