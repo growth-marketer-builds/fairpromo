@@ -4,7 +4,7 @@ cases:
     settings: { contentType: email, audience: retail, countries: [GB], excludedCountries: [], channels: [email] }
     text: |
       Subject: The best Stocks and Shares ISA in the UK is back
-      Rated number one by thousands of customers, the Example Bank ISA lets you invest up to £20,000 a year.
+      Rated number one by thousands of customers, the Hollowmere Bank ISA lets you invest up to £20,000 a year.
       Every penny of growth is tax-free.
       Our Global Growth fund returned 22% last year.
       Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.
@@ -18,10 +18,10 @@ cases:
   - id: marcus-us-landing
     settings: { contentType: landing-page, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
     text: |
-      Example Invest: the best brokerage account for new investors
+      Fernhollow: the best brokerage account for new investors
       Our managed portfolios beat the S&P 500 and are on track to return 11% a year.
-      "I finally feel in control of my money," says Jordan, an Example Invest customer.
-      Example Invest is SEC-approved and a member of FINRA.
+      "I finally feel in control of my money," says Jordan, an Fernhollow customer.
+      Fernhollow is SEC-approved and a member of FINRA.
     expect:
       - { rule: us-finra/exaggerated-claims, line: 1 }
       - { rule: us-finra/comparison-differences, line: 2 }
@@ -36,10 +36,10 @@ cases:
   - id: marcus-us-factsheet
     settings: { contentType: deck, audience: professional, countries: [US], excludedCountries: [], channels: [email] }
     text: |
-      Example Bank Wealth Core Equity Composite, for financial professionals only
+      Hollowmere Bank Wealth Core Equity Composite, for financial professionals only
       Gross return of 14.2% in 2025.
       Backtested to 2005, the strategy would have returned 12% a year.
-      We recommended Example Corp in March before it doubled.
+      We recommended Quillmore Industries in March before it doubled.
     expect:
       - { rule: us-sec/gross-without-net, line: 2 }
       - { rule: us-sec/performance-periods, line: 2 }
@@ -51,9 +51,9 @@ cases:
   - id: marcus-us-tax-free
     settings: { contentType: ad, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
     text: |
-      Tax-free income from Example Municipal Bond Fund.
+      Tax-free income from Hollowmere Municipal Bond Fund.
       Investing involves risk, including possible loss of principal.
-      Example Bank Securities LLC, Member FINRA/SIPC.
+      Hollowmere Bank Securities LLC, Member FINRA/SIPC.
     expect:
       - { rule: us-finra/tax-free-claims, line: 1 }
       - { rule: us-finra/member-name, line: 0 }
@@ -61,9 +61,9 @@ cases:
   - id: marcus-us-clean
     settings: { contentType: landing-page, audience: retail, countries: [US], excludedCountries: [], channels: [website] }
     text: |
-      Example Invest: a simple way to start investing
+      Fernhollow: a simple way to start investing
       Build a diversified portfolio of low-cost ETFs, with fees shown before you buy.
       All investing involves risk, including the possible loss of the money you invest.
-      Example Invest is a brokerage service of Example Bank Securities LLC, Member FINRA/SIPC.
+      Fernhollow is a brokerage service of Hollowmere Bank Securities LLC, Member FINRA/SIPC.
     expect:
       - { rule: us-finra/member-name, line: 0 }

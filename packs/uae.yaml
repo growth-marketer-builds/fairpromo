@@ -1,0 +1,328 @@
+id: uae
+name: UAE financial and virtual asset marketing (VARA, DFSA, FSRA)
+regulator: >-
+  United Arab Emirates: Dubai Virtual Assets Regulatory Authority (VARA) for virtual assets, the
+  Dubai Financial Services Authority (DFSA) in the DIFC and the Financial Services Regulatory
+  Authority (FSRA) in ADGM
+jurisdictions: [AE]
+description: >-
+  Checks for marketing in or aimed at the UAE. Most rules come from VARA's Regulations on the
+  Marketing of Virtual Assets and Related Activities (2024), which cover any marketing of virtual
+  assets in or targeting the UAE: no promises of safety or guaranteed returns, no urgency, no calls
+  to buy, a prominent risk disclaimer, labelled paid posts and incentives cleared with VARA. The
+  rest come from the DFSA and FSRA rules on financial promotions in the two financial free zones:
+  say who you are and who regulates you, mark professional-only material, and warn about past
+  performance. Pattern checks only catch wording. They cannot tell which regulator licenses the
+  firm or whether VARA has confirmed an incentive.
+
+rules:
+  # Dubai VARA: virtual assets
+
+  - id: uae/va-safe-guaranteed
+    title: Virtual asset marketing that calls it safe, low risk or guaranteed
+    plain: 'Don''t call a virtual asset safe, low risk or guaranteed.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      VARA bans marketing that states or implies a virtual asset investment is safe or low risk, or
+      that returns are guaranteed.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.e
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Marketing must not state or imply that investments are safe, low risk or that returns are
+        guaranteed.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|APY|APR|rewards?|interest|payouts?)\b'
+      - '\b(?:returns?|income|profits?|gains?|yield|rewards?|payouts?)\b[^.\n]{0,25}\bguaranteed\b'
+      - '\brisk[- ]free\b'
+      - '\b(?:no|zero)\s+risk\b'
+      - '\blow[- ]risk\b'
+      - '\bsafe\s+(?:way|place|bet|investment|haven|option|choice|home)\b'
+      - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
+      - '\b(?:money|funds|crypto(?:assets?)?|bitcoin|BTC|coins?|assets|investments?|savings)\s+(?:is|are)\s+(?:always\s+)?(?:safe|protected)\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
+    unless:
+      - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|safe|low[- ]risk)\\b"
+    fix: >-
+      Remove "{match}". Describe the product plainly and say that virtual assets can lose some or all
+      of their value.
+
+  - id: uae/va-urgency
+    title: Urgency or fear of missing out in virtual asset marketing
+    plain: 'Remove the pressure to buy now.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      VARA bans marketing that states or implies urgency, or plays on a fear of missing out on
+      future gains if someone does not act.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.h
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Marketing must not state or imply any urgency, or create a fear of missing out on future
+        appreciation in value or profits due to inaction.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - "\\bdon(?:'|’)?t\\s+(?:miss\\s+out|get\\s+left\\s+behind|wait)\\b"
+      - '\b(?:FOMO|act\s+(?:now|fast|quickly)|last\s+chance|hurry|before\s+it(?:''|’)?s\s+too\s+late|now\s+or\s+never)\b'
+      - '\b(?:only|just)\s+\d+\s+(?:hours?|days?|spots?|places?)\s+(?:left|remaining|to\s+go)\b'
+      - '\b(?:offer|sale|deal|window)\s+(?:ends|closes|expires)\s+(?:soon|today|tonight|tomorrow|on\s+\w+|this\s+\w+|in\s+\d+)'
+      - '\b(?:limited[- ]time|ends\s+soon)\b'
+      - '\bbefore\s+(?:the\s+)?(?:price|it)\s+(?:goes\s+up|rises|moons|pumps|takes\s+off)\b'
+      - '\bbefore\s+(?:the\s+)?(?:next\s+)?(?:pump|rally|bull\s+run)\b'
+    fix: Remove "{match}". Give people the facts and let them decide in their own time.
+
+  - id: uae/va-call-to-buy
+    title: A call to buy or sell a virtual asset
+    plain: 'Don''t tell people to buy or sell a virtual asset.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Marketing of a virtual asset must not include a call to buy it, or any message directing
+      people to buy or sell it. Marketing a licensed service, such as opening an account, is not the
+      same as telling people to buy a particular asset, but the line is fine, so check the wording.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.3.a
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Marketing of or relating to a Virtual Asset must not include a call to buy, or other
+        messaging seeking, instructing or directing the purchase and/or sale of the Virtual Asset.
+    patterns:
+      - '\b(?:buy|sell|grab|get|load\s+up\s+on|stack|ape\s+into|swap\s+into)\s+(?:your\s+|some\s+|more\s+)?(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|crypto|\$[A-Z]{2,6}|[A-Z]{2,6}\s+tokens?|the\s+(?:token|coin|dip))\b(?!\s+wallets?)[^.\n]{0,20}\b(?:now|today|while|before)\b'
+      - '\b(?:buy|sell)\s+the\s+dip\b'
+      - '\b(?:buy|sell)\s+(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|crypto|\$[A-Z]{2,6})\s+(?:now|today)\b'
+      - '\bstart\s+(?:buying|trading)\s+(?:bitcoin|BTC|ether(?:eum)?|ETH|crypto)\s+(?:now|today)\b'
+      - '\bsell\s+before\s+(?:it|the\s+price)\s+(?:drops|falls|crashes)\b'
+    fix: >-
+      Remove "{match}". You can describe the service and how it works, but not direct people to buy
+      or sell a particular virtual asset.
+
+  - id: uae/va-easy-decisions
+    title: Investing in virtual assets made to sound simple or easy
+    plain: 'Don''t make investing sound simple or easy.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      VARA bans marketing that states or implies investment decisions are trivial, simple or easy.
+      Saying an app is quick to use is different from saying the decision to invest is easy.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.f
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Marketing must not state or imply that investment decisions are trivial, simple, or easy.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:investing|trading|buying)\s+(?:in\s+)?(?:crypto(?:currency)?|bitcoin|virtual\s+assets?|digital\s+assets?)?\s*(?:is|made)\s+(?:so\s+|really\s+|super\s+)?(?:easy|simple|effortless)\b'
+      - '\b(?:no[- ]brainer|easy\s+money|money\s+for\s+nothing)\b'
+      - '\b(?:easiest|simplest)\s+(?:way|place)\s+to\s+(?:invest|buy|trade)\b'
+      - '\bis\s+the\s+(?:easiest|simplest)\s+(?:way|place)\s+to\s+(?:invest|buy|trade)\b'
+      - '\bno\s+(?:experience|knowledge)\s+(?:needed|required|necessary)\b'
+    fix: >-
+      Remove "{match}". You can say the service is quick to use, but not that deciding to invest is
+      simple.
+
+  - id: uae/va-past-performance
+    title: Past gains used to suggest future gains
+    plain: 'Don''t suggest past gains will happen again.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      VARA bans marketing that states or implies that past performance guarantees, or is a sign of,
+      future results.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.g
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Marketing must not state or imply that past performance of investments guarantees, or is
+        indicative of future results.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:will|could|is\s+(?:about|set|going)\s+to)\s+do\s+it\s+again\b'
+      - '\bhistory\s+(?:shows|tells\s+us|says|proves)\b[^.\n]{0,60}\b(?:will|rise|go\s+up|recover|gains?)\b'
+      - '\b(?:proven|consistent)\s+track\s+record\b'
+      - '\b(?:more|bigger|further)\s+gains?\s+(?:ahead|to\s+come|are\s+coming)\b'
+      - '\b(?:has\s+always|always\s+has)\s+(?:recovered|bounced\s+back|gone\s+up|come\s+back)\b'
+      - '\bevery\s+(?:halving|cycle|dip)\s+(?:has\s+)?(?:led|leads|ended|ends)\s+(?:to|in|with)\s+(?:a\s+)?(?:new\s+(?:all[- ]time\s+)?highs?|gains?|rall(?:y|ies))\b'
+    fix: >-
+      Remove "{match}". If you show past figures, present them as history only, with no hint that they
+      will repeat.
+
+  - id: uae/va-risk-disclaimer
+    title: Virtual asset marketing without VARA's risk disclaimer
+    plain: 'Add the virtual asset risk disclaimer.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Marketing of a virtual asset must carry a prominent disclaimer that virtual assets may lose
+      their value in full or in part and are subject to extreme volatility. It must also say clearly
+      that investors can lose all the money they put in and have no financial protection. VARA sets
+      what the disclaimer must say, not exact words. A general crypto warning written for another
+      country may not cover every point.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.3.b and I.C.3.c
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Include a prominent disclaimer that Virtual Assets may lose their value in full or in part,
+        and are subject to extreme volatility; state clearly that the owner and/or investor in the
+        Virtual Asset can lose all the money or other value they invest, and does not benefit from
+        any form of financial protection.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    requires:
+      - '^(?=[\s\S]*in\s+full\s+or\s+in\s+part)(?=[\s\S]*\bextreme(?:ly)?\s+volatil)(?=[\s\S]*\blose\s+all)'
+    fix: >-
+      Add a prominent disclaimer near the main claim that says all of these: virtual assets may lose
+      their value in full or in part, they are subject to extreme volatility, investors can lose all
+      the money they invest, and they have no financial protection.
+    insert: 'Virtual assets may lose their value in full or in part and are subject to extreme volatility. You could lose all the money you invest, and you will not benefit from any form of financial protection.'
+    alsoCheck: Make the disclaimer prominent, near the main claim and in the same size and colour as the body text.
+
+  - id: uae/va-paid-post-label
+    title: Paid post about virtual assets not labelled as paid
+    plain: 'Label the post as paid.'
+    check: testimonials-endorsements
+    severity: high
+    kind: requires
+    explanation: >-
+      When a third party posts or presents virtual asset marketing in return for any payment or
+      benefit, the post must carry a clear and prominent notice that it is part of a paid
+      arrangement.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.k
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        If any Marketing involves any third-party Entities posting, publicising, or otherwise
+        presenting content in exchange for any form of remuneration or other value in kind, a clear
+        and prominent notification that such content was posted, publicised or otherwise presented
+        as part of a remunerated arrangement.
+    contentTypes: [influencer-post]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking|exchange)\b'
+    requires:
+      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+(?:partnership|promotion|post)\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|(?:^|\s)#paid\b'
+    fix: Put a clear label such as "Paid partnership" or "#ad" at the start of the post.
+    insert: 'Paid partnership. #ad'
+    insertFirst: true
+
+  - id: uae/va-incentive
+    title: Incentive in virtual asset marketing
+    plain: 'Check VARA has confirmed this incentive.'
+    check: incentives
+    severity: low
+    explanation: >-
+      Any money or non-money incentive linked to a virtual asset, such as a sign-up bonus, free coins
+      or cashback, must not distract or mislead investors, and must receive a compliance
+      confirmation from VARA before it runs.
+    source:
+      citation: VARA Marketing Regulations 2024, I.C.2.l
+      url: https://rulebooks.vara.ae/entiresection/337
+      checked: '2026-12-03'
+      basis: >-
+        Entities offering any monetary or non-monetary incentive in relation to any Virtual Asset or
+        any product and/or service related to any VA Activity must ensure all such incentives are
+        not used in such a way that they are likely to divert or mislead investors' focus, and
+        receive a compliance confirmation from VARA.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:sign[- ]up|welcome|joining|deposit|trading|referral)\s+(?:bonus|reward|gift|credit)s?\b'
+      - '\b(?:get|earn|receive|claim|win)\s+(?:[£$€]|AED\s?|USD\s?)?\d[\d,.]*\s*(?:AED|USD|USDT|USDC)?\s+(?:in\s+)?(?:free|bonus)\b'
+      - '\bfree\s+(?:crypto|bitcoin|BTC|ETH|coins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|shares?|trades?)\b'
+      - '\b(?:cashback|airdrops?|refer\s+a\s+friend)\b'
+      - '\bzero\s+fees?\s+(?:for|on)\s+your\s+first\b'
+    fix: >-
+      Make sure VARA has given a compliance confirmation for "{match}" and that the incentive does not
+      distract from the risks.
+
+  # DFSA (DIFC) and FSRA (ADGM): financial promotions
+
+  - id: uae/firm-status
+    title: No firm name and regulatory status
+    plain: 'Say who you are and who regulates you.'
+    check: missing-disclosure
+    severity: low
+    kind: requires
+    explanation: >-
+      In the DIFC and ADGM a financial promotion must include the firm's name and regulatory status,
+      and in the DIFC its address too. VARA has no general rule like this, so if the firm is
+      licensed by VARA only, this may not apply.
+    source:
+      citation: DFSA Rulebook GEN 3.5.1(1)(b); FSRA Rulebook COBS 3.2.4
+      url: https://dfsaen.thomsonreuters.com/rulebook/gen-351
+      checked: '2026-12-03'
+      basis: >-
+        A Person must take reasonable care to ensure that any Financial Promotion it makes in or from
+        the DIFC includes the Person's name, address and regulatory status (DFSA GEN 3.5.1). Marketing
+        Material must contain the name of the Authorised Person and its regulatory status (FSRA COBS
+        3.2.4).
+    when:
+      - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
+      - '\b(?:fund|portfolio|shares|stocks|bonds?|wealth|trading|brokerage|crypto(?:assets?)?|bitcoin|virtual\s+assets?)\b'
+    requires:
+      - '\b(?:regulated|licensed|authori[sz]ed|supervised)\s+by\s+(?:the\s+)?\[?(?:the\s+)?(?:DFSA|Dubai\s+Financial\s+Services\s+Authority|FSRA|Financial\s+Services\s+Regulatory\s+Authority|VARA|Virtual\s+Assets\s+Regulatory\s+Authority|SCA|Securities\s+and\s+Commodities\s+Authority|Central\s+Bank)'
+    fix: Add a line with the firm's full name, address and who regulates it.
+    insert: '[Firm name], [address], is regulated by the [DFSA, FSRA or VARA].'
+
+  - id: uae/professional-only
+    title: Professional or institutional material without a professional-only statement
+    plain: 'Say only professional clients should act on it.'
+    check: audience-legend
+    severity: medium
+    kind: audience-legend
+    explanation: >-
+      In the DIFC and ADGM, material meant only for professional clients must say so clearly and
+      say that no one else should act on it.
+    source:
+      citation: DFSA Rulebook GEN 3.5.1(1)(c); FSRA Rulebook COBS 3.2.4
+      url: https://dfsaen.thomsonreuters.com/rulebook/gen-351
+      checked: '2026-12-03'
+      basis: >-
+        Where a Financial Promotion is intended only for Professional Clients, it must contain a
+        clear statement that only a Person meeting the criteria for a Professional Client should
+        act upon it (DFSA GEN 3.5.1(1)(c)).
+    fix: Add the statement at the top of the piece.
+    insert: 'For Professional Clients only, not for retail clients. Only a person meeting the criteria for a Professional Client should act on this.'
+
+  - id: uae/past-performance-warning
+    title: Past performance shown to retail clients without the warning
+    plain: 'Add the past performance warning.'
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      In the DIFC, a promotion to retail clients that refers to past performance must carry a
+      prominent warning that past performance is not necessarily a reliable indicator of future
+      performance.
+    source:
+      citation: DFSA Rulebook GEN 3.5.1(1)(d)
+      url: https://dfsaen.thomsonreuters.com/rulebook/gen-351
+      checked: '2026-12-03'
+      basis: >-
+        Where a Financial Promotion is intended for a Retail Client and refers to past performance,
+        it must contain a prominent warning that past performance is not necessarily a reliable
+        indicator of future performance.
+    audiences: [retail]
+    when:
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\btrack\s+record\b'
+    requires:
+      - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?a\s+(?:reliable\s+)?(?:indicator|guide)'
+    fix: Add a prominent warning next to the figures.
+    insert: 'Past performance is not necessarily a reliable indicator of future performance.'

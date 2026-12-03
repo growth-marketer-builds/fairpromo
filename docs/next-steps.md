@@ -5,8 +5,8 @@ What is planned, in order, and what was cut.
 ## Validate with real people first
 
 The personas and walkthroughs so far were simulated by the maintainer, and the benchmark documents
-were written by the same person who wrote the rules. Before more packs, the plan is to test with the
-people it is for:
+were written by the same person who wrote the rules. The next step is to test with the people it is
+for:
 
 1. **Five sessions each** with financial content marketers and compliance reviewers, using their own
    anonymised copy. Measure how many of their reviewer's real comments PromoProof flagged first.
@@ -31,10 +31,10 @@ A rule that real reviewers find noisy gets tuned or cut, and the results get pub
 
 ## Planned
 
-1. **More rule packs:** Canada (CIRO and the Canadian Securities Administrators), Asia Pacific
-   (Singapore MAS, Hong Kong SFC, Australia ASIC) and the Middle East (Dubai VARA, DFSA, Abu Dhabi
-   FSRA, Saudi Capital Market Authority). Each rule is checked against the regulator's own text
-   before it ships.
+1. **Local review of the newer packs:** a compliance professional in each of Canada, Singapore, Hong
+   Kong, Australia, the UAE and Saudi Arabia reads the rules for their market, and the findings are
+   published here. Then the gaps the demo already names: Canadian investment dealer rules, onshore
+   UAE rules, Saudi crypto rules and Japan.
 2. **Re-review only what changed:** show compliance and legal the lines that changed since they last
    looked, with earlier findings marked fixed, open or new.
 3. **Optional AI review:** off by default, using the user's own key, adding judgment on context, tone

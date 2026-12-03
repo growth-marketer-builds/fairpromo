@@ -209,4 +209,34 @@ I put £500 into staking on Kestrova and got 11% back.
 Use my code for a sign-up bonus. Link in bio.
 Don't invest unless you're prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.`,
   },
+  {
+    id: 'dubai-post',
+    persona: 'Lena',
+    role: 'Social lead, crypto exchange',
+    label: 'Crypto launch post for the UAE',
+    settings: { contentType: 'social-post', audience: 'retail', countries: ['AE'], excludedCountries: [], channels: ['public-social'] },
+    text: `Kestrova is live in the UAE. Buy bitcoin now with zero fees.
+Your crypto is safe with us, and staking rewards are guaranteed.
+Only 48 hours left to claim your welcome bonus.`,
+  },
+  {
+    id: 'hong-kong-release',
+    persona: 'Daniel',
+    role: 'PR manager, asset manager',
+    label: 'Fund launch press release for Hong Kong',
+    settings: { contentType: 'press-release', audience: 'retail', countries: ['HK'], excludedCountries: [], channels: ['website', 'email'] },
+    text: `Ravensholt Asia Income Fund now available to Hong Kong investors
+HONG KONG. The SFC-authorised Ravensholt Asia Income Fund returned 9.4% in 2025.
+Investors can look forward to a safe income every month.`,
+  },
+  {
+    id: 'australia-post',
+    persona: 'Priya',
+    role: 'Content marketer, fintech app',
+    label: 'Investing app launch post for Australia',
+    settings: { contentType: 'social-post', audience: 'retail', countries: ['AU'], excludedCountries: [], channels: ['public-social'] },
+    text: `Moorvane is here, Australia. Free trading on every ASX share, with just one low fee.
+Our growth portfolio returned 11.3% last year.
+Perfect for everyone. Terms in the link in bio.`,
+  },
 ];

@@ -2,7 +2,7 @@
 
 Six fictional people PromoProof is designed and tested against. Every feature has to help at least one
 of them. The benchmark documents in `bench/cases/` are written in their voices, and all companies in
-them are invented and named "Example".
+them are invented, with made-up names checked against web searches.
 
 | Persona | Role | Daily bottleneck | Fear | What PromoProof does for them |
 | --- | --- | --- | --- | --- |

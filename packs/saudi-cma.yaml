@@ -1,0 +1,196 @@
+id: saudi-cma
+name: Saudi Arabia securities and fund advertising (CMA)
+regulator: Kingdom of Saudi Arabia, Capital Market Authority (CMA)
+jurisdictions: [SA]
+description: >-
+  Checks for advertisements of securities and investment funds in Saudi Arabia under the CMA's
+  Capital Market Institutions Regulations (Annex 5.1, amended January 2026) and Investment Funds
+  Regulations (Article 72, amended May 2025): the licence statement, no price forecasts or projected
+  returns, "guaranteed" only with a third-party guarantee, past performance with its source and
+  warning, a warning that values can fall, and disclosure of paid promotion. The CMA publishes its
+  English texts as unofficial translations, and the Arabic text governs. Pattern checks only catch
+  wording.
+
+rules:
+  - id: saudi-cma/licence-statement
+    title: No statement that the firm is licensed by the CMA
+    plain: 'Say the firm is licensed by the Capital Market Authority.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      A capital market institution must state clearly, on every advertisement and communication to
+      the public, that it is licensed by the Capital Market Authority, and give its name and address.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Article 26(b) and Annex 5.1(5)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        A capital market institution must clearly state that it has obtained a license from the
+        Authority on all communications, advertisements and notices that are issued to the public.
+        The advertisement must state the name and address of the capital market institution and
+        that the capital market institution is authorised by the Authority.
+    when:
+      - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
+      - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?|brokerage|trading\s+account)\b'
+    requires:
+      - '\b(?:licensed|authori[sz]ed|regulated)\s+by\s+(?:the\s+)?(?:CMA|Capital\s+Market\s+Authority)\b'
+    fix: Add a line with the firm's name and address and a statement that it is licensed by the Capital Market Authority.
+    insert: '[Firm name], [address], is licensed by the Capital Market Authority.'
+
+  - id: saudi-cma/forecast
+    title: Forecast of a price or a projected return
+    plain: 'Remove the price forecast or projected return.'
+    check: forward-looking
+    severity: high
+    explanation: >-
+      An advertisement must not forecast the future price of a security, and an advertisement for a
+      public fund must not project or predict its total return or performance.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(3); Investment Funds Regulations, Article 72(i)(1)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        An advertisement must not forecast the possible future price of securities (CMIR Annex 5.1).
+        A securities advertisement may not include a projection or prediction of the total return or
+        investment performance of the public fund (IFR Article 72).
+    patterns:
+      - '\b(?:projected|forecast|expected|target(?:ed)?|estimated|anticipated)\s+(?:annual\s+)?(?:returns?|yield|performance|price|growth\s+of\s+\d)'
+      - '\b(?:will|is\s+(?:set|going|expected)\s+to)\s+(?:hit|reach|rise\s+to|climb\s+to|be\s+worth|double|triple)\b[^.\n]{0,25}(?:SAR|SR|[$£€]|\d+(?:\.\d+)?\s*%|riyals?)'
+      - '\b(?:aims?|aiming|targets?|targeting)\s+(?:to\s+(?:return|deliver|grow|yield|earn)\s+)?(?:an?\s+)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate)\s+(?:annual\s+)?(?:returns?|growth|gains?)\s+of\b'
+      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise)\s+(?:by\s+)?(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+    fix: Remove "{match}". Describe what the fund or security invests in and its risks, not where its price or return will go.
+
+  - id: saudi-cma/guaranteed
+    title: Security or fund described as guaranteed
+    plain: 'Only say "guaranteed" if a third party guarantees it.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      An advertisement must not describe a security as guaranteed unless a third party has a legally
+      enforceable arrangement to meet investors' claims under the guarantee in full.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(6)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        The advertisement must not describe a security as guaranteed unless there is a legally
+        enforceable arrangement with a third party who undertakes to meet in full an investor's
+        claim under the guarantee.
+    patterns:
+      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|dividends?|payouts?|capital)\b'
+      - '\b(?:capital|principal|returns?|income|profits?|dividends?)\s+(?:is\s+|are\s+)?(?:fully\s+|100%\s+)?guaranteed\b'
+    unless:
+      - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)[A-Z]'
+      - '\bguarantor\b'
+      - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+    fix: >-
+      Remove "{match}", or name the third party that guarantees it and say what the guarantee covers
+      and on what terms.
+
+  - id: saudi-cma/past-performance-warning
+    title: Past performance without the warning
+    plain: 'Add the past performance warning.'
+    check: performance-claims
+    severity: high
+    kind: requires
+    explanation: >-
+      An advertisement that shows past performance must warn that past performance is not
+      necessarily a guide to future performance, must not pick figures to exaggerate it, and must
+      state where the figures come from.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(9)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        Information on past performance must not be selected so as to exaggerate the performance,
+        must state the source of the information, and must warn that past performance is not
+        necessarily a guide to future performance.
+    when:
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\btrack\s+record\b'
+    requires:
+      - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?a\s+(?:reliable\s+)?(?:indicator|guide)'
+    fix: Add the warning next to the figures and say where they come from.
+    insert: 'Past performance is not necessarily a guide to future performance.'
+
+  - id: saudi-cma/performance-source
+    title: Past performance without a source
+    plain: 'Say where the performance figures come from.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      Past performance in an advertisement must state the source of the information.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(9)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        Information on past performance must state the source of the information.
+    when:
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+    requires:
+      - '\bsource\s*:'
+      - '\b(?:according\s+to|data\s+from|figures\s+from|calculated\s+by)\b'
+    fix: Add the source and the period next to the figures.
+    insert: 'Source: [data provider], [period].'
+
+  - id: saudi-cma/value-may-fall
+    title: No warning that values can fall
+    plain: 'Say the value can fall and investors may get back less.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Where the price or value of a security can go up and down, the advertisement must say that
+      prices, values or income may fall and, where it applies, that investors may get back less than
+      they put in.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(13); Investment Funds Regulations, Article 72(c)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        Where the securities can fluctuate in price or value, a statement must be made that prices,
+        values or income may fall and, if applicable, a warning that the investor may get back less
+        than he invested.
+    when:
+      - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
+      - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?)\b'
+    requires:
+      - '\b(?:prices?|values?|income)\b[^.\n]{0,40}\b(?:may|can|could|might)\s+(?:fall|go\s+down|decrease|drop)'
+      - 'may\s+get\s+back\s+less'
+      - 'may\s+increase\s+or\s+decrease'
+    fix: Add a plain warning near the main claim.
+    insert: 'The value of investments and any income from them may fall as well as rise, and you may get back less than you invested.'
+
+  - id: saudi-cma/paid-promotion
+    title: Paid promotion without saying the person was paid
+    plain: 'Say the person was paid to share this.'
+    check: testimonials-endorsements
+    severity: high
+    kind: requires
+    explanation: >-
+      If a firm approves an advertisement for someone else to share, it must include a clear
+      statement that the person sharing it has received, or will receive, a benefit for doing so.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(12)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-03'
+      basis: >-
+        If the contents of the advertisement are approved by the capital market institution to be
+        communicated by another person, the advertisement must include a statement disclosing
+        clearly, fairly and not misleadingly that such person has received or will receive benefits
+        in return for communicating that advertisement.
+    contentTypes: [influencer-post]
+    when:
+      - '\b(?:invest(?:ing|ment|ments)?|fund|portfolio|shares|stocks|sukuk|trading|broker(?:age)?|app)\b'
+    requires:
+      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+(?:partnership|promotion|post)\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\b(?:I\s+was|I(?:''|’)m|I\s+am)\s+paid\b'
+    fix: Add a clear statement at the start that you were paid, or will be paid, to share this.
+    insert: 'Paid partnership: I am paid by [firm] to share this. #ad'
+    insertFirst: true

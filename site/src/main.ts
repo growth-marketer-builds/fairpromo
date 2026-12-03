@@ -203,7 +203,7 @@ const state: State = {
 
 // A US investment adviser follows the SEC Marketing Rule, a broker-dealer follows FINRA Rule 2210.
 type UsFirm = 'both' | 'adviser' | 'broker';
-const COMING_NEXT = 'Coming next: Canada, Asia Pacific and the Middle East.';
+const PACKS_NOTE = 'PromoProof has rules for these places so far.';
 let usFirm: UsFirm = store<UsFirm>('usFirm', 'both');
 function runSettings(): CheckSettings {
   const s = state.settings;
@@ -744,7 +744,7 @@ function setupStatic() {
     if (!hasPack) continue;
     countries.append(h('label', {}, h('input', { type: 'checkbox', name: 'country', value: code, onchange: readCountries }), name));
   }
-  $('packs-note').textContent = COMING_NEXT;
+  $('packs-note').textContent = PACKS_NOTE;
   const firm = $('us-firm');
   for (const [value, label] of [
     ['adviser', 'An investment adviser (SEC rules)'],
@@ -884,7 +884,7 @@ function readCountries() {
   state.settings.countries = readChecked('country').flatMap((c) => (c === 'EU' ? ['FR'] : [c]));
   $('us-firm-q').hidden = !state.settings.countries.includes('US');
   if (state.settings.countries.length) {
-    $('packs-note').textContent = COMING_NEXT;
+    $('packs-note').textContent = PACKS_NOTE;
     $('packs-note').classList.remove('error');
   }
 }
@@ -1100,6 +1100,12 @@ function renderHead() {
   if (crypto && state.settings.countries.includes('US')) gaps.push('PromoProof has no US crypto rules yet, so crypto claims for the US were not checked.');
   const eu = state.settings.countries.some((c) => COUNTRY_PACKS[c]?.includes('eu-mica'));
   if (eu && !crypto) gaps.push('The EU pack covers crypto-asset rules (MiCA) only, so other EU investment rules were not checked.');
+  const has = (code: string) => state.settings.countries.includes(code);
+  const fund = /\b(?:funds?|ETFs?|unit\s+trusts?)\b/i.test(state.text);
+  if (has('HK') && !crypto && !fund) gaps.push('The Hong Kong pack covers funds and crypto platforms only, so other products were not checked.');
+  if (has('AE') && !crypto) gaps.push('The UAE pack covers crypto (VARA) and the DIFC and ADGM free zones, so onshore UAE rules were not checked.');
+  if (has('SA') && crypto) gaps.push('PromoProof has no Saudi crypto rules, so crypto claims for Saudi Arabia were not checked.');
+  if (has('CA') && !crypto) gaps.push('The Canada pack uses the mutual fund dealer rules, so rules for investment dealers were not checked.');
   $('coverage-note').hidden = gaps.length === 0;
   $('coverage-note').textContent = gaps.join(' ');
 }
