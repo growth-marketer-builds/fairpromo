@@ -11,21 +11,22 @@ import {
 } from 'docx';
 import type { ICommentOptions, ParagraphChild } from 'docx';
 import { insertAfterLine, longDate, splitLines } from '../core/engine.js';
+import { keepRevisions } from '../core/fixes.js';
+import type { Revision } from '../core/fixes.js';
 import type { Finding, Report } from '../core/types.js';
 
-/** A rewrite the user accepted: replace [start, end) on a line with new text, as a tracked change. */
-export interface Revision {
-  line: number;
-  start: number;
-  end: number;
-  replacement: string;
-}
+export type { Revision } from '../core/fixes.js';
 
 export interface DocxOptions {
   /** Accepted rewrites, shown as tracked deletions and insertions. */
   revisions?: Revision[];
   /** Add each missing required element (risk warnings, legends) as a tracked insertion. Default true. */
   insertMissing?: boolean;
+  /**
+   * The wording the writer chose to add. When set, only these are inserted, so accepting every tracked
+   * change in Word gives exactly the text that was fixed and signed off. The rest stay as comments.
+   */
+  added?: (f: Finding) => boolean;
   /** Name shown on the tracked changes and comments. Default "PromoProof". */
   author?: string;
   date?: Date;
@@ -69,33 +70,40 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   }
 
   // The first comment carries the summary and the disclaimer, so every export has it.
-  const summaryId = addComment([report.summary, report.disclaimer]);
+  const summaryId = addComment([report.summary, ...report.notCovered.map((n) => `Not checked: ${n}`), report.disclaimer]);
 
-  const revisions = dropOverlaps((options.revisions ?? []).filter((r) => r.line >= 0 && r.end >= r.start));
-  // Findings that come with text to add (a risk warning, a legend) get their own inserted paragraph.
-  // The rest are comments on the exact words flagged.
+  const revisions = keepRevisions(options.revisions ?? []);
+  // Findings with text to add (a risk warning, a legend) get their own inserted paragraph, placed
+  // where the page puts it. Everything else is a comment on the words flagged or on its line.
   const isInline = (f: Finding) => !f.missing && f.line >= 0 && f.end > f.start;
   const inline = report.findings.filter(isInline);
-  const lineLevel = report.findings.filter((f) => !isInline(f));
   const insertMissing = options.insertMissing ?? true;
   const resolved = options.resolved ?? (() => false);
+  const inserts = (f: Finding) => !!f.insert && (options.added ? options.added(f) : insertMissing && !isInline(f));
 
-  // Missing elements go after the line that triggered them, or at the top for whole-document findings.
   const insertsAfter = new Map<number, Finding[]>();
-  for (const f of lineLevel) {
-    const key = insertAfterLine(f, lines[0]);
-    insertsAfter.set(key, [...(insertsAfter.get(key) ?? []), f]);
+  const onLine = new Map<number, Finding[]>();
+  for (const f of report.findings) {
+    if (inserts(f)) {
+      const key = insertAfterLine(f, lines[0]);
+      insertsAfter.set(key, [...(insertsAfter.get(key) ?? []), f]);
+    } else if (!isInline(f)) {
+      // No new paragraph for a comment alone, so the Word text stays the same as the signed text.
+      const key = Math.max(f.line, 0);
+      onLine.set(key, [...(onLine.get(key) ?? []), f]);
+    }
   }
 
   const paragraphs: Paragraph[] = [];
   const insertParagraphs = (key: number) => {
     for (const f of insertsAfter.get(key) ?? []) {
-      const inserted = insertMissing && !!f.insert;
-      const id = addComment(commentText(f, resolved(f), inserted && !resolved(f)));
-      const children: ParagraphChild[] = [new CommentRangeStart(id)];
-      if (inserted) children.push(new InsertedTextRun({ text: f.insert, id: nextId++, author, date }));
-      children.push(new CommentRangeEnd(id), new TextRun({ children: [new CommentReference(id)] }));
-      paragraphs.push(new Paragraph({ children }));
+      const done = resolved(f);
+      const id = addComment(commentText(f, done, !done));
+      paragraphs.push(
+        new Paragraph({
+          children: [new CommentRangeStart(id), new InsertedTextRun({ text: f.insert, id: nextId++, author, date }), new CommentRangeEnd(id), new TextRun({ children: [new CommentReference(id)] })],
+        }),
+      );
     }
   };
 
@@ -109,9 +117,10 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
       author,
       date,
     );
-    if (i === 0) {
-      children.unshift(new CommentRangeStart(summaryId));
-      children.push(new CommentRangeEnd(summaryId), new TextRun({ children: [new CommentReference(summaryId)] }));
+    const anchors = [...(i === 0 ? [summaryId] : []), ...(onLine.get(i) ?? []).map((f) => addComment(commentText(f, resolved(f), false)))];
+    for (const id of anchors) {
+      children.unshift(new CommentRangeStart(id));
+      children.push(new CommentRangeEnd(id), new TextRun({ children: [new CommentReference(id)] }));
     }
     paragraphs.push(new Paragraph({ children }));
     insertParagraphs(i);
@@ -167,14 +176,6 @@ function lineChildren(
     out.push(deleted ? new DeletedTextRun({ text: segment, id: newId(), author, date }) : new TextRun(segment));
   }
   return out;
-}
-
-function dropOverlaps(revisions: Revision[]): Revision[] {
-  const kept: Revision[] = [];
-  for (const r of [...revisions].sort((a, b) => a.line - b.line || a.start - b.start)) {
-    if (!kept.some((k) => k.line === r.line && r.start < k.end && k.start < r.end)) kept.push(r);
-  }
-  return kept;
 }
 
 /** Word file as bytes, for the command line. */

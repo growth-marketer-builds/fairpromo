@@ -2,6 +2,7 @@ id: saudi-cma
 name: Saudi Arabia securities and fund advertising (CMA)
 regulator: Kingdom of Saudi Arabia, Capital Market Authority (CMA)
 jurisdictions: [SA]
+products: [investments]
 description: >-
   Checks for advertisements of securities and investment funds in Saudi Arabia under the CMA's
   Capital Market Institutions Regulations (Annex 5.1, amended January 2026) and Investment Funds

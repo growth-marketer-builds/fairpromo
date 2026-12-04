@@ -2,6 +2,7 @@ id: sg-mas
 name: Singapore investment and crypto advertising (MAS)
 regulator: Singapore, Monetary Authority of Singapore (MAS)
 jurisdictions: [SG]
+products: [investments]
 description: >-
   Checks for marketing in Singapore. For crypto (digital payment tokens), MAS guidelines PS-G02
   bar marketing to the general public through public ads and influencers, bar playing down the
@@ -19,6 +20,7 @@ rules:
     plain: 'Don''t market crypto services through public ads or influencers.'
     check: restricted-products
     severity: high
+    products: [crypto]
     kind: reminder
     explanation: >-
       MAS expects crypto (digital payment token) service providers not to market their services to
@@ -47,6 +49,7 @@ rules:
     plain: 'Don''t play down the risks of crypto.'
     check: promissory-language
     severity: high
+    products: [crypto]
     explanation: >-
       Even on their own channels, crypto service providers must not trivialise the risks of trading
       crypto in a way that contradicts the risk warnings they are required to give.
@@ -80,6 +83,7 @@ rules:
     plain: 'Remove the crypto sign-up, referral or trading reward.'
     check: incentives
     severity: high
+    products: [crypto]
     explanation: >-
       MAS has barred crypto service providers from offering retail customers incentives, in money or
       otherwise, that are meant to entice them to trade, such as sign-up, referral and trading
@@ -135,6 +139,7 @@ rules:
     plain: 'Don''t suggest profit without risk or a guarantee with no guarantor.'
     check: promissory-language
     severity: high
+    products: [investments, crypto]
     explanation: >-
       A product advertisement does not give a fair and balanced view if it gives the impression that
       investors can profit without risk, compares the product to a deposit, or says the principal or the return is guaranteed without

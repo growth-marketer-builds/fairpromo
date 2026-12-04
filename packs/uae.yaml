@@ -5,6 +5,7 @@ regulator: >-
   Dubai Financial Services Authority (DFSA) in the DIFC and the Financial Services Regulatory
   Authority (FSRA) in ADGM
 jurisdictions: [AE]
+products: [crypto]
 description: >-
   Checks for marketing in or aimed at the UAE. Most rules come from VARA's Regulations on the
   Marketing of Virtual Assets and Related Activities (2024), which cover any marketing of virtual
@@ -256,6 +257,7 @@ rules:
     plain: 'Say who you are and who regulates you.'
     check: missing-disclosure
     severity: low
+    products: []
     kind: requires
     explanation: >-
       In the DIFC and ADGM a financial promotion must include the firm's name and regulatory status,
@@ -283,6 +285,7 @@ rules:
     plain: 'Say only professional clients should act on it.'
     check: audience-legend
     severity: medium
+    products: [investments, crypto]
     kind: audience-legend
     explanation: >-
       In the DIFC and ADGM, material meant only for professional clients must say so clearly and
@@ -303,6 +306,7 @@ rules:
     plain: 'Add the past performance warning.'
     check: performance-claims
     severity: high
+    products: [investments, crypto]
     kind: requires
     explanation: >-
       In the DIFC, a promotion to retail clients that refers to past performance must carry a

@@ -2,6 +2,7 @@ id: us-finra
 name: US broker-dealer communications (FINRA)
 regulator: Financial Industry Regulatory Authority (FINRA)
 jurisdictions: [US]
+products: [investments, crypto]
 description: >-
   Checks for US broker-dealer communications with the public under FINRA Rule 2210: promissory and
   exaggerated claims, predictions of performance, tax-free claims, comparisons, testimonials and

@@ -6,6 +6,8 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 import { extname, join, normalize, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { readFileSync } from 'node:fs';
+import JSZip from 'jszip';
 
 const require = createRequire(import.meta.url);
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
@@ -33,6 +35,13 @@ const server = createServer(async (req, res) => {
 });
 await new Promise((r) => server.listen(0, '127.0.0.1', r));
 const url = `http://127.0.0.1:${server.address().port}/`;
+
+// What Word shows after "Accept all changes": tracked insertions kept, tracked deletions gone.
+function acceptedText(doc) {
+  const decode = (t) => t.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const paras = [...doc.matchAll(/<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>/g)].map((m) => m[1].replace(/<w:del\s[\s\S]*?<\/w:del>/g, ''));
+  return paras.map((p) => [...p.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => decode(m[1])).join('')).join('\n');
+}
 
 const problems = [];
 const browser = await chromium.launch();
@@ -85,6 +94,16 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await page.click('details.item[open] button:has-text("Swap it in for me")');
     if (!/1 of 5 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear it and count the one it raised`);
     if (await page.isHidden('#raised')) problems.push(`${where}: a warning placed too low after a fix was not reported`);
+
+    // The Word file holds exactly what the page shows: the swap is in it, and nothing the writer did not add.
+    {
+      const [d] = await Promise.all([page.waitForEvent('download'), page.click('#export-docx')]);
+      const zip = await JSZip.loadAsync(readFileSync(await d.path()));
+      const word = acceptedText(await zip.file('word/document.xml').async('string'));
+      const original = await page.inputValue('#editor');
+      if (word.split('\n').length !== original.split('\n').length) problems.push(`${where}: the Word file added lines the writer never added`);
+      if (!/lose all the money you invest/.test(word)) problems.push(`${where}: the Word file is missing the warning the writer swapped in`);
+    }
 
     // A marked word opens its item in the list.
     await page.click('.doc mark >> nth=0');

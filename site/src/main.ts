@@ -1,6 +1,6 @@
-import { check, COUNTRY_PACKS, countryLabel, DISCLAIMER, insertAfterLine, longDate, PACKS, packsForCountries, splitLines } from '../../src/core/index.js';
-import { CHANNEL_LABELS, CONTENT_TYPES } from '../../src/core/types.js';
-import type { Audience, Channel, CheckSettings, ContentType, Finding, Report, Severity } from '../../src/core/types.js';
+import { applyFixes, check, COUNTRY_PACKS, countryLabel, detectProducts, DISCLAIMER, insertAfterLine, longDate, PACKS, packsForCountries, ruleApplies, splitLines } from '../../src/core/index.js';
+import { CHANNEL_LABELS, CONTENT_TYPES, PRODUCT_LABELS, PRODUCTS } from '../../src/core/types.js';
+import type { Audience, Channel, CheckSettings, ContentType, Finding, Product, Report, Severity } from '../../src/core/types.js';
 import { addApproval, formatWhen, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
 import type { ApprovalEntry, Decision, Stage } from '../../src/core/approval.js';
 import { SAMPLES } from './samples.js';
@@ -184,6 +184,8 @@ interface State {
   added: Record<string, true>;
   logs: Record<string, ApprovalEntry[]>;
   typeTouched: boolean;
+  /** True once the person has ticked or unticked a product, so a guess never overwrites their answer. */
+  productsTouched?: boolean;
   /** True when PromoProof could not guess the kind of copy, so the person has to pick one. */
   typeNeeded?: boolean;
   open?: string;
@@ -206,6 +208,20 @@ const state: State = {
   logs: store<Record<string, ApprovalEntry[]>>('logs', {}),
   typeTouched: false,
 };
+
+const PRODUCT_CHOICE: Record<Product, string> = {
+  investments: 'Investments or funds',
+  crypto: 'Crypto',
+  savings: 'Savings or bank accounts',
+  payments: 'Payments or cards',
+  credit: 'Loans or credit',
+};
+const PRODUCT_NONE = 'Nothing ticked, so every rule runs. Tick what it promotes to skip rules that do not fit.';
+function readProducts() {
+  state.productsTouched = true;
+  state.settings.products = readChecked('product') as Product[];
+  $('product-hint').textContent = state.settings.products.length ? '' : PRODUCT_NONE;
+}
 
 // A US investment adviser follows the SEC Marketing Rule, a broker-dealer follows FINRA Rule 2210.
 type UsFirm = 'both' | 'adviser' | 'broker';
@@ -266,29 +282,11 @@ interface Fixed {
 let fixed: Fixed = { text: '', lineMap: [], report };
 
 function buildFixed(): Fixed {
-  const lines = splitLines(state.text);
-  const active = activeFindings();
-  const rewrites = active.filter((f) => isInline(f) && state.rewrites[keyOf(f)] !== undefined).sort((a, b) => b.start - a.start);
-  const adds = active.filter((f) => f.insert && state.added[keyOf(f)]);
-  const out: string[] = [];
-  const lineMap: number[] = [];
-  const pushAdds = (at: number) => {
-    for (const f of adds) if (insertAfterLine(f, lines[0]) === at) out.push(f.insert ?? '');
-  };
-  pushAdds(-1);
-  lines.forEach((text, i) => {
-    let line = text;
-    let limit = Infinity;
-    for (const f of rewrites) {
-      if (f.line !== i || rwEnd(f) > limit) continue;
-      line = line.slice(0, f.start) + (state.rewrites[keyOf(f)] ?? '') + line.slice(rwEnd(f));
-      limit = f.start;
-    }
-    lineMap[i] = out.length;
-    out.push(line);
-    pushAdds(i);
-  });
-  const text = out.join('\n');
+  const first = splitLines(state.text)[0];
+  const adds = activeFindings()
+    .filter((f) => f.insert && state.added[keyOf(f)])
+    .map((f) => ({ after: insertAfterLine(f, first), text: f.insert ?? '' }));
+  const { text, lineMap } = applyFixes(state.text, revisions(), adds);
   return { text, lineMap, report: text === state.text ? report : runCheck(text) };
 }
 
@@ -364,7 +362,9 @@ function effectiveReport(lead?: string): Report {
   const summary =
     (lead ??
       (n === 0
-        ? 'No issues found by PromoProof in the packs that ran.'
+        ? report.notCovered.length
+          ? 'No issues found in the rules that ran, but some of this copy could not be checked.'
+          : 'No issues found by PromoProof in the packs that ran.'
         : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`)) +
     (dismissed
       ? ` Dismissed by the writer: ${report.findings
@@ -787,6 +787,10 @@ function setupStatic() {
     ),
   );
 
+  $('products').replaceChildren(
+    ...PRODUCTS.map((p) => h('label', {}, h('input', { type: 'checkbox', name: 'product', value: p, onchange: readProducts }), PRODUCT_CHOICE[p])),
+  );
+
   $('audience').replaceChildren(
     ...AUDIENCES.map(([value, label, help]) =>
       h('label', {}, h('input', { type: 'radio', name: 'audience', value, onchange: () => (state.settings.audience = value) }), h('b', {}, label), h('span', {}, help)),
@@ -807,7 +811,7 @@ function setupStatic() {
   for (const [value, label] of [
     ['adviser', 'An investment adviser (SEC rules)'],
     ['broker', 'A broker-dealer (FINRA rules)'],
-    ['both', 'Not sure, or another kind of firm such as a crypto exchange (both sets)'],
+    ['both', 'Not sure (both sets)'],
   ] as [UsFirm, string][]) {
     firm.append(h('label', {}, h('input', { type: 'radio', name: 'us-firm', value, checked: value === usFirm, onchange: () => { usFirm = value; save('usFirm', value); } }), label));
   }
@@ -955,6 +959,7 @@ function syncSettingsForm() {
   document.querySelectorAll<HTMLInputElement>('input[name="country"]').forEach((i) => (i.checked = shown.includes(i.value)));
   document.querySelectorAll<HTMLInputElement>('input[name="excluded"]').forEach((i) => (i.checked = s.excludedCountries.includes(i.value)));
   document.querySelectorAll<HTMLInputElement>('input[name="channel"]').forEach((i) => (i.checked = s.channels.includes(i.value as Channel)));
+  document.querySelectorAll<HTMLInputElement>('input[name="product"]').forEach((i) => (i.checked = (s.products ?? []).includes(i.value as Product)));
   $('us-firm-q').hidden = !s.countries.includes('US');
 }
 
@@ -986,6 +991,12 @@ function toStep2() {
       hint.textContent = 'Pick the closest match. The rules change with the kind of copy.';
     }
   }
+  // What the copy promotes is read from its words, so the first answer is already filled in.
+  if (!state.productsTouched) {
+    state.settings.products = detectProducts(state.text);
+    syncSettingsForm();
+    $('product-hint').textContent = state.settings.products.length ? 'Picked from your words. Change it if that is wrong.' : PRODUCT_NONE;
+  }
   goTo(2);
 }
 
@@ -1004,6 +1015,7 @@ function setDocument(id: string, title: string, text: string, hasImages: boolean
   state.docId = id;
   state.title = title;
   state.hasImages = hasImages;
+  state.productsTouched = false;
   if (settings) state.settings = { ...settings, countries: [...settings.countries], excludedCountries: [...settings.excludedCountries], channels: [...settings.channels] };
   setText(text);
   $<HTMLTextAreaElement>('editor').value = text;
@@ -1091,15 +1103,21 @@ function renderResults() {
   renderReadability();
 }
 
-const rulesRun = () => PACKS.filter((p) => report.packs.includes(p.id)).reduce((n, p) => n + p.rules.length, 0);
+const rulesRun = () =>
+  PACKS.filter((p) => report.packs.includes(p.id)).reduce((n, p) => n + p.rules.filter((r) => ruleApplies(r, report.settings, report.products)).length, 0);
 const REPO = 'https://github.com/growth-marketer-builds/promoproof';
+
+function listAnd(items: string[]): string {
+  return items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : (items[0] ?? '');
+}
 
 function settingsSentence() {
   const s = state.settings;
   const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
   const names = [...new Set(s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'the EU' : countryLabel(c))))];
   const places = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
-  return `Checked as ${typePhrase(s.contentType)} for ${aud} in ${places || 'no country'}.`;
+  const about = report.products.length < PRODUCTS.length ? ` about ${listAnd(report.products.map((p) => PRODUCT_LABELS[p]))}` : '';
+  return `Checked as ${typePhrase(s.contentType)}${about} for ${aud} in ${places || 'no country'}.`;
 }
 
 function renderHead() {
@@ -1110,7 +1128,9 @@ function renderHead() {
   const byHand = eff.findings.filter((f) => isFixed(f) && f.alsoCheck).length;
   $('s3-h').textContent =
     n === 0
-      ? 'No issues found by PromoProof'
+      ? report.notCovered.length
+        ? 'Nothing found in the rules that ran'
+        : 'No issues found by PromoProof'
       : left === 0
         ? byHand
           ? `All ${n} fixed. Check ${byHand} by hand, then send for review.`
@@ -1164,16 +1184,13 @@ function renderHead() {
   $('image-note').hidden = !state.hasImages;
   // Say plainly what was not checked, so a clean result is never read as a clean bill of health.
   const crypto = /\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|solana|SOL|tokens?|stablecoins?|memecoins?|altcoins?|DeFi|staking)\b/i.test(state.text);
-  const gaps: string[] = [];
-  if (crypto && state.settings.countries.includes('US')) gaps.push('PromoProof has no US crypto rules yet, so crypto claims for the US were not checked.');
-  const eu = state.settings.countries.some((c) => COUNTRY_PACKS[c]?.includes('eu-mica'));
-  if (eu && !crypto) gaps.push('The EU pack covers crypto-asset rules (MiCA) only, so other EU investment rules were not checked.');
+  // The engine names places and products with no rules. The notes below add what each pack leaves out.
+  const gaps: string[] = [...report.notCovered];
   const has = (code: string) => state.settings.countries.includes(code);
+  if (crypto && has('US')) gaps.push('PromoProof has no crypto-specific US rules yet. Only the general SEC and FINRA rules ran on the crypto claims.');
   const fund = /\b(?:funds?|ETFs?|unit\s+trusts?)\b/i.test(state.text);
-  if (has('HK') && !crypto && !fund) gaps.push('The Hong Kong pack covers funds and crypto platforms only, so other products were not checked.');
-  if (has('AE') && !crypto) gaps.push('The UAE pack covers crypto (VARA) and the DIFC and ADGM free zones, so onshore UAE rules were not checked.');
-  if (has('SA') && crypto) gaps.push('PromoProof has no Saudi crypto rules, so crypto claims for Saudi Arabia were not checked.');
-  if (has('CA') && !crypto) gaps.push('The Canada pack uses the mutual fund dealer rules, so rules for investment dealers were not checked.');
+  if (has('HK') && !crypto && !fund && report.products.includes('investments')) gaps.push('The Hong Kong pack covers funds and crypto platforms only, so other products were not checked.');
+  if (has('CA') && !crypto && report.products.includes('investments')) gaps.push('The Canada pack uses the mutual fund dealer rules, so rules for investment dealers were not checked.');
   $('coverage-note').hidden = gaps.length === 0;
   $('coverage-note').textContent = gaps.join(' ');
 }
@@ -1308,7 +1325,7 @@ function renderChecklist() {
         h(
           'div',
           {},
-          h('p', {}, h('strong', {}, 'No issues found by PromoProof in the rule packs that ran.')),
+          h('p', {}, h('strong', {}, report.notCovered.length ? 'Nothing found in the rules that ran. Read the note above on what was not checked.' : 'No issues found by PromoProof in the rule packs that ran.')),
           h('p', {}, 'PromoProof looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
           ...(CREDIT_WORDS.test(state.text)
             ? [h('p', {}, h('strong', {}, 'This looks like a credit promotion. '), 'PromoProof does not check the rules for loans, credit cards or buy now, pay later yet, so a clean result here tells you less.')]
@@ -1656,7 +1673,7 @@ function renderReadability() {
 
 function revisions() {
   return activeFindings()
-    .filter((f) => state.rewrites[keyOf(f)] !== undefined)
+    .filter((f) => isInline(f) && state.rewrites[keyOf(f)] !== undefined)
     .map((f) => ({ line: f.line, start: f.start, end: rwEnd(f), replacement: state.rewrites[keyOf(f)] ?? '' }));
 }
 
@@ -1669,7 +1686,7 @@ async function exportDocx() {
   btn.disabled = true;
   try {
     const { docxBlob } = await import('../../src/export/docx.js');
-    download(`${fileBase()}.promoproof.docx`, await docxBlob(state.text, effectiveReport(draftLead()), { revisions: revisions(), resolved: isFixed }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    download(`${fileBase()}.promoproof.docx`, await docxBlob(state.text, effectiveReport(draftLead()), { revisions: revisions(), added: (f) => !!state.added[keyOf(f)], resolved: isFixed }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   } finally {
     btn.disabled = false;
   }

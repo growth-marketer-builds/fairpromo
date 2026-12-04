@@ -2,6 +2,7 @@ id: uk-fca
 name: UK financial promotions (FCA)
 regulator: Financial Conduct Authority (FCA)
 jurisdictions: [GB]
+products: [investments, crypto]
 description: >-
   Checks for UK financial promotions under the FCA Handbook, Conduct of Business sourcebook
   chapter 4 (COBS 4): the fair, clear and not misleading rule, past and future performance,
@@ -63,7 +64,7 @@ rules:
       # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
       - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|innovative\s+finance|stocks\s+and\s+shares|P2P|peer[- ]to[- ]peer|loans?|bonds?|property)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
       # A fixed interest rate on a cash savings account is a true feature, not a promise about an investment.
-      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)[^\n]*\bguaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate\b'
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)(?![^\n]*\b(?:capital|money|savings|deposits?)\s+(?:is|are)\s+guaranteed)[^\n]*\b(?:guaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate|(?:interest\s+)?rates?\s+(?:is|are)\s+(?:fixed\s+and\s+)?guaranteed)\b'
     fix: >-
       Remove "{match}" unless it is literally true and you explain exactly what is covered, by
       whom and on what terms, next to the claim. Otherwise describe the feature plainly.
@@ -230,6 +231,7 @@ rules:
     plain: 'Don''t imply the FCA covers products it may not regulate.'
     check: missing-disclosure
     severity: medium
+    products: []
     kind: requires
     explanation: >-
       If a promotion names the FCA as regulator and also refers to things the FCA does not regulate,
@@ -507,6 +509,7 @@ rules:
     plain: 'Back up any "best", "lowest" or "easiest" claim with a source.'
     check: comparisons-rankings
     severity: medium
+    products: []
     explanation: >-
       A comparison must be meaningful and presented in a fair and balanced way. Under the MiFID
       rules it must also name the sources used and include the key facts and assumptions. A bare
@@ -538,6 +541,7 @@ rules:
     plain: 'Say that tax treatment depends on personal circumstances.'
     check: tax-guaranteed-income
     severity: medium
+    products: [investments, crypto, savings]
     kind: requires
     explanation: >-
       When a promotion refers to a particular tax treatment, such as tax-free growth or tax relief,
@@ -718,6 +722,7 @@ rules:
     plain: 'Start the post with "Ad".'
     check: testimonials-endorsements
     severity: high
+    products: []
     kind: placement
     explanation: >-
       The FCA says influencers who are paid in any form must label their content as an advert
