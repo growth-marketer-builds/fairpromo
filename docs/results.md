@@ -28,7 +28,7 @@ are no longer blind. The next fresh set is the honest test of copy nobody has se
 
 | Market | Rules | Documents | Planted problems | Caught | Clean ads with a must-fix or should-fix flag |
 | --- | --- | --- | --- | --- | --- |
-| UK investments and crypto (FCA) | 34 | 20 | 35 | 35 | 0 of 5 |
+| UK investments and crypto (FCA) | 36 | 20 | 35 | 35 | 0 of 5 |
 | UK and US credit, four sets | 18 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
 | US investments and crypto (SEC, FINRA) | 24 | 20 | 37 | 37 | 0 of 6 |
 | EU crypto (MiCA) | 25 | 20 | 37 | 37 | 0 of 6 |

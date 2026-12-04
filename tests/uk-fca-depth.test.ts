@@ -296,3 +296,87 @@ describe('uk-fca depth: influencer approval reminder', () => {
     expect(ids('#ad I invest with Larkspur. ' + CAPITAL + '\nThis promotion has been approved by Larkspur Wealth Ltd, authorised and regulated by the Financial Conduct Authority.', inf)).not.toContain(rule);
   });
 });
+
+// Lines from a buyer's crypto exchange test (December 2026), a paraphrase of each, and a close line that is fine.
+describe('uk-fca depth: "the only" claims and fee claims', () => {
+  const social = { contentType: 'social-post' as const };
+  it('flags "the only exchange with zero fees" as a comparison and as a fee claim', () => {
+    const found = ids('Ledgerhaven is the only exchange with zero fees.\n' + WARNING, social);
+    expect(found).toContain('uk-fca/comparisons-rankings');
+    expect(found).toContain('uk-fca/no-fees-claim');
+  });
+  it('flags paraphrases', () => {
+    expect(ids('Fernlight is the UK’s only crypto app that pays you to hold bitcoin.\n' + WARNING, social)).toContain('uk-fca/comparisons-rankings');
+    expect(ids('We are the only regulated platform offering bitcoin trades from 1p.\n' + WARNING, social)).toContain('uk-fca/comparisons-rankings');
+    expect(ids('Trade crypto commission-free with Fernlight.\n' + WARNING, social)).toContain('uk-fca/no-fees-claim');
+    expect(ids('Buy bitcoin with no trading fees, ever.\n' + WARNING, social)).toContain('uk-fca/no-fees-claim');
+  });
+  it('does not flag "the only app I use" or a fee line that says what still applies', () => {
+    expect(ids('Ledgerhaven is the only app I use for bitcoin.\n' + WARNING, social)).not.toContain('uk-fca/comparisons-rankings');
+    expect(ids('With a Fernlight wallet you are the only one with your keys.\n' + WARNING, social)).not.toContain('uk-fca/comparisons-rankings');
+    expect(ids('Zero fees on deposits by bank transfer, other fees apply. Buy bitcoin.\n' + WARNING, social)).not.toContain('uk-fca/no-fees-claim');
+    expect(ids('No trading fee. A spread of up to 1% applies to each bitcoin trade.\n' + WARNING, social)).not.toContain('uk-fca/no-fees-claim');
+    expect(ids('Fees are 0.45% a year, all in. There is no charge to pay in or take money out.\n' + CAPITAL)).not.toContain('uk-fca/no-fees-claim');
+  });
+});
+
+describe('uk-fca depth: fear of missing the next rise', () => {
+  const rule = 'uk-fca/time-pressure';
+  const social = { contentType: 'social-post' as const };
+  it('flags "Don’t miss the next bull run"', () => {
+    expect(lineOf('Bitcoin is heating up.\nDon’t miss the next bull run.\n' + WARNING, rule, social)).toContain(1);
+  });
+  it('flags paraphrases', () => {
+    expect(ids('Don’t miss the next pump. Buy ETH on Fernlight.\n' + WARNING, social)).toContain(rule);
+    expect(ids('Buy bitcoin while it’s still cheap.\n' + WARNING, social)).toContain(rule);
+    expect(ids('Get in before it is too late. Buy crypto on Fernlight.\n' + WARNING, social)).toContain(rule);
+    expect(ids('Missed the last rally? Stack bitcoin before the next run.\n' + WARNING, social)).toContain(rule);
+  });
+  it('does not flag an invitation that is not pressure to buy', () => {
+    expect(ids('We don’t want you to miss our webinar on crypto risks.\n' + WARNING, social)).not.toContain(rule);
+    expect(ids('Don’t miss the chance to learn how bitcoin works at our free webinar.\n' + WARNING, social)).not.toContain(rule);
+  });
+});
+
+describe('uk-fca depth: crypto firm called FCA authorised', () => {
+  const rule = 'uk-fca/regulated-unregulated-mix';
+  const social = { contentType: 'social-post' as const };
+  it('flags the line that calls a crypto exchange FCA authorised', () => {
+    const text = 'Buy bitcoin and ether on Ledgerhaven.\nLedgerhaven is authorised by the FCA.\n' + WARNING;
+    const hit = findings(text, social).filter((f) => f.ruleId === rule);
+    expect(hit.map((f) => f.line)).toEqual([1]);
+    expect(hit[0]?.missing).toBeFalsy();
+  });
+  it('flags paraphrases', () => {
+    expect(lineOf('Fernlight, the FCA-licensed crypto exchange.\n' + WARNING, rule, social)).toContain(0);
+    expect(lineOf('Trade crypto with Fernlight.\nWe are fully regulated by the Financial Conduct Authority.\n' + WARNING, rule, social)).toContain(1);
+  });
+  it('does not flag an anti money laundering registration or copy that says crypto is not regulated', () => {
+    expect(ids('Buy bitcoin on Ledgerhaven.\nLedgerhaven Ltd is registered with the FCA under the Money Laundering Regulations.\n' + WARNING, social)).not.toContain(rule);
+    expect(ids('Ledgerhaven is authorised by the FCA for e-money. Cryptoassets are not regulated by the FCA.\n' + WARNING, social)).not.toContain(rule);
+  });
+});
+
+describe('uk-fca depth: crypto warning there but reworded', () => {
+  const rule = 'uk-fca/crypto-warning-reworded';
+  const SECOND = ' This is a high-risk investment and you should not expect to be protected if something goes wrong. Take 2 mins to learn more.';
+  it('flags the reworded line and does not add the full warning a second time', () => {
+    const text = 'Don’t put money in crypto unless you’re prepared to lose it all.' + SECOND + '\nBuy bitcoin on Ledgerhaven.';
+    const found = ids(text);
+    expect(lineOf(text, rule)).toEqual([0]);
+    expect(found).not.toContain('uk-fca/crypto-risk-warning');
+    expect(found).not.toContain('uk-fca/capital-at-risk');
+    expect(findings(text).find((f) => f.ruleId === rule)?.severity).toBe('medium');
+  });
+  it('flags paraphrases', () => {
+    expect(ids('Do not invest unless you are prepared to lose all the money you invest.' + SECOND + '\nBuy bitcoin.')).toContain(rule);
+    expect(ids('Don’t invest unless you’re ready to lose everything you put in.' + SECOND + '\nBuy ethereum.')).toContain(rule);
+    expect(ids('Never buy crypto unless you can afford to lose it all.' + SECOND + '\nBuy ethereum.')).toContain(rule);
+  });
+  it('does not flag the exact warning, and still asks for it when only a general line is there', () => {
+    expect(ids(WARNING + '\nBuy bitcoin on Ledgerhaven.')).not.toContain(rule);
+    const general = ids('Don’t invest more than you can afford to lose.\nBuy bitcoin on Ledgerhaven.');
+    expect(general).not.toContain(rule);
+    expect(general).toContain('uk-fca/crypto-risk-warning');
+  });
+});

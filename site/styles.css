@@ -293,6 +293,11 @@ a:hover {
   color: var(--shell);
 }
 
+/* Said in words as well as shown, so the on state never relies on colour alone. */
+.comfort[aria-pressed='true'] span::after {
+  content: ': on';
+}
+
 .private-short {
   display: none;
 }

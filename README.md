@@ -10,9 +10,9 @@ See what compliance would likely flag in your financial marketing copy, before y
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
 (UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
-- **Every market tested on fresh ads:** 261 rules across the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
+- **Every market tested on fresh ads:** 263 rules across the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, copy one numbered list of every change for the writer, export a Word file with tracked changes for legal, and keep a record of who signed off.
-- **Tested on copy it never saw:** 256 ads, posts, emails and scripts written by reviewers who never saw the rules, a fresh set for every market, with 462 problems planted in them. It catches all 462, with no must-fix or should-fix flags on the 76 clean ads, and every set now runs on each change. [How it was tested](docs/results.md).
+- **Tested on ads from reviewers who never saw the rules:** 256 ads, posts, emails and scripts written by reviewers who never saw the rules, a fresh set for every market, with 462 problems planted in them. It catches all 462, with no must-fix or should-fix flags on the 76 clean ads, and every set now runs on each change. [How it was tested](docs/results.md).
 
 It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
@@ -109,7 +109,7 @@ the rule packs for those places.
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
-| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 34 | Ready |
+| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 36 | Ready |
 | [`uk-fca-credit`](packs/uk-fca-credit.yaml) | FCA Handbook CONC 3 for consumer credit: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, and saying a loan is secured on a home | 18 | Ready |
 | [`us-credit`](packs/us-credit.yaml) | Regulation Z (12 CFR 1026.24) for loan ads: trigger terms such as a monthly payment, number of payments or down payment that need the full terms, rates stated as an "annual percentage rate", only terms actually offered, approval for everyone and "no fees" claims that don't hold. Not credit cards, mortgages or state laws | 6 | Ready |
 | [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): guarantees and no-risk claims, benefits with no risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked picks, best accounts shown alone, track records from a previous firm, testimonials and endorsements, ratings without their date and source, and claims of SEC or government approval | 12 | Ready |
@@ -259,7 +259,7 @@ FairPromo was called PromoProof until December 2026. It was renamed so it is not
 
 - [Design decisions](docs/design-decisions.md): why it works the way it does
 - [Personas](docs/personas.md): who it is for and what they need
-- [Results](docs/results.md): every benchmark run, including the misses
+- [Results](docs/results.md): how it was tested, the results today, and what each test set changed
 - [Next steps](docs/next-steps.md): what is planned and what was cut
 - [Contributing](CONTRIBUTING.md): how to add a rule or a test document
 
@@ -269,8 +269,8 @@ FairPromo was built with [Claude Code](https://claude.com/claude-code). The main
 problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
 
-It was built in a two-day sprint on 2 and 3 December 2026. Every rule's source was opened on the
+It was built in a three-day sprint from 2 to 4 December 2026. Every rule's source was opened on the
 regulator's own site and its wording checked against the rule. Repeated reviews by AI agents
-playing compliance officers, marketers and first-time users found misses that were then fixed,
-recorded across thirteen runs in [the results](docs/results.md). No qualified compliance professional has reviewed the
+playing compliance officers, marketers and first-time users found gaps that were then fixed,
+as written up in [the results](docs/results.md). No qualified compliance professional has reviewed the
 rules yet. That review is the next step, and its findings will be published here.

@@ -426,6 +426,7 @@ function amendsText(): string {
 // ---------- Steps ----------
 
 function goTo(step: number, focus = true, push = true) {
+  if (step < 3) $('handoff-note').hidden = true;
   if (step > 1 && !state.text.trim()) {
     step = 1;
     $('file-status').textContent = 'Paste some copy first, or pick an example.';
@@ -1026,7 +1027,8 @@ function readCountries() {
 
 function syncSettingsForm() {
   const s = state.settings;
-  document.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((i) => (i.checked = i.value === s.contentType));
+  // When the kind of copy could not be guessed, nothing is shown as picked, so what looks chosen is chosen.
+  document.querySelectorAll<HTMLInputElement>('input[name="type"]').forEach((i) => (i.checked = !state.typeNeeded && i.value === s.contentType));
   document.querySelectorAll<HTMLInputElement>('input[name="audience"]').forEach((i) => (i.checked = i.value === s.audience));
   const shown = s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'EU' : c));
   document.querySelectorAll<HTMLInputElement>('input[name="country"]').forEach((i) => (i.checked = shown.includes(i.value)));
@@ -1207,7 +1209,7 @@ function renderHead() {
   $('s3-h').textContent =
     n === 0
       ? report.notCovered.length
-        ? 'Nothing found in the rules that ran'
+        ? 'Not fully checked. Read what was left out first.'
         : 'No issues found by FairPromo'
       : left === 0
         ? byHand
@@ -1553,7 +1555,7 @@ function item(f: Finding): HTMLElement {
             ? h('button', { type: 'button', class: 'button ghost small', onclick: () => {
                 delete state.added[key];
                 refresh();
-              } }, 'Take it out again')
+              } }, 'Undo this fix')
             : h('button', { type: 'button', class: 'button primary small', onclick: () => {
                 state.added[key] = true;
                 refresh();
@@ -1564,7 +1566,7 @@ function item(f: Finding): HTMLElement {
     );
   }
   if (isInline(f)) {
-    actions.append(h('button', { type: 'button', class: `button ${f.insert ? 'secondary' : 'primary'} small`, onclick: () => openRewrite(body, f, refresh) }, rewrite !== undefined ? 'Change my rewrite' : 'Rewrite these words'));
+    actions.append(h('button', { type: 'button', class: `button ${f.insert ? 'secondary' : 'primary'} small`, onclick: () => openRewrite(body, f, refresh) }, rewrite !== undefined ? 'Change my edit' : 'Edit these words'));
     if (rewrite !== undefined) {
       actions.append(h('button', { type: 'button', class: 'button ghost small', onclick: () => {
         delete state.rewrites[key];
@@ -1614,7 +1616,7 @@ function item(f: Finding): HTMLElement {
       why.hidden = !why.hidden;
       b.setAttribute('aria-expanded', String(!why.hidden));
       if (!why.hidden) select.focus();
-    } }, 'Not an issue?'),
+    } }, 'Mark as not a problem'),
   );
   // The reason and the rule sit one click away, so the fix is the first thing anyone reads.
   body.append(
@@ -1756,8 +1758,16 @@ function revisions() {
     .map((f) => ({ line: f.line, start: f.start, end: rwEnd(f), replacement: state.rewrites[keyOf(f)] ?? '' }));
 }
 
+// Pasted copy has no file name, so files and records are named from its opening words instead of "Your copy".
+function docTitle() {
+  if (state.title && state.title !== 'Your copy') return state.title;
+  const first = splitLines(state.text).find((l) => l.trim()) ?? '';
+  const words = first.replace(/[^\p{L}\p{N}'’%£$€ -]+/gu, ' ').trim().split(/\s+/).filter(Boolean);
+  return words.length ? words.slice(0, 6).join(' ') + (words.length > 6 ? '...' : '') : 'Your copy';
+}
+
 function fileBase() {
-  return (state.title || 'copy').replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'copy';
+  return (docTitle() || 'copy').replace(/\.[a-z]+$/i, '').replace(/[^a-z0-9]+/gi, '-').replace(/^-|-$/g, '').toLowerCase() || 'copy';
 }
 
 async function exportDocx() {
@@ -1926,7 +1936,7 @@ async function exportPdf() {
     keyOf(f) in state.dismissed ? `Marked not an issue. Reason: ${state.dismissed[keyOf(f)]}.` : isFixed(f) ? 'Fixed in this draft.' : 'Still open.';
   const row = (f: Finding, out: string) => ({ title: f.title, severity: SEV[f.severity].word, source: f.source.citation, outcome: out });
   const changes = [...report.findings.map((f) => row(f, outcome(f))), ...raisedByFixes().map((f) => row(f, 'Still open. Raised by an edit.'))];
-  const pdf = approvalLogPdf(log(), await verifyLog(log(), fixed.text), state.title, fixed.text, changes);
+  const pdf = approvalLogPdf(log(), await verifyLog(log(), fixed.text), docTitle(), fixed.text, changes);
   download(`${fileBase()}.approval-record.pdf`, pdf.output('arraybuffer'), 'application/pdf');
 }
 
@@ -2043,8 +2053,15 @@ function openHandoff(raw: string): boolean {
       state.logs[state.docId] = entries;
       save('logs', state.logs);
     }
+    // A reviewer sees the copy and what is still open before the sign-off form, not the form on its own.
     state.reached = 4;
-    goTo(4);
+    goTo(3);
+    const last = entries[entries.length - 1];
+    const note = $('handoff-note');
+    note.textContent = last
+      ? `Opened a sign-off file. ${entries.length === 1 ? 'One decision' : `${entries.length} decisions`} so far, the last by ${last.reviewer} (${last.role}). Read the copy and anything still open below, then press Next: sign-off to add yours.`
+      : 'Opened a sign-off file. Nobody has signed off yet. Read the copy and anything still open below, then press Next: sign-off.';
+    note.hidden = false;
     $('handoff-status').textContent = entries.length
       ? `Opened the sign-off file with ${entries.length} earlier ${entries.length === 1 ? 'decision' : 'decisions'}. Add yours above.`
       : 'Opened the sign-off file. Nobody has signed off yet.';

@@ -453,3 +453,64 @@ describe('eu-mica blind fixes: past results, scarcity and fees (Articles 7(1)(b)
     expect(ids('Buy crypto with no fees, ever. Network costs are paid by Quillan.')).not.toContain('eu-mica/no-fees-contradicted');
   });
 });
+
+// Lines from a buyer's crypto test (December 2026), a paraphrase of each, and a close line that is fine.
+describe('eu-mica buyer fixes: deadlines, time-limited bonuses and fear of missing out (Articles 7(1)(b) and 66(2))', () => {
+  const rule = 'eu-mica/scarcity-pressure';
+  it('flags "Limited-time bonus for new users, sign up before Friday"', () => {
+    const found = check('Buy crypto on Quillan. You could lose money.\nLimited-time bonus for new users, sign up before Friday.', PACKS, retailEu).findings;
+    expect(found.filter((f) => f.ruleId === rule).map((f) => f.line)).toContain(1);
+  });
+  it('flags paraphrases', () => {
+    expect(ids('Welcome reward for new crypto traders, offer ends tonight. You could lose money.')).toContain(rule);
+    expect(ids('Join Quillan by 30 June to claim your crypto bonus. You could lose money.')).toContain(rule);
+    expect(ids('Don’t miss the next bull run: buy ETH while it’s still cheap. You could lose money.')).toContain(rule);
+  });
+  it('does not flag a plain sale schedule or an invitation to learn', () => {
+    expect(ids('The ZORVEX token sale runs from 1 March to 30 April. You could lose money.')).not.toContain(rule);
+    expect(ids('We don’t want you to miss our webinar on crypto risks. You could lose money.')).not.toContain(rule);
+    expect(ids('There is no need to hurry: read the ZORVEX white paper first. You could lose money.')).not.toContain(rule);
+  });
+});
+
+describe('eu-mica buyer fixes: "no fees at all" (Article 66(2) and 66(4))', () => {
+  const rule = 'eu-mica/no-fees-contradicted';
+  it('flags "no fees at all"', () => {
+    expect(ids('Trade bitcoin with no fees at all on Quillan. You could lose money.')).toContain(rule);
+  });
+  it('flags paraphrases where another charge applies', () => {
+    expect(ids('Buy crypto with zero fees.\nA €1 network fee applies to withdrawals. You could lose money.')).toContain(rule);
+    expect(ids('Commission-free crypto trading. Card purchases carry a 2% fee. You could lose money.')).toContain(rule);
+    expect(ids('No fees whatsoever on Quillan crypto trades. You could lose money.')).toContain(rule);
+  });
+  it('does not flag a fee claim that says what still applies or covers one free step', () => {
+    expect(ids('Zero fees on deposits by bank transfer, other fees apply.\nA spread applies to crypto trades. You could lose money.')).not.toContain(rule);
+    expect(ids('No trading fee. A spread of up to 1.2% applies. Buy crypto on Quillan. You could lose money.')).not.toContain(rule);
+    expect(ids('No fees at all to open a Quillan crypto account. A spread applies to trades. You could lose money.')).not.toContain(rule);
+  });
+});
+
+describe('eu-mica buyer fixes: a firm launching its own token (Article 7(1)(d) and (e))', () => {
+  it('asks for the statement and white paper details for "our own NVL token"', () => {
+    const found = ids('We are launching our own NVL token on 1 June. Crypto is volatile and you could lose money.');
+    expect(found).toContain('eu-mica/not-approved-statement');
+    expect(found).toContain('eu-mica/white-paper-details');
+  });
+  it('treats paraphrases as a token offer or listing', () => {
+    for (const text of [
+      '$NVL is live on Quillan! Crypto is volatile and you could lose money.',
+      'Token launch day: Fernlight FLT goes on sale at noon. You could lose money.',
+      'Join the Fernlight IDO this week. Tokens are volatile and you could lose money.',
+      'Introducing the NVL coin, built for gamers. You could lose money.',
+      'Our new governance token rewards early members. You could lose money.',
+    ]) {
+      expect(ids(text), text).toContain('eu-mica/not-approved-statement');
+    }
+  });
+  it('does not treat a product feature or a login token as a token offer', () => {
+    expect(ids('Our new coin swap feature makes it easy to trade bitcoin. You could lose money.')).not.toContain('eu-mica/not-approved-statement');
+    expect(ids('Use your new security token to log in to your Quillan crypto account. You could lose money.')).not.toContain(
+      'eu-mica/not-approved-statement',
+    );
+  });
+});
