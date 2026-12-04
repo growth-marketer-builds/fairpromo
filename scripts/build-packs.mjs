@@ -25,6 +25,7 @@ const CONTENT_TYPES = [
   'press-release', 'video-script', 'event', 'deck', 'faq',
 ];
 const AUDIENCES = ['retail', 'professional', 'institutional'];
+const PRODUCTS = ['investments', 'crypto', 'savings', 'payments', 'credit'];
 
 const errors = [];
 const ids = new Set();
@@ -53,6 +54,7 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
     if (!pack[key]) fail(where, `missing ${key}`);
   }
   if (`${pack.id}.yaml` !== file) fail(where, `pack id ${pack.id} must match the file name`);
+  for (const p of pack.products ?? []) if (!PRODUCTS.includes(p)) fail(where, `unknown product ${p}`);
 
   for (const rule of pack.rules ?? []) {
     const at = `${where} ${rule.id ?? '(rule with no id)'}`;
@@ -75,6 +77,10 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
 
     for (const t of rule.contentTypes ?? []) if (!CONTENT_TYPES.includes(t)) fail(at, `unknown content type ${t}`);
     for (const a of rule.audiences ?? []) if (!AUDIENCES.includes(a)) fail(at, `unknown audience ${a}`);
+    // A rule with products: [] runs for every product, even in a pack scoped to some.
+    for (const p of rule.products ?? []) if (!PRODUCTS.includes(p)) fail(at, `unknown product ${p}`);
+    if (rule.products === undefined && pack.products) rule.products = pack.products;
+    if (Array.isArray(rule.products) && rule.products.length === 0) delete rule.products;
     for (const field of ['when', 'alsoWhen', 'patterns', 'unless', 'unlessAnywhere', 'requires']) checkPatterns(at, field, rule[field]);
 
     if (kind === 'pattern' && !rule.patterns?.length) fail(at, 'a pattern rule needs patterns');

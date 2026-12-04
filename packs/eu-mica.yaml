@@ -2,6 +2,7 @@ id: eu-mica
 name: EU crypto-asset marketing (MiCA)
 regulator: European Union, Markets in Crypto-Assets Regulation (EU) 2023/1114, supervised by national competent authorities
 jurisdictions: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE]
+products: [crypto]
 description: >-
   Checks for crypto-asset marketing in the European Union under the Markets in Crypto-Assets
   Regulation (MiCA): marketing for token offers and listings (Article 7), e-money token marketing

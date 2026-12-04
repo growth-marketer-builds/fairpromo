@@ -18,6 +18,17 @@ export type ContentType = (typeof CONTENT_TYPES)[number];
 
 export type Audience = 'retail' | 'professional' | 'institutional';
 
+/** What the copy promotes. Rules only run for the products they were written for. */
+export const PRODUCTS = ['investments', 'crypto', 'savings', 'payments', 'credit'] as const;
+export type Product = (typeof PRODUCTS)[number];
+export const PRODUCT_LABELS: Record<Product, string> = {
+  investments: 'investments and funds',
+  crypto: 'crypto',
+  savings: 'savings and bank accounts',
+  payments: 'payments, cards and e-money',
+  credit: 'loans and credit',
+};
+
 export type Channel =
   | 'public-social'
   | 'website'
@@ -84,6 +95,8 @@ export interface Rule {
   contentTypes?: ContentType[];
   /** Audiences this rule applies to. Omit for all. */
   audiences?: Audience[];
+  /** Products this rule applies to. Omit for all. Set on the pack to cover every rule in it. */
+  products?: Product[];
   /** The rule only runs when one of these patterns appears in the document. */
   when?: string[];
   /** Patterns that flag a line. Case-insensitive regular expressions. */
@@ -133,6 +146,8 @@ export interface RulePack {
   name: string;
   regulator: string;
   jurisdictions: string[];
+  /** Products every rule in the pack applies to, unless a rule sets its own. Omit for all. */
+  products?: Product[];
   description: string;
   rules: Rule[];
 }
@@ -145,6 +160,8 @@ export interface CheckSettings {
   /** ISO country codes it must not reach. */
   excludedCountries: string[];
   channels: Channel[];
+  /** What the copy promotes. Empty or missing means PromoProof works it out from the words. */
+  products?: Product[];
   /** Pack ids to run. Defaults to the packs matching `countries`, plus AI and advertising claims. */
   packs?: string[];
 }
@@ -185,6 +202,10 @@ export interface Report {
   packs: string[];
   findings: Finding[];
   counts: Record<Severity, number>;
+  /** The products the rules ran for, chosen or worked out from the copy. */
+  products: Product[];
+  /** Places or products PromoProof has no rules for yet, in plain words. Never read as "no issues". */
+  notCovered: string[];
   readability: Readability;
   summary: string;
   disclaimer: string;

@@ -1,4 +1,5 @@
 import { longDate, splitLines } from '../core/engine.js';
+import { PRODUCT_LABELS } from '../core/types.js';
 import type { Report } from '../core/types.js';
 
 const SEV_LABEL = { high: 'HIGH', medium: 'MEDIUM', low: 'LOW' } as const;
@@ -11,6 +12,8 @@ export function formatText(report: Report, text: string, color: boolean): string
 
   out.push(c(1, report.summary));
   out.push(`Packs: ${report.packs.join(', ') || 'none'}`);
+  out.push(`Checked as: ${report.products.map((p) => PRODUCT_LABELS[p]).join('; ')}`);
+  for (const n of report.notCovered) out.push(c(33, `Not checked: ${n}`));
   out.push('');
 
   for (const f of report.findings) {

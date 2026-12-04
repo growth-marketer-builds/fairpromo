@@ -4,6 +4,7 @@ regulator: >-
   Canada: Canadian Investment Regulatory Organization (CIRO) and the Canadian Securities
   Administrators (CSA)
 jurisdictions: [CA]
+products: [investments]
 description: >-
   Checks for marketing in Canada. The dealer rules come from CIRO's Mutual Fund Dealer Rules
   (Rule 2.7.2): no false or misleading content, no unjustified promise of specific results and no
@@ -19,6 +20,7 @@ rules:
     plain: 'Don''t promise specific results.'
     check: promissory-language
     severity: high
+    products: [investments, crypto]
     explanation: >-
       An advertisement or sales communication must not contain an unjustified promise of specific
       results, such as a set return, doubling your money or beating the market.
@@ -48,6 +50,7 @@ rules:
     plain: 'Don''t say it has no risk.'
     check: promissory-language
     severity: high
+    products: [investments, crypto]
     explanation: >-
       An advertisement must not be false or misleading, and must fairly present the potential risks.
       Calling an investment risk-free, or as safe as a guaranteed investment certificate (GIC), does
@@ -224,6 +227,7 @@ rules:
     plain: 'Don''t say a regulator approved or endorsed you.'
     check: promissory-language
     severity: high
+    products: [crypto]
     explanation: >-
       Crypto trading platforms must not suggest they are registered when they are not, or that a
       securities regulator has approved or endorsed the platform, its products or its claims.
@@ -252,6 +256,7 @@ rules:
     plain: 'Back up "best" and "no fees" claims, and drop the pressure.'
     check: comparisons-rankings
     severity: medium
+    products: [crypto]
     explanation: >-
       Crypto platform marketing must be fair, balanced and not misleading, with evidence for its
       claims. Staff give "cheapest and best source for Bitcoin", "we never charge any commissions"
@@ -284,6 +289,7 @@ rules:
     plain: 'Add the CSA statement about stablecoins.'
     check: missing-disclosure
     severity: high
+    products: [crypto]
     kind: requires
     explanation: >-
       Crypto trading platforms that use the word "stablecoin" in any communication, ad or social

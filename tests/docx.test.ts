@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import JSZip from 'jszip';
-import { check, PACKS } from '../src/core/index.js';
+import { applyFixes, check, insertAfterLine, PACKS } from '../src/core/index.js';
+import type { Revision } from '../src/core/index.js';
 import { docxBuffer } from '../src/export/docx.js';
-import type { CheckSettings } from '../src/core/types.js';
+import type { CheckSettings, Finding } from '../src/core/types.js';
 
 const settings: CheckSettings = {
   contentType: 'landing-page',
@@ -84,5 +85,40 @@ describe('Word export placement in emails', () => {
     const warning = doc.indexOf('prepared to lose all the money');
     expect(subject).toBeLessThan(warning);
     expect(warning).toBeLessThan(doc.indexOf('Stake ETH with Example Exchange'));
+  });
+});
+
+// What Word shows after "Accept all changes": tracked insertions kept, tracked deletions gone.
+function acceptedText(doc: string): string {
+  const decode = (s: string) => s.replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, '&');
+  const paras = [...doc.matchAll(/<w:p(?:\s[^>]*)?>([\s\S]*?)<\/w:p>/g)].map((m) => m[1]!.replace(/<w:del\s[\s\S]*?<\/w:del>/g, ''));
+  return paras.map((p) => [...p.matchAll(/<w:t(?:\s[^>]*)?>([^<]*)<\/w:t>/g)].map((m) => decode(m[1]!)).join('')).join('\n');
+}
+
+describe('Word export matches the signed text', () => {
+  const text = 'Subject: Meet our app\nBuy bitcoin today. It is risk-free.\nSee you soon.';
+
+  async function accepted(added: (f: Finding) => boolean, revisions: Revision[] = []) {
+    const report = check(text, PACKS, settings);
+    const zip = await JSZip.loadAsync(await docxBuffer(text, report, { revisions, added }));
+    return { report, doc: acceptedText(await zip.file('word/document.xml')!.async('string')) };
+  }
+
+  it('adds nothing the writer did not add', async () => {
+    const { report, doc } = await accepted(() => false);
+    expect(report.findings.some((f) => f.insert)).toBe(true);
+    expect(doc).toBe(text);
+  });
+
+  it('gives the same text as the page once every change is accepted', async () => {
+    const report = check(text, PACKS, settings);
+    const chosen = report.findings.find((f) => f.insert)!;
+    const start = text.split('\n')[1]!.indexOf('risk-free');
+    const revisions = [{ line: 1, start, end: start + 9, replacement: 'high risk' }];
+    const { doc } = await accepted((f) => f === chosen || f.ruleId === chosen.ruleId, revisions);
+    const fixed = applyFixes(text, revisions, [{ after: insertAfterLine(chosen, text.split('\n')[0]), text: chosen.insert! }]).text;
+    expect(doc).toBe(fixed);
+    expect(doc).toContain('high risk');
+    expect(doc).not.toContain('risk-free');
   });
 });

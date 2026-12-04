@@ -39,7 +39,7 @@ describe('eu-mica: Article 66', () => {
 
 describe('eu-mica: Article 7 token offers and listings', () => {
   it('asks for the statement and white paper details on a listing', () => {
-    const found = ids('EXA is now listed on Example Exchange. Trading opens Monday. Prices can be volatile and you may lose money.');
+    const found = ids('EXA is now listed on Example Exchange. Trading opens Monday. Prices can be volatile and you may lose money.', { products: ['crypto'] });
     expect(found).toContain('eu-mica/not-approved-statement');
     expect(found).toContain('eu-mica/white-paper-details');
   });
@@ -92,7 +92,7 @@ describe('eu-mica: guarantees after the figure', () => {
 
 describe('eu-mica: second launch review misses', () => {
   it('flags a record of never losing and a bitcoin price call', () => {
-    expect(ids('Our trading bot has never had a losing month.')).toContain('eu-mica/misleading-advantages');
+    expect(ids('Our trading bot has never had a losing month.', { products: ['crypto'] })).toContain('eu-mica/misleading-advantages');
     expect(ids('Bitcoin will hit $250k next year.')).toContain('eu-mica/misleading-advantages');
   });
 });

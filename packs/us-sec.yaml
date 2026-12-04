@@ -2,6 +2,7 @@ id: us-sec
 name: US investment adviser advertising (SEC)
 regulator: Securities and Exchange Commission (SEC)
 jurisdictions: [US]
+products: [investments, crypto]
 description: >-
   Checks for advertisements by SEC-registered investment advisers under the Investment Advisers Act
   Marketing Rule (17 CFR 275.206(4)-1) and section 208(a) of the Investment Advisers Act: misleading

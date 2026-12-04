@@ -2,6 +2,7 @@ id: hk-sfc
 name: Hong Kong fund and virtual asset advertising (SFC)
 regulator: Hong Kong, Securities and Futures Commission (SFC)
 jurisdictions: [HK]
+products: [investments]
 description: >-
   Checks for marketing in Hong Kong under the SFC's Advertising Guidelines for authorised
   collective investment schemes (funds) and its Guidelines for Virtual Asset Trading Platform
@@ -17,6 +18,7 @@ rules:
     plain: 'Don''t suggest investors can''t lose money.'
     check: promissory-language
     severity: high
+    products: [investments, crypto]
     explanation: >-
       A fund advertisement should not use words that give the impression investors cannot lose
       money or that profits are guaranteed, unless the fund has a guarantee feature. The SFC gives
@@ -129,6 +131,7 @@ rules:
     plain: 'Don''t advertise a specific crypto asset.'
     check: restricted-products
     severity: medium
+    products: [crypto]
     explanation: >-
       A licensed virtual asset trading platform should not post any advertisement in connection with
       a specific virtual asset. Promoting the platform's service in general is different from pushing one coin.
