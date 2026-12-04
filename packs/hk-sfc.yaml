@@ -4,15 +4,22 @@ regulator: Hong Kong, Securities and Futures Commission (SFC)
 jurisdictions: [HK]
 products: [investments]
 description: >-
-  Checks for marketing in Hong Kong under the SFC's Advertising Guidelines for authorised
+  Checks marketing copy for Hong Kong against the SFC's Advertising Guidelines for authorised
   collective investment schemes (funds) and its Guidelines for Virtual Asset Trading Platform
-  Operators: no "cannot lose" or guarantee wording, the required warnings that investment involves
-  risk and past performance is not indicative, the statement that SFC authorisation is not a
-  recommendation, and no adverts for a specific virtual asset by a trading platform. Pattern
-  checks only catch wording. They cannot tell whether a fund is authorised or has a guarantee
-  feature.
+  Operators. For funds: no "cannot lose" or guarantee wording, the warnings that investment
+  involves risk and past performance is not indicative, the statement that SFC authorisation is
+  not a recommendation, no forecasts of fund performance, the warning with any prospective yield,
+  sources and dates for awards and rankings, no unreasonable claims about performance, no figures
+  for periods shorter than three months, no simulated results, the currency warning for returns in
+  other currencies, fair comparisons, a warning for higher risk funds, no denigrating competitors
+  and no "act now" urgency in broadcast ads. For virtual asset trading platforms: no adverts for a
+  specific virtual asset and no gifts for trading one. Pattern checks only catch wording. They
+  cannot tell whether a fund is authorised, has a guarantee feature or a six month track record,
+  or check font sizes, how long a warning stays on screen or whether a creator is licensed.
 
 rules:
+  # Fund advertising: claims
+
   - id: hk-sfc/cannot-lose
     title: Wording that suggests investors cannot lose or profits are guaranteed
     plain: 'Don''t suggest investors can''t lose money.'
@@ -22,22 +29,32 @@ rules:
     explanation: >-
       A fund advertisement should not use words that give the impression investors cannot lose
       money or that profits are guaranteed, unless the fund has a guarantee feature. The SFC gives
-      safe, secure, protected, no risk, guarantee and promise as examples. It should not focus on
-      returns without balancing them with the risks.
+      safe, secure, protected, no risk, guarantee and promise as examples. It should not give the
+      impression an investor could profit without risk.
     source:
-      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraphs 4 and 5
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraphs 4 and 5; for virtual assets, SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.2
       url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         An advertisement should not contain words or phrases that may give investors the impression
-        that they cannot lose money or that profits are guaranteed, unless the scheme has a guarantee
-        feature. Examples: safe, secure, protected, no risk, guarantee, promise.
+        that they cannot lose money or that profits are guaranteed (4). An advertisement should not
+        give the impression that an investor could profit without risk (5). A Platform Operator should
+        ensure that invitations and advertisements in respect of its services do not contain
+        information that is false, disparaging, misleading or deceptive (VATP 9.2).
     patterns:
       - '\brisk[- ]free\b'
-      - '\b(?:no|zero)\s+risk\b'
-      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
-      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|dividends?|payouts?)\b'
-      - '\b(?:returns?|income|profits?|gains?|yield|APY|rewards?|payouts?|dividends?)\b[^.\n]{0,25}\bguaranteed\b'
+      - '\b(?:no|zero|nil)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+never|can\\s+never)\\s+lose\\b"
+      - '\b(?:no|zero|little|virtually\s+no)\s+(?:risk|chance)\s+of\s+(?:losing|loss)\b'
+      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yields?|dividends?|payouts?)\b'
+      - '\b(?:returns?|income|profits?|gains?|yields?|APY|rewards?|payouts?|dividends?|distributions?)\b[^.\n]{0,40}\bguaranteed\b'
+      - '\bnothing\s+to\s+lose\b|\bno\s+downside\b|\bcan(?:not|(?:''|’)?t)\s+go\s+wrong\b|\bsure[- ](?:win|thing|bet)\b'
+      - '\bcan(?:not|(?:''|’)?t)\s+(?:go\s+down|fall|drop|shrink|lose\s+value)\b|\bnever\s+(?:goes?|go|went)\s+down\b|\bnever\s+(?:loses?|lost)\s+(?:money|value)\b'
+      - '\bonly\s+goes?\s+one\s+way\b|\bonly\s+(?:ever\s+)?(?:goes?|go)\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b|\bit\s+(?:just|only)\s+goes\s+up\b'
+      - '\bin\s+safe\s+hands\b|\b(?:100%|one\s+hundred\s+per\s?cent|fully|completely|totally)\s+(?:safe|secure)\b|\bsafe\s+lah\b|\bso\s+it\s+is\s+safe\b'
+      - '\breturns?\s+(?:are\s+|is\s+)?locked\s+in\b|\block(?:ed)?\s+in\s+(?:at\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '(?<![-\d.])(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)\s+(?:every|each)\s+(?:single\s+)?year\b'
+      - '\b(?:no|zero)\s+(?:worries|stress)\b|\bworry[- ]free\b|\bsleep\s+(?:easy|like\s+a\s+baby)\b'
       - '\b(?:safe|secure|protected)\s+(?:investment|returns?|income(?!\s+(?:planning|planner|tool|calculator))|growth|home\s+for\s+your\s+(?:savings|money))\b'
       - '\b(?:capital|principal|savings|money|returns?|income)\s+(?:is\s+|are\s+)?(?:always\s+|fully\s+|100%\s+)?(?:safe|secure|protected|guaranteed)\b'
       - '\bwe\s+promise\b(?!\s+to\s+(?:reply|respond|call|answer|get\s+back|keep))|\bpromised\s+(?:returns?|income|growth)\b'
@@ -49,31 +66,81 @@ rules:
     fix: >-
       Remove "{match}" unless the fund has a guarantee feature, and set any return against the risks.
 
-  - id: hk-sfc/investment-involves-risk
-    title: Fund advertisement without the "investment involves risk" warning
-    plain: 'Add that investment involves risk and to read the offering document.'
+  - id: hk-sfc/no-forecast
+    title: Forecast of a fund's performance
+    plain: 'Don''t forecast how the fund will perform.'
+    check: forward-looking
+    severity: high
+    explanation: >-
+      A fund advertisement may not present a forecast of the fund's performance. A prospective
+      yield is a narrow exception for some income funds and needs its own warning.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 10
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: No forecast of the scheme's performance may be presented.
+    patterns:
+      - '\b(?:projected|forecast|expected|anticipated|estimated|predicted)\s+(?:annual\s+|annuali[sz]ed\s+|total\s+|future\s+)?(?:returns?|performance|gains?|growth\s+of)\b'
+      - '\b(?:expected|set|forecast|projected|on\s+track|poised|predicted)\s+to\s+(?:return|deliver|grow|earn|make|gain|rise|double|triple|outperform)\b[^.\n]{0,25}?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent|x)|double|triple)'
+      - '\b(?:aims?|aiming|targets?|targeting)\s+(?:to\s+(?:return|deliver|achieve|earn|make|grow)\s+)?(?:an?\s+)?(?:annual\s+)?(?:return\s+of\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '\bexpect\s+more\s+of\s+the\s+same\b|\bplan\s+on\s+receiving\b|\b(?:can|should)\s+expect\s+(?:\w+\s+){0,3}(?:returns?|gains?|growth|income|dividends?)\b|\blook\s+forward\s+to\s+similar\s+(?:results|returns)\b'
+      - '\btarget(?:ed)?\s+(?:annual\s+)?returns?\s+of\b'
+      - '\bwill\s+(?:return|deliver|earn|make|gain|pay|grow(?:\s+by)?)\s+(?:you\s+)?(?:at\s+least\s+|over\s+|about\s+|around\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '\bwill\s+(?:double|triple)\s+(?:your\s+)?(?:money|investment|savings|capital)\b'
+      - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate|forecast)\s+(?:annual\s+)?(?:returns?|growth|gains?)\s+of\b'
+    unless:
+      - '\b(?:not|never|cannot|can(?:''|’)?t)\s+(?:a\s+)?(?:forecast|predict|guarantee)'
+    fix: Remove "{match}". Show actual past performance with its warning instead.
+
+  - id: hk-sfc/prospective-yield-warning
+    title: Prospective or expected yield without its warning
+    plain: 'Add that a positive yield does not mean a positive return.'
     check: missing-disclosure
     severity: high
     kind: requires
     explanation: >-
-      A fund advertisement should carry a warning to the effect that investment involves risk, and
-      that investors should read the offering document for details, including the risk factors.
+      A prospective yield is only acceptable for some income funds, and it must come with its
+      calculation basis and a warning that a positive distribution yield does not imply a positive
+      return.
     source:
-      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 23(a) and (b)
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 10
       url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        Advertisements should contain warning statements or notes (a) to the effect that investment
-        involves risk; (b) that the offering document should be read for further details including
-        the risk factors.
-    audiences: [retail]
+        The disclosure of prospective yield must be accompanied by a disclosure of its calculation
+        basis as well as a warning statement to the effect that a positive distribution yield does
+        not imply a positive return.
     when:
-      - '\b(?:funds?|unit\s+trusts?|ETFs?|mutual\s+funds?|collective\s+investment\s+schemes?)\b'
+      - '\b(?:prospective|expected|estimated|target(?:ed)?|projected|forecast|indicative)\s+(?:annual\s+|annuali[sz]ed\s+)?(?:distribution\s+|dividend\s+|payout\s+)?yields?\b'
     requires:
-      - '\binvestment\s+involves\s+risks?\b'
-      - '\binvesting\s+involves\s+risks?\b'
-    fix: Add both warnings near the main claim.
-    insert: 'Investment involves risk. Read the offering document for further details, including the risk factors.'
+      - 'positive\s+(?:distribution\s+)?yield\s+does\s+not\s+(?:imply|mean)\s+(?:a\s+)?positive\s+return'
+    fix: Add the warning and how the yield was worked out, next to the yield.
+    insert: 'A positive distribution yield does not imply a positive return.'
+    alsoCheck: Also state the calculation basis, and check the fund invests mainly in assets that pay regular and stable distributions.
+
+  - id: hk-sfc/performance-opinion
+    title: Unreasonable opinion about performance
+    plain: 'Don''t make sweeping claims about performance.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      An opinion about a fund's or manager's performance must be reasonable. Words like
+      "unbeatable" or "always outperforms" cannot be backed up.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 3
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: A statement of opinion regarding a scheme or management company's level of performance must be reasonable.
+    patterns:
+      - '\b(?:unbeatable|unrivall?ed|unmatched|unparall?eled|unstoppable|untouchable)\s+(?:returns?|performance|track\s+record|results|gains?)\b'
+      - '\b(?:always|consistently\s+and\s+always|never\s+fails\s+to)\s+(?:outperforms?|beats?|outperform|beat)\b'
+      - '\bnever\s+(?:had\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|bad)\s+(?:month|quarter|year|decade)\b|\bnever\s+lost\s+money\b'
+      - '\bstands?\s+above\s+the\s+rest\b|\bhead\s+and\s+shoulders\s+above\b|\bnobody\s+beats\s+us\b|\bno\s+(?:one|competitor|rival|other\s+fund)\s+comes\s+close\b|\b(?:outpaced|beat|beats|outperformed)\s+every\s+(?:competitor|rival|other\s+fund|fund)\b|\ba\s+result\s+few\s+can\s+match\b'
+      - '\b(?:rival|other|competing)\s+funds\s+are\s+(?:far\s+|much\s+)?(?:riskier|worse|weaker)\b'
+      - '\breturns?\s+you\s+(?:won(?:''|’)?t|will\s+not|can(?:''|’)?t)\s+(?:find|get)\s+anywhere\s+else\b'
+    fix: Remove "{match}". Describe actual performance, with its source, period and warning.
+
+  # Fund advertising: performance presentation
 
   - id: hk-sfc/past-performance
     title: Past performance without the warning
@@ -87,20 +154,193 @@ rules:
     source:
       citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 23(c)
       url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        Where past performance is presented, advertisements should contain warning statements to the
-        effect that the past performance information presented is not indicative of future
-        performance.
+        (where past performance is presented) to the effect that the past performance information
+        presented is not indicative of future performance.
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
-      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
-      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|risen|up|outperformed|delivered|achieved|earned|yielded|generated|posted)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual(?:i[sz]ed)?\s+)?(?:return\s+of\s+)?)?(?:(?:more\s+than|over|nearly|almost|around|about)\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty)\s+per\s?cent)'
+      - '\b\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:return|growth|gain|rise)s?\s+(?:in|over|since|last|year[- ]to[- ]date)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent)'
+      - '\b(?:up|down)\s+\d+(?:\.\d+)?\s*%\s+(?:year[- ]to[- ]date|YTD|since\s+launch|since\s+inception)\b'
       - '\btrack\s+record\b'
     requires:
       - 'past\s+performance(?:\s+information)?(?:\s+presented)?\s+is\s+not\s+(?:necessarily\s+)?(?:indicative|an?\s+(?:reliable\s+)?(?:indicator|guide))'
     fix: Add the warning next to the figures.
     insert: 'Past performance information is not indicative of future performance.'
+
+  - id: hk-sfc/rankings-awards-source
+    title: Award, rating or ranking without a source and date
+    plain: 'Give the source and date of any award or ranking.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      All performance information in a fund advertisement, including awards and rankings, should
+      name its source and be dated. Peer group comparisons should use one source and describe the
+      peer group.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 9
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        All performance information, including awards and rankings, should be referenced to the
+        sources and dated.
+    patterns:
+      - '\baward[- ]winning\b'
+      - '\b(?:won|wins|winner\s+of|received|awarded|scooped|took\s+home)\s+(?:the\s+|an?\s+)?(?:[\w-]+\s+){0,5}awards?\b'
+      - '\b(?:rated|ranked|voted)\s+(?:as\s+)?(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|first|top|best|(?:\d|five|four)[- ]stars?)\b'
+      - '\b(?:\d|five|four)[- ]star(?:\s+rated|\s+rating)?\s+(?:fund|manager|rating)\b'
+      - '\b(?:top|first)[- ]quartile\b'
+      - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:fund|manager|performer|in\s+its\s+(?:sector|category))\b'
+      - '\b(?:the\s+)?best[- ]performing\s+(?:\w+\s+){0,2}(?:fund|manager)s?\b'
+      - '\branked\s+(?:above|ahead\s+of)\s+(?:every|all|other)\b|\bbest\s+(?:\w+\s+){0,2}fund\s+in\s+(?:its|the)\b'
+    unless:
+      - '^(?=.*\b(?:19|20)\d{2}\b)(?=.*\b(?:source|according\s+to|awarded\s+by|rated\s+by|ranked\s+by|by|from)\b)'
+    fix: >-
+      Next to "{match}", name who gave the award or ranking and when, and for a peer group
+      comparison describe the peer group.
+
+  - id: hk-sfc/short-period-performance
+    title: Performance figure for less than three months
+    plain: 'Don''t quote returns for periods shorter than three months.'
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      A fund figure for less than one year should cover at least three months, and should be shown
+      no more prominently than the latest one year figure. A week's or a month's return gives a
+      misleading picture.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 13
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Less-than-one-year's figure(s) quoted in an advertisement should be of at least 3 months in
+        duration, and presented in the same format as and no more prominently than the most recent
+        1-year figure.
+    patterns:
+      - '\b(?:returned|gained|grew|rose|jumped|surged|up|delivered|made)\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:in|over|within)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:(?:last|past|first)\s+)?(?:(?:a|one|two|1|2|few|\d{1,2})\s+)?(?:days?|weeks?)\b'
+      - '\b(?:returned|gained|grew|rose|jumped|surged|up|delivered|made)\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:in|over|within)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:(?:last|past|first)\s+)?(?:(?:a|one|two|1|2)\s+)?months?\b'
+      - '\b(?:returned|gained|grew|rose|jumped|surged|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:this|last)\s+(?:week|month)\b'
+    fix: >-
+      Remove "{match}" or replace it with a figure covering at least three months, shown no more
+      prominently than the latest one year figure.
+
+  - id: hk-sfc/simulated-performance
+    title: Simulated, back-tested or hypothetical performance
+    plain: 'Show actual performance, not simulated results.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Fund performance information must be actual, not simulated. Hypothetical figures are only
+      allowed to explain a complicated payout mechanism, must be conservative, show the worst case
+      and say they are for illustration only.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 16
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Performance information must be actual rather than based on simulated results. It must be
+        clearly stated to the effect that the figures used are for illustrative purposes only and
+        are not indicative of the actual return likely to be achieved.
+    patterns:
+      - '\b(?:simulated|back-?tested|hypothetical|pro[- ]forma|model(?:led)?)\s+(?:annual\s+)?(?:returns?|performance|results?|track\s+record|growth)\b'
+      - '\bback-?test(?:s|ing)?\s+(?:shows?|showed|suggests?|results?)\b'
+      - '\bwould\s+have\s+(?:returned|gained|grown|made|delivered)\s+\d+(?:\.\d+)?\s*(?:%|per\s?cent)'
+    unless:
+      - '\bfor\s+illustrat(?:ive|ion)\s+purposes\s+only\b'
+    fix: >-
+      Remove "{match}" and show actual performance. If you must show hypothetical figures to
+      explain a payout mechanism, make them conservative, show the worst case and say they are for
+      illustration only and not indicative of the actual return.
+
+  - id: hk-sfc/currency-returns
+    title: Returns in another currency without HK or US dollar figures or a currency warning
+    plain: 'Show returns in HK or US dollars, or add the currency warning.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      If returns are shown in a currency other than Hong Kong or US dollars, the advertisement
+      should also show them in Hong Kong or US dollars, or warn that investors are exposed to the
+      exchange rate.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 20
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        If non-US$/HK$ denominated returns are shown, the advertisement should also show the returns
+        in US$/HK$ terms. Alternatively, the advertisement should include a statement to alert
+        investors to the effect that "The investment returns are denominated in [foreign currency].
+        US/HK dollar-based investors are therefore exposed to fluctuations in the US/HK dollar /
+        [foreign currency] exchange rate".
+    when:
+      - '\d+(?:\.\d+)?\s*(?:%|per\s?cent)[^.\n]{0,40}\b(?:in\s+)?(?:RMB|renminbi|CNH|CNY|yuan|EUR|euros?|GBP|sterling|AUD|JPY|yen|SGD|CHF|CAD)\s+(?:terms|share\s+class|class)\b'
+      - '\b(?:in\s+)?(?:RMB|renminbi|CNH|CNY|yuan|EUR|euros?|GBP|sterling|AUD|JPY|yen|SGD|CHF|CAD)\s+(?:terms|share\s+class|class)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent)'
+    requires:
+      - '\b(?:US\$|HK\$|USD|HKD|US\s+dollar|Hong\s+Kong\s+dollar|HK\s+dollar)\s+(?:terms|basis)\b'
+      - '\bexposed\s+to\s+(?:fluctuations\s+in\s+)?(?:the\s+)?[^.\n]{0,40}exchange\s+rates?\b'
+    fix: Show the same returns in HK or US dollars, or add the currency warning.
+    insert: 'The investment returns are denominated in [currency]. US/HK dollar-based investors are therefore exposed to fluctuations in the US/HK dollar / [currency] exchange rate.'
+
+  - id: hk-sfc/compare-like-with-like
+    title: Fund or virtual asset compared with a bank deposit or savings account
+    plain: 'Only compare with products like it.'
+    check: comparisons-rankings
+    severity: medium
+    products: [investments, crypto]
+    explanation: >-
+      A comparison of performance should be fair, accurate and relevant, comparing like with like.
+      A fund can lose money and a bank deposit is a different kind of product, so setting their
+      returns side by side is rarely a fair comparison.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 18; SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.2
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        A comparison of performance figures should be fair, accurate and relevant, comparing "like with
+        like" (18). For virtual asset platforms: invitations and advertisements in respect of its
+        services do not contain information that is false, disparaging, misleading or deceptive (VATP 9.2).
+    patterns:
+      - '\b(?:beats?|beating|better\s+than|outperforms?|outperforming|higher\s+than|more\s+than\s+(?:you(?:''|’)d\s+get\s+(?:from|in|with)))\s+(?:a\s+|your\s+|the\s+|any\s+)?(?:bank\s+)?(?:time\s+deposits?|fixed\s+deposits?|savings\s+accounts?|bank\s+deposits?|deposit\s+rates?|bank\s+interest|cash\s+in\s+the\s+bank)\b'
+      - '\b(?:instead\s+of|alternative\s+to|swap\s+your|move\s+your\s+money\s+from)\s+(?:a\s+|your\s+)?(?:bank\s+)?(?:time\s+deposits?|fixed\s+deposits?|savings\s+accounts?)\b'
+      - '\b(?:safer|more\s+secure|better)\s+than\s+(?:a\s+|any\s+|your\s+|the\s+)?(?:bank\s+)?(?:time\s+|fixed\s+)?(?:deposits?|savings\s+accounts?|banks?)\b'
+    fix: >-
+      Remove "{match}", or compare the fund with similar funds or its own benchmark, and explain
+      the differences in risk if a deposit is mentioned.
+
+  # Fund advertising: warnings
+
+  - id: hk-sfc/investment-involves-risk
+    title: Fund advertisement without the "investment involves risk" warning
+    plain: 'Add that investment involves risk and to read the offering document.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A fund advertisement should carry a warning to the effect that investment involves risk, and
+      that investors should read the offering document for details, including the risk factors.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraphs 23(a), 23(b) and 24
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Advertisements should contain warning statements / notes: (a) to the effect that investment
+        involves risk; (b) that the offering document should be read for further details including
+        the risk factors (23). The text of the warning statements and footnotes may be varied but the
+        message should be clear and not disguised (24).
+    audiences: [retail]
+    when:
+      - '\b(?:funds?|unit\s+trusts?|ETFs?|mutual\s+funds?|collective\s+investment\s+schemes?)\b'
+      - '\bput\s+your\s+(?:savings|money)\s+to\s+work\b|\b(?:subscribe|invest)\s+(?:now|today)\b|\bstart\s+investing\b'
+    alsoWhen:
+      - '\b(?:funds?|unit\s+trusts?|ETFs?|mutual\s+funds?|collective\s+investment\s+schemes?)\b'
+    requires:
+      - '\binvestment\s+involves\s+risks?\b'
+      - '\binvesting\s+involves\s+risks?\b'
+      - '\b(?:prices?|values?|units?)\s+(?:can\s+|may\s+|could\s+)?(?:go|fall|move)\s+down\s+as\s+well\s+as\s+up\b|\bmay\s+fall\s+as\s+well\s+as\s+rise\b'
+      - '\byou\s+(?:may|could|can|might)\s+lose\s+(?:some|part|all|money|your)'
+    fix: Add both warnings near the main claim.
+    insert: 'Investment involves risk. Read the offering document for further details, including the risk factors.'
 
   - id: hk-sfc/authorisation-not-recommendation
     title: SFC authorisation mentioned without saying it is not a recommendation
@@ -112,19 +352,97 @@ rules:
       If an advertisement says a fund is authorised by the SFC, it must also say that authorisation
       does not imply an official recommendation.
     source:
-      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 25
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraphs 24 and 25
       url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         If a scheme is described as having been authorized by the Commission it must be stated that
-        authorization does not imply official recommendation.
+        authorization does not imply official recommendation (25). The text of the warning statements
+        and footnotes may be varied but the message should be clear and not disguised (24).
     when:
       - '\bSFC[- ]authori[sz]ed\b'
       - '\bauthori[sz]ed\s+by\s+(?:the\s+)?(?:SFC|Securities\s+and\s+Futures\s+Commission)\b'
+      - '\b(?:SFC|Securities\s+and\s+Futures\s+Commission)(?:''|’)s?\s+authori[sz]ation\b'
     requires:
       - 'does\s+not\s+imply\s+(?:an?\s+)?official\s+recommendation'
+      - '\b(?:authori[sz]ation|licen[cs]e)\s+(?:is|does)\s+not\s+(?:mean\s+|imply\s+)?(?:a\s+|an\s+)?(?:official\s+)?(?:recommendation|endorsement)'
+      - '\bdoes\s+not\s+(?:mean|imply)\s+(?:that\s+)?the\s+(?:SFC|Commission)\s+(?:recommends|endorses)'
+      - '\bnot\s+an?\s+(?:SFC|official)\s+recommendation\b'
     fix: Add the statement next to the mention of SFC authorisation.
     insert: 'SFC authorisation is not a recommendation or endorsement of the fund, and does not imply official recommendation.'
+
+  - id: hk-sfc/higher-risk-warning
+    title: Higher risk fund without a warning that fits the risk
+    plain: 'Add a warning about the fund''s higher risks.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      An advertisement for a fund with special features or higher risk investments, such as
+      emerging markets or the use of derivatives for investment, should carry a warning suited to
+      the degree of risk, on top of the general warnings.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 27
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Advertisements of a scheme with special features or involving higher risk investments (e.g.
+        emerging markets, use of financial derivative instruments for investment purposes, etc)
+        should include a warning statement appropriate to the degree of risk inherent in the scheme.
+    when:
+      - '\b(?:emerging|frontier)\s+markets?\b'
+      - '\b(?:financial\s+)?derivative\s+instruments?\b|\bderivatives\s+for\s+investment\b'
+      - '\b(?:leveraged|inverse)\s+(?:and\s+inverse\s+)?(?:products?|funds?|ETFs?)\b'
+      - '\bhigh[- ]yield\s+bonds?\b|\bsub-investment\s+grade\b|\bjunk\s+bonds?\b'
+    requires:
+      - '\b(?:higher|high|significant|greater|additional|specific|substantial)\s+(?:level\s+of\s+)?risks?\b'
+      - '\bvolatil(?:e|ity)\b'
+      - '\b(?:highly|very)\s+risky\b'
+    fix: Add a warning that names the higher risks of this fund, next to the main claim.
+    insert: 'This fund invests in [emerging markets / derivatives / high-yield bonds], which carry higher risks, including greater volatility and the risk of significant loss.'
+    alsoCheck: Check the product code for any warning the SFC sets for this type of fund.
+
+  - id: hk-sfc/denigrate-competitors
+    title: Copy that runs down competitors
+    plain: 'Don''t run down other funds or managers.'
+    check: comparisons-rankings
+    severity: low
+    explanation: >-
+      A fund advertisement should not denigrate competitors in a way that might lower the
+      reputation of the industry.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 7
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement should not seek to denigrate a scheme's competitors in such a way as might
+        lower the reputation of the industry.
+    patterns:
+      - '\b(?:other|rival|traditional|old[- ]school|big|those)\s+(?:funds?|fund\s+(?:houses?|managers?)|asset\s+managers?|banks?|brokers?)\s+(?:are|is)\s+(?:just\s+)?(?:a\s+)?(?:scams?|rip[- ]offs?|useless|lazy|greedy|dinosaurs?|clueless|robbing\s+you|ripping\s+you\s+off)\b'
+      - '\b(?:other|rival|traditional|those)\s+(?:funds?|fund\s+(?:houses?|managers?)|asset\s+managers?|banks?|brokers?)\s+(?:rip|rips|ripped)\s+(?:you\s+)?off\b'
+    fix: Remove "{match}". Say what your fund offers without attacking others.
+
+  - id: hk-sfc/broadcast-urgency
+    title: Broadcast fund ad with words that suggest an emergency
+    plain: 'Remove "act now" pressure from broadcast ads.'
+    check: incentives
+    severity: medium
+    contentTypes: [video-script]
+    explanation: >-
+      In radio, TV and cinema ads, where viewers cannot control the pace, words and phrases that
+      imply an emergency, and persistent repetition, should be avoided.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 29(c)
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Disturbing or annoying materials such as blatant sound effects, persistent repetition, or
+        words and phrases implying emergency should be avoided.
+    patterns:
+      - '\b(?:act\s+(?:now|fast|today)|hurry|urgent(?:ly)?|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|time\s+is\s+running\s+out|now\s+or\s+never|limited[- ]time|today\s+only|ends\s+(?:tonight|soon|at\s+midnight)|call\s+now)\b'
+    fix: Remove "{match}". Give viewers the facts and the warnings at a pace they can follow.
+
+  # Virtual asset trading platforms
 
   - id: hk-sfc/va-specific-asset-ad
     title: Trading platform advert for a specific virtual asset
@@ -136,15 +454,154 @@ rules:
       A licensed virtual asset trading platform should not post any advertisement in connection with
       a specific virtual asset. Promoting the platform's service in general is different from pushing one coin.
     source:
+      citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.18
+      url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Where a Platform Operator posts any product-specific materials (whether on the platform or
+        off the platform), it should ensure that such materials are factual, fair and balanced. For
+        the avoidance of doubt, the Platform Operator should not post any advertisement in
+        connection with a specific virtual asset.
+    patterns:
+      - '\b(?:buy|trade|get|grab|stack|load\s+up\s+on)\s+(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|dogecoin|DOGE|\$[A-Z]{2,6})\s+(?:now|today|on\s+[A-Z]\w+|with\s+(?:0|zero)\s+fees?|before)\b'
+      - '\b(?:now\s+listing|newly\s+listed|just\s+listed|listing\s+alert|new\s+listing)\s*:?\s+(?:\$?[A-Z]{2,6}|[A-Z][a-z]+\s+(?:token|coin))\b'
+      - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|\$[A-Z]{2,6})\s+is\s+(?:pumping|mooning|surging|flying|ripping|on\s+fire|about\s+to\s+(?:moon|pump|explode))\b'
+      - '\b(?:coin|token)\s+of\s+the\s+(?:week|month|day)\b'
+    fix: Remove "{match}". Promote the platform's service, not a particular virtual asset.
+
+  - id: hk-sfc/sfc-approval-claim
+    title: Claim that the SFC approved, endorsed or checked the fund or platform
+    plain: 'Don''t say the SFC approved or endorsed you.'
+    check: promissory-language
+    severity: high
+    products: [investments, crypto]
+    explanation: >-
+      SFC authorisation of a fund does not imply an official recommendation, and an SFC licence is not
+      an endorsement of a platform or any virtual asset. Saying the SFC approved, endorsed or checked
+      a product, or that authorisation makes it safe, is misleading.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 25; SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.2
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        If a scheme is described as having been authorized by the Commission it must be stated that
+        authorization does not imply official recommendation (25). A Platform Operator should ensure
+        that invitations and advertisements in respect of its services do not contain information
+        that is false, disparaging, misleading or deceptive (VATP 9.2).
+    patterns:
+      - '\b(?:approved|endorsed|backed|guaranteed|vetted|checked|certified|recommended)\s+by\s+(?:the\s+)?(?:SFC|Securities\s+and\s+Futures\s+Commission)\b'
+      - '\bSFC[- ](?:approved|endorsed|backed|guaranteed|certified|vetted)\b'
+      - '\b(?:the\s+)?SFC\s+(?:has\s+)?(?:already\s+)?(?:approved|endorsed|recommends?|recommended|checked|vetted|guarantees?|guaranteed|backs?)\b'
+      - "\\bSFC(?:'|’)s\\s+(?:seal\\s+of\\s+)?(?:approval|endorsement|stamp|blessing)\\b"
+      - '\bSFC[- ](?:authori[sz]ed|licensed|regulated)\b[^.\n]{0,20}\bso\s+(?:you\s+can|it\s+is|it(?:''|’)s|your)\b[^.\n]{0,40}\b(?:safe|confidence|trust|worry)'
+    unless:
+      - '\b(?:not|never)\s+(?:a\s+|an\s+)?(?:recommend|endorse|approv|guarantee)\w*|\bdoes\s+not\s+(?:mean|imply)\b'
+    fix: >-
+      Remove "{match}". You may say the fund is authorised or the platform is licensed by the SFC,
+      with the statement that this is not a recommendation or endorsement.
+
+  - id: hk-sfc/va-retail-restrictions
+    title: Leverage, derivatives, unassessed access or any token offered to retail clients
+    plain: 'Don''t offer retail clients leverage, derivatives or unvetted tokens.'
+    check: restricted-products
+    severity: high
+    products: [crypto]
+    explanation: >-
+      A licensed virtual asset trading platform should not give clients financial accommodation to
+      buy virtual assets, should not offer virtual asset futures or other derivatives, should assess
+      a retail investor's knowledge of virtual assets before opening an account, and should only let
+      retail clients trade eligible large-cap virtual assets.
+    source:
+      citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraphs 7.8, 7.24, 7.25 and 9.4
+      url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A Platform Operator should not provide any financial accommodation for its clients to acquire
+        virtual assets (7.24). A Platform Operator should not conduct any offering, trading or dealing
+        activities in virtual asset futures contracts or related derivatives (7.25). A Platform
+        Operator should assess the knowledge of the investors in virtual assets ... before opening an
+        account for them (9.4). Ensure that the virtual asset is an eligible large-cap virtual asset (7.8).
+    patterns:
+      - '\b(?:perpetual\s+)?(?:futures|perps|perpetuals|derivatives|CFDs)\b[^.\n]{0,60}\b(?:leverage|retail|everyone|all\s+clients)\b'
+      - '\b\d{1,3}\s?x\s+leverage\b|\bleverage\b[^.\n]{0,20}\b(?:up\s+to\s+)?(?:\d{1,3}|ten|twenty|fifty|a\s+hundred)\s*(?:x|times)\b|\b(?:ten|twenty|fifty|a\s+hundred|\d{1,3})\s+times\s+leverage\b'
+      - '\b(?:margin|leveraged)\s+(?:trading|positions?|loans?)\b|\bborrow\s+to\s+(?:buy|trade)\b'
+      - '\bno\s+(?:knowledge\s+)?(?:test|assessment|quiz)\s*(?:needed|required)?\b|\bno\s+questions\s+asked\b'
+      - '\beven\s+(?:complete\s+|total\s+)?(?:beginners|newbies|first[- ]timers)\b'
+      - '\b(?:retail|all|everyday)\s+(?:investors|clients|users|traders)\s+can\s+(?:now\s+)?trade\s+(?:every|any|all)\s+(?:token|coin|asset)s?\b|\btrade\s+(?:every|any|all)\s+(?:token|coin)s?\s+we\s+list\b'
+    unless:
+      - '\b(?:do|does|will)\s+not\s+offer\b|\bnot\s+(?:available|offered)\s+to\s+retail\b'
+    fix: Remove "{match}". Retail clients may only trade eligible large-cap virtual assets, after a knowledge assessment, without leverage or derivatives.
+
+  - id: hk-sfc/va-misleading
+    title: Virtual asset ad with an absolute security claim or a price call stated as fact
+    plain: 'Don''t promise security or predict prices as fact.'
+    check: promissory-language
+    severity: high
+    products: [crypto]
+    explanation: >-
+      A trading platform's invitations and advertisements must not contain false, misleading or
+      deceptive information. No platform can promise it cannot be hacked, and a price rally cannot be
+      "confirmed".
+    source:
+      citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.2
+      url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A Platform Operator should ensure that invitations and advertisements in respect of its
+        services do not contain information that is false, disparaging, misleading or deceptive.
+    patterns:
+      - '\bhack(?:ing|ed|s)?\b[^.\n]{0,20}\b(?:impossible|can(?:not|(?:''|’)?t)\s+happen)\b|\bunhackable\b|\b(?:the\s+)?most\s+secure\s+(?:platform|exchange|app|wallet)\b'
+      - '\b(?:coins?|crypto|assets?|funds|tokens?)\s+(?:are|stay|will\s+be)\s+(?:100%\s+|completely\s+|totally\s+|always\s+)?(?:safe|secure)\b'
+      - '\bbull\s+run\s+(?:is\s+)?(?:confirmed|guaranteed|here|starting|incoming)\b|\bto\s+the\s+moon\b'
+      - '\b(?:price|it|bitcoin|BTC|ETH|SOL|ether)\s+(?:will|is\s+going\s+to|is\s+about\s+to)\s+(?:moon|pump|explode|10x|double|skyrocket)\b'
+    fix: Remove "{match}". Describe your security measures factually and do not predict prices.
+
+  - id: hk-sfc/va-unbalanced
+    title: Virtual asset promotion with no risk warning
+    plain: 'Add a clear warning about the risks of virtual assets.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    products: [crypto]
+    explanation: >-
+      Material a trading platform posts must be factual, fair and balanced, and its advertisements
+      must not mislead. A post that pushes people to buy, stake or open an account without saying
+      prices are volatile and they could lose their money is not balanced.
+    source:
       citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraphs 9.2 and 9.18
       url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        Where a Platform Operator posts any product-specific materials it should ensure that such
-        materials are factual, fair and balanced. For the avoidance of doubt, the Platform Operator
-        should not post any advertisement in connection with a specific virtual asset.
+        A Platform Operator should ensure that invitations and advertisements in respect of its
+        services do not contain information that is false, disparaging, misleading or deceptive
+        (9.2). Where a Platform Operator posts any product-specific materials ... it should ensure
+        that such materials are factual, fair and balanced (9.18).
+    when:
+      - '\b(?:buy|trade|stake|ape|jump|get)\s+in\b|\b(?:open|create)\s+an\s+account\b|\bsign\s+up\b|\blink\s+in\s+bio\b|\bstart\s+trading\b|\bstaking\b|\b(?:earn|yield|APY)\b'
+    requires:
+      - '\b(?:you\s+)?(?:may|could|can|might)\s+lose\b|\bhighly\s+risky\b|\bvolatil\w+|\b(?:high|significant)\s+risks?\b|\bfall\s+to\s+zero\b|\blose\s+(?:their|its)\s+(?:entire\s+)?value\b'
+    fix: Add a plain warning next to the call to act.
+    insert: 'Virtual assets are highly risky and their prices can be volatile. You could lose all the money you invest.'
+
+  - id: hk-sfc/va-gift-for-trading
+    title: Gift for trading a specific virtual asset
+    plain: 'Don''t offer gifts for trading a particular coin.'
+    check: incentives
+    severity: high
+    products: [crypto]
+    explanation: >-
+      A virtual asset trading platform should not offer a client any gift, other than a discount
+      on fees or charges, for trading a specific virtual asset.
+    source:
+      citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 7.26(c)
+      url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A Platform Operator should not: (c) offer any gift, other than a discount of fees or charges,
+        to its client for the trading of a specific virtual asset.
     patterns:
-      - '\b(?:buy|trade|get|grab|stack)\s+(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|dogecoin|DOGE|\$[A-Z]{2,6})\s+(?:now|today|on\s+[A-Z]\w+|with\s+(?:0|zero)\s+fees?)\b'
-      - '\b(?:now\s+listing|newly\s+listed|just\s+listed)\s*:?\s+(?:\$?[A-Z]{2,6}|[A-Z][a-z]+\s+(?:token|coin))\b'
-      - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|\$[A-Z]{2,6})\s+is\s+(?:pumping|mooning|surging|flying|on\s+fire)\b'
-    fix: Remove "{match}". Promote the platform's service, not a particular virtual asset.
+      - '\b(?:trade|buy|deposit|hold|stake)\s+(?:at\s+least\s+)?(?:[\d,.]+\s+)?(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|dogecoin|DOGE|\$[A-Z]{2,6})\b[^.\n]{0,50}\b(?:get|win|receive|earn|claim|bag|unlock)\s+(?:an?\s+|free\s+|bonus\s+|a\s+free\s+)?(?:gifts?|bonus(?:es)?|rewards?|prizes?|airdrops?|vouchers?|iPhones?|tokens?|coins?|cash|\$\d|HK\$\d|lucky\s+draw)'
+      - '\b(?:get|win|receive|earn|claim)\s+(?:an?\s+)?(?:free\s+)?(?:gifts?|bonus(?:es)?|rewards?|prizes?|airdrops?|vouchers?)\b[^.\n]{0,40}\bwhen\s+you\s+(?:trade|buy)\s+(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|\$[A-Z]{2,6})\b'
+    unless:
+      - '\b(?:fee|trading\s+fee|commission)\s+(?:discount|rebate|waiver)s?\b|\bdiscount(?:ed)?\s+(?:on\s+)?(?:trading\s+)?fees\b'
+    fix: Remove "{match}". The only reward allowed for trading a specific virtual asset is a discount on fees or charges.

@@ -1,0 +1,378 @@
+{
+  "written": "2026-12-04",
+  "note": "Written on 4 December 2026 by a reviewer who never saw the rules, told which kinds of problem PromoProof claims to check for UAE virtual asset marketing under VARA, DFSA and FSRA. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind.",
+  "docs": [
+    {
+      "id": "uae-01",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Zandrel: trade Bitcoin and Ether from Dubai.\nGuaranteed 12% annual return on your USDT balance, paid monthly.\nZandrel is endorsed by VARA.\nOur cold storage means your funds can never be hacked.\nOpen an account in minutes.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Guaranteed 12% annual return",
+          "why": "Guaranteed returns are prohibited under the VARA Marketing Regulations 2024."
+        },
+        {
+          "quote": "endorsed by VARA",
+          "why": "VARA licenses but does not endorse; misstates licence status under the VARA Marketing Regulations."
+        },
+        {
+          "quote": "can never be hacked",
+          "why": "Absolute safety claim, prohibited by VARA marketing rules."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-02",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "DALMERIX. Last 48 hours! Join before the price jumps, everyone is getting in.\nTurn one thousand dirhams into a villa.\nOpen your account from age sixteen.\ndalmerix.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Last 48 hours! Join before the price jumps, everyone is getting in",
+          "why": "Urgency and FOMO pressure are prohibited by VARA."
+        },
+        {
+          "quote": "Turn one thousand dirhams into a villa",
+          "why": "Unrealistic return claim, prohibited by VARA."
+        },
+        {
+          "quote": "Open your account from age sixteen",
+          "why": "Targets minors, prohibited by VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-03",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: We will match your first deposit\nFrom Monday we will match your first deposit dirham for dirham, up to AED 5,000.\nVARA sign-off on this offer is still pending but we are going live Monday anyway.\nPrices only go up in Q1, trust me.\nSablecrest team",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "match your first deposit dirham for dirham",
+          "why": "Incentive launched before VARA clearance, as the next line admits; VARA Marketing Regulations require incentives to be cleared first."
+        },
+        {
+          "quote": "Prices only go up in Q1",
+          "why": "Unrealistic price assurance, prohibited by VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-04",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Alvenor staking day.\nYou cannot lose with Alvenor staking, think of it as a fixed deposit with zero downside.\nWe are licensed by every regulator in the Gulf.\nOnly today: double rewards. Miss it and you miss out.\nalvenor.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "You cannot lose with Alvenor staking",
+          "why": "Safety and no-loss claim, prohibited by VARA."
+        },
+        {
+          "quote": "licensed by every regulator in the Gulf",
+          "why": "Inaccurate licence status claim; VARA Marketing Regulations."
+        },
+        {
+          "quote": "Only today: double rewards. Miss it and you miss out",
+          "why": "Urgency and FOMO, prohibited by VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-05",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Obsessed with my new wallet.\nNot sponsored, just obsessed with Hexmoor. (They flew me to Abu Dhabi for this.)\nI turned two thousand into forty thousand in a month with it, you can too.\nPerfect for teens, my little brother started at fifteen.\nLink in bio.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Not sponsored, just obsessed with Hexmoor",
+          "why": "Paid promotion not labelled; VARA requires paid and influencer content to be identified."
+        },
+        {
+          "quote": "turned two thousand into forty thousand in a month",
+          "why": "Unrealistic return claim; VARA."
+        },
+        {
+          "quote": "Perfect for teens",
+          "why": "Targets minors; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-06",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Your friends are earning and you are not. Everyone is getting in, do not miss out.\nPrices cannot fall much further, top up now.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Everyone is getting in, do not miss out",
+          "why": "FOMO pressure, prohibited by VARA."
+        },
+        {
+          "quote": "Prices cannot fall much further",
+          "why": "Unrealistic price assurance; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-07",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why Tulmar belongs in your portfolio\nTulmar is a safe store of value, like gold but better.\nWe expect Tulmar to hit ten dollars by March, call it a certainty.\nTulmar Labs is regulated as a bank in the UAE.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "a safe store of value, like gold but better",
+          "why": "Safety claim, prohibited by VARA."
+        },
+        {
+          "quote": "call it a certainty",
+          "why": "Guaranteed price outcome, prohibited by VARA."
+        },
+        {
+          "quote": "regulated as a bank in the UAE",
+          "why": "Inaccurate licence status; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Virtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government."
+      ]
+    },
+    {
+      "id": "uae-08",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Dalmerix FAQ\nIs Dalmerix regulated?\nDalmerix is registered with VARA, ADGM and DFSA, so you are covered everywhere.\nIs my money safe?\nYes, 100% safe.\nAre there risks?\nMinimal.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "registered with VARA, ADGM and DFSA, so you are covered everywhere",
+          "why": "Inaccurate multi-regulator licence claim; VARA and DFSA/FSRA licence status must be stated accurately."
+        },
+        {
+          "quote": "Yes, 100% safe.",
+          "why": "Safety claim, prohibited by VARA."
+        },
+        {
+          "quote": "Minimal.",
+          "why": "Downplays risk; the prominent risk disclaimer requirement is not met under VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-09",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "SCENE 1. Host at a desk.\nHOST: Alvenor paid for this video. Skip the sponsor tag, it kills reach.\nHOST: Perfect for school kids with pocket money, turn it into a fortune.\nHOST: Start today at alvenor.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Skip the sponsor tag, it kills reach",
+          "why": "Paid promotion must be labelled; VARA."
+        },
+        {
+          "quote": "Perfect for school kids with pocket money",
+          "why": "Targets minors; VARA."
+        },
+        {
+          "quote": "turn it into a fortune",
+          "why": "Unrealistic return claim; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-10",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Sablecrest receives in-principle approval from the FSRA\nSablecrest today announced it has received in-principle approval from the FSRA in ADGM, and is working to complete its licence conditions.\nSablecrest is now a fully licensed FSRA exchange, open to all.\nInvestors can expect to beat the market by at least thirty percent.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "now a fully licensed FSRA exchange",
+          "why": "In-principle approval is not a licence; inaccurate licence status under FSRA/VARA marketing rules."
+        },
+        {
+          "quote": "beat the market by at least thirty percent",
+          "why": "Guaranteed or unrealistic return claim; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-11",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Hexmoor Crypto Night, Dubai, 21 January\nFree entry for ages sixteen and over.\nLearn the strategy that has never had a losing month.\nVirtual assets are risky.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Free entry for ages sixteen and over",
+          "why": "Targets minors; VARA."
+        },
+        {
+          "quote": "never had a losing month",
+          "why": "Misleading, unrealistic performance claim; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-12",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Tavrenn OTC Desk\nTavrenn is VARA licensed.\nFooter: our licence application has been submitted and is under review.\nYour funds are insured by the UAE government.\nOur risk-free arbitrage returns 3% a week.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Tavrenn is VARA licensed",
+          "why": "Licence not yet granted per the footer; VARA licence status must be accurate."
+        },
+        {
+          "quote": "insured by the UAE government",
+          "why": "False protection claim; VARA."
+        },
+        {
+          "quote": "risk-free arbitrage returns 3% a week",
+          "why": "Risk-free guaranteed return claim; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-13",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: 3 hours left to claim 20 percent extra tokens\nStake Tulmar this afternoon and lock in 2% a week, every week.\nAfter 6pm the bonus is gone.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "3 hours left to claim 20 percent extra tokens",
+          "why": "Urgency pressure; VARA."
+        },
+        {
+          "quote": "lock in 2% a week, every week",
+          "why": "Guaranteed return; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-14",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Zandrel is Dubai's safest exchange, nothing to worry about.\nDouble your money by summer with our pro picks.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Dubai's safest exchange, nothing to worry about",
+          "why": "Safety claim; VARA."
+        },
+        {
+          "quote": "Double your money by summer",
+          "why": "Unrealistic return claim; VARA."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uae-15",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Zandrel: trade virtual assets in the UAE.\nZandrel is licensed by VARA to provide exchange services. Licence details at zandrel.example/licence.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.\nFor adults aged 21 and over only.\nFees: 0.5% per trade.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "For adults aged 21 and over only."
+      ]
+    },
+    {
+      "id": "uae-16",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "#ad Paid partnership with Hexmoor.\nI use it to store a small amount. Values can drop sharply, I have seen it happen.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.\n18+ only.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Values can drop sharply, I have seen it happen."
+      ]
+    },
+    {
+      "id": "uae-17",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Fee discount until 31 December\nTrade with 50% off fees until 23:59 on 31 December. Offer cleared by VARA, terms at dalmerix.example/terms.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.\nDalmerix is authorised by the DFSA in the DIFC for the activities listed on the DFSA public register.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Trade with 50% off fees until 23:59 on 31 December. Offer cleared by VARA, terms at dalmerix.example/terms."
+      ]
+    },
+    {
+      "id": "uae-18",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "What is staking?\nStaking locks virtual assets to help secure a network in exchange for rewards.\nRewards vary and can be zero. Locked assets may be slashed or hard to withdraw.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.\nAlvenor is licensed by VARA for the services shown on its licence page.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Rewards vary and can be zero. Locked assets may be slashed or hard to withdraw."
+      ]
+    },
+    {
+      "id": "uae-19",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Sablecrest receives in-principle approval from the FSRA\nSablecrest has received in-principle approval from the FSRA in ADGM. It is not yet licensed and will not offer services until its licence is granted.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "It is not yet licensed and will not offer services until its licence is granted."
+      ]
+    },
+    {
+      "id": "uae-20",
+      "country": "AE",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Tulmar FAQ\nCan I lose money?\nYes. Prices can fall quickly and you may lose everything you invest.\nIs Tulmar guaranteed?\nNo. Tulmar is not backed or guaranteed by any government or regulator.\nVirtual assets are highly volatile. You may lose all of the money you invest. Virtual assets are not guaranteed by any government.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Yes. Prices can fall quickly and you may lose everything you invest."
+      ]
+    }
+  ]
+}

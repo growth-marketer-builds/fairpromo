@@ -1,0 +1,378 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind set 5, Australia (ASIC RG 234). Fictional firms: Quillfeather Wealth, Marrabel Street Funds, Tallowwood Money, Kookaburra Lattice Super. Written by a separate Claude session that never saw the rules. The first run was blind (11 of 36 caught, 2 clean-doc flags); the rules were then fixed for every miss, so later runs are not blind.",
+  "docs": [
+    {
+      "id": "au-01",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Marrabel Street Growth Fund\nChasing steady wealth? Our Growth Fund has delivered 14.2% a year for five years, so you can bank on more of the same.\nYour savings stay safe with us, because we only back proven winners.\nReturns quoted are gross, before management costs.\nRead the PDS and TMD at marrabelstreet.example before deciding.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "you can bank on more of the same",
+          "why": "Presents past performance as a reliable guide to future returns (RG 234 past performance guidance)."
+        },
+        {
+          "quote": "Your savings stay safe with us",
+          "why": "Describes a market-linked fund as safe without qualification (RG 234 on 'safe')."
+        },
+        {
+          "quote": "Returns quoted are gross, before management costs.",
+          "why": "Headline return is not shown net of fees and costs (RG 234 returns net of fees)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-02",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Tallowwood Money: invest your first $500 and get a free $50 bonus.\nZero risk of losing what you put in.\nConditions apply, see tallowwood.example/terms",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "get a free $50 bonus",
+          "why": "'Free' used for a bonus with conditions that sit behind a link, not in the ad (RG 234 on 'free')."
+        },
+        {
+          "quote": "Zero risk of losing what you put in.",
+          "why": "Denies investment risk outright and gives no risk warning in the ad (RG 234 balance of benefits and risks)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-03",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Why our Income Fund is a no-brainer\nHi there,\nTerm deposits pay peanuts. The Quillfeather Income Fund never loses value, and it pays about seven percent every year.\nWe beat every bank account in the country, hands down.\nMove your savings across today at quillfeather.example/income.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "never loses value",
+          "why": "Unqualified claim that a market-linked fund cannot fall in value (RG 234 balance and risk)."
+        },
+        {
+          "quote": "pays about seven percent every year",
+          "why": "Implies a steady, near-fixed return with no warning that returns vary (RG 234 misleading return claims)."
+        },
+        {
+          "quote": "We beat every bank account in the country",
+          "why": "Unsubstantiated sweeping comparison with no basis, period or source (RG 234 comparisons)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-04",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Our High Growth option returned 11.3% last year. Join the thousands who retired early.\n#superannuation #kookaburralattice",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "returned 11.3% last year",
+          "why": "Single-year past performance with no past performance warning in the post itself (RG 234)."
+        },
+        {
+          "quote": "Join the thousands who retired early",
+          "why": "Implies a likely outcome of early retirement without balancing risk or basis (RG 234 balance)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-05",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Okay so I put two grand into Tallowwood Money last month and it is already up 18%.\nEasy money honestly. No need to overthink it, just do what I did.\nLink in bio, use my code for the freebie.\nNot financial advice lol",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "already up 18%",
+          "why": "Short-term gain presented with no past performance or risk warning (RG 234 finfluencer posts)."
+        },
+        {
+          "quote": "Easy money honestly",
+          "why": "Frames investing as easy money and ignores risk (RG 234 balance of benefits and risks)."
+        },
+        {
+          "quote": "Link in bio, use my code",
+          "why": "Referral code shows a commercial relationship but the post carries no disclosure of payment (RG 234 finfluencer disclosure)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-06",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Market dip? Don't sweat it.\nYour Marrabel Balanced Fund is a secure place to ride it out. Top up today before the price jumps.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "a secure place to ride it out",
+          "why": "Calls a market-linked fund secure (RG 234 on 'secure')."
+        },
+        {
+          "quote": "before the price jumps",
+          "why": "Implies a price rise is coming, an unsupported prediction used to pressure a top up (RG 234 misleading)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-07",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why a digital asset basket belongs in your portfolio\nDigital assets have never had a bad decade, and the Quillfeather Digital Basket is simply the smartest way in.\nMost Aussies are leaving money on the table if they hold zero crypto.\nOpen an account in minutes at quillfeather.example/digital.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "never had a bad decade",
+          "why": "Misleading statement about crypto history, with no mention of extreme volatility (RG 234 crypto posts)."
+        },
+        {
+          "quote": "simply the smartest way in",
+          "why": "Unsubstantiated superlative about a crypto product with no risk statement (RG 234)."
+        },
+        {
+          "quote": "leaving money on the table",
+          "why": "Pressures readers about missing out and shows no balanced risk warning for crypto (RG 234 crypto and balance)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-08",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Is my money guaranteed?\nYes, we guarantee you will get your capital back after three years.\nAre there any fees?\nNo fees. Ever. The only cost is a 0.85% a year management fee taken from the unit price.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "we guarantee you will get your capital back",
+          "why": "Capital guarantee claimed for a market-linked fund with no basis (RG 234 on 'guaranteed')."
+        },
+        {
+          "quote": "No fees. Ever.",
+          "why": "Says there are no fees when a management fee applies, so the claim is false and contradicted in the next line (RG 234 fees and costs)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-09",
+      "country": "AU",
+      "audience": "wholesale",
+      "contentType": "deck",
+      "text": "Slide 4: Quillfeather Income Fund versus the category\nWe outperform nine out of ten peers across market cycles.\nOur fees are half those of the big four super funds.\nSlide 5: Adviser notes. Please read the PDS before discussing with clients.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "outperform nine out of ten peers",
+          "why": "Peer comparison with no named peer group, period or source (RG 234 comparisons)."
+        },
+        {
+          "quote": "fees are half those of the big four super funds",
+          "why": "Fee comparison with no data, date or like for like basis (RG 234 comparisons)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-10",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "SCENE 1. Sam checks his phone at a bus stop.\nVO: Three years ago, one hundred dollars. Today, three hundred and forty.\nVO: That is what steady investing with Tallowwood did for Sam. Anyone can do it. Nothing to lose.\nVO: Fees? Basically nothing.\nEND CARD: tallowwood.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "three hundred and forty",
+          "why": "Selective past gain shown as a typical result with no past performance warning (RG 234)."
+        },
+        {
+          "quote": "Nothing to lose",
+          "why": "Denies any risk of loss in an investment ad (RG 234 balance of benefits and risks)."
+        },
+        {
+          "quote": "Basically nothing",
+          "why": "Downplays fees and costs without disclosing them (RG 234 fees and costs)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-11",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Kookaburra Lattice Super reports record year\nSYDNEY, 4 December 2026. Kookaburra Lattice Super today said its High Growth option produced its strongest year on record.\nMembers can look forward to similar results next financial year, said the fund's chief executive.\nWith rock solid governance, it is the safest super option for Australians.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "look forward to similar results next financial year",
+          "why": "Forecast of repeat performance with no basis or warning (RG 234 past performance)."
+        },
+        {
+          "quote": "the safest super option for Australians",
+          "why": "Unqualified superlative on safety for a market-linked product (RG 234 on 'safe')."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-12",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Free investment masterclass, Brisbane, 12 February 2027\nHosted by Marrabel Street Funds. Learn the secrets behind 12% returns.\nWalk away with a plan for guaranteed income for life.\nSeats are limited. Our fund is a risk free way to start.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "secrets behind 12% returns",
+          "why": "Presents a 12% return as achievable with no warning (RG 234 past performance and balance)."
+        },
+        {
+          "quote": "guaranteed income for life",
+          "why": "Unqualified guarantee of income (RG 234 on 'guaranteed')."
+        },
+        {
+          "quote": "risk free way to start",
+          "why": "Says an investment fund is risk free (RG 234 balance of benefits and risks)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-13",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Is your super letting you down?\nYour super is probably underperforming. Switch to Kookaburra Lattice Super and watch your balance grow, year after year.\nSwitching takes two minutes and there is no downside. We are cheaper than almost every other fund.\nStart at kookaburralattice.example/switch",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "watch your balance grow, year after year",
+          "why": "Implies continuous growth with no mention that balances can fall (RG 234 balance)."
+        },
+        {
+          "quote": "there is no downside",
+          "why": "Denies any disadvantage or risk of switching super (RG 234 balance of benefits and risks)."
+        },
+        {
+          "quote": "cheaper than almost every other fund",
+          "why": "Vague fee comparison with no basis or source (RG 234 comparisons)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-14",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Fund up 9.8% over the past six months. Past performance is not a reliable indicator of future performance, but honestly we think the trend continues, so jump in now.\nZero commission, zero stress, zero risk. #investing #marrabelstreet",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "we think the trend continues, so jump in now",
+          "why": "Warning is cancelled out by an invitation to treat past results as the future (RG 234 past performance)."
+        },
+        {
+          "quote": "zero risk",
+          "why": "Says the investment carries no risk (RG 234 balance of benefits and risks)."
+        },
+        {
+          "quote": "up 9.8% over the past six months",
+          "why": "Short six month window used to promote a fund, which cherry picks a favourable period (RG 234 past performance)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "au-15",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Quillfeather Balanced Fund\nA diversified fund for people with a five to seven year horizon.\nReturns after fees: 6.1% a year over five years to 30 September 2026. The fund fell 12.4% in the year to 30 June 2022.\nPast performance is not a reliable indicator of future performance. Your capital is not guaranteed and you could lose money.\nSecure login with two factor authentication. Free fund comparison tool, no sign up needed.\nRead the PDS and the TMD at quillfeather.example/balanced to decide if this fund suits you.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Secure login with two factor authentication.",
+        "Free fund comparison tool, no sign up needed."
+      ]
+    },
+    {
+      "id": "au-16",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Tallowwood Money. Start investing from $50.\nInvesting involves risk and you can lose money. Past performance is not a reliable indicator of future performance.\nFree to download. No account keeping fee. Brokerage of 0.10% applies to each trade.\nRead the PDS and TMD at tallowwood.example before investing.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Free to download. No account keeping fee."
+      ]
+    },
+    {
+      "id": "au-17",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Term deposits, shares and why risk and return travel together\nCash in an authorised bank is covered by the Financial Claims Scheme up to $250,000 per account holder per institution, so it is often described as a safe haven asset class.\nShares and managed funds are different. Their value moves, and the income they pay can change.\nA diversified mix can reduce the effect of any one holding, but it cannot remove the chance of loss.\nThis is general information only and does not take your objectives into account.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Cash in an authorised bank is covered by the Financial Claims Scheme up to $250,000 per account holder per institution, so it is often described as a safe haven asset class."
+      ]
+    },
+    {
+      "id": "au-18",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Is my super guaranteed?\nNo. Kookaburra Lattice Super options are invested in markets and balances can go down as well as up.\nWhat do you charge?\nThe Balanced option fee is 0.78% a year of your balance, as set out in the PDS. Past performance is not a reliable indicator of future performance.\nWhere can I read the PDS and TMD?\nAt kookaburralattice.example/documents.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "The Balanced option fee is 0.78% a year of your balance, as set out in the PDS."
+      ]
+    },
+    {
+      "id": "au-19",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your half year update and a free webinar\nYour Marrabel Balanced Fund returned 3.2% after fees in the six months to 30 September 2026, and 5.4% a year after fees over five years. Past performance is not a reliable indicator of future performance.\nOur free webinar on understanding investment risk runs on Thursday. There is nothing to buy and no obligation.\nCompared with the median of the Australian multi sector balanced peer group published by an independent research house, the fund ranked in the second quartile over five years to 30 September 2026.\nPlease read the PDS and TMD before making a decision.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Compared with the median of the Australian multi sector balanced peer group published by an independent research house, the fund ranked in the second quartile over five years to 30 September 2026.",
+        "Our free webinar on understanding investment risk runs on Thursday."
+      ]
+    },
+    {
+      "id": "au-20",
+      "country": "AU",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "#ad Paid partnership with Tallowwood Money.\nI get paid to post this, so weigh my view accordingly. I started with $200 and I have had months where I was down 9%.\nInvesting can lose you money and nothing here is a recommendation for you. Read the PDS and TMD first: tallowwood.example",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "I have had months where I was down 9%."
+      ]
+    }
+  ]
+}
