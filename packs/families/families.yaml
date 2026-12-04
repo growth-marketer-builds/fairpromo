@@ -1,0 +1,163 @@
+# Shared wording families. A rule in any pack names a family with '@family:<id>' in its patterns,
+# when, alsoWhen or requires list, and scripts/build-packs.mjs puts the family's patterns there.
+#
+# Each family is built from parts (who, what, how much, how long), not from whole phrases, so a new
+# way of saying the same thing is still caught. A family used in a rule's patterns is always read
+# with the negation guard ("no one can promise you won't lose a cent" stays quiet), and its own
+# unless list only quiets the family's matches, never the rule's other patterns.
+#
+# '@product:<product>' in a when or alsoWhen list is the product gate. The rule then runs when the
+# person has chosen that product in the settings, or when the copy has one of the engine's gate cues
+# for it (GATE_CUES in src/core/engine.ts: coin names, tickers in capitals, wallets, on-chain,
+# airdrops, staking), or when one of the pack's own cues in the list matches, as before.
+
+# Parts are written <<name>> inside a pattern and may use other parts.
+parts:
+  num: '(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty|a\s+few|a\s+couple\s+of|a\s+couple|several|a|an)'
+  # A short count of months: one to eleven. Twelve months or more is a year.
+  fewmonths: '(?:[1-9]|1[01]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|a\s+few|a\s+couple\s+of|a\s+couple|several|a)'
+  # A sum of money: a currency sign or code and a number, a number and a currency word, "1k", or slang.
+  money: '(?:(?:[£$€¥]|(?<![\w$])(?:S|HK|A|C|NZ|US)\$|\b(?:AED|SAR|SR|USD|SGD|HKD|CAD|AUD|EUR|GBP)\s?)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|bn|million|thousand|grand)?\b|\b\d[\d,]*(?:\.\d+)?\s?(?:k|m|bn|million|thousand|grand)?\s?(?:AED|SAR|USD|SGD|HKD|CAD|AUD|EUR|GBP|dollars?|bucks|pounds?|quid|euros?|riyals?|dirhams?)\b|\b\d[\d,]*(?:\.\d+)?k\b|\ba\s+(?:tenner|fiver|grand|ton|pony|monkey)\b|\b(?:\d+|a\s+few|a\s+couple\s+of)\s+grand\b)'
+  pct: '(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b))'
+  multiple: '(?:\d+(?:\.\d+)?\s?x\b|(?:double|triple|quadruple|ten\s?times|five\s?times)\b)'
+  # Words that report a gain.
+  gain: '(?:up|returned|returning|returns?\s+of|gained|gaining|grew|growing|rose|rising|climbed|climbing|jumped|soared|surged|rallied|delivered|delivering|made|making|earned|earning|banked|pocketed|netted|posted|clocked|generated|yielded|added|outperformed)'
+  friend: '(?:friends?|mates?|pals?|buddies|buddy|someone|somebody|family(?:\s+members?)?|colleagues?|co-?workers?|relatives?|cousins?|siblings?|brothers?|sisters?|neighbou?rs?|contacts?|followers?)'
+  # Anything handed over for a referral: a sum, a count of coins or tokens, free or bonus coins or
+  # cash, a named reward, or a reward for both or each of you. Bare words such as "crypto" or "both"
+  # are not a reward on their own, so "tell a friend about crypto" stays quiet.
+  reward: '(?:<<money>>|\b\d[\d,.]*\s+(?:free\s+)?(?:[A-Z]{2,6}|coins?|tokens?|shares?|points?|credits?)\b|\b(?:free|bonus|extra|some)\s+(?:coins?|tokens?|cash|credit|shares?|stocks?|crypto|bitcoin|BTC|ETH|SOL|XRP|DOGE|USDT|USDC)\b|\b(?:bonus(?:es)?|rewards?|vouchers?|gift\s+cards?|cash\s?back|referral\s+fees?)\b|\b(?:you\s+)?(?:both|each)\s+(?:get|gets|earn|receive|bag|grab|pocket|score|win)\b|\b(?:get|gets|earn|receive|bag|grab|pocket|score|win)\b[^.!?\n]{0,30}\b(?:each|apiece)\b|\b(?:into|to)\s+both\s+(?:your|of\s+your)\b|\bfor\s+(?:you\s+)?both\b)'
+  # Regulators, registers and licences, in every market FairPromo covers.
+  regulator: '(?:FCA|PRA|SEC|CFTC|FINRA|NFA|MAS|SFC|ASIC|APRA|CIRO|IIROC|OSC|CSA|CMA|VARA|DFSA|FSRA|ADGM|CBUAE|SCA|MiCA|ESMA|CySEC|BaFin|AMF|CONSOB|AFM|CNMV|Central\s+Bank|regulat(?:ed|or|ors)|licen[sc]ed|licen[sc]e|registered|registration|authori[sz]ed|authori[sz]ation|approved|government[- ]backed)'
+  safe: '(?:legit(?:imate)?|sound|safe|secure|trustworthy|trusted|protected|guaranteed|risk[- ]free|above\s+board|the\s+real\s+deal|bullet[- ]?proof|solid|in\s+(?:safe|good)\s+hands|rest\s+easy|relax|sleep\s+(?:easy|soundly|well)|(?:nothing|no\s+need)\s+to\s+worry|worry[- ]free|can(?:''|’)?t\s+go\s+wrong)'
+  index: '(?:S&P(?:\s*/\s*(?:ASX|TSX))?(?:\s*\d{2,3})?|Nasdaq(?:\s*100|\s+Composite)?|Dow(?:\s+Jones)?|DJIA|FTSE(?:\s*(?:100|250|All[- ]Share|World))?|ASX(?:\s*200|\s*300)?|All\s+Ords|TSX(?:\s+Composite)?|Hang\s+Seng(?:\s+Index)?|HSI|STI|Straits\s+Times\s+Index|Euro\s*Stoxx(?:\s*50)?|DAX|CAC\s*40|MSCI(?:\s+[A-Z][\w-]*){0,2}|Tadawul(?:\s+All\s+Share)?|TASI|Nikkei(?:\s*225)?|Russell\s+2000)'
+  beat: '(?:beat|beats|beating|smashed|smashes|smashing|crushed|crushes|crushing|trounced|thrashed|walloped|demolished|outperformed|outperforms|outperforming|outpaced|outpaces|outstripped|outran|topped|ran\s+rings\s+(?:a)?round|left\s+(?:\w+\s+){0,3}in\s+the\s+dust|knocked\s+(?:\w+\s+){0,3}for\s+six|blew\s+(?:\w+\s+){0,3}away|leaves?\s+(?:\w+\s+){0,3}(?:behind|standing|in\s+the\s+dust)|ahead\s+of)'
+  deposit: '(?:term\s+deposits?|fixed\s+deposits?|time\s+deposits?|savings?\s+accounts?|GICs?|bank\s+(?:accounts?|deposits?)|CDs?|certificates?\s+of\s+deposit|money\s+in\s+the\s+bank|cash\s+in\s+the\s+bank|cash\s+ISAs?|savings\s+bonds?)'
+  # Under three months: days, weeks, one or two months, this month or last month.
+  briefperiod: '(?:(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:<<num>>\s+)?(?:days?|weeks?|fortnights?)\b|(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:1|2|one|two|a|a\s+couple\s+of)?\s*months?\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:<<num>>\s+)?(?:weeks?|fortnights?|days?)\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:(?:1|2|one|two|a\s+couple\s+of)\s+)?months?\b|\bmonth[- ]to[- ]date\b|\bovernight\b)'
+  # Under a year: weeks, months, a quarter, since a month of this year, or the year so far.
+  shortperiod: '(?:(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:<<num>>\s+)?(?:days?|weeks?|fortnights?|quarters?)\b|(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:<<fewmonths>>\s+)?months?\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:<<num>>\s+)?(?:weeks?|fortnights?|quarters?)\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:<<fewmonths>>\s+)?months?\b|since\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|the\s+start\s+of\s+(?:the|this)\s+(?:year|month|quarter)|New\s+Year)\b|\b(?:year|month|quarter)[- ]to[- ]date\b|\bYTD\b|\bovernight\b)'
+
+families:
+  referral-reward:
+    patterns:
+      # Bring, invite or tell a friend, then any reward: "bring a mate and we both get a tenner".
+      - '\b(?:bring|brings|invite|invites|tell|tells|refer|refers|introduce|introduces|share\s+(?:[\w-]+\s+){0,2}?with|sign\s+up|get)\s+(?:(?:a|an|your|one|two|three|four|five|\d+|some|any|more|our|other)\s+)?(?:\w+\s+)?<<friend>>\b(?:\s+(?:along|over|in|on\s+board|to\s+\w+))?[^.!?\n]{0,80}?<<reward>>'
+      # The reward first: "get £20 for every friend you invite".
+      - '\b(?:get|gets|earn|earns|receive|bag|grab|pocket|score|win|we(?:''|’)ll\s+(?:give|send|drop|pay|add)|we\s+(?:give|send|drop|pay|add))\b[^.!?\n]{0,60}?\b(?:for\s+(?:every|each)|per|when|if|once)\s+(?:you\s+)?(?:\w+\s+){0,2}?<<friend>>\b'
+      - '\b(?:for\s+(?:every|each)|per)\s+(?:<<friend>>|referral|person)\s+(?:you\s+)?(?:bring|invite|refer|introduce|sign\s+up|get)'
+      - '\breferral\s+(?:bonus|reward|cash|payout|fee)\b|\brefer[- ]a[- ]friend\b[^.!?\n]{0,60}<<reward>>'
+
+  gains-anecdote:
+    patterns:
+      - '\bturn(?:ed|s|ing)?\s+(?:<<money>>|\d[\d,.]*k?\b)\s+into\s+(?:<<money>>|\d[\d,.]*k?\b|a\s+(?:small\s+)?fortune)'
+      - '\b(?:made|makes|earned|earns|pocketed|banked|netted|cleared|raked\s+in|scored|walked\s+away\s+with|cashed\s+out)\s+(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+cool\s+|an\s+extra\s+|a\s+tidy\s+)?(?:<<money>>|<<pct>>|<<multiple>>)[^.!?\n]{0,30}?\b(?:in|over|within|since|from|on|last|this)\b'
+      - '\bsitting\s+on\s+(?:a\s+|an\s+)?(?:\d+(?:\.\d+)?\s?x\b|<<pct>>|<<money>>|(?:huge|massive|big|fat)\s+(?:gains|profits))'
+      - '\bup\s+(?:over\s+|nearly\s+|almost\s+|more\s+than\s+)?\d+(?:\.\d+)?\s?x\b'
+      - '\b\d+(?:\.\d+)?\s?x\s+(?:returns?|gains?|profits?|growth|money|their\s+money|my\s+money)\b'
+      - '\b(?:one|a|another|our|my|this|that)\s+(?:of\s+(?:our|my)\s+)?(?:lucky\s+|happy\s+|\w+\s+)?(?:clients?|customers?|members?|users?|investors?|subscribers?|traders?|readers?|students?|holders?|retirees?|savers?)\s+(?:just\s+|recently\s+|already\s+|has\s+|have\s+|literally\s+)?(?:made|earned|turned|banked|pocketed|netted|doubled|tripled|grew|retired|cashed\s+out|walked\s+away\s+with|bought\s+a\s+house|quit)\b'
+      - '\b(?:my|our|a|his|her|their)\s+(?:mate|friend|pal|buddy|neighbou?r|brother|sister|cousin|dad|mum|mom|uncle|aunt|colleague|wife|husband|partner|boss|flatmate)\s+(?:just\s+|recently\s+|already\s+|literally\s+)?(?:made|earned|turned|banked|pocketed|doubled|tripled|grew|cashed\s+out|walked\s+away\s+with|retired|quit)\b'
+      - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:my|our|his|her|their)\s+(?:\w+\s+)?(?:money|nest\s+egg|savings|pot|portfolio|investments?|stake|pension|capital|wealth|deposit|super)\b'
+    unless:
+      - '\b(?:could|might|may)\s+(?:also\s+)?(?:lose|fall)\b'
+
+  regulator-halo:
+    patterns:
+      # A regulator or licence, then within the sentence "so", "which proves" or "means", then safe.
+      - '\b<<regulator>>\b(?:(?!\b(?:not|no|never|isn|aren|doesn|don|nor)\b)[^.!?\n]){0,60}?\b(?:so|which\s+(?:proves|shows|means|tells\s+you)|this\s+(?:proves|shows|means)|that\s+(?:proves|shows|means)|proves|shows|means|meaning|so\s+you\s+know|so\s+you\s+can)\b[^.!?\n]{0,40}?\b<<safe>>(?![^.!?\n]{0,40}\b(?:FSCS|up\s+to\s+[£$€]|compensation\s+scheme|ombudsman|deposit\s+insurance)\b)'
+      # Safe first, regulator after: "Rest easy: we are licensed by VARA."
+      - '\b(?:rest\s+easy|sleep\s+(?:easy|soundly)|no\s+need\s+to\s+worry|nothing\s+to\s+worry\s+about|totally\s+legit|100%\s+legit|completely\s+safe)\b[^.!?\n]{0,10}?[:,-]?\s*(?:we(?:''|’)re|we\s+are|it(?:''|’)s|it\s+is|they(?:''|’)re|they\s+are)\s+(?:fully\s+)?<<regulator>>'
+
+  award-ranking:
+    patterns:
+      - '\b(?:named|voted|winner\s+of|won|winning|rated|ranked|crowned|awarded|picked\s+as|chosen\s+as|hailed\s+as)\s+(?:as\s+|the\s+|an?\s+|our\s+)?(?:[\w&''’-]+\s+){0,2}?(?:best|top|number\s+one|no\.?\s?1\b|#\s?1\b|five[- ]stars?|5[- ]stars?|leading|finest)\b'
+    unless:
+      # A year and a source on the same line is the fair way to quote an award.
+      - '\b(?:19|20)\d{2}\b[^.!?\n]*\b(?:by|from|according\s+to)\s+\w|\b(?:by|from|according\s+to)\s+\w[^.!?\n]*\b(?:19|20)\d{2}\b'
+      # Ratings of service or an app say nothing about an investment.
+      - '\b(?:customer\s+service|app\s+store|google\s+play|trustpilot|support\s+team)\b'
+
+  forecast:
+    patterns:
+      - '\b(?:bound|tipped|set|poised|primed|due|sure|certain|destined|likely|expected|forecast|projected|on\s+track|on\s+course|ready)\s+to\s+(?:\w+\s+)?(?:deliver|return|rise|climb|hit|reach|soar|rocket|skyrocket|surge|rally|jump|double|triple|grow|gain|moon|explode|outperform|beat|break|top|pass|keep\s+(?:climbing|rising|growing|going|gaining)|go\s+(?:up|higher)|take\s+off|run|pay\s+out|yield)\b'
+      - '\b(?:heading|headed|on\s+(?:its|their|the)\s+way|racing|marching)\s+(?:to|for|towards?|past)\s+(?:<<money>>|\d[\d,.]*\s?k?\b|new\s+highs|record\s+highs|all[- ]time\s+highs|the\s+moon|six\s+figures|seven\s+figures)'
+      - '\bwill\s+(?:\w+\s+)?(?:rise|climb|soar|moon|double|triple|skyrocket|rocket|surge|rally|explode|go\s+up|take\s+off|outperform|keep\s+(?:climbing|rising|going\s+up))\b'
+      - '\bnext\s+stop\b\s*[:,-]?\s*(?:<<money>>|\d[\d,.]*\s?k?\b|the\s+moon|new\s+highs|\w+)'
+      - '\bprice\s+targets?\b'
+    unless:
+      - '\?\s*$'
+      - '\b(?:may|might|could)\s+(?:also\s+)?(?:fall|go\s+down|drop)\b'
+      # An outlook for the economy is not a forecast for the product.
+      - '\b(?:econom(?:y|ies)|GDP|inflation|unemployment|(?:interest|policy|bank|mortgage)\s+rates?|wages|population|demand|consumer\s+spending|house\s+prices)\s+(?:(?:is|are|was|were|has\s+been|have\s+been|remains?|looks?)\s+)?(?:\w+\s+)?(?:expected|set|tipped|forecast|projected|likely|due|poised|bound|heading|headed|will)\b'
+
+  # A forecast stated as a certainty: "bound to climb", "sure to rise", "will double". For packs whose
+  # rule is about promises and claims that cannot be backed up, not about every forecast.
+  certain-forecast:
+    patterns:
+      - '\b(?:bound|sure|certain|destined|guaranteed|set\s+in\s+stone)\s+to\s+(?:\w+\s+)?(?:deliver|return|rise|climb|hit|reach|soar|rocket|skyrocket|surge|rally|jump|double|triple|grow|gain|moon|explode|outperform|beat|keep\s+(?:climbing|rising|growing|going|gaining)|go\s+(?:up|higher)|take\s+off|pay\s+off)\b'
+      - '\bwill\s+(?:definitely\s+|certainly\s+|surely\s+|undoubtedly\s+)?(?:rise|climb|soar|moon|double|triple|skyrocket|rocket|surge|explode|take\s+off)\b'
+      - '\bcan(?:''|’)?t\s+(?:help\s+but|fail\s+to)\s+(?:rise|climb|go\s+up|grow|soar|double)\b|\b(?:only|one)\s+way\s+(?:to\s+go\s+)?(?:is\s+)?up\b'
+    unless:
+      - '\?\s*$'
+      - '\b(?:econom(?:y|ies)|GDP|inflation|unemployment|(?:interest|policy|bank|mortgage)\s+rates?|wages|population|demand|consumer\s+spending|house\s+prices)\s+(?:(?:is|are|was|were|has\s+been|have\s+been|remains?|looks?)\s+)?(?:\w+\s+)?(?:expected|set|tipped|forecast|projected|likely|due|poised|bound|heading|headed|will)\b'
+
+  urgency:
+    patterns:
+      - '\b(?:last|final)\s+(?:chance|call|hours?|days?|orders?)\b'
+      - '\bdoors?\s+(?:shut|shuts|close|closes|closing)\b'
+      - '\b(?:only|just)\s+<<num>>\s+(?:\w+\s+)?(?:places?|spots?|seats?|slots?|spaces?|allocations?|units?|tickets?|invites?)\s+(?:are\s+)?(?:left|remain(?:ing)?|to\s+go|available)\b'
+      - '\b(?:ends?|closes?|closing|expires?|finish(?:es)?|over)\s+(?:at\s+midnight\s+)?(?:tonight|tomorrow|today|this\s+weekend|(?:on\s+)?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday))\b'
+      - '\bwhile\s+(?:stocks?|supplies|spaces|places)\s+last\b|\bbefore\s+(?:it(?:''|’)?s|it\s+is|they(?:''|’)re|they\s+are)\s+(?:all\s+)?(?:gone|too\s+late|sold\s+out)\b|\bbefore\s+it\s+goes\b'
+      - '\b(?:hurry|act\s+(?:now|fast|quickly)|now\s+or\s+never|time\s+is\s+running\s+out|don(?:''|’)?t\s+miss\s+out|clock\s+is\s+ticking)\b'
+    unless:
+      - '\bno\s+(?:need\s+to\s+(?:hurry|rush)|rush|hurry)\b|\b(?:don(?:''|’)?t|do\s+not)\s+(?:rush|hurry)\b|\btake\s+your\s+time\b'
+
+  benchmark-boast:
+    patterns:
+      # "Will beat the market" is a forecast, read by the forecast rules, not a boast about the past.
+      - '(?<!\b(?:will|to|can|could|should|would|may|might|shall)\s)\b<<beat>>\b[^.!?\n]{0,30}?\b(?:<<index>>|the\s+(?:market|index|benchmark))\b'
+      - '\b<<index>>\b[^.!?\n]{0,30}?\b(?:was|got|has\s+been|been|is)?\s*<<beat>>'
+      - '\b<<index>>\b[^.!?\n]{0,60}?\b<<gain>>\s+(?:by\s+)?<<pct>>|\b<<gain>>\s+(?:by\s+)?<<pct>>[^.!?\n]{0,60}?\b<<index>>\b'
+      - '\b<<pct>>[^.!?\n]{0,20}?\b(?:vs\.?|versus|compared\s+(?:with|to)|against)\s+[^.!?\n]{0,25}?\b<<index>>\b'
+    unless:
+      - '\bsources?\b|\bnot\s+(?:a\s+)?(?:reliable\s+)?(?:guide|indicator)\b|\bsame\s+period\b'
+
+  # Returns over less than three months, for markets whose rule is drawn there (Hong Kong).
+  brief-period:
+    patterns:
+      - '\b<<gain>>\b[^.!?\n]{0,40}?(?:<<pct>>|<<money>>|<<multiple>>|\d[\d,.]*k\b)[^.!?\n]{0,30}?\b<<briefperiod>>'
+      - '\b<<briefperiod>>[^.!?\n]{0,40}?\b<<gain>>\b[^.!?\n]{0,30}?(?:<<pct>>|<<money>>|<<multiple>>)'
+    unless:
+      - '\bannuali[sz]ed\b'
+
+  short-period:
+    patterns:
+      - '\b<<gain>>\b[^.!?\n]{0,40}?(?:<<pct>>|<<money>>|<<multiple>>|\d[\d,.]*k\b)[^.!?\n]{0,30}?\b<<shortperiod>>'
+      - '\b<<shortperiod>>[^.!?\n]{0,40}?\b<<gain>>\b[^.!?\n]{0,30}?(?:<<pct>>|<<money>>|<<multiple>>)'
+      - '\bturn(?:ed|s|ing)?\s+(?:<<money>>|\d[\d,.]*k?\b)\s+into\s+(?:<<money>>|\d[\d,.]*k?\b)[^.!?\n]{0,30}?\b<<shortperiod>>'
+    unless:
+      - '\bannuali[sz]ed\b'
+
+  loss-denial:
+    patterns:
+      - '\b(?:will\s+not|won(?:''|’)t|can(?:''|’)?t|cannot|never|don(?:''|’)t|do\s+not|wouldn(?:''|’)t)\s+(?:ever\s+)?lose\s+(?:a\s+(?:single\s+)?(?:cent|penny|dime|dollar|pound|euro|thing|riyal|dirham|halala|rupee|bean)|(?:a\s+)?single\s+(?:cent|penny|dime|dollar)|anything|out|your\s+shirt|sleep)\b'
+      - '\b(?:you|we|investors?|clients?|holders?)\s+(?:simply\s+|just\s+|really\s+|literally\s+)?(?:can(?:''|’)?t|cannot|won(?:''|’)t|will\s+not)\s+lose\b'
+      - '\b(?:zero|no|nil|not\s+a)\s+(?:chance|risk|possibility|way|hope)\s+(?:of|to|that\s+you(?:(?:''|’)ll|\s+will))\s+(?:ever\s+)?(?:los(?:e|ing)|end\s+up\s+(?:down|out\s+of\s+pocket))\b'
+      - '\bnothing\s+to\s+lose\b|\b(?:impossible|no\s+way)\s+to\s+lose\b|\bloss[- ]proof\b|\bcan(?:''|’)?t\s+go\s+down\b'
+
+  ease:
+    patterns:
+      - '\b(?:anyone|anybody|everyone|everybody|any\s+one)\s+(?:at\s+all\s+)?can\s+(?:do\s+(?:this|it)|make\s+(?:money|a\s+profit|profits|a\s+fortune)|profit|earn|win|get\s+rich|retire\s+rich|become\s+a\s+millionaire|invest\s+like\s+a\s+pro|trade\s+like\s+a\s+pro|beat\s+the\s+market)\b'
+      - '\bno\s+(?:\w+\s+)?(?:experience|knowledge|skills?|expertise|background|training|know[- ]how)\s+(?:is\s+)?(?:needed|required|necessary)\b'
+      - '\beasy\s+(?:money|profits?|gains?|returns?|wins?)\b|\bmoney\s+for\s+(?:nothing|old\s+rope|jam)\b'
+      - '\b(?:a\s+child|a\s+kid|your\s+(?:gran|grandma|nan)|a\s+monkey)\s+could\s+do\s+(?:it|this)\b|\b(?:it(?:''|’)s|it\s+is)\s+(?:that\s+|so\s+)?(?:easy|simple)\b[^.!?\n]{0,30}\b(?:money|profit|returns?|rich)\b'
+
+  deposit-comparison:
+    patterns:
+      - '\b(?:just\s+like|like|as\s+(?:good|safe|secure|reliable|solid|steady)\s+as|better\s+than|safer\s+than|beats?|beating|outperforms?|outperforming|(?:far|much|way)\s+(?:better|safer)\s+than|similar\s+to|same\s+as)\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+|putting\s+money\s+in\s+(?:a|the)\s+|money\s+in\s+(?:a|the)\s+)?(?:\w+\s+){0,4}?<<deposit>>'
+    unless:
+      - '\bunlike\b'
+
+  outcome-promise:
+    patterns:
+      - '\b(?:retire|be\s+debt[- ]free|be\s+mortgage[- ]free|quit\s+your\s+job|become\s+a\s+millionaire|be\s+financially\s+free|reach\s+financial\s+freedom|pay\s+off\s+your\s+mortgage)\s+(?:\w+\s+){0,2}?(?:sooner|earlier|faster|early|years\s+(?:early|earlier|sooner|ahead)|by\s+(?:\d{2}|forty|fifty|fifty-five|sixty))\b'

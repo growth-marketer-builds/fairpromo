@@ -75,6 +75,7 @@ rules:
       - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:way|route|path|approach|option|choice|investment|place|home|bet)\b'
       - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
       - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
+      - '@family:loss-denial'
     unless:
       - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
       - "\\b(?:does|do|did|will|can|could)(?:\\s+not|n(?:'|’)?t)\\s+guarantee"
@@ -156,6 +157,7 @@ rules:
       - '\b(?:bonus|offer|deal|reward|discount|chance)\s+(?:is|will\s+be)\s+gone\b|\bafter\s+\d{1,2}(?::\d{2})?\s*(?:am|pm)\b[^.\n]{0,40}\b(?:gone|over|ends?)\b'
       - '\bbefore\s+(?:the\s+)?(?:price|it)\s+(?:jumps|climbs|spikes|explodes|soars|rockets|shoots\s+up)\b'
       - '\b(?:spots?|places?|seats?|slots?|allocations?|spaces?|whitelist(?:\s+spots?)?)\s+(?:are\s+|is\s+)?(?:filling\s+(?:up\s+)?(?:fast|quickly)|going\s+fast|running\s+out|almost\s+gone|nearly\s+gone|selling\s+out)\b|\b(?:filling\s+up|going|selling)\s+fast\b|\bonly\s+(?:\d+|one|two|three|four|five|a\s+(?:few|handful\s+of))\s+(?:days?|hours?|spots?|places?|seats?|slots?)\s+(?:left|remaining|to\s+go)\b|\bape\s+in(?:\s+before\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?)?\b|\bbefore\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?\b|\b(?:ends|closes|expires)\s+in\s+(?:\d+|one|two|three)\s+(?:days?|hours?)\b|\bclock\s+is\s+ticking\b'
+      - '@family:urgency'
     fix: Remove "{match}". Give people the facts and let them decide in their own time.
 
   - id: uae/va-call-to-buy
@@ -235,6 +237,7 @@ rules:
       - '\banyone\s+can\s+(?:make\s+money|profit|get\s+rich|earn\s+big)\b'
       - '\bset\s+(?:it\s+)?and\s+forget\s+(?:it\s+)?(?:profits?|gains?|returns?|income)\b'
       - '\b(?:even\s+)?(?:complete\s+|total\s+)?(?:beginners?|newbies?|novices?|first[- ]timers?|noobs?|grandma|your\s+(?:mum|mom|nan|gran))\s+(?:can|could|will)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains|bank)|earn|win|get\s+rich|cash\s+in|turn\s+a\s+profit)\b|\b(?:anyone|anybody|everyone)\s+(?:can|could)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains)|get\s+rich|turn\s+a\s+profit)\b|\b(?:profits?|money|gains|returns|rich)\b[^.\n]{0,40}\bit(?:''|’)?s\s+(?:that|so|really|super|dead)\s+(?:simple|easy)\b|\bno[- ]brainer\b(?:\s+for\s+(?:anyone|anybody|everyone)(?:\s+with\s+a\s+pulse)?)?|\b(?:anyone|anybody)\s+with\s+a\s+pulse\b|\b(?:making|earning)\s+(?:money|profits?)\b[^.\n]{0,40}\bnever\s+been\s+(?:easier|simpler)\b|\beasy\s+(?:money|profits?|gains|wins)\b|\bprint(?:ing)?\s+money\b'
+      - '@family:ease'
     fix: >-
       Remove "{match}". You can say the service is quick to use, but not that deciding to invest is
       simple.
@@ -266,6 +269,8 @@ rules:
       - '\b(?:again|this\s+time|next\s+(?:cycle|run))\b[^.\n]{0,40}\b(?:did|went|made)\s+\d+\s*x\b'
       - '\b(?:like|just\s+like)\s+(?:it\s+did\s+)?(?:last\s+(?:time|cycle|year)|in\s+(?:19|20)\d{2})\b'
       - '\bnever\s+(?:had\s+)?(?:a\s+)?(?:single\s+)?(?:losing|down|bad|red|negative)\s+(?:day|week|month|quarter|year|trade)\b|\bnever\s+(?:once\s+)?lost\s+(?:money|a\s+(?:dirham|trade|cent))\b'
+      - '@family:gains-anecdote'
+      - '@family:short-period'
     fix: >-
       Remove "{match}". If you show past figures, present them as history only, with no hint that they
       will repeat.
@@ -293,6 +298,7 @@ rules:
         any form of financial protection.
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '@product:crypto'
     requires:
       - '^(?=[\s\S]*in\s+full\s+or\s+in\s+part)(?=[\s\S]*\bextreme(?:ly)?\s+volatil)(?=[\s\S]*\blose\s+all)'
       # VARA's own example: "Crypto is highly volatile and may drop in value significantly. You may
@@ -378,6 +384,7 @@ rules:
       - '\b(?:VARA|DFSA|FSRA|SCA|regulator|government)[- ](?:approved|endorsed|backed|certified|guaranteed|vetted)\b(?!\s+(?:bonds?|securities))'
       - '\b(?:approved|endorsed|backed|vetted|certified|guaranteed|recommended)\s+by\s+(?:the\s+)?(?:VARA|Virtual\s+Assets\s+Regulatory\s+Authority|DFSA|FSRA|SCA|Central\s+Bank(?:\s+of\s+the\s+UAE)?|(?:UAE|Dubai|Abu\s+Dhabi)\s+government|regulators?)\b'
       - '\b(?:(?:VARA|DFSA|FSRA|SCA|CBUAE|ADGM)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:VARA|DFSA|FSRA|SCA|CBUAE|ADGM))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
+      - '@family:regulator-halo'
     unless:
       - '\bnot\s+(?:been\s+)?(?:approved|endorsed|backed|certified|vetted|recommended)\b'
       - '\bcompliance\s+confirmation\b'
@@ -404,6 +411,7 @@ rules:
         be avoided.
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking|exchange)\b'
+      - '@product:crypto'
     patterns:
       - "\\b(?:the|UAE(?:'|’)s|Dubai(?:'|’)s|region(?:'|’)s|world(?:'|’)s|GCC(?:'|’)s)\\s+(?:best|#\\s?1|number\\s+one|no\\.\\s?1|top|cheapest|safest|leading|most\\s+trusted|most\\s+secure|biggest|largest)\\s+(?:crypto(?:currency)?\\s+|virtual\\s+asset\\s+|digital\\s+asset\\s+|bitcoin\\s+)?(?:exchange|platform|app|broker|wallet|VASP)\\b(?:\\s+in\\s+(?:the\\s+)?(?:UAE|Dubai|Abu\\s+Dhabi|region|Middle\\s+East|GCC|world))?"
       - '(?:#\s?1|\bnumber\s+one|\bno\.\s?1)\s+(?:crypto(?:currency)?\s+|virtual\s+asset\s+|bitcoin\s+)?(?:exchange|platform|app|broker|wallet|VASP)\b'
@@ -412,6 +420,9 @@ rules:
       - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
       - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
       - '\b(?:better|safer|smarter|higher|more\s+rewarding)\s+than\s+(?:leaving|keeping|putting|holding|parking|sticking|letting)\s+(?:\w+\s+){0,3}?(?:in|at|sit\s+in)\s+(?:a\s+|the\s+|your\s+)?(?:bank|(?:time|fixed|term|bank)\s+deposits?|savings\s+accounts?|deposit\s+accounts?|current\s+accounts?|cash\s+ISAs?|GICs?|CDs?|mattress)\b|\b(?:beats?|beating|outperforms?|trounces?|better\s+than|more\s+than|double|twice|triple)\s+(?:what\s+)?(?:\w+\s+){0,2}?(?:time|fixed|term|bank)\s+deposits?\b|\bwhy\s+settle\s+for\s+(?:\w+\s+)?(?:bank|deposit|savings)\s+(?:interest|rates?)\b|\b(?:bank|deposit|savings)\s+(?:interest|rates?)\s+(?:can(?:''|’)?t|won(?:''|’)?t|don(?:''|’)?t|doesn(?:''|’)?t)\s+(?:compete|match|beat|keep\s+up|come\s+close)\b|\bbeats?\s+(?:keeping|leaving|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:a\s+|the\s+)?(?:bank|savings\s+account|deposit)\b'
+      - '@family:award-ranking'
+      - '@family:benchmark-boast'
+      - '@family:deposit-comparison'
     unless:
       - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
     fix: >-
@@ -466,6 +477,7 @@ rules:
     contentTypes: [influencer-post]
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking|exchange)\b'
+      - '@product:crypto'
     requires:
       # "Not sponsored" or "not an ad" is a denial, not a label.
       - '(?:^|\s)#ad\b|(?<!\bnot\s(?:an?\s)?)\badvert(?:isement)?\b|(?<!\bnot\s(?:a\s)?)\bpaid\s+(?:partnership|promotion|post|content)\b|(?<!\bnot\s)(?:#|\b)sponsored\b|(?<!\bnot\s)\bpromoted\b|\baffiliate\s+link\b|(?:^|\s)#paid\b'
@@ -524,6 +536,7 @@ rules:
     contentTypes: [influencer-post]
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|virtual\s+assets?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|account|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?(?!\s+of\s+(?:appreciation|thanks|gratitude))|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '@product:crypto'
     fix: >-
       Before it goes out, confirm the firm is licensed by VARA for the activity this post promotes,
       and get the firm's written approval of this exact post.
@@ -558,6 +571,7 @@ rules:
       - '\bmatch(?:es|ing)?\s+(?:your\s+|every\s+|each\s+)?(?:first\s+)?(?:deposit|top[- ]up|purchase)s?\b'
       - '\b(?:double|extra|bonus|boosted)\s+(?:staking\s+)?(?:rewards?|tokens?|coins?|APY|yield)\b|\b\d{1,3}\s*(?:%|percent)\s+extra\s+(?:tokens?|coins?|rewards?)\b'
       - '\byou\s+(?:both|each)\s+(?:get|earn|receive|bag|grab|pocket|score|win)\b|\bboth\s+of\s+you\s+(?:get|earn|receive)\b|\b(?:refer|invite|bring)\s+(?:a\s+|your\s+|one\s+|two\s+|three\s+|\d+\s+)?(?:mates?|friends?|pals?|buddies|family(?:\s+members?)?|someone)\b[^.!?\n]{0,60}?\b(?:get|earn|receive|bag|grab|pocket|score|win|bonus|reward)\w*|\bfor\s+(?:every|each)\s+(?:\w+\s+)?(?:friend|mate|pal|person|buddy|referral)\s+(?:you\s+)?(?:refer|invite|bring)\w*\b|\b(?:every|each)\s+(?:friend|mate|pal)\s+(?:who|that)\s+(?:signs?\s+up|joins?|registers?|trades?)\b|\breferral\s+(?:codes?|links?|bonus(?:es)?|rewards?|scheme|programmes?|programs?)\b'
+      - '@family:referral-reward'
     unlessAnywhere:
       - '(?<!\bnot\s(?:yet\s)?)\b(?:cleared|confirmed|approved)\s+(?:by|with)\s+VARA\b'
     skipIfFound: [uae/va-incentive-not-cleared]
@@ -602,6 +616,8 @@ rules:
       - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
       - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
+      - '@family:forecast'
+      - '@family:outcome-promise'
     unless:
       - '\b(?:not|never|no)\s+(?:a\s+)?(?:guarantee|promise)'
     fix: >-
@@ -809,6 +825,8 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|bonds?|wealth|trading|brokerage|crypto(?:assets?)?|bitcoin|virtual\s+assets?)\b'
+      - '@product:crypto'
+      - '@product:investments'
     requires:
       - '\b(?:regulated|licensed|authori[sz]ed|supervised)\s+by\s+(?:the\s+)?\[?(?:the\s+)?(?:DFSA|Dubai\s+Financial\s+Services\s+Authority|FSRA|Financial\s+Services\s+Regulatory\s+Authority|VARA|Virtual\s+Assets\s+Regulatory\s+Authority|SCA|Securities\s+and\s+Commodities\s+Authority|Central\s+Bank)'
     fix: Add a line with the firm's full name, address and who regulates it.
@@ -874,6 +892,8 @@ rules:
       - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
       - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
+      - '@family:gains-anecdote'
+      - '@family:short-period'
     requires:
       - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?(?:a\s+)?(?:reliable\s+)?(?:indicator|guide|indicative)'
       - '\bnot\s+a\s+reliable\s+indicator\s+of\s+(?:its\s+|their\s+)?future\s+performance\b'
@@ -912,6 +932,7 @@ rules:
       - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
       - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
+      - '@family:forecast'
     requires:
       - '\bassum(?:es|ed|ing|ptions?)\b'
       - '\bbased\s+on\b'

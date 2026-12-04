@@ -1398,7 +1398,11 @@ function openItem(key: string) {
 function renderChecklist() {
   const eff = effectiveReport();
   const list = $('checklist');
-  $('list-h').textContent = eff.findings.length ? 'Fix these, in this order' : 'What FairPromo checked';
+  $('list-h').textContent = !eff.findings.length
+    ? 'What FairPromo checked'
+    : eff.findings.some((f) => f.severity !== 'low')
+      ? 'Fix these, in this order'
+      : 'Check these';
   if (!eff.findings.length) {
     list.replaceChildren(
       h(

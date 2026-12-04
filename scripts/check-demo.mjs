@@ -102,7 +102,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await page.click('.example[data-id="lena-post"]');
     await page.locator('details.item:has(.item-title:has-text("exactly as written")) > summary').click();
     await page.click('details.item[open] button:has-text("Swap it in for me")');
-    if (!/1 of 5 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear it and count the one it raised`);
+    if (!/1 of 6 done/.test(await page.textContent('#progress'))) problems.push(`${where}: swapping in the crypto warning did not clear it and count the one it raised (${await page.textContent("#progress")})`);
     if (await page.isHidden('#raised')) problems.push(`${where}: a warning placed too low after a fix was not reported`);
 
     // The Word file holds exactly what the page shows: the swap is in it, and nothing the writer did not add.

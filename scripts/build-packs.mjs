@@ -30,6 +30,58 @@ const PRODUCTS = ['investments', 'crypto', 'savings', 'payments', 'credit'];
 const errors = [];
 const ids = new Set();
 
+// Shared wording families (packs/families/families.yaml). A rule names one with '@family:<id>' in a
+// pattern list, and '@product:<id>' in when or alsoWhen marks the product gate. See that file.
+const familyFile = loadYaml(readFileSync(join(packDir, 'families', 'families.yaml'), 'utf8'));
+const parts = familyFile.parts ?? {};
+function fillParts(pattern, where, depth = 0) {
+  return pattern.replace(/<<([\w-]+)>>/g, (_, name) => {
+    if (!(name in parts)) {
+      fail(where, `unknown part <<${name}>>`);
+      return '';
+    }
+    return depth > 5 ? parts[name] : fillParts(parts[name], where, depth + 1);
+  });
+}
+const families = {};
+for (const [id, fam] of Object.entries(familyFile.families ?? {})) {
+  const where = `packs/families/families.yaml ${id}`;
+  if (!fam.patterns?.length) fail(where, 'a family needs patterns');
+  families[id] = { patterns: (fam.patterns ?? []).map((p) => fillParts(p, where)), unless: (fam.unless ?? []).map((p) => fillParts(p, where)) };
+  checkPatterns(where, 'patterns', families[id].patterns);
+  checkPatterns(where, 'unless', families[id].unless);
+}
+
+/**
+ * Expands the references in one pattern list. In a pattern rule's own patterns a family is kept
+ * apart (rule.families), so the engine can read it with the negation guard and its own unless list.
+ * Anywhere else its patterns go into the list. '@product:<id>' is taken out of the list and kept as
+ * the rule's gate for that field.
+ */
+function expand(rule, field, at) {
+  const list = rule[field];
+  if (!Array.isArray(list)) return;
+  const out = [];
+  for (const p of list) {
+    const fam = /^@family:([\w-]+)$/.exec(p);
+    const prod = /^@product:([\w-]+)$/.exec(p);
+    if (fam) {
+      const f = families[fam[1]];
+      if (!f) {
+        fail(at, `${field} names unknown family ${fam[1]}`);
+        continue;
+      }
+      if (field === 'patterns') (rule.families ??= []).push({ id: fam[1], patterns: f.patterns, unless: f.unless });
+      else out.push(...f.patterns);
+    } else if (prod) {
+      if (!PRODUCTS.includes(prod[1])) fail(at, `${field} names unknown product ${prod[1]}`);
+      if (field !== 'when' && field !== 'alsoWhen') fail(at, `@product only works in when or alsoWhen, not ${field}`);
+      (rule.gates ??= {})[field] = [...(rule.gates?.[field] ?? []), prod[1]];
+    } else out.push(p);
+  }
+  rule[field] = out;
+}
+
 function fail(where, msg) {
   errors.push(`${where}: ${msg}`);
 }
@@ -83,9 +135,11 @@ for (const file of readdirSync(packDir).filter((f) => f.endsWith('.yaml')).sort(
     for (const p of rule.products ?? []) if (!PRODUCTS.includes(p)) fail(at, `unknown product ${p}`);
     if (rule.products === undefined && pack.products) rule.products = pack.products;
     if (Array.isArray(rule.products) && rule.products.length === 0) delete rule.products;
+    for (const field of ['when', 'alsoWhen', 'patterns', 'unless', 'unlessAnywhere', 'requires']) expand(rule, field, at);
+    if (rule.families && kind !== 'pattern') fail(at, 'only a pattern rule can name a family in its patterns');
     for (const field of ['when', 'alsoWhen', 'patterns', 'unless', 'unlessAnywhere', 'requires']) checkPatterns(at, field, rule[field]);
 
-    if (kind === 'pattern' && !rule.patterns?.length) fail(at, 'a pattern rule needs patterns');
+    if (kind === 'pattern' && !rule.patterns?.length && !rule.families?.length) fail(at, 'a pattern rule needs patterns');
     if (kind === 'consumer-language' && !rule.patterns?.length) fail(at, 'needs patterns');
     if ((kind === 'requires' || kind === 'placement') && !rule.requires?.length) fail(at, `a ${kind} rule needs requires`);
     if (kind === 'placement' && !rule.placement) fail(at, 'a placement rule needs placement');

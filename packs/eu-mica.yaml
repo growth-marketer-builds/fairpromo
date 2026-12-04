@@ -106,6 +106,11 @@ rules:
       - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
       - '\brock[- ]solid\b(?!\s+(?:customer\s+)?(?:support|service|app|uptime|team|tech(?:nology)?|security|encryption|infrastructure|platform))|\bbullet[- ]?proof\s+(?:investment|returns?|income|portfolio|fund|strategy)\b|\bsafe\s+and\s+sound\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
+      - '@family:forecast'
+      - '@family:loss-denial'
+      - '@family:ease'
+      - '@family:deposit-comparison'
+      - '@family:outcome-promise'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -178,6 +183,7 @@ rules:
       - '\b(?:MiCA[- ])?(?:regulated|licen[sc]ed|authori[sz]ed)\s*(?:=|means|and\s+therefore)\s*(?:fully\s+)?(?:safe|protected|secure|risk[- ]free)\b'
       - '\b(?:fully|100%)\s+MiCA[- ](?:licen[sc]ed|regulated|authori[sz]ed|compliant|approved)\b'
       - '\b(?:(?:MiCA|ESMA|BaFin|AMF|CySEC|AFM|CONSOB|CNMV|EU)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:MiCA|ESMA|BaFin|AMF|CySEC|AFM|CONSOB|CNMV|EU))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
+      - '@family:regulator-halo'
     unless:
       # Already reported by eu-mica/misleading-advantages on the same line.
       - '\b(?:MiCA|regulated|licensed|authori[sz]ed)\b[^.\n]{0,30}\bso\s+your\s+(?:crypto|money|funds|assets|coins|tokens)\s+(?:is|are)\s+(?:protected|safe|secure)\b'
@@ -272,6 +278,7 @@ rules:
         in crypto-assets.
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '@product:crypto'
     # A warning has to say money can be lost. "Low risk" on its own is not a warning.
     requires:
       - '\b(?:may|could|can|might|will)\s+(?:\w+\s+)?lose\b'
@@ -588,6 +595,7 @@ rules:
     contentTypes: [influencer-post]
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '@product:crypto'
     requires:
       - '(?:^|\s)#ad\b|(?<!\bnot\s+(?:an?\s+)?)\badvert(?:isement)?\b|(?<!\bnot\s+(?:a\s+)?)\bpaid\s+(?:partnership|promotion|post|content)\b|(?<!\bnot\s+)(?:#|\b)sponsored\b|(?<!\bnot\s+)\bpromoted\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|(?:#|\b)werbung\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
     fix: Label the post plainly as an advert or marketing communication at the start, for example "#ad".
@@ -775,6 +783,8 @@ rules:
       - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
       - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
       - '(?:\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))|(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b))[^.\n]{0,30}?\b(?:(?:in|over|during)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:last|past|previous)\s+(?:month|quarter|week|(?:few|couple\s+of|\d|two|three|four|five|six|seven|eight|nine)\s+(?:weeks|months))|(?:last|this)\s+(?:month|quarter|week)|since\s+(?:(?:Jan(?:uary)?|Feb(?:ruary)?|March|Apr(?:il)?|May|June|July|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)|the\s+start\s+of\s+(?:the\s+)?year|New\s+Year)\b|(?:so\s+far\s+)?this\s+year|year[- ]to[- ]date|YTD|in\s+(?:just\s+|only\s+)?(?:\d|a\s+few|two|three|four|five|six)\s+(?:weeks|months))'
+      - '@family:gains-anecdote'
+      - '@family:short-period'
     unless:
       - '\bsource\b|\bnot\s+(?:a\s+)?(?:reliable\s+)?(?:guide|indicator)\b'
     fix: >-
@@ -812,6 +822,7 @@ rules:
       - "\\bwhile\\s+(?:it(?:'|’)?s|it\\s+is|prices?\\s+(?:is|are)|the\\s+price\\s+is|they(?:'|’)?re|they\\s+are|(?:bitcoin|BTC|ETH|crypto)\\s+is)\\s+(?:still\\s+)?(?:cheap|low|affordable|early|under\\s+[£$€]?\\s?\\d|below\\s+[£$€]?\\s?\\d|on\\s+sale)\\b|\\bwhile\\s+you\\s+still\\s+can\\b"
       - '\bbefore\s+(?:it|the\s+price|prices?|bitcoin|BTC|ETH|this\s+(?:coin|token))\s+(?:pumps?|moons?|rall(?:y|ies)|explodes?|takes\s+off|skyrockets?|rockets?|goes\s+(?:up|parabolic)|rises?|jumps?)\b|\bbefore\s+the\s+(?:next\s+)?(?:bull\s+run|run|rally|surge|boom|breakout|pump)\b|\b(?:buy|get\s+in|grab|load\s+up|stack|ape\s+in)\b[^.\n]{0,25}?\bbefore\s+the\s+(?:listing|launch)\b'
       - '\b(?:spots?|places?|seats?|slots?|allocations?|spaces?|whitelist(?:\s+spots?)?)\s+(?:are\s+|is\s+)?(?:filling\s+(?:up\s+)?(?:fast|quickly)|going\s+fast|running\s+out|almost\s+gone|nearly\s+gone|selling\s+out)\b|\b(?:filling\s+up|going|selling)\s+fast\b|\bonly\s+(?:\d+|one|two|three|four|five|a\s+(?:few|handful\s+of))\s+(?:days?|hours?|spots?|places?|seats?|slots?)\s+(?:left|remaining|to\s+go)\b|\bape\s+in(?:\s+before\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?)?\b|\bbefore\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?\b|\b(?:ends|closes|expires)\s+in\s+(?:\d+|one|two|three)\s+(?:days?|hours?)\b|\bclock\s+is\s+ticking\b'
+      - '@family:urgency'
     fix: Remove "{match}" unless it is literally true, and give people time to read the white paper and the risks.
 
   - id: eu-mica/no-fees-contradicted
