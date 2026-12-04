@@ -410,6 +410,18 @@ function signoffReport(): Report {
   return { ...effectiveReport(), findings, counts };
 }
 
+// One numbered list of every change still open, to paste into an email, a ticket or a brief,
+// so the writer gets a single set of amends instead of a different set from each reviewer.
+function amendsText(): string {
+  const open = ordered(openFindings());
+  if (!open.length) return `No open changes. ${settingsSentence()}`;
+  const lines = open.map((f, i) => {
+    const where = f.line >= 0 && !f.missing ? `Line ${lineNo(f.line)}, "${f.match}": ` : '';
+    return `${i + 1}. ${SEV[f.severity].word}. ${where}${f.title}. ${f.plain} (${f.source.citation}, ${f.source.url})`;
+  });
+  return [`Changes to make, most serious first (checked by PromoProof on ${new Date().toISOString().slice(0, 10)}):`, ...lines, '', settingsSentence(), 'An aid for the person who approves the copy, not a replacement for them.'].join('\n');
+}
+
 // ---------- Steps ----------
 
 function goTo(step: number, focus = true, push = true) {
@@ -930,6 +942,7 @@ function setupStatic() {
   $('edit').addEventListener('click', toggleEdit);
   $('copy-fixed').addEventListener('click', (e) => copyText(fixed.text, e.currentTarget as HTMLButtonElement, 'Copy fixed text'));
   $('export-docx').addEventListener('click', exportDocx);
+  $('copy-amends').addEventListener('click', (e) => copyText(amendsText(), e.currentTarget as HTMLButtonElement, 'Copy the list of changes'));
   $('export-json').addEventListener('click', () =>
     download(
       `${fileBase()}.promoproof.json`,

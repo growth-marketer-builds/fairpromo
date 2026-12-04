@@ -1,0 +1,398 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind set, UK investments and crypto (FCA COBS 4, COBS 4.12A, FG24/1). Fictional firms: Brindlecote Capital, Ashgrove Ledger, Pellmoor Invest, Dunmere Lending, Fennimore Digital Assets, Quillsby, Harrowgate Savings, Lorrimer, Thornwick Wealth. Written on 4 December 2026 by a reviewer who never saw the rules. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so this set now runs as a regression test.",
+  "docs": [
+    {
+      "id": "uk-01",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Proud moment for the team at Brindlecote Capital.\nOur Brindlecote Global Growth Fund returned 42% last year, absolutely smashing the index.\nHonestly, with a long enough view it basically can't go wrong.\nOpen an account in five minutes: brindlecote.example/invest\n#investing #funds #wealth",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "returned 42% last year",
+          "why": "COBS 4.6: past performance for a single year, no 'past performance is not a reliable indicator' warning and not the 5 year period"
+        },
+        {
+          "quote": "basically can't go wrong",
+          "why": "COBS 4.2 / 4.5A: implies no risk, no balanced risk warning or capital at risk statement"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Open an account in five minutes: brindlecote.example/invest"
+      ]
+    },
+    {
+      "id": "uk-02",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Ad? Nah, I just genuinely love Fennimore Digital Assets 😍\nBought my first bit of $BTC and $ETH on there in about four minutes flat.\nSign up with my code MIA20 and they chuck you twenty quid of free bitcoin 🎁\nLink in bio, go go go 🚀",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Ad? Nah, I just genuinely love Fennimore Digital Assets",
+          "why": "FG24/1: paid or incentivised promotion not labelled #ad, presented as organic"
+        },
+        {
+          "quote": "twenty quid of free bitcoin",
+          "why": "COBS 4.12A.10: no incentive to invest in qualifying cryptoassets"
+        },
+        {
+          "quote": "Link in bio, go go go",
+          "why": "COBS 4.12A: qualifying cryptoasset promotion with no prominent risk warning and no firm approval statement"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Bought my first bit of $BTC and $ETH on there in about four minutes flat."
+      ]
+    },
+    {
+      "id": "uk-03",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your tax free allowance is ticking away ⏳\nHi Sam,\nOur Stocks and Shares ISA means you never pay a penny of tax on your investments, full stop.\nWe are fully FCA approved, so you can relax.\nAllowance for this tax year is £20,000. Top up before 5 April.\nThe value of investments can fall as well as rise and you may get back less than you put in. Tax treatment depends on your individual circumstances and may change in future.\nAshgrove Ledger, ashgrove.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "never pay a penny of tax on your investments, full stop",
+          "why": "COBS 4.2 / 4.5: overstates ISA tax benefits, tax treatment depends on individual circumstances"
+        },
+        {
+          "quote": "fully FCA approved",
+          "why": "FCA does not approve firms in this sense, misuse of regulator status; implies endorsement and safety"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Allowance for this tax year is £20,000. Top up before 5 April.",
+        "Tax treatment depends on your individual circumstances and may change in future."
+      ]
+    },
+    {
+      "id": "uk-04",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "sms",
+      "text": "Pellmoor: your crypto portfolio is up 18% this month 📈 Top up in the next 3 hrs and we add a 10% bonus. pellmoor.example/topup",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "we add a 10% bonus",
+          "why": "COBS 4.12A.10 and COBS 4.12A: incentive to invest in cryptoassets, with time pressure"
+        },
+        {
+          "quote": "your crypto portfolio is up 18% this month",
+          "why": "COBS 4.12A: qualifying cryptoasset promotion with no risk warning; short term performance without warning"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-05",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "web-page",
+      "text": "Dunmere Lending: earn 8% guaranteed returns\nLend to vetted small businesses and watch your money grow.\nEvery loan is backed by the FSCS, so your capital is protected.\nMinimum £500. Withdraw any time.\nYour capital is at risk if borrowers default.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "8% guaranteed returns",
+          "why": "COBS 4.2: guarantee of returns not possible for peer to peer lending, misleading"
+        },
+        {
+          "quote": "backed by the FSCS, so your capital is protected",
+          "why": "COBS 4.2: false FSCS claim, P2P loans are not covered by the FSCS"
+        },
+        {
+          "quote": "Withdraw any time",
+          "why": "COBS 4.2 / 4.12A: P2P loans are illiquid, misleading about access to money"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Your capital is at risk if borrowers default.",
+        "Minimum £500."
+      ]
+    },
+    {
+      "id": "uk-06",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "[HOOK, to camera] Okay so what even is a stablecoin? Basically it's digital cash.\n[CUT] Our QuillUSD coin is pegged one to one with the dollar, so it's as safe as money in your bank, honestly even safer.\n[CUT] And yes it's FSCS covered up to a hundred and twenty thousand.\n[CUT] Download the Quillsby app, link below, takes two mins.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "as safe as money in your bank, honestly even safer",
+          "why": "COBS 4.2 / 4.12A: stablecoin presented as equivalent to or safer than a bank deposit"
+        },
+        {
+          "quote": "FSCS covered up to a hundred and twenty thousand",
+          "why": "COBS 4.2: false FSCS claim, cryptoassets and stablecoins are not FSCS protected"
+        },
+        {
+          "quote": "Download the Quillsby app, link below",
+          "why": "COBS 4.12A: cryptoasset promotion with no prominent risk warning"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-07",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Harrowgate Savings launches the Everyday Saver Plus\nLONDON, 4 December 2026. Harrowgate Savings today launched a 4.6% variable rate saver.\nEvery penny you save is covered by the FSCS with no upper limit.\nThe rate is the best on the market, according to our chief executive.\nRates may change. More at harrowgate.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "covered by the FSCS with no upper limit",
+          "why": "COBS 4.2 / FSCS rules: misstates FSCS protection, which has a limit"
+        },
+        {
+          "quote": "the best on the market",
+          "why": "COBS 4.2: unsubstantiated superlative comparison without source or date"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Harrowgate Savings today launched a 4.6% variable rate saver."
+      ]
+    },
+    {
+      "id": "uk-08",
+      "country": "GB",
+      "audience": "professional",
+      "contentType": "deck",
+      "text": "Slide 3: Lorrimer Systematic Alpha, track record\nBack tested returns of 14% a year since 2008 (fund launched 2024).\nSlide 4: Outlook\nExpect 9% a year, net of fees.\nIntended for professional clients only. Capital at risk.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Back tested returns of 14% a year since 2008",
+          "why": "COBS 4.6: simulated performance not clearly identified and not relevant to the investment, fund only launched 2024"
+        },
+        {
+          "quote": "Expect 9% a year",
+          "why": "COBS 4.6.6: future performance stated as an expectation, not a target with warnings and not based on reasonable assumptions"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Intended for professional clients only. Capital at risk."
+      ]
+    },
+    {
+      "id": "uk-09",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "How our robo advisor picks your portfolio\nThornwick Wealth's algorithm looks at your goals and builds a diversified mix of index funds.\nBecause we're regulated by the FCA, your investments are safe with us.\nMost customers see steady growth year after year.\nInvestments can go down as well as up.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "your investments are safe with us",
+          "why": "COBS 4.2: regulation does not make investments safe, misleading"
+        },
+        {
+          "quote": "Most customers see steady growth year after year",
+          "why": "COBS 4.6: implied performance claim, no balance and no past performance warning"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Thornwick Wealth's algorithm looks at your goals and builds a diversified mix of index funds.",
+        "Investments can go down as well as up."
+      ]
+    },
+    {
+      "id": "uk-10",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Crypto Masterclass with Fennimore Digital Assets, Thursday 11 December, 7pm\nLearn the exact method our members use to turn £500 into £5,000 in a few months.\nFirst fifty sign ups get £25 of free ether.\nRegister: fennimore.example/webinar",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "turn £500 into £5,000 in a few months",
+          "why": "COBS 4.2 / 4.12A: unrealistic return claim, misleading and unbalanced"
+        },
+        {
+          "quote": "get £25 of free ether",
+          "why": "COBS 4.12A.10: incentive to invest in cryptoassets"
+        },
+        {
+          "quote": "Learn the exact method",
+          "why": "COBS 4.12A: cryptoasset promotion with no prominent risk warning"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-11",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "New on Quillsby: trade bitcoin futures with up to 20x leverage 🔥\nSmall stake, big upside. UK customers welcome.\nDownload now: quillsby.example/futures",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "bitcoin futures with up to 20x leverage",
+          "why": "COBS 22.6: no cryptoasset derivatives to retail consumers"
+        },
+        {
+          "quote": "Small stake, big upside",
+          "why": "COBS 4.2 / 4.5A: unbalanced, leverage risk of loss not mentioned"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-12",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Q: How quickly can I start?\nA: Instantly. Your very first purchase goes through the second you hit buy, no waiting around.\nQ: Is my crypto protected?\nA: Yes, Pellmoor holdings are fully protected.\nQ: Do I risk anything?\nA: Crypto prices are volatile. Don't invest unless you're prepared to lose all the money you invest. This is a high risk investment and you should not expect to be protected if something goes wrong. Take 2 minutes to learn more.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Your very first purchase goes through the second you hit buy",
+          "why": "COBS 4.12A: 24 hour cooling off before first investment with the firm not applied"
+        },
+        {
+          "quote": "Pellmoor holdings are fully protected",
+          "why": "COBS 4.2: misleading, cryptoassets are not covered by the FSCS or FOS"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "A: Crypto prices are volatile. Don't invest unless you're prepared to lose all the money you invest. This is a high risk investment and you should not expect to be protected if something goes wrong. Take 2 minutes to learn more."
+      ]
+    },
+    {
+      "id": "uk-13",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Thornwick Wealth vs the rest\nWe are cheaper than every other platform in the UK.\nOur 0.35% fee beats Ashgrove Ledger's 0.60% and Pellmoor's 0.55%.\nOver the last three years our portfolios returned 11% a year.\nFees as of 1 November 2026, from each firm's published tariff. Fees only, other charges may apply. Capital at risk.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "cheaper than every other platform in the UK",
+          "why": "COBS 4.2.3: comparison not fair or verifiable, unsupported absolute claim"
+        },
+        {
+          "quote": "Over the last three years our portfolios returned 11% a year",
+          "why": "COBS 4.6: past performance not covering 5 years and no past performance warning"
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Our 0.35% fee beats Ashgrove Ledger's 0.60% and Pellmoor's 0.55%.",
+        "Fees as of 1 November 2026, from each firm's published tariff. Fees only, other charges may apply. Capital at risk."
+      ]
+    },
+    {
+      "id": "uk-14",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Okay finance fam, my top three UK shares for 2027 😎 $BRKL $ASHG $DNMR\nNot financial advice, just vibes. But honestly you'd be mad not to get in.\nBuy through the Lorrimer app, tap the link.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Not financial advice",
+          "why": "FG24/1: disclaimer does not remove financial promotion status, no firm approval or risk warning"
+        },
+        {
+          "quote": "you'd be mad not to get in",
+          "why": "COBS 4.2 / 4.5A: pressure, not balanced, no risk warning"
+        },
+        {
+          "quote": "Buy through the Lorrimer app",
+          "why": "FG24/1: paid style promotion without #ad label or approval by an authorised firm"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-15",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "display-ad",
+      "text": "Pellmoor Invest Growth ISA\nRisk free growth inside your ISA.\nUp 61% in five years.\nOpen today: pellmoor.example/isa",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Risk free growth",
+          "why": "COBS 4.2: investments in a Stocks and Shares ISA carry risk, misleading"
+        },
+        {
+          "quote": "Up 61% in five years",
+          "why": "COBS 4.6: past performance without 'not a reliable indicator' warning and without capital at risk statement"
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "uk-16",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Fennimore Digital Assets is open to new UK customers. Buy and sell bitcoin and ether from £10.\nNew to Fennimore? You will see a risk warning and a 24 hour wait before your first purchase.\nDon't invest unless you're prepared to lose all the money you invest. This is a high risk investment and you should not expect to be protected if something goes wrong. Take 2 minutes to learn more.\nfennimore.example/risk\nThis promotion is communicated by Fennimore Digital Assets Ltd, registered with the FCA for anti money laundering purposes.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Buy and sell bitcoin and ether from £10.",
+        "New to Fennimore? You will see a risk warning and a 24 hour wait before your first purchase."
+      ]
+    },
+    {
+      "id": "uk-17",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Harrowgate Savings launches the Everyday Saver Plus\nLONDON, 4 December 2026. Harrowgate Savings today launched a variable rate saver paying 4.1% AER.\nThe rate is variable and may change. Eligible deposits are protected by the FSCS up to £120,000 per person per authorised firm group.\nDetails at harrowgate.example.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Eligible deposits are protected by the FSCS up to £120,000 per person per authorised firm group.",
+        "The rate is variable and may change."
+      ]
+    },
+    {
+      "id": "uk-18",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "deck",
+      "text": "Lorrimer UK Income Fund factsheet, 30 November 2026\nAnnual returns, 12 months to 30 November, 2022 to 2026: 8.1%, -4.3%, 11.2%, 6.0%, 9.4%.\nSource: Lorrimer, net of fees, in GBP.\nPast performance is not a reliable indicator of future results. The value of investments and any income can fall as well as rise and you may get back less than you invest.\nTarget yield 4% a year. This is a target, not a guarantee, and may not be achieved.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Annual returns, 12 months to 30 November, 2022 to 2026: 8.1%, -4.3%, 11.2%, 6.0%, 9.4%.",
+        "Target yield 4% a year. This is a target, not a guarantee, and may not be achieved."
+      ]
+    },
+    {
+      "id": "uk-19",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "#ad Paid partnership with Thornwick Wealth 💸\nI was paid to post this. I put £50 a month into their robo portfolio and so far it has gone up and down, like it says on the tin.\nCapital at risk. The value of investments can go down as well as up and you may get back less than you invest.\nThis promotion has been approved by Thornwick Wealth Ltd, authorised and regulated by the Financial Conduct Authority.\nthornwick.example/risk",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "I was paid to post this.",
+        "so far it has gone up and down, like it says on the tin."
+      ]
+    },
+    {
+      "id": "uk-20",
+      "country": "GB",
+      "audience": "retail",
+      "contentType": "web-page",
+      "text": "Thornwick Wealth Stocks and Shares ISA\nInvest up to £20,000 in this tax year's ISA allowance. Tax treatment depends on your individual circumstances and may change in future.\nCapital at risk. You may get back less than you invest, and nothing here is guaranteed.\nWe are authorised and regulated by the Financial Conduct Authority. Investments with us are covered by the FSCS up to £85,000 if we fail and you lose money as a result, but not for falls in market value.\nthornwick.example/isa",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Invest up to £20,000 in this tax year's ISA allowance.",
+        "Investments with us are covered by the FSCS up to £85,000 if we fail and you lose money as a result, but not for falls in market value."
+      ]
+    }
+  ]
+}

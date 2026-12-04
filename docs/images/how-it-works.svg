@@ -3,38 +3,38 @@
   <desc id="d">Your copy goes in, you answer three questions, PromoProof runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to an audit record.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
-      <path d="M0 0 10 5 0 10z" fill="#1B2A4A"/>
+      <path d="M0 0 10 5 0 10z" fill="#4A1D4F"/>
     </marker>
     <style>
-      text { font-family: Lexend, "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; fill: #1B2A4A; }
+      text { font-family: Lexend, "Segoe UI", -apple-system, Helvetica, Arial, sans-serif; fill: #4A1D4F; }
       .h { font-size: 15px; font-weight: 700; }
       .s { font-size: 13px; fill: #3F4A5C; }
       .n { font-size: 12px; font-weight: 700; fill: #FFFFFF; }
       .box { fill: #FFFFFF; stroke: #D8D0C0; stroke-width: 1.5; }
       .out { fill: #FFFFFF; stroke: #1F7A4D; stroke-width: 1.5; }
-      .l { stroke: #1B2A4A; stroke-width: 1.5; fill: none; }
+      .l { stroke: #4A1D4F; stroke-width: 1.5; fill: none; }
     </style>
   </defs>
   <rect y="22" width="960" height="320" rx="16" fill="#F6F2EA"/>
 
   <!-- Row 1 -->
   <rect class="box" x="20" y="42" width="200" height="110" rx="10"/>
-  <circle cx="42" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="42" y="72" text-anchor="middle">1</text>
+  <circle cx="42" cy="68" r="11" fill="#4A1D4F"/><text class="n" x="42" y="72" text-anchor="middle">1</text>
   <text class="h" x="62" y="73">Your copy</text>
   <text class="s" x="20" y="100"><tspan x="36">Paste it, or upload a</tspan><tspan x="36" dy="18">Word, PDF, Markdown,</tspan><tspan x="36" dy="18">text or HTML file</tspan></text>
 
   <rect class="box" x="260" y="42" width="200" height="110" rx="10"/>
-  <circle cx="282" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="282" y="72" text-anchor="middle">2</text>
+  <circle cx="282" cy="68" r="11" fill="#4A1D4F"/><text class="n" x="282" y="72" text-anchor="middle">2</text>
   <text class="h" x="302" y="73">Three questions</text>
   <text class="s"><tspan x="276" y="100">Type of copy, audience,</tspan><tspan x="276" dy="18">countries and channels</tspan></text>
 
   <rect class="box" x="500" y="42" width="200" height="110" rx="10"/>
-  <circle cx="522" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="522" y="72" text-anchor="middle">3</text>
+  <circle cx="522" cy="68" r="11" fill="#4A1D4F"/><text class="n" x="522" y="72" text-anchor="middle">3</text>
   <text class="h" x="542" y="73">Rules check</text>
   <text class="s"><tspan x="516" y="100">Only the rules for the</tspan><tspan x="516" dy="18">countries you picked</tspan></text>
 
   <rect class="box" x="740" y="42" width="200" height="110" rx="10"/>
-  <circle cx="762" cy="68" r="11" fill="#1B2A4A"/><text class="n" x="762" y="72" text-anchor="middle">4</text>
+  <circle cx="762" cy="68" r="11" fill="#4A1D4F"/><text class="n" x="762" y="72" text-anchor="middle">4</text>
   <text class="h" x="782" y="73">Findings</text>
   <text class="s"><tspan x="756" y="100">The rule, its source,</tspan><tspan x="756" dy="18">why it matters and</tspan><tspan x="756" dy="18">how to fix it</tspan></text>
 

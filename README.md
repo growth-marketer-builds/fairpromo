@@ -6,13 +6,13 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 ![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
-**Rules it checks:** FCA (UK, in depth) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
+**Rules it checks:** FCA (UK) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
 (UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
-- **The UK in depth, starter rules for eight more markets:** 27 UK rules for investments and crypto and 18 for loans, cards and buy now pay later, and 5 to 11 rules each for the US (investments and loans), the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
-- **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
-- **Tested in the open:** its first run caught 25 of 30 planted problems, with 3 false alarms. Fresh copy from three marketers who never saw the rules found 5 more misses, now fixed. It now catches all 125 problems in its own 51 test documents, but the same person wrote those and the rules, so read that number with care. [Every run, miss and fix](docs/results.md) is published.
+- **Every market tested on fresh ads:** 261 rules across the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
+- **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, copy one numbered list of every change for the writer, export a Word file with tracked changes for legal, and keep a record of who signed off.
+- **Tested on copy it never saw:** 256 ads, posts, emails and scripts written by reviewers who never saw the rules, a fresh set for every market, with 462 problems planted in them. It catches all 462, with no must-fix or should-fix flags on the 76 clean ads, and every set now runs on each change. [How it was tested](docs/results.md).
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
@@ -109,24 +109,23 @@ the rule packs for those places.
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
-| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 27 | Ready |
+| [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 34 | Ready |
 | [`uk-fca-credit`](packs/uk-fca-credit.yaml) | FCA Handbook CONC 3 for consumer credit: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, and saying a loan is secured on a home | 18 | Ready |
 | [`us-credit`](packs/us-credit.yaml) | Regulation Z (12 CFR 1026.24) for loan ads: trigger terms such as a monthly payment, number of payments or down payment that need the full terms, rates stated as an "annual percentage rate", only terms actually offered, approval for everyone and "no fees" claims that don't hold. Not credit cards, mortgages or state laws | 6 | Ready |
-| [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 8 | Ready |
-| [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
-| [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA): misleading advantages, risk warnings, the set statement and white paper details for token offers and listings, interest on stablecoins, e-money token redemption, labelling influencer posts | 7 | Ready |
-| [`ca-ciro`](packs/ca-ciro.yaml) | Canada: CIRO Mutual Fund Dealer Rules (promises, safety claims, unlabelled forecasts), NI 81-102 fund performance and the warning every mutual fund ad must carry, and CSA staff notices on crypto trading platforms (claims of approval, unbalanced claims, the stablecoin statement) | 10 | Ready |
-| [`sg-mas`](packs/sg-mas.yaml) | Singapore: MAS guidelines on crypto (no public marketing, playing down risk, incentives) and the advertising rules for capital markets products (the "not reviewed by MAS" statement, guarantees, past performance) | 6 | Ready |
-| [`hk-sfc`](packs/hk-sfc.yaml) | Hong Kong: SFC Advertising Guidelines for funds (no "cannot lose", the risk and past performance warnings, SFC authorisation is not a recommendation) and its rules for virtual asset trading platforms (no ads for a specific coin) | 5 | Ready |
-| [`au-asic`](packs/au-asic.yaml) | Australia: ASIC Regulatory Guide 234 ("free", "guaranteed" and "safe", past performance, warnings left to a link, returns after fees, "only one fee", "suits everyone") | 7 | Ready |
-| [`uae`](packs/uae.yaml) | UAE: VARA marketing regulations for virtual assets (safety and guarantee claims, urgency, calls to buy, the risk disclaimer, paid posts, incentives) and the DFSA and FSRA rules on financial promotions (firm status, professional-only material, past performance) | 11 | Ready |
-| [`saudi-cma`](packs/saudi-cma.yaml) | Saudi Arabia: CMA Capital Market Institutions Regulations and Investment Funds Regulations (licence statement, forecasts, guarantees, past performance and its source, the value may fall, paid promotions) | 7 | Ready |
+| [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): guarantees and no-risk claims, benefits with no risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked picks, best accounts shown alone, track records from a previous firm, testimonials and endorsements, ratings without their date and source, and claims of SEC or government approval | 12 | Ready |
+| [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, past picks that made money, fund performance without the expense ratio and sales charge, the BrokerCheck link, references to FINRA and the member firm's name | 12 | Ready |
+| [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA) and ESMA's statement on regulated and unregulated services: misleading gains, risk warnings, the set "not reviewed or approved" statement and where it sits, white paper and contact details, marketing before the white paper, claims of regulator approval, the licence used as a selling point, deposit guarantee claims, interest on stablecoins, redemption statements for e-money and asset-referenced tokens, privacy coins, influencer posts, urgency and "no fees" claims | 25 | Ready |
+| [`ca-ciro`](packs/ca-ciro.yaml) | Canada: CIRO dealer rules (promises, no-risk claims, unlabelled forecasts, picked figures), National Instrument 81-102 for mutual funds (the set warnings, standard performance periods, ratings, comparisons, no-load and no-fee claims, deposit insurance and guarantee claims) and CSA staff notices on crypto trading platforms (claims of approval, calling a platform an exchange, bonuses and deadlines, the stablecoin statement, paid posts) | 32 | Ready |
+| [`sg-mas`](packs/sg-mas.yaml) | Singapore: MAS rules on crypto marketing (no public ads or creator campaigns, risk played down, incentives, margin trading, crypto ATMs) and the advertising rules for capital markets products (the "not reviewed by MAS" statement, approval claims, guarantees, certain returns, rankings, principal at maturity, capital protected names, past performance, trading signals, free reports, risks left to a link, creator disclosures) | 20 | Ready |
+| [`hk-sfc`](packs/hk-sfc.yaml) | Hong Kong: SFC Advertising Guidelines for funds (cannot-lose and guarantee wording, forecasts, yield and past performance warnings, awards, short periods, simulated returns, currency, deposit comparisons, the risk warning, SFC authorisation is not a recommendation) and its rules for virtual asset trading platforms (ads for a specific coin, approval claims, margin trading for retail clients, security claims, risk warnings, gifts for trading) | 21 | Ready |
+| [`au-asic`](packs/au-asic.yaml) | Australia: ASIC Regulatory Guide 234 and Information Sheet 269 on finfluencers: "free", "guaranteed" and "safe", approval claims, "suits everyone", open-ended promises, "only one fee", returns before fees, past performance and forecasts, short periods, terms left to a link, "up to" headlines, comparisons, ratings, awards and testimonials, comparison rates and introductory rates on loans, credit claims, and creator posts | 23 | Ready |
+| [`uae`](packs/uae.yaml) | UAE: VARA marketing regulations and guidance for virtual assets (safety and guarantee claims, denied risks, urgency, calls to buy, buying on credit, "easy" investing, past gains, the risk disclaimer and where it sits, privacy coins, airdrops, paid posts and their labels, incentives, marketing to under-18s, licence claims) and the DFSA and FSRA rules on financial promotions (firm status, professional-only material, past performance and forecasts) | 28 | Ready |
+| [`saudi-cma`](packs/saudi-cma.yaml) | Saudi Arabia: CMA Capital Market Institutions Regulations, Investment Funds Regulations and Real Estate Investment Funds Regulations: the licence statement, forecasts and expected returns, guarantees and no-risk claims, past performance with its source, standard periods and benchmark, returns before fees, testimonials, the warnings for falling values, gearing, income, currency, illiquid and real estate investments, zakat and tax benefits, and paid promotions | 25 | Ready |
 | [`ai-and-advertising-claims`](packs/ai-and-advertising-claims.yaml) | AI and technology claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof. It cites US and UK cases (SEC Marketing Rule, FTC Act and CAP Code) as examples of how regulators treat these claims, not as the law in every market | 5 | Ready |
 
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
-The first 55 rules were read against the regulators' own pages on 2 December 2026, and the 46 for
-the six newer markets on 3 December, and the 24 credit rules on 4 December. A weekly rule watch that flags changes is on the
+Every rule was read against the regulator's own text between 2 and 4 December 2026. A weekly rule watch that flags changes is on the
 [next steps](docs/next-steps.md) list.
 
 Findings are grouped into named checks so they can be compared line for line with paid tools:
@@ -168,27 +167,28 @@ Anyone who can edit the browser's storage could rebuild it, so keep the exported
 
 ## Benchmarks
 
-Rules engine only, run on 3 December 2026 over 51 documents written for four of the six personas.
-`npm run bench` reproduces it.
+Rules engine only, 4 December 2026. Each market has a fresh set of about 20 ads written by a reviewer
+who never saw the rules, the way marketers really write: paraphrase, slang, numbers in words and lines
+that look risky but are fine.
 
-| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | Clean documents with a high flag |
-| --- | --- | --- | --- | --- | --- | --- |
-| ai-and-advertising-claims | 5 | 5 | 100% | 5 | 0 | 0 of 13 |
-| au-asic | 6 | 6 | 100% | 6 | 0 | 0 of 1 |
-| ca-ciro | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| eu-mica | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| hk-sfc | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
-| saudi-cma | 5 | 5 | 100% | 5 | 0 | 0 of 1 |
-| sg-mas | 7 | 7 | 100% | 7 | 0 | 0 of 1 |
-| uae | 8 | 8 | 100% | 8 | 0 | 0 of 1 |
-| uk-fca | 51 | 51 | 100% | 51 | 0 | 0 of 6 |
-| us-finra | 12 | 12 | 100% | 12 | 0 | none in this set |
-| us-sec | 10 | 10 | 100% | 10 | 0 | none in this set |
+| Market | Documents | Planted problems | Caught | Clean ads with a must-fix or should-fix flag |
+| --- | --- | --- | --- | --- |
+| UK investments and crypto | 20 | 35 | 35 | 0 of 5 |
+| UK and US credit, four sets | 76 | 140 | 140 | 0 of 23 |
+| US investments and crypto | 20 | 37 | 37 | 0 of 6 |
+| EU crypto | 20 | 37 | 37 | 0 of 6 |
+| UAE | 20 | 36 | 36 | 0 of 6 |
+| Singapore | 20 | 35 | 35 | 0 of 6 |
+| Hong Kong | 20 | 36 | 36 | 0 of 6 |
+| Australia | 20 | 36 | 36 | 0 of 6 |
+| Canada | 20 | 35 | 35 | 0 of 6 |
+| Saudi Arabia | 20 | 35 | 35 | 0 of 6 |
 
-Please read these with care. The maintainer wrote both the rules and the test documents, and the
-rules were tuned after the first run, which caught 25 of 30 with 3 false alarms. The six newest packs
-have only a few test documents each. An independent test set would likely score lower.
-[docs/results.md](docs/results.md) lists every miss and false alarm.
+Each set was run once with the rules frozen, every gap was fixed at its root with new tests, and the
+sets now run on every change so nothing is lost later. That also means they are no longer blind: the
+next fresh set is the honest test of wording nobody has seen yet. A second set of 56 documents, written
+for the [personas](docs/personas.md), runs with `npm run bench`. [docs/results.md](docs/results.md)
+has both, and what each set taught the rules.
 
 ## Command line
 

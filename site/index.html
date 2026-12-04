@@ -31,10 +31,10 @@
         <a class="brand" href="./" aria-label="PromoProof home">
           <svg width="36" height="36" viewBox="0 0 64 64" aria-hidden="true">
             <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.5" fill="var(--logo-tile)" stroke="var(--logo-edge)" stroke-width="1.5" />
-            <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="var(--logo-mark)" stroke-width="6.5" stroke-linejoin="round" />
-            <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="var(--logo-tick)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M12 21.5a4 4 0 0 1 4-4h26.5l11 14.5-11 14.5H16a4 4 0 0 1-4-4z" fill="none" stroke="var(--logo-mark)" stroke-width="4" stroke-linejoin="round" />
+            <circle cx="43.5" cy="32" r="2.6" fill="var(--logo-mark)" /><path d="M21 27.5h12M21 36.5h12" stroke="var(--logo-tick)" stroke-width="5" stroke-linecap="round" />
           </svg>
-          <span class="wordmark">Promo<b>Proof</b></span>
+          <span class="wordmark">Fair<b>Promo</b></span>
         </a>
         <p class="private">
           <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg>
@@ -74,7 +74,7 @@
           <section class="covers" aria-labelledby="covers-h">
             <h2 id="covers-h" class="covers-h">Rules it checks</h2>
             <ul class="covers-list" id="covers-list">
-              <li class="deep" data-pack="uk-fca"><b>FCA</b> UK</li>
+              <li data-pack="uk-fca"><b>FCA</b> UK</li>
               <li data-pack="uk-fca-credit"><b>FCA credit</b> UK</li>
               <li data-pack="us-sec"><b>SEC</b> US</li>
               <li data-pack="us-finra"><b>FINRA</b> US</li>
@@ -88,7 +88,7 @@
               <li data-pack="uae"><b>VARA, DFSA, FSRA</b> UAE</li>
               <li data-pack="ai-and-advertising-claims"><b>AI claims</b> every market</li>
             </ul>
-            <p class="covers-note">The UK in depth, starter rules for 8 more markets. <a href="#all-rules" id="covers-all">See all <span id="covers-total">101</span> rules</a></p>
+            <p class="covers-note">Every market tested against a fresh set of real-style ads. Rules last checked 4 December 2026. <a href="#all-rules" id="covers-all">See all <span id="covers-total">261</span> rules</a></p>
           </section>
           <section class="own hero-own" aria-labelledby="own-h">
             <h2 id="own-h" class="visually-hidden" tabindex="-1">Check your copy</h2>
@@ -243,7 +243,10 @@
               <summary></summary>
               <ul id="dismissed-list"></ul>
             </details>
-            <p class="hint report-link"><button id="export-json" type="button" class="button link small">Download the findings as a data file</button></p>
+            <p class="hint report-link">
+              <button id="copy-amends" type="button" class="button secondary small">Copy the list of changes</button>
+              <button id="export-json" type="button" class="button link small">Download the findings as a data file</button>
+            </p>
           </section>
           <section class="panel copy-panel" aria-labelledby="copy-h">
             <div class="panel-head">
@@ -343,10 +346,10 @@
             <p class="foot-brand">
               <svg width="28" height="28" viewBox="0 0 64 64" aria-hidden="true">
                 <rect x="0.75" y="0.75" width="62.5" height="62.5" rx="13.5" fill="var(--logo-tile)" stroke="var(--logo-edge)" stroke-width="1.5" />
-                <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="var(--logo-mark)" stroke-width="6.5" stroke-linejoin="round" />
-                <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="var(--logo-tick)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round" />
+                <path d="M12 21.5a4 4 0 0 1 4-4h26.5l11 14.5-11 14.5H16a4 4 0 0 1-4-4z" fill="none" stroke="var(--logo-mark)" stroke-width="4" stroke-linejoin="round" />
+                <circle cx="43.5" cy="32" r="2.6" fill="var(--logo-mark)" /><path d="M21 27.5h12M21 36.5h12" stroke="var(--logo-tick)" stroke-width="5" stroke-linecap="round" />
               </svg>
-              <span class="wordmark">Promo<b>Proof</b></span>
+              <span class="wordmark">Fair<b>Promo</b></span>
             </p>
             <p class="foot-credit">Designed, written and built with Claude Code by a growth marketing and go-to-market leader, to show how marketing and compliance can move faster together.</p>
             <a class="button secondary foot-link" href="https://github.com/growth-marketer-builds/promoproof">How it's built and tested</a>

@@ -30,13 +30,9 @@ describe('the rules named on the front page', () => {
     for (const id of Object.keys(NAMED)) expect(list, id).toContain(`data-pack="${id}"`);
   });
 
-  it('counts the markets beyond the UK the same way everywhere', () => {
-    const countries = new Set(PACKS.flatMap((p) => p.jurisdictions).filter((j) => j !== 'ALL' && j !== 'GB'));
-    // The EU counts as one market, the way the page and README count it.
-    const eu = PACKS.find((p) => p.id === 'eu-mica')!.jurisdictions;
-    const markets = [...countries].filter((c) => !eu.includes(c)).length + 1;
-    expect(html).toContain(`starter rules for ${markets} more markets`);
-    const readme = readFileSync(new URL('../README.md', import.meta.url), 'utf8');
-    expect(readme).toContain(`starter rules for ${['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][markets]} more markets`);
+  it('gives the same rule count on the page as the packs hold', () => {
+    const total = PACKS.reduce((n, p) => n + p.rules.length, 0);
+    expect(html).toContain(`<span id="covers-total">${total}</span> rules`);
+    expect(html).toContain('Every market tested against a fresh set of real-style ads');
   });
 });
