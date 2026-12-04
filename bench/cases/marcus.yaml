@@ -27,6 +27,7 @@ cases:
       - { rule: us-finra/comparison-differences, line: 2 }
       - { rule: us-finra/predictions, line: 2 }
       - { rule: us-sec/benefits-without-risks, line: 2 }
+      - { rule: us-sec/unsupported-forecast, line: 2 }
       - { rule: us-finra/testimonial-disclosures, line: 3 }
       - { rule: us-sec/testimonial-disclosures, line: 3 }
       - { rule: us-finra/regulator-endorsement, line: 4 }

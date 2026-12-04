@@ -36,6 +36,7 @@ cases:
     expect:
       - { rule: uk-fca/promised-returns, line: 2 }
       - { rule: uk-fca/time-pressure, line: 2 }
+      - { rule: uk-fca/forecast-warning, line: 2 }
 
   - id: lena-buried-warning
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }

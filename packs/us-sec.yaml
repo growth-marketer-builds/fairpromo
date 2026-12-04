@@ -7,8 +7,8 @@ description: >-
   Checks for advertisements by SEC-registered investment advisers under the Investment Advisers Act
   Marketing Rule (17 CFR 275.206(4)-1) and section 208(a) of the Investment Advisers Act: misleading
   claims, benefits without risks, performance without one-, five- and ten-year results, gross and
-  hypothetical performance, cherry-picked advice, testimonials and endorsements, and claims of
-  government approval. Pattern checks only catch wording. They cannot judge whether a claim can be
+  hypothetical performance, cherry-picked advice, testimonials and endorsements, claims of
+  government approval, and market calls stated as what will happen. Pattern checks only catch wording. They cannot judge whether a claim can be
   substantiated or whether the adviser's policies and procedures meet the rule.
 
 # The first rules below were read on 2026-12-02 from the Cornell Legal Information Institute copy of
@@ -78,6 +78,34 @@ rules:
     fix: >-
       Remove "{match}". Describe the strategy and its risks plainly, and keep only statements you
       could back with records if the SEC asked.
+
+  - id: us-sec/unsupported-forecast
+    title: A market or price call stated as what will happen
+    plain: 'Present a market call as opinion, with its basis and risks.'
+    check: forward-looking
+    severity: medium
+    explanation: >-
+      "Small caps are poised for a big run" or "our analysts expect the fund to rally" tells readers
+      what will happen. An adviser advertisement may not state a material fact the adviser could not
+      substantiate if the SEC asked, or imply something misleading, and a market call stated as fact
+      does both. A projected return for a portfolio is hypothetical performance and has its own rule.
+    source:
+      citation: 17 CFR 275.206(4)-1(a)(2) and (a)(3)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement may not: ... Include a material statement of fact that the adviser does not
+        have a reasonable basis for believing it will be able to substantiate upon demand by the
+        Commission; Include information that would reasonably be likely to cause an untrue or
+        misleading implication or inference to be drawn concerning a material fact relating to the
+        investment adviser.
+    patterns:
+      - '@family:forecast'
+    unless:
+      - '\b(?:in\s+our\s+(?:view|opinion)|in\s+my\s+(?:view|opinion)|we\s+believe|we\s+think|our\s+view\s+is)\b'
+    fix: >-
+      Remove "{match}", or recast it as the firm's opinion, give the reasons for it, and say plainly
+      that it may not happen and investors can lose money.
 
   - id: us-sec/benefits-without-risks
     title: Benefits described with no mention of risks

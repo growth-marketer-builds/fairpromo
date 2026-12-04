@@ -9,7 +9,8 @@ description: >-
   the past performance statement, no profit without risk, no deposit comparisons, no guarantee
   without a named guarantor, the warning when principal back at maturity is not guaranteed, no
   "capital protected" fund names, no claims that MAS approved the firm, no charts or tools sold as
-  telling you when to buy or sell, and no "free" reports with strings attached. For digital
+  telling you when to buy or sell, no "free" reports with strings attached, and no deadlines or
+  "almost gone" used to rush investors. For digital
   advertising (from 25 March 2026): each post must stand on its own, and paid creators must say
   they are paid and whether they are licensed. For crypto (digital payment tokens): no public ads
   or paid creators, no playing down the risks, no incentives, leverage or credit card funding for
@@ -454,6 +455,39 @@ rules:
     fix: >-
       Remove "{match}", or back it with a named source and date. Do not make absolute claims about
       future performance or payouts.
+
+  # Note: MAS has no rule that names deadlines or scarcity. This rule rests on the general rule that a
+  # product advertisement is false or misleading if it cannot be justified on the facts, or
+  # exaggerates to exploit a lack of experience, so it is a should fix.
+  - id: sg-mas/urgency-pressure
+    title: Scarcity or a deadline used to rush investors
+    plain: 'Don''t rush investors with deadlines or "almost gone".'
+    check: incentives
+    severity: medium
+    products: [investments, crypto]
+    explanation: >-
+      "Spaces are almost gone", "only a handful of units left" and "offer ends Friday" push people
+      to sign up before they have read the risks, and are misleading if the limit is not real. A
+      product advertisement may not contain information that cannot be justified on the facts, or
+      exaggerated statements that exploit a lack of experience. MAS does not name urgency itself;
+      this rests on that general rule.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 1(c) and (e)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        (c) a product advertisement that contains information that cannot be justified based on the
+        facts known to the person who disseminated or published the product advertisement; (e) a
+        product advertisement that contains any exaggerated statement which is calculated to exploit
+        an individual's lack of experience and knowledge.
+    when:
+      - '@product:investments'
+      - '@product:crypto'
+      - '\b(?:funds?|units?|tranches?|invest\w*|portfolios?|shares|bonds?|notes|yields?|returns?|dividends?|payouts?|tokens?|coins?|crypto\w*|structured\s+products?)\b'
+    patterns:
+      - '@family:urgency'
+    alsoCheck: If the limit is real, keep a record of it, and say plainly what it is.
+    fix: Remove "{match}" unless it is literally true, and give people time to read the prospectus and the risks.
 
   - id: sg-mas/principal-back-not-guaranteed
     title: Product aims to return the principal at maturity without saying this is not guaranteed
