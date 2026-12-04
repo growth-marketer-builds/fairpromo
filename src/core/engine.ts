@@ -3,7 +3,7 @@ import type { CheckSettings, Finding, Product, Report, Rule, RulePack, Severity 
 import { readability } from './readability.js';
 
 export const DISCLAIMER =
-  "PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. “No issues found by PromoProof” does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
+  "FairPromo is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. “No issues found by FairPromo” does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
 
 /** Which packs cover which countries. The AI and advertising claims pack runs everywhere. */
 export const COUNTRY_PACKS: Record<string, string[]> = {
@@ -101,7 +101,7 @@ function listWords(items: string[]): string {
 }
 
 /**
- * Plain notes on what PromoProof could not check: a country with no rules at all, or a country whose
+ * Plain notes on what FairPromo could not check: a country with no rules at all, or a country whose
  * rules are written for other products. A clean result never hides one of these.
  */
 function notCoveredNotes(packs: RulePack[], settings: CheckSettings, products: Product[]): string[] {
@@ -112,7 +112,7 @@ function notCoveredNotes(packs: RulePack[], settings: CheckSettings, products: P
     const code = country.toUpperCase();
     const ids = COUNTRY_PACKS[code];
     if (!ids) {
-      const note = `PromoProof has no rules for ${countryLabel(code)} yet, so nothing was checked against its rules.`;
+      const note = `FairPromo has no rules for ${countryLabel(code)} yet, so nothing was checked against its rules.`;
       if (!seen.has(note)) notes.push(note), seen.add(note);
       continue;
     }
@@ -125,8 +125,8 @@ function notCoveredNotes(packs: RulePack[], settings: CheckSettings, products: P
       const anyRule = pack.rules.some((r) => !r.products || r.products.some((x) => products.includes(x)));
       const covers = listWords(pack.products.map((p) => PRODUCT_LABELS[p]));
       const note = anyRule
-        ? `PromoProof's ${place} rules are written for ${covers}. This copy looks like ${productWords}, so only a few general ${place} checks ran.`
-        : `PromoProof has no ${place} rules for ${productWords} yet, so this copy was not checked against them.`;
+        ? `FairPromo's ${place} rules are written for ${covers}. This copy looks like ${productWords}, so only a few general ${place} checks ran.`
+        : `FairPromo has no ${place} rules for ${productWords} yet, so this copy was not checked against them.`;
       if (!seen.has(note)) notes.push(note), seen.add(note);
     }
   }
@@ -270,15 +270,15 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
   if (products.includes('credit') && re(String.raw`\b(?:re)?mortgages?\b|\b(?:secured\s+(?:on|against)|borrow\w*[^.\n]{0,60}\bagainst)\s+your\s+(?:home|property|house)\b|\bequity\s+release\b`).test(text))
     notCovered.push(
       packIds.includes('uk-fca-credit')
-        ? 'For mortgages and other lending secured on a home, PromoProof checks only that the copy says the loan is secured on the home. The other mortgage rules were not checked.'
-        : 'PromoProof has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
+        ? 'For mortgages and other lending secured on a home, FairPromo checks only that the copy says the loan is secured on the home. The other mortgage rules were not checked.'
+        : 'FairPromo has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
     );
   const summary =
     total === 0
       ? notCovered.length
         ? 'No issues found in the rules that ran, but some of this copy could not be checked. See what was not checked.'
-        : 'No issues found by PromoProof in the packs that ran.'
-      : `PromoProof found ${total} possible issue${total === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`;
+        : 'No issues found by FairPromo in the packs that ran.'
+      : `FairPromo found ${total} possible issue${total === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`;
 
   return { settings, packs: packIds, findings, counts, products, notCovered, readability: readability(text), summary, disclaimer: DISCLAIMER };
 }

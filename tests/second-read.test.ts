@@ -1,4 +1,4 @@
-// The optional AI second read: only rules PromoProof has, only words really in the copy, nothing twice.
+// The optional AI second read: only rules FairPromo has, only words really in the copy, nothing twice.
 import { describe, expect, it } from 'vitest';
 import { check, PACKS } from '../src/core/index.js';
 import { parseSecondRead, rulesInPlay, secondReadFindings, secondReadPrompt } from '../src/core/second-read.js';

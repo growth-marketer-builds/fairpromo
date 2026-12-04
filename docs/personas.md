@@ -1,10 +1,10 @@
 # Personas
 
-Six fictional people PromoProof is designed and tested against. Every feature has to help at least one
+Six fictional people FairPromo is designed and tested against. Every feature has to help at least one
 of them. The benchmark documents in `bench/cases/` are written in their voices, and all companies in
 them are invented, with made-up names checked against web searches.
 
-| Persona | Role | Daily bottleneck | Fear | What PromoProof does for them |
+| Persona | Role | Daily bottleneck | Fear | What FairPromo does for them |
 | --- | --- | --- | --- | --- |
 | Priya | Content marketer at a UK fintech app | Every piece waits days for compliance and comes back with comments she could have fixed herself | Missing a launch date | Flags the common strikes before she sends, with the fix to apply in one click and a readability score |
 | Daniel | PR and communications manager at an asset manager | Performance claims and forward-looking statements get bounced late | A release going out with a claim legal never saw | Upload a Word file, see performance and forecast issues with their sources, export tracked changes for legal |

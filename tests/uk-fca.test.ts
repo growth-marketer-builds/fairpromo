@@ -180,7 +180,7 @@ describe('uk-fca: audience and distribution legends', () => {
 describe('report', () => {
   it('never says compliant and always carries the disclaimer', () => {
     const r = check('Hello.', PACKS, retailUk);
-    expect(r.summary).toBe('No issues found by PromoProof in the packs that ran.');
+    expect(r.summary).toBe('No issues found by FairPromo in the packs that ran.');
     expect(r.summary.toLowerCase()).not.toContain('compliant');
     expect(r.disclaimer).toContain('not legal advice');
   });

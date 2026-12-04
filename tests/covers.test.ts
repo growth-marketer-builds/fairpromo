@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { PACKS } from '../src/core/index.js';
 
-// The front page names every set of rules PromoProof checks. This keeps that list in step with the rules.
+// The front page names every set of rules FairPromo checks. This keeps that list in step with the rules.
 const NAMED: Record<string, string> = {
   'uk-fca': '<b>FCA</b> UK',
   'uk-fca-credit': '<b>FCA credit</b> UK',

@@ -32,7 +32,7 @@ for (const file of files) {
       const m = line.match(hypeRe);
       if (m) problems.push(`${at} uses the hype word "${m[1]}"`);
     }
-    // In rule packs the official source quotes are checked by people, not here. What PromoProof
+    // In rule packs the official source quotes are checked by people, not here. What FairPromo
     // itself tells users (titles, explanations, fixes and inserts) is checked below.
     if (!file.startsWith('packs/') && saysCompliant(line)) problems.push(`${at} says "compliant".`);
   });

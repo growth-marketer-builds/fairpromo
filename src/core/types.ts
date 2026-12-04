@@ -162,7 +162,7 @@ export interface CheckSettings {
   /** ISO country codes it must not reach. */
   excludedCountries: string[];
   channels: Channel[];
-  /** What the copy promotes. Empty or missing means PromoProof works it out from the words. */
+  /** What the copy promotes. Empty or missing means FairPromo works it out from the words. */
   products?: Product[];
   /** Pack ids to run. Defaults to the packs matching `countries`, plus AI and advertising claims. */
   packs?: string[];
@@ -208,7 +208,7 @@ export interface Report {
   counts: Record<Severity, number>;
   /** The products the rules ran for, chosen or worked out from the copy. */
   products: Product[];
-  /** Places or products PromoProof has no rules for yet, in plain words. Never read as "no issues". */
+  /** Places or products FairPromo has no rules for yet, in plain words. Never read as "no issues". */
   notCovered: string[];
   readability: Readability;
   summary: string;

@@ -27,7 +27,7 @@ export interface DocxOptions {
    * change in Word gives exactly the text that was fixed and signed off. The rest stay as comments.
    */
   added?: (f: Finding) => boolean;
-  /** Name shown on the tracked changes and comments. Default "PromoProof". */
+  /** Name shown on the tracked changes and comments. Default "FairPromo". */
   author?: string;
   date?: Date;
   /** Findings the writer has already fixed in this draft. Their comments say so instead of asking for a fix. */
@@ -45,7 +45,7 @@ function commentText(f: Finding, resolved: boolean, inserted: boolean): string[]
     `Why: ${f.explanation}`,
     `Suggested fix: ${f.suggestion}`,
     ...(f.insert && !f.missing ? [`Use this wording: ${f.insert}`] : []),
-    ...(inserted ? ['PromoProof added the wording here as a tracked change. Accept it, or reject it and fix this another way.'] : []),
+    ...(inserted ? ['FairPromo added the wording here as a tracked change. Accept it, or reject it and fix this another way.'] : []),
     ...(f.also ?? []).map((a) => `Also breaks ${a.source.citation}: ${a.title}. ${a.source.url}`),
     source,
   ];
@@ -58,7 +58,7 @@ function commentText(f: Finding, resolved: boolean, inserted: boolean): string[]
  * so legal can accept or reject each change in Word.
  */
 export function buildDocx(text: string, report: Report, options: DocxOptions = {}): Document {
-  const author = options.author ?? 'PromoProof';
+  const author = options.author ?? 'FairPromo';
   const date = (options.date ?? new Date()).toISOString();
   const lines = splitLines(text);
   let nextId = 1;
@@ -128,9 +128,9 @@ export function buildDocx(text: string, report: Report, options: DocxOptions = {
   });
 
   return new Document({
-    creator: 'PromoProof',
-    lastModifiedBy: 'PromoProof',
-    title: 'PromoProof pre-check',
+    creator: 'FairPromo',
+    lastModifiedBy: 'FairPromo',
+    title: 'FairPromo pre-check',
     description: `${report.summary} ${report.disclaimer}`,
     comments: { children: comments },
     sections: [{ children: paragraphs }],

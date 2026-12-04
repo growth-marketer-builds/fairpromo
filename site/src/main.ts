@@ -68,7 +68,8 @@ const sevIcon = (s: Severity, cls = 'sev-icon') => icon(SEV[s].shape, `${cls} se
 
 function store<T>(key: string, fallback: T): T {
   try {
-    const raw = localStorage.getItem(`promoproof:${key}`);
+    // Saved under the tool's earlier name before the rename, so nobody loses their sign-off record.
+    const raw = localStorage.getItem(`fairpromo:${key}`) ?? localStorage.getItem(`promoproof:${key}`);
     return raw ? (JSON.parse(raw) as T) : fallback;
   } catch {
     return fallback;
@@ -76,7 +77,7 @@ function store<T>(key: string, fallback: T): T {
 }
 function save(key: string, value: unknown) {
   try {
-    localStorage.setItem(`promoproof:${key}`, JSON.stringify(value));
+    localStorage.setItem(`fairpromo:${key}`, JSON.stringify(value));
   } catch {
     // Private windows can block storage. The page still works; the record just will not survive a reload.
   }
@@ -188,7 +189,7 @@ interface State {
   typeTouched: boolean;
   /** True once the person has ticked or unticked a product, so a guess never overwrites their answer. */
   productsTouched?: boolean;
-  /** True when PromoProof could not guess the kind of copy, so the person has to pick one. */
+  /** True when FairPromo could not guess the kind of copy, so the person has to pick one. */
   typeNeeded?: boolean;
   open?: string;
 }
@@ -227,7 +228,7 @@ function readProducts() {
 
 // A US investment adviser follows the SEC Marketing Rule, a broker-dealer follows FINRA Rule 2210.
 type UsFirm = 'both' | 'adviser' | 'broker';
-const PACKS_NOTE = 'PromoProof has rules for these places so far.';
+const PACKS_NOTE = 'FairPromo has rules for these places so far.';
 let usFirm: UsFirm = store<UsFirm>('usFirm', 'both');
 function runSettings(): CheckSettings {
   const s = state.settings;
@@ -285,7 +286,7 @@ function tidy(r: Report): Report {
   for (const f of kept) counts[f.severity]++;
   return { ...r, findings: kept, counts };
 }
-// Credit promotions follow their own rules, which PromoProof does not cover yet.
+// Credit promotions follow their own rules, which FairPromo does not cover yet.
 let report: Report = withAi(runCheck(state.text));
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
@@ -369,8 +370,8 @@ function draftLead(): string {
   for (const f of open) c[f.severity]++;
   return (
     (open.length === 0
-      ? 'No open issues found by PromoProof in this draft.'
-      : `PromoProof found ${plural(open.length, 'open issue', 'open issues')} in this draft: ${c.high} must fix, ${c.medium} should fix and ${c.low} to check.`) +
+      ? 'No open issues found by FairPromo in this draft.'
+      : `FairPromo found ${plural(open.length, 'open issue', 'open issues')} in this draft: ${c.high} must fix, ${c.medium} should fix and ${c.low} to check.`) +
     (fixedN ? ` ${plural(fixedN, 'other was', 'others were')} fixed in this draft and ${fixedN === 1 ? 'is' : 'are'} marked "Fixed in this draft".` : '')
   );
 }
@@ -386,8 +387,8 @@ function effectiveReport(lead?: string): Report {
       (n === 0
         ? report.notCovered.length
           ? 'No issues found in the rules that ran, but some of this copy could not be checked.'
-          : 'No issues found by PromoProof in the packs that ran.'
-        : `PromoProof found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`)) +
+          : 'No issues found by FairPromo in the packs that ran.'
+        : `FairPromo found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`)) +
     (dismissed
       ? ` Dismissed by the writer: ${report.findings
           .filter((f) => keyOf(f) in state.dismissed)
@@ -419,7 +420,7 @@ function amendsText(): string {
     const where = f.line >= 0 && !f.missing ? `Line ${lineNo(f.line)}, "${f.match}": ` : '';
     return `${i + 1}. ${SEV[f.severity].word}. ${where}${f.title}. ${f.plain} (${f.source.citation}, ${f.source.url})`;
   });
-  return [`Changes to make, most serious first (checked by PromoProof on ${new Date().toISOString().slice(0, 10)}):`, ...lines, '', settingsSentence(), 'An aid for the person who approves the copy, not a replacement for them.'].join('\n');
+  return [`Changes to make, most serious first (checked by FairPromo on ${new Date().toISOString().slice(0, 10)}):`, ...lines, '', settingsSentence(), 'An aid for the person who approves the copy, not a replacement for them.'].join('\n');
 }
 
 // ---------- Steps ----------
@@ -490,7 +491,7 @@ function exampleTile(id: string) {
   );
 }
 
-// The first screen cycles through the kinds of copy PromoProof checks, each one already marked up.
+// The first screen cycles through the kinds of copy FairPromo checks, each one already marked up.
 type Show = { tab: string; sample: string; open: string; audience?: string; head: () => HTMLElement[]; lines: number[] };
 const SHOWS: Show[] = [
   {
@@ -785,7 +786,7 @@ function setupStatic() {
   // Every rule, its severity and its official source, so anyone can see what is and is not checked.
   const total = PACKS.reduce((n, p) => n + p.rules.length, 0);
   $('all-rules').replaceChildren(
-    h('summary', {}, `Every rule PromoProof checks (${total}), with its source`),
+    h('summary', {}, `Every rule FairPromo checks (${total}), with its source`),
     ...PACKS.map((p) =>
       h(
         'section',
@@ -945,10 +946,10 @@ function setupStatic() {
   $('copy-amends').addEventListener('click', (e) => copyText(amendsText(), e.currentTarget as HTMLButtonElement, 'Copy the list of changes'));
   $('export-json').addEventListener('click', () =>
     download(
-      `${fileBase()}.promoproof.json`,
+      `${fileBase()}.fairpromo.json`,
       JSON.stringify(
         {
-          tool: 'PromoProof',
+          tool: 'FairPromo',
           generatedAt: new Date().toISOString(),
           ...effectiveReport(),
           rulesChecked: rulesRun(),
@@ -1116,12 +1117,12 @@ async function readFile(file: File) {
   const status = $('file-status');
   status.textContent = `Reading ${file.name} on your device...`;
   if (/\.json$/i.test(file.name)) {
-    if (!openHandoff(await file.text())) status.textContent = 'That is not a PromoProof sign-off file. Ask the person who sent it to save it again from the Sign-off step.';
+    if (!openHandoff(await file.text())) status.textContent = 'That is not a FairPromo sign-off file. Ask the person who sent it to save it again from the Sign-off step.';
     return;
   }
   try {
     const parsed = await parseFile(file);
-    if (!parsed.text.trim()) throw new Error('No text was found in that file. If it is a scanned PDF, its text is a picture PromoProof cannot read.');
+    if (!parsed.text.trim()) throw new Error('No text was found in that file. If it is a scanned PDF, its text is a picture FairPromo cannot read.');
     state.typeTouched = false;
     setDocument(`file:${file.name}`, file.name, parsed.text, parsed.hasImages);
     status.textContent = `Read ${file.name}. Nothing was uploaded. The text is in the box below. Select Next when it looks right.`;
@@ -1182,7 +1183,7 @@ function renderResults() {
 
 const rulesRun = () =>
   PACKS.filter((p) => report.packs.includes(p.id)).reduce((n, p) => n + p.rules.filter((r) => ruleApplies(r, report.settings, report.products)).length, 0);
-const REPO = 'https://github.com/growth-marketer-builds/promoproof';
+const REPO = 'https://github.com/growth-marketer-builds/fairpromo';
 
 function listAnd(items: string[]): string {
   return items.length > 1 ? `${items.slice(0, -1).join(', ')} and ${items[items.length - 1]}` : (items[0] ?? '');
@@ -1207,7 +1208,7 @@ function renderHead() {
     n === 0
       ? report.notCovered.length
         ? 'Nothing found in the rules that ran'
-        : 'No issues found by PromoProof'
+        : 'No issues found by FairPromo'
       : left === 0
         ? byHand
           ? `All ${n} fixed. Check ${byHand} by hand, then send for review.`
@@ -1264,7 +1265,7 @@ function renderHead() {
   // The engine names places and products with no rules. The notes below add what each pack leaves out.
   const gaps: string[] = [...report.notCovered];
   const has = (code: string) => state.settings.countries.includes(code);
-  if (crypto && has('US')) gaps.push('PromoProof has no crypto-specific US rules yet. Only the general SEC and FINRA rules ran on the crypto claims.');
+  if (crypto && has('US')) gaps.push('FairPromo has no crypto-specific US rules yet. Only the general SEC and FINRA rules ran on the crypto claims.');
   const fund = /\b(?:funds?|ETFs?|unit\s+trusts?)\b/i.test(state.text);
   if (has('HK') && !crypto && !fund && report.products.includes('investments')) gaps.push('The Hong Kong pack covers funds and crypto platforms only, so other products were not checked.');
   if (has('CA') && !crypto && report.products.includes('investments')) gaps.push('The Canada pack uses the mutual fund dealer rules, so rules for investment dealers were not checked.');
@@ -1279,7 +1280,7 @@ function renderDoc() {
   const lines = splitLines(state.text);
   // Problems your fixes have cleared stop being marked, so the copy shows only what is left.
   const inline = activeFindings().filter((f) => isInline(f) && (!isFixed(f) || state.rewrites[keyOf(f)] !== undefined));
-  // Text you asked PromoProof to add shows in place, marked as added.
+  // Text you asked FairPromo to add shows in place, marked as added.
   const added = activeFindings().filter((f) => f.insert && state.added[keyOf(f)]);
   // A missing warning shows as a dashed gap where it belongs, until it is added. Selecting it opens its fix.
   const missing = activeFindings().filter((f) => f.missing && !state.added[keyOf(f)] && !isFixed(f));
@@ -1392,7 +1393,7 @@ function openItem(key: string) {
 function renderChecklist() {
   const eff = effectiveReport();
   const list = $('checklist');
-  $('list-h').textContent = eff.findings.length ? 'Fix these, in this order' : 'What PromoProof checked';
+  $('list-h').textContent = eff.findings.length ? 'Fix these, in this order' : 'What FairPromo checked';
   if (!eff.findings.length) {
     list.replaceChildren(
       h(
@@ -1402,8 +1403,8 @@ function renderChecklist() {
         h(
           'div',
           {},
-          h('p', {}, h('strong', {}, report.notCovered.length ? 'Nothing found in the rules that ran. Read the note above on what was not checked.' : 'No issues found by PromoProof in the rule packs that ran.')),
-          h('p', {}, 'PromoProof looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
+          h('p', {}, h('strong', {}, report.notCovered.length ? 'Nothing found in the rules that ran. Read the note above on what was not checked.' : 'No issues found by FairPromo in the rule packs that ran.')),
+          h('p', {}, 'FairPromo looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
         ),
       ),
     );
@@ -1593,14 +1594,14 @@ function item(f: Finding): HTMLElement {
       }
       openNextAfterDismiss(key);
     } }, 'Dismiss it'),
-    isInline(f) ? h('p', { class: 'hint' }, 'If compliance approved these exact words, PromoProof remembers them on this device and stops flagging them.') : null,
+    isInline(f) ? h('p', { class: 'hint' }, 'If compliance approved these exact words, FairPromo remembers them on this device and stops flagging them.') : null,
     // Feedback on a rule goes to the project's public Discussions. Only the rule's name is filled in, never your copy.
     h(
       'p',
       { class: 'hint' },
       'Think this rule is wrong? ',
       h('a', {
-        href: `${REPO}/discussions/new?category=general&title=${encodeURIComponent(`Rule feedback: ${f.ruleId}`)}&body=${encodeURIComponent('What did PromoProof flag, and why is it wrong? Please do not paste confidential copy.')}`,
+        href: `${REPO}/discussions/new?category=general&title=${encodeURIComponent(`Rule feedback: ${f.ruleId}`)}&body=${encodeURIComponent('What did FairPromo flag, and why is it wrong? Please do not paste confidential copy.')}`,
         target: '_blank',
         rel: 'noopener noreferrer',
       }, 'Tell us on GitHub'),
@@ -1712,7 +1713,7 @@ function openRewrite(body: HTMLElement, f: Finding, done: () => void) {
         body.querySelector<HTMLButtonElement>(':scope > .item-actions button')?.focus();
       } }, 'Cancel'),
     ),
-    h('p', { class: 'hint' }, 'PromoProof checks your rewrite straight away. It shows as a tracked change in the Word file.'),
+    h('p', { class: 'hint' }, 'FairPromo checks your rewrite straight away. It shows as a tracked change in the Word file.'),
   );
   body.querySelector(':scope > .item-actions')?.before(box);
   area.focus();
@@ -1764,7 +1765,7 @@ async function exportDocx() {
   btn.disabled = true;
   try {
     const { docxBlob } = await import('../../src/export/docx.js');
-    download(`${fileBase()}.promoproof.docx`, await docxBlob(state.text, effectiveReport(draftLead()), { revisions: revisions(), added: (f) => !!state.added[keyOf(f)], resolved: isFixed }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
+    download(`${fileBase()}.fairpromo.docx`, await docxBlob(state.text, effectiveReport(draftLead()), { revisions: revisions(), added: (f) => !!state.added[keyOf(f)], resolved: isFixed }), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
   } finally {
     btn.disabled = false;
   }
@@ -1799,8 +1800,8 @@ async function renderSignoff() {
   const items = `${openMust} must-fix ${openMust === 1 ? 'item' : 'items'}`;
   openNote.hidden = openMust === 0;
   openNote.textContent = cleared
-    ? `Signed off with ${items} still open in PromoProof. The reasons each reviewer gave are in the record.`
-    : `${items[0]!.toUpperCase()}${items.slice(1)} ${openMust === 1 ? 'is' : 'are'} still open in PromoProof. To approve anyway, give your reason in Comments. It goes into the record.`;
+    ? `Signed off with ${items} still open in FairPromo. The reasons each reviewer gave are in the record.`
+    : `${items[0]!.toUpperCase()}${items.slice(1)} ${openMust === 1 ? 'is' : 'are'} still open in FairPromo. To approve anyway, give your reason in Comments. It goes into the record.`;
 
   document.querySelector('label[for="comments"]')!.textContent = openMust > 0 && !cleared
     ? 'Comments (needed if you approve with must-fix items open)'
@@ -1975,7 +1976,7 @@ function work(): Work {
 function keepWork() {
   if (restoring) return;
   try {
-    sessionStorage.setItem('promoproof:work', JSON.stringify(work()));
+    sessionStorage.setItem('fairpromo:work', JSON.stringify(work()));
   } catch {
     // Private windows can block storage. The page still works; it just forgets on reload.
   }
@@ -1997,7 +1998,7 @@ function applyWork(w: Partial<Work>): boolean {
 }
 function restoreWork(): boolean {
   try {
-    const raw = sessionStorage.getItem('promoproof:work');
+    const raw = sessionStorage.getItem('fairpromo:work');
     const w = raw ? (JSON.parse(raw) as Partial<Work>) : null;
     if (!w || !applyWork(w)) return false;
     goTo(Math.max(1, Math.min(state.reached, Number(w.step) || 1)), false, false);
@@ -2021,16 +2022,17 @@ function exportHandoff() {
     state.docId = id;
     save('logs', state.logs);
   }
-  const file = { promoproof: 1, saved: new Date().toISOString(), usFirm, work: work(), log: log() };
+  const file = { fairpromo: 1, saved: new Date().toISOString(), usFirm, work: work(), log: log() };
   download(`${fileBase()}.sign-off.json`, JSON.stringify(file, null, 2), 'application/json');
-  const next = log().length ? 'Send it to the next reviewer. They open it in PromoProof, by uploading it or dropping it on the first page.' : 'Send it to the first reviewer. They open it in PromoProof, by uploading it or dropping it on the first page.';
+  const next = log().length ? 'Send it to the next reviewer. They open it in FairPromo, by uploading it or dropping it on the first page.' : 'Send it to the first reviewer. They open it in FairPromo, by uploading it or dropping it on the first page.';
   $('handoff-status').textContent = `Saved ${fileBase()}.sign-off.json. ${next}`;
 }
 
 function openHandoff(raw: string): boolean {
   try {
-    const data = JSON.parse(raw) as { promoproof?: number; usFirm?: UsFirm; work?: Partial<Work>; log?: ApprovalEntry[] };
-    if (data.promoproof !== 1 || !data.work || !applyWork(data.work)) return false;
+    const data = JSON.parse(raw) as { fairpromo?: number; promoproof?: number; usFirm?: UsFirm; work?: Partial<Work>; log?: ApprovalEntry[] };
+    // Sign-off files saved before the rename carry the earlier name as their marker.
+    if ((data.fairpromo ?? data.promoproof) !== 1 || !data.work || !applyWork(data.work)) return false;
     if (data.usFirm === 'adviser' || data.usFirm === 'broker' || data.usFirm === 'both') {
       usFirm = data.usFirm;
       document.querySelectorAll<HTMLInputElement>('input[name="us-firm"]').forEach((i) => (i.checked = i.value === usFirm));

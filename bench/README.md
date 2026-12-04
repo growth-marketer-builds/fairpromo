@@ -5,7 +5,7 @@ planted in it (the answer key) by rule id and line number. Clean documents list 
 
 `npm run bench` runs the rules engine over every document and reports, per rule pack:
 
-- **Catch rate:** planted problems PromoProof found on the right line, out of all planted problems.
+- **Catch rate:** planted problems FairPromo found on the right line, out of all planted problems.
 - **False alarms:** findings that are not in the answer key, out of all findings.
 - **Clean documents with a high flag:** clean documents that still got a high-severity finding.
 

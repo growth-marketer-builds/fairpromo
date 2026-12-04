@@ -76,7 +76,7 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()) {
 const pct = (a: number, b: number) => (b === 0 ? 'n/a' : `${((100 * a) / b).toFixed(1)}%`);
 const rows = [...byPack.entries()].sort();
 const date = new Date().toISOString().slice(0, 10);
-console.log(`PromoProof benchmark, rules engine only, run ${date} on ${docs} documents\n`);
+console.log(`FairPromo benchmark, rules engine only, run ${date} on ${docs} documents\n`);
 console.log('| Pack | Planted problems | Caught | Catch rate | Findings | False alarms | False alarm rate | Clean docs with a high flag |');
 console.log('| --- | --- | --- | --- | --- | --- | --- | --- |');
 for (const [pack, t] of rows) {

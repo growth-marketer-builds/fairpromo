@@ -424,7 +424,7 @@ rules:
       behind the figure.
     insert: 'Forecasts are not a reliable indicator of future performance.'
     alsoCheck: >-
-      PromoProof can add the warning, but not judge the forecast. Make sure it rests on reasonable
+      FairPromo can add the warning, but not judge the forecast. Make sure it rests on reasonable
       assumptions backed by objective data, and shows how it could turn out in both good and bad
       market conditions.
 
@@ -1030,7 +1030,7 @@ rules:
       An influencer who is not FCA-authorised can only communicate a financial promotion if an
       authorised firm with the right permission has approved it, or an exemption applies. Breaking
       the restriction in section 21 of the Financial Services and Markets Act 2000 is a criminal
-      offence. PromoProof cannot see whether this post was approved, so it reminds you to check.
+      offence. FairPromo cannot see whether this post was approved, so it reminds you to check.
     source:
       citation: FCA FG24/1 Finalised guidance on financial promotions on social media, paras 1.7, 2.1 and 2.4
       url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf

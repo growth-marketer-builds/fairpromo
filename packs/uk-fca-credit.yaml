@@ -565,7 +565,7 @@ rules:
       A promotion for borrowing against a home that shows a rate or cost must say, clearly and
       prominently, that the loan will be secured on the property. "Borrow against your home" alone
       does not tell the customer their home is at risk. These loans fall under the FCA's mortgage rules
-      (MCOB), and PromoProof checks only this one of them.
+      (MCOB), and FairPromo checks only this one of them.
     source:
       citation: FCA Handbook MCOB 3A.5.1R(1)(b)
       url: https://www.handbook.fca.org.uk/handbook/MCOB/3A/5.html

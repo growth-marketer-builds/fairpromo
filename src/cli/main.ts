@@ -7,11 +7,11 @@ import { formatText } from './format.js';
 import { docxBuffer } from '../export/docx.js';
 import { SECOND_READ_PROVIDERS, secondRead } from '../core/second-read.js';
 
-const HELP = `PromoProof: a pre-check for financial and AI marketing copy. Not legal advice.
+const HELP = `FairPromo: a pre-check for financial and AI marketing copy. Not legal advice.
 
 Usage
-  promoproof check <file> [options]
-  promoproof packs
+  fairpromo check <file> [options]
+  fairpromo packs
 
 Options
   --country <codes>    Where the piece will run, comma separated ISO codes (default GB)
@@ -20,11 +20,11 @@ Options
   --type <t>           ${CONTENT_TYPES.join(', ')} (default landing-page)
   --channel <c>        public-social, website, app, email, print, broadcast, private-meeting
   --product <p>        What the copy promotes: ${PRODUCTS.join(', ')}, comma separated.
-                       Leave it out and PromoProof works it out from the words
-  --packs <ids>        Run only these packs, comma separated (see "promoproof packs")
+                       Leave it out and FairPromo works it out from the words
+  --packs <ids>        Run only these packs, comma separated (see "fairpromo packs")
   --format <f>         text, json, docx or github (default text). github prints each finding as a
                        GitHub Actions annotation, so it shows on the line in a pull request
-  --out <file>         Where to write the Word file for --format docx (default <name>.promoproof.docx)
+  --out <file>         Where to write the Word file for --format docx (default <name>.fairpromo.docx)
   --ai <company>       Optional AI second read after the rules: anthropic, openai or google. Uses
                        your own key from ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY, and
                        sends the copy to that company only. Its findings are marked as from the AI
@@ -63,10 +63,10 @@ export function formatGithub(report: Report, file: string): string {
   const lines = report.findings.map((f) => {
     const where = f.line >= 0 ? `,line=${f.line + 1},col=${f.start + 1}` : ',line=1';
     const body = `${f.explanation} Fix: ${f.suggestion} Source: ${f.source.citation} ${f.source.url}`;
-    return `::${LEVEL[f.severity]} file=${escProp(file)}${where},title=${escProp(`PromoProof: ${f.title}`)}::${escData(body)}`;
+    return `::${LEVEL[f.severity]} file=${escProp(file)}${where},title=${escProp(`FairPromo: ${f.title}`)}::${escData(body)}`;
   });
-  const gaps = report.notCovered.map((n) => `::warning file=${escProp(file)},line=1,title=PromoProof: not checked::${escData(n)}`);
-  return [...lines, ...gaps, `::notice file=${escProp(file)},title=PromoProof::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
+  const gaps = report.notCovered.map((n) => `::warning file=${escProp(file)},line=1,title=FairPromo: not checked::${escData(n)}`);
+  return [...lines, ...gaps, `::notice file=${escProp(file)},title=FairPromo::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
 }
 
 function shouldFail(report: Report, level: string): boolean {
@@ -76,7 +76,7 @@ function shouldFail(report: Report, level: string): boolean {
   if (cutoff < 0) throw new Error(`--fail-on must be high, medium, low or none, not "${level}"`);
   // "Has no ... rules" means nothing at all was checked for a place, which must never read as a pass.
   // "Only a few general checks ran" is shown but does not fail the run.
-  if (report.notCovered.some((n) => /^PromoProof has no /.test(n))) return true;
+  if (report.notCovered.some((n) => /^FairPromo has no /.test(n))) return true;
   return order.slice(0, cutoff + 1).some((s) => report.counts[s] > 0);
 }
 
@@ -101,7 +101,7 @@ export async function main(args: string[]): Promise<number> {
   if (!['retail', 'professional', 'institutional'].includes(audience)) throw new Error(`Unknown --audience "${audience}"`);
   const packs = list(arg(args, 'packs'));
   const unknown = packs.filter((p) => !packIds().includes(p));
-  if (unknown.length) throw new Error(`Unknown pack: ${unknown.join(', ')}. Run "promoproof packs" to see them.`);
+  if (unknown.length) throw new Error(`Unknown pack: ${unknown.join(', ')}. Run "fairpromo packs" to see them.`);
   const products = list(arg(args, 'product')).map((p) => p.toLowerCase()) as Product[];
   const badProduct = products.filter((p) => !PRODUCTS.includes(p));
   if (badProduct.length) throw new Error(`Unknown --product "${badProduct.join(', ')}". Use ${PRODUCTS.join(', ')}.`);
@@ -135,7 +135,7 @@ export async function main(args: string[]): Promise<number> {
   if (format === 'json') process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   else if (format === 'text') process.stdout.write(formatText(report, text, process.stdout.isTTY ?? false));
   else if (format === 'docx') {
-    const out = arg(args, 'out') ?? `${basename(file, extname(file))}.promoproof.docx`;
+    const out = arg(args, 'out') ?? `${basename(file, extname(file))}.fairpromo.docx`;
     writeFileSync(out, await docxBuffer(text, report));
     const gaps = report.notCovered.map((n) => `Not checked: ${n}\n`).join('');
     process.stdout.write(`${report.summary}\n${gaps}Wrote ${out} with comments and tracked changes.\n\n${report.disclaimer}\n`);
@@ -147,7 +147,7 @@ export async function main(args: string[]): Promise<number> {
 main(process.argv.slice(2)).then(
   (code) => process.exit(code),
   (err: Error) => {
-    process.stderr.write(`promoproof: ${err.message}\n`);
+    process.stderr.write(`fairpromo: ${err.message}\n`);
     process.exit(2);
   },
 );

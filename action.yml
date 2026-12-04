@@ -1,6 +1,6 @@
-# Run PromoProof in a GitHub workflow. Each finding shows as an annotation on the exact line in a
+# Run FairPromo in a GitHub workflow. Each finding shows as an annotation on the exact line in a
 # pull request. Everything runs inside the workflow; nothing is sent anywhere else.
-name: PromoProof
+name: FairPromo
 description: Pre-check financial marketing copy against UK FCA, US SEC, FINRA and EU MiCA rules, with the official source for every flag. Not legal advice.
 branding:
   icon: check-square
@@ -24,7 +24,7 @@ inputs:
 runs:
   using: composite
   steps:
-    - name: Build PromoProof
+    - name: Build FairPromo
       shell: bash
       working-directory: ${{ github.action_path }}
       run: npm ci --no-audit --no-fund && npm run build:packs && npm run build:cli

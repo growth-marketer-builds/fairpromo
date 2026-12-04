@@ -270,7 +270,7 @@ rules:
     kind: reminder
     explanation: >-
       Every retail communication must prominently show the name of the member firm, or the name
-      under which it mainly does broker-dealer business as shown on its Form BD. PromoProof cannot tell which name is the
+      under which it mainly does broker-dealer business as shown on its Form BD. FairPromo cannot tell which name is the
       member's, so it reminds you to check.
     source:
       citation: FINRA Rule 2210(d)(3)(A)

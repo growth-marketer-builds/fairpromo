@@ -2,7 +2,7 @@
 
 export interface Parsed {
   text: string;
-  /** True when the file holds images, whose text PromoProof cannot read. */
+  /** True when the file holds images, whose text FairPromo cannot read. */
   hasImages: boolean;
 }
 
@@ -14,7 +14,7 @@ export async function parseFile(file: File): Promise<Parsed> {
   if (name.endsWith('.pdf')) return parsePdf(await file.arrayBuffer());
   if (name.endsWith('.html') || name.endsWith('.htm')) return parseHtml(await file.text());
   if (name.endsWith('.txt') || name.endsWith('.md')) return { text: await file.text(), hasImages: false };
-  throw new Error('PromoProof reads .txt, .md, .html, .docx and .pdf files.');
+  throw new Error('FairPromo reads .txt, .md, .html, .docx and .pdf files.');
 }
 
 async function parseDocx(arrayBuffer: ArrayBuffer): Promise<Parsed> {

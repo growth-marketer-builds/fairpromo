@@ -1,6 +1,6 @@
 # Design decisions
 
-Why PromoProof works the way it does. Each choice is here so a reviewer can disagree with it.
+Why FairPromo works the way it does. Each choice is here so a reviewer can disagree with it.
 
 ## Rules first, and no AI in version one
 
@@ -9,7 +9,7 @@ every time, runs offline in under a second, costs nothing and points to the exac
 A language model can catch things patterns miss, such as an implied promise or a misleading picture,
 but it can also be wrong in ways that are hard to see. So the rules engine always runs first and
 alone. The optional AI second read, added in December 2026, is off unless the user runs it and only
-uses their own key. It adds to the rules, never replaces them: it may only name a rule PromoProof
+uses their own key. It adds to the rules, never replaces them: it may only name a rule FairPromo
 already has and quote words that are really in the copy, and anything else it says is dropped.
 
 ## Every rule shows its source
@@ -21,8 +21,8 @@ that might be.
 
 ## It never says "compliant"
 
-Only a qualified person can approve a financial promotion. PromoProof says "no issues found by
-PromoProof" and carries the disclaimer on every report, export and page. A tool that told a
+Only a qualified person can approve a financial promotion. FairPromo says "no issues found by
+FairPromo" and carries the disclaimer on every report, export and page. A tool that told a
 marketer their copy was "compliant" would be the most dangerous thing it could do.
 
 ## Everything stays on your machine
@@ -35,7 +35,7 @@ are read in the browser. The approval record lives in the browser's local storag
 
 Every simulated persona walkthrough hit the same wall: a red mark without a fix just moves the
 queue. So most findings come with the exact wording to add or swap in, and a fix is re-checked straight away.
-If a fix creates a new problem, such as a warning that is now too far down a social post, PromoProof
+If a fix creates a new problem, such as a warning that is now too far down a social post, FairPromo
 says so.
 
 ## Order and calm over alarm
@@ -75,7 +75,7 @@ and runs only the rules that apply.
 
 ## Source-available, not open source
 
-PromoProof is free to use, change and share, including at work, under the PolyForm Shield License.
+FairPromo is free to use, change and share, including at work, under the PolyForm Shield License.
 The one thing it does not allow is building a competing product from it. Contributions are licensed
 under Apache 2.0, so the project can move to an open source licence later without asking each
 contributor again.
@@ -84,8 +84,8 @@ contributor again.
 
 "Redline" was dropped because a direct competitor is called Red Marker, RedLine is a known malware
 family and REDLINE is a registered software trademark. "PreLegal" was dropped because hundreds of
-student projects use it. The logo is the P of PromoProof with a tick in its bowl: short, readable at
-favicon size, and deliberately not a seal or stamp, because PromoProof does not approve anything.
+student projects use it. The logo is the P of FairPromo with a tick in its bowl: short, readable at
+favicon size, and deliberately not a seal or stamp, because FairPromo does not approve anything.
 
 ## A proofreading desk, not a dashboard
 

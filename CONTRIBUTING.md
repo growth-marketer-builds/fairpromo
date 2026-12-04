@@ -24,8 +24,8 @@ nothing planted are just as useful, because they measure false alarms.
 
 ## House style
 
-Plain, warm and specific. No em dashes, no hype words, and never call copy "compliant": PromoProof
-says "no issues found by PromoProof". `npm run lint` checks this.
+Plain, warm and specific. No em dashes, no hype words, and never call copy "compliant": FairPromo
+says "no issues found by FairPromo". `npm run lint` checks this.
 
 ## Before you push
 
@@ -34,6 +34,6 @@ contact details or anyone's private information in a rule, a test or a sample.
 
 ## Licence of contributions
 
-PromoProof is released under the PolyForm Shield License 1.0.0. By contributing, you agree that your
+FairPromo is released under the PolyForm Shield License 1.0.0. By contributing, you agree that your
 contribution is licensed under the Apache License 2.0, so the maintainer can move the whole project to
 an open source licence later without asking each contributor again.

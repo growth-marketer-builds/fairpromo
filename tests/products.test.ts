@@ -45,7 +45,7 @@ describe('products: rules only run for what the copy promotes', () => {
 
   it('never gives a silent all-clear for a country with no rules', () => {
     const r = run('Open an account in minutes.', { countries: ['JP'] });
-    expect(r.notCovered).toEqual(['PromoProof has no rules for Japan yet, so nothing was checked against its rules.']);
+    expect(r.notCovered).toEqual(['FairPromo has no rules for Japan yet, so nothing was checked against its rules.']);
     expect(r.findings).toEqual([]);
     expect(r.summary).toMatch(/could not be checked/);
   });
