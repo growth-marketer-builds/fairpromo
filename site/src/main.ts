@@ -511,7 +511,9 @@ const SHOWS: Show[] = [
 const SHOW_MS = 7000;
 let showAt = 0;
 let showTimer = 0;
-let showPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+// The examples never move on their own: moving content is hard to ignore for many people, ADHD and autistic
+// readers above all. The play button starts them.
+let showPaused = true;
 let showHeld = false;
 let fitShow = () => {};
 
@@ -687,7 +689,7 @@ function setupShow() {
     showPaused = on;
     pause.setAttribute('aria-pressed', String(on));
     // One fixed name with a pressed state, so screen readers hear "Pause the examples, pressed".
-    pause.title = on ? 'Paused. Press to play the examples again' : 'Pause the examples';
+    pause.title = on ? 'Paused. Press to play the examples' : 'Pause the examples';
     armShow();
   };
   pause.addEventListener('click', () => setPaused(!showPaused));
@@ -929,14 +931,29 @@ function setupStatic() {
   comfort.addEventListener('click', () => setComfort(comfort.getAttribute('aria-pressed') !== 'true'));
 
   // A dark page only when someone asks for it, remembered on this device.
-  const theme = $('theme');
-  const setDark = (on: boolean) => {
-    document.documentElement.classList.toggle('dark', on);
-    theme.setAttribute('aria-pressed', String(on));
-    save('dark', on);
-  };
-  setDark(store('dark', false));
-  theme.addEventListener('click', () => setDark(theme.getAttribute('aria-pressed') !== 'true'));
+  // Reading settings: a dark background, an easy-reading font and calm colours, each remembered on this device.
+  for (const [id, cls, key] of [['theme', 'dark', 'dark'], ['dys-font', 'dys-font', 'dysFont'], ['calm', 'calm', 'calm']] as const) {
+    const box = $<HTMLInputElement>(id);
+    const set = (on: boolean) => {
+      document.documentElement.classList.toggle(cls, on);
+      box.checked = on;
+      save(key, on);
+      fitShow();
+    };
+    set(store(key, false));
+    box.addEventListener('change', () => set(box.checked));
+  }
+  // The panel closes with Escape or a click elsewhere, and focus goes back to its button.
+  const reading = $<HTMLDetailsElement>('reading');
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && reading.open) {
+      reading.open = false;
+      reading.querySelector('summary')!.focus();
+    }
+  });
+  document.addEventListener('click', (e) => {
+    if (reading.open && !reading.contains(e.target as Node)) reading.open = false;
+  });
 }
 
 function readChecked(name: string): string[] {
