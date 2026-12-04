@@ -752,8 +752,16 @@ section.panel[aria-labelledby='log-h'] {
   color: var(--ink);
 }
 
-.hero .hero-actions {
+.hero .hero-own {
   grid-area: cta;
+  margin-top: 24px;
+  padding-top: 0;
+  border-top: 0;
+  max-width: 40rem;
+}
+
+.hero-own .field-label {
+  margin-top: 0;
 }
 
 .hero h1 {

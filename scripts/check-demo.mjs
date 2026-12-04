@@ -123,6 +123,15 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     if ((await step(page)) !== '3') problems.push(`${where}: Check my copy did not open the results`);
     if (!/to fix/.test(await page.textContent('#s3-h'))) problems.push(`${where}: own copy headline is wrong`);
 
+    // A reload keeps the copy and the step, and the browser's Back and Forward move between steps.
+    await page.reload();
+    if ((await step(page)) !== '3') problems.push(`${where}: a reload did not come back to the fixes`);
+    if (!(await page.inputValue('#editor')).startsWith('Guaranteed returns')) problems.push(`${where}: a reload lost the copy`);
+    await page.goBack();
+    if ((await step(page)) !== '2') problems.push(`${where}: the browser's Back button did not go back a step`);
+    await page.goForward();
+    if ((await step(page)) !== '3') problems.push(`${where}: the browser's Forward button did not go forward a step`);
+
     for (const button of ['#export-docx', '#export-json']) {
       const [d] = await Promise.all([page.waitForEvent('download'), page.click(button)]);
       if (!d.suggestedFilename()) problems.push(`${where}: ${button} gave no file`);
@@ -143,6 +152,21 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     for (const button of ['#export-pdf', '#export-csv']) {
       const [d] = await Promise.all([page.waitForEvent('download'), page.click(button)]);
       if (!d.suggestedFilename()) problems.push(`${where}: ${button} gave no file`);
+    }
+
+    // The sign-off file opens on another computer with the copy, the fixes and every decision.
+    {
+      const [d] = await Promise.all([page.waitForEvent('download'), page.click('#export-handoff')]);
+      const other = await browser.newContext({ viewport, colorScheme });
+      const p2 = await other.newPage();
+      p2.on('pageerror', (e) => problems.push(`${where} sign-off file: page error ${e.message}`));
+      await p2.goto(url);
+      await p2.setInputFiles('#file', { name: d.suggestedFilename(), mimeType: 'application/json', buffer: readFileSync(await d.path()) });
+      await p2.waitForSelector('section[data-step="4"]:not([hidden])');
+      if (!(await p2.textContent('#handoff-status')).includes('3 earlier decisions')) problems.push(`${where}: the sign-off file lost its decisions`);
+      if (!(await p2.textContent('#log-status')).includes('nothing has changed')) problems.push(`${where}: the opened sign-off record does not check out`);
+      if ((await p2.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: the opened sign-off file is not shown as signed off`);
+      await other.close();
     }
 
     // Larger text must not break the layout.
