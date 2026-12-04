@@ -15,6 +15,8 @@ export const MARKET_SETS = [
   { file: 'au-asic-2026-12-04.json', docs: 20, planted: 36 },
   { file: 'eu-mica-2026-12-04.json', docs: 20, planted: 37 },
   { file: 'uae-2026-12-04.json', docs: 20, planted: 36 },
+  { file: 'ca-ciro-2026-12-04.json', docs: 20, planted: 35 },
+  { file: 'saudi-cma-2026-12-04.json', docs: 20, planted: 35 },
 ];
 
 const triggers = new Map(

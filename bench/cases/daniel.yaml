@@ -77,6 +77,10 @@ cases:
       - { rule: saudi-cma/performance-source, line: 2 }
       - { rule: saudi-cma/value-may-fall, line: 0 }
       - { rule: saudi-cma/forecast, line: 3 }
+      # IFR Article 72: a fund return needs the 1, 3, 5 and 10 year figures, the benchmark and where to get the Terms and Conditions.
+      - { rule: saudi-cma/fund-standard-periods, line: 2 }
+      - { rule: saudi-cma/fund-benchmark, line: 2 }
+      - { rule: saudi-cma/fund-documents, line: 1 }
 
   - id: daniel-difc-fund
     settings: { contentType: press-release, audience: retail, countries: [AE], excludedCountries: [], channels: [website, email] }
