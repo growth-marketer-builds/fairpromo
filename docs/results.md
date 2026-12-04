@@ -61,10 +61,14 @@ lower monthly repayments, buy now pay later risks, US trigger terms and rates st
 percentage rate. Mortgages, US credit card ads and US state lending laws are not covered yet, and the
 page says so.
 
-The rules were tuned on two sets of credit ads, 16 and then 20, each written by a reviewer who never
-saw the rules ([first set](../bench/blind/credit-2026-12-04.json),
-[second set](../bench/blind/credit-2026-12-04-b.json)). Every miss was fixed, and both sets now run
-as regression tests on every change, so they are not blind any more. A fresh blind set the rules
+The rules were tuned on four sets of credit ads, 76 in all, each written by a reviewer who never
+saw the rules ([first](../bench/blind/credit-2026-12-04.json),
+[second](../bench/blind/credit-2026-12-04-b.json), [third](../bench/blind/credit-2026-12-04-c.json),
+[fourth](../bench/blind/credit-2026-12-04-d.json)). The fourth was written to be hard for a
+keyword list, with slang and paraphrase. Every miss was fixed, and all four sets now run as
+regression tests on every change: 140 planted problems caught, and no flags of any kind on the 23
+clean ads. They are not blind any more. Pattern rules can still miss new wording, which is why
+each flag is a first pass for a person to review, not a sign-off. A fresh blind set the rules
 have never seen is the real measure, and its result will be published here.
 
 ## Run 14, 4 December 2026: fresh copy from three new marketers

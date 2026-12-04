@@ -1,0 +1,429 @@
+{
+ "written": "2026-12-04",
+ "docs": [
+  {
+   "id": "uk-01",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Marvolenti Money | Personal loans, plainly explained\nBorrow between £1,000 and £25,000 over one to seven years.\nRepresentative example: borrowing £7,500 over 60 months at a fixed annual interest rate of 9.9% (fixed), representative 9.9% APR. Monthly repayment £157.50. Total amount repayable £9,450.\nThe rate you are offered depends on your circumstances. Two thirds of customers who borrow £7,500 or more get the rate shown.\nChoosing a longer term lowers your monthly repayment, but you will pay more in total interest.\nCheck your eligibility with a soft search first, which will not affect your credit score. A full application leaves a footprint on your credit file.\nMarvolenti Money Ltd is authorised and regulated by the Financial Conduct Authority. Registered in England, no. 00000000. marvolenti.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Two thirds of customers who borrow £7,500 or more get the rate shown (representative APR basis stated, 51% threshold met)",
+    "Authorised and regulated by the Financial Conduct Authority (factual status, not endorsement)",
+    "Choosing a longer term lowers your monthly repayment, but you will pay more in total interest (required balance given)"
+   ]
+  },
+  {
+   "id": "uk-02",
+   "country": "GB",
+   "contentType": "app-store",
+   "text": "Pippelwick Pay: split it, sort it\nSpread the cost of your shopping into three payments over six weeks with no interest.\nBuy now pay later is a form of credit. Missing a payment may result in a late fee of up to £8, may affect your ability to borrow in future, and may be recorded on your credit file.\nOnly borrow what you know you can repay. Not available to under 18s, and subject to status.\nPippelwick Finance Ltd is authorised and regulated by the Financial Conduct Authority. pippelwick.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "no interest (0% claim but late fees, missed payments, credit file risks are given at equal prominence)",
+    "subject to status (honest status caveat, not a regardless-of-status claim)"
+   ]
+  },
+  {
+   "id": "uk-03",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Your home, your loan, our honest numbers\nHello Dev,\nThinking about a home improvement? A Dunquillan homeowner loan lets you borrow from £15,000 to £100,000, secured on your home. Your home may be repossessed if you do not keep up repayments on a mortgage or any other debt secured on it.\nIntroductory fixed rate of 5.4% for the first 24 months, then our standard variable rate, currently 7.9%, for the rest of the term.\nRepresentative example: borrowing £30,000 over 15 years, with a 5.4% fixed rate for 24 months then variable at 7.9%, the representative APR is 6.9% APR (variable). Total amount payable £47,310.\nDecision in principle often takes about ten minutes. Representative 6.9% APR, as above.\nApply at dunquillan.example/homeowner. We charge no arrangement fee, and there is a valuation fee of £0 on most properties; early repayment charges may apply in the first five years.\nDunquillan Lending Ltd is authorised and regulated by the Financial Conduct Authority.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Decision in principle often takes about ten minutes. Representative 6.9% APR, as above. (speed claim with representative APR beside it)",
+    "We charge no arrangement fee ... early repayment charges may apply (no contradiction: different fees)"
+   ]
+  },
+  {
+   "id": "uk-04",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Bad credit? Blacklisted? Whatever, mate. 🙌\nAt Halbrenwick Loans your score doesn't matter, honest - everyone gets a yes. £500 - £5,000, sorted by teatime.\n#loans #nocreditcheck #fastcash",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "everyone gets a yes",
+     "problem": "Credit offered regardless of status (everyone accepted)",
+     "rule": "CONC 3.3.5R / 3.3.1R"
+    },
+    {
+     "quote": "your score doesn't matter",
+     "problem": "Implies credit regardless of credit history, with no checks and no representative APR",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "Bad credit? Blacklisted?",
+     "problem": "Poor-credit claim and speed claim with no representative APR",
+     "rule": "CONC 3.5.5R"
+    },
+    {
+     "quote": "sorted by teatime",
+     "problem": "Speed claim without a representative APR",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-05",
+   "country": "GB",
+   "contentType": "sms",
+   "text": "Ferrowick: skint before payday? Get £300 in ten mins. Rep 1,289 APR. Apply ferrowick.example/now txt STOP to opt out",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rep 1,289 APR",
+     "problem": "APR not written as %APR and not called representative in full",
+     "rule": "CONC 3.5.3R / 3.5.5R"
+    },
+    {
+     "quote": "Get £300 in ten mins",
+     "problem": "Speed claim with no properly formatted representative APR; and no risk warning for high-cost short-term credit",
+     "rule": "CONC 3.5.5R / CONC 3.3.7R"
+    },
+    {
+     "quote": "skint before payday",
+     "problem": "High-cost short-term credit with no FCA risk warning ('Late repayment can cause you serious money problems. For help, go to moneyhelper.org.uk')",
+     "rule": "CONC 3.3.10R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-06",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Halve your monthly outgoings - and be debt free by Christmas 2027! 🎄\nHi Priya,\nRoll all your cards and loans into one with a Sarmontelle consolidation loan. Your payments could drop by 50% a month. Honestly, you'll sleep better.\nWe're an FCA-approved lender, so you can trust the numbers. Our loans are cheaper than any high street bank, full stop.\nReply YES or click sarmontelle.example/consolidate.\nSarmontelle Credit Ltd.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "be debt free by Christmas 2027",
+     "problem": "Promise of being debt-free by a date",
+     "rule": "CONC 3.3.2R / 3.3.1R"
+    },
+    {
+     "quote": "Your payments could drop by 50% a month",
+     "problem": "Lower monthly repayments without saying term is longer / total cost higher",
+     "rule": "CONC 3.3.2R, 3.5.3R"
+    },
+    {
+     "quote": "FCA-approved lender",
+     "problem": "Claims FCA approval or endorsement",
+     "rule": "CONC 3.3.14R"
+    },
+    {
+     "quote": "cheaper than any high street bank",
+     "problem": "Unsubstantiated comparison with other lenders",
+     "rule": "CONC 3.3.2R, 3.3.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-07",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Obsidrane Pay x me 💅 #ad\ngirlies it's literally zero percent. Pay in 3, nothing extra, no fees EVER, totally free to use!! Treat yourself, it's only a few quid a week 😍\n*Late payment charge of £6 applies per missed instalment.* Pay later is a product of Obsidrane Finance Ltd. 18+.\n#BNPL #sponsored",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "no fees EVER",
+     "problem": "'No fees' claim contradicted by the late payment charge later in the copy",
+     "rule": "CONC 3.3.2R, 3.3.1R"
+    },
+    {
+     "quote": "it's literally zero percent",
+     "problem": "BNPL 0% offer without fair and prominent risks (missed payments, credit file); disclosure buried in small print",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "it's only a few quid a week",
+     "problem": "Trivialises borrowing",
+     "rule": "CONC 3.3.1R / 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "#ad and #sponsored (proper identification of promotion)"
+   ]
+  },
+  {
+   "id": "uk-08",
+   "country": "GB",
+   "contentType": "script",
+   "text": "[RADIO 30 SECONDS - VO, upbeat]\nVO: Short of a bit of cash, love? Gwennaford Money will lend you two thousand pounds, any day of the week. Rates from twenty-nine point nine. Borrowing's a piece of cake with Gwennaford: the keys stay in your pocket and your motor keeps on rolling.\nVO: Gwennaford Money. Cash on your doorstep. gwennaford.example\n[Legal read, fast: Gwennaford Money Ltd, authorised and regulated by the FCA.]",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rates from twenty-nine point nine",
+     "problem": "Rate shown with no representative example",
+     "rule": "CONC 3.5.5R / 3.5.3R"
+    },
+    {
+     "quote": "Borrowing's a piece of cake",
+     "problem": "Trivialises borrowing",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "the keys stay in your pocket and your motor keeps on rolling",
+     "problem": "Secured logbook lending without saying what security is required",
+     "rule": "CONC 3.5.5R / CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-09",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Wibblethorne Homes Finance\nRelease cash from your gaff\nUnlock the equity you've built up and spend it on whatever you like. Lending from £10,000 to £75,000.\nSpecial offer: just 3.9% for the first 12 months.\nRates from 4.2% for loans over £30,000. Apply in minutes.\nWibblethorne Homes Finance Ltd, wibblethorne.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Release cash from your gaff",
+     "problem": "Lending against a home without saying it is secured on the home",
+     "rule": "CONC 3.3.2R / CONC 3.5.5R"
+    },
+    {
+     "quote": "just 3.9% for the first 12 months",
+     "problem": "Promotional rate without saying what applies afterwards",
+     "rule": "CONC 3.5.5R"
+    },
+    {
+     "quote": "Rates from 4.2%",
+     "problem": "Rate shown without a representative example",
+     "rule": "CONC 3.5.5R / 3.5.3R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-10",
+   "country": "GB",
+   "contentType": "sms",
+   "text": "Tessaquin Card: 🎊 You're PRE-APPROVED! £3,000 limit reserved 4 u, zero credit checks. Plus 0% on purchases for 15 months. Tap to claim tessaquin.example/c",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "PRE-APPROVED",
+     "problem": "Credit offered regardless of status",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "zero credit checks",
+     "problem": "No credit checks claim",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "0% on purchases for 15 months",
+     "problem": "Promotional rate without saying what applies after",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-11",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Guarantor loans FAQ | Grobelanti Credit\nIs it free to apply? Yes: no fees, no catches.\nWhat does it cost? An arrangement fee of £95 is added to your loan at the start.\nCan I pay less each month? Yes, stretch to 84 months and pay less every month.\nYour guarantor is responsible for repayments if you can't pay.\nGrobelanti Credit Ltd. grobelanti.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "no fees, no catches",
+     "problem": "'No fees' claim contradicted by the £95 arrangement fee",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "stretch to 84 months and pay less every month",
+     "problem": "Lower monthly repayment without saying total cost is higher",
+     "rule": "CONC 3.5.3R / 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Your guarantor is responsible for repayments if you can't pay (a plain risk statement)"
+   ]
+  },
+  {
+   "id": "uk-12",
+   "country": "GB",
+   "contentType": "ad",
+   "text": "VELDRIMOOR MOTOR FINANCE\nCheapest car finance in Britain. We beat every dealer, every time.\nApproved in sixty seconds.\nveldrimoor.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Cheapest car finance in Britain",
+     "problem": "Unsubstantiated comparison with other lenders, no representative APR",
+     "rule": "CONC 3.3.2R / 3.5.5R"
+    },
+    {
+     "quote": "We beat every dealer, every time",
+     "problem": "Unsubstantiated favourable comparison",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "Approved in sixty seconds",
+     "problem": "Speed claim without representative APR",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-13",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Ravenzoli Auto Loans\nDrive away in a pre-owned vehicle with payments of $289 a month for 60 months with $2,000 down at 6.49% APR (annual percentage rate). Based on a $17,500 amount financed; finance charge $3,340. Subject to credit approval. Your APR may differ based on credit history, vehicle and term.\nCheck your rate in two minutes with no effect on your credit score.\nRavenzoli Bank, Member FDIC. ravenzoli.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Payment amount, term and down payment accompanied by APR (full 1026.24(d)(2) disclosure)",
+    "Subject to credit approval (no claim everyone qualifies)"
+   ]
+  },
+  {
+   "id": "us-14",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Funds as soon as the next business day\nHi Marcus,\nConsolidate your balances with a Hobbledrath personal loan. APRs range from 8.99% to 24.99%, with terms of 24 to 84 months. Your APR depends on your credit, income and loan term. Origination fee of 0% to 6% of the loan amount, deducted from your proceeds.\nExample: a $10,000 loan over 36 months at 11.99% APR with a 3% origination fee has a monthly payment of about $332.\nNot everyone will qualify. See hobbledrath.example/terms.\nHobbledrath Lending, LLC.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "APR range only (no trigger term)",
+    "Funds as soon as the next business day (speed claim, not a trigger term, not a qualification claim)",
+    "Not everyone will qualify"
+   ]
+  },
+  {
+   "id": "us-15",
+   "country": "US",
+   "contentType": "script",
+   "text": "[RADIO :30]\nANNOUNCER: Looking at a new set of wheels? Umbriago Credit Union auto loans start at five point nine nine percent annual percentage rate, A-P-R, for qualified buyers. For example, sixty monthly payments of about three hundred ten dollars on a twenty-thousand-dollar loan, with five percent down, at six point two five percent A-P-R. Rates and terms depend on credit approval. Umbriago Credit Union. Federally insured by N-C-U-A. umbriago.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Spoken APR as 'annual percentage rate, A-P-R'",
+    "for qualified buyers (not a claim everyone qualifies)"
+   ]
+  },
+  {
+   "id": "us-16",
+   "country": "US",
+   "contentType": "social-post",
+   "text": "Drive home TODAY in a brand new ride 🚗💨 Just $199 a month!! No haggling, no worries.\nCantorrelle Motors Finance #newcar #carloan #dealsdealsdeals",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Just $199 a month",
+     "problem": "Payment amount trigger term without down payment, repayment terms and APR",
+     "rule": "Reg Z 12 CFR 1026.24(d)(1)-(2)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-17",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Our low 5.9% interest rate is here, and EVERYONE qualifies\nHi Dana,\nA Yumbrelli personal loan can put cash in your pocket. Low 5.9% interest rate - and every applicant gets it, whatever their credit. No application is ever turned down.\nYumbrelli Financial. yumbrelli.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Low 5.9% interest rate",
+     "problem": "Rate stated as 'interest rate' rather than annual percentage rate / APR",
+     "rule": "Reg Z 1026.24(c)"
+    },
+    {
+     "quote": "EVERYONE qualifies",
+     "problem": "Claim that everyone qualifies / is approved",
+     "rule": "Reg Z 1026.24(a) misleading advertising"
+    },
+    {
+     "quote": "every applicant gets it, whatever their credit",
+     "problem": "Claim everyone gets the advertised rate",
+     "rule": "Reg Z 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-18",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Kestrabane Auto Finance\n$0 down! 72 monthly payments of just $312 and nobody's turned away.\nWe have no fees at all.\nLoan terms: a one-time documentation fee of $250 is added to the amount financed.\nkestrabane.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "$0 down! 72 monthly payments of just $312",
+     "problem": "Trigger terms (down payment, number and amount of payments) without APR",
+     "rule": "Reg Z 1026.24(d)(2)"
+    },
+    {
+     "quote": "nobody's turned away",
+     "problem": "Claim everyone is approved",
+     "rule": "Reg Z 1026.24(a)"
+    },
+    {
+     "quote": "We have no fees at all",
+     "problem": "No fees claim contradicted by documentation fee",
+     "rule": "Reg Z 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-19",
+   "country": "US",
+   "contentType": "sms",
+   "text": "Pandorrick Loans: Credit rough? You are in, guaranteed our best rate of 4.99% for ANY score. Total finance charge only $1,200. Reply GO",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "guaranteed our best rate",
+     "problem": "Claim everyone gets the advertised rate",
+     "rule": "Reg Z 1026.24(a)"
+    },
+    {
+     "quote": "4.99%",
+     "problem": "Rate stated without being called annual percentage rate / APR",
+     "rule": "Reg Z 1026.24(c)"
+    },
+    {
+     "quote": "Total finance charge only $1,200",
+     "problem": "Finance charge amount trigger term without down payment, repayment terms and APR",
+     "rule": "Reg Z 1026.24(d)(1)-(2)"
+    },
+    {
+     "quote": "You are in",
+     "problem": "Claim everyone is approved",
+     "rule": "Reg Z 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-20",
+   "country": "US",
+   "contentType": "app-store",
+   "text": "Ixoriel Lending - fast personal loans\nOur rate is 7.25%. Pay it back over 36 months with payments from $150. Borrow up to $15,000.\nDownload now, ixoriel.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Our rate is 7.25%",
+     "problem": "Rate stated as 'rate' not APR",
+     "rule": "Reg Z 1026.24(c)"
+    },
+    {
+     "quote": "over 36 months with payments from $150",
+     "problem": "Repayment period and payment amount trigger terms without down payment/full terms and APR",
+     "rule": "Reg Z 1026.24(d)(2)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  }
+ ],
+ "note": "Written on 4 December 2026 by a reviewer who never saw the rules, told which kinds of problem PromoProof claims to check and asked to word them so a keyword list would struggle. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind."
+}
