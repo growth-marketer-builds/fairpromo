@@ -173,3 +173,15 @@ describe('US loans: claims added after the second blind set', () => {
     expect(r.findings.filter((f) => f.pack.startsWith('us-finra') || f.pack.startsWith('us-sec'))).toEqual([]);
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay clean.
+describe('credit final review: approval for everyone, and a denial that is not a promise', () => {
+  for (const t of ["Everyone's approved for our auto loans.", 'Low credit? No worries. Car loans from 6.9% APR.', 'Bad credit? Still approved, every time, on our car loans.']) {
+    it(`US catches: ${t}`, () => expect(ids(t, us)).toContain('us-credit/everyone-qualifies'));
+    it(`UK catches: ${t}`, () => expect(ids(t)).toContain('uk-fca-credit/regardless-of-status'));
+  }
+  for (const t of ["We can't guarantee approval for every loan.", 'Not everyone is approved: car loans are subject to credit approval.', 'Approval is not guaranteed for our personal loans.']) {
+    it(`US leaves alone: ${t}`, () => expect(ids(t, us)).not.toContain('us-credit/everyone-qualifies'));
+    it(`UK leaves alone: ${t}`, () => expect(ids(t)).not.toContain('uk-fca-credit/regardless-of-status'));
+  }
+});

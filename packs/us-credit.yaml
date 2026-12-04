@@ -96,6 +96,7 @@ rules:
     plain: 'Don''t say everyone is approved or gets this rate.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       A credit ad may only state terms that are actually arranged or offered. Saying everyone
       qualifies, or that approval is guaranteed whatever the borrower's credit, describes terms most
@@ -121,6 +122,8 @@ rules:
       - '\bevery(?:one|body)\s+who\s+applies\s+is\b'
       - '\bno(?:body|\s+one)(?:(?:''|’)s|\s+is|\s+gets)?\s+(?:ever\s+)?turned\s+(?:away|down)\b'
       - '\byour\s+(?:credit\s+)?(?:score|history|rating)\s+(?:doesn(?:''|’)?t|does\s+not|won(?:''|’)?t)\s+matter\b'
+      # Added after the 2026-12-04 final review: "Everyone's approved", "No credit? No problem".
+      - '\bevery(?:one|body)(?:(?:''|’)s|\s+is)\s+(?:in|accepted|approved|covered)\b|\b(?:bad|poor|no|low|zero)\s+credit\??,?\s*no\s+(?:problem|worries|sweat)\b|\b(?:bad|poor|no)\s+credit\??,?\s*(?:you(?:''|’)?re\s+(?:in|approved)|we\s+say\s+yes|still\s+approved)\b|\bapproved,?\s+every\s+time\b'
     unless:
       - '\bnot\s+(?:everyone|all\s+applicants)\b'
     fix: Remove "{match}". Say that approval and rates depend on credit, and who qualifies for the best rate.

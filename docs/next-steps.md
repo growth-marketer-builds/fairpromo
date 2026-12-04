@@ -4,9 +4,9 @@ What is planned, in order, and what was cut.
 
 ## Validate with real people first
 
-The personas and walkthroughs so far were simulated by the maintainer, and the benchmark documents
-were written by the same person who wrote the rules. The next step is to test with the people it is
-for:
+The personas and walkthroughs so far were played by AI reviewers. The regression documents were written
+alongside the rules, and the fresh market sets were written by AI reviewers who never saw the rules.
+None of that replaces real buyers, so the next step is to test with the people it is for:
 
 1. **Five sessions each** with financial content marketers and compliance reviewers, using their own
    anonymised copy. Measure how many of their reviewer's real comments FairPromo flagged first.

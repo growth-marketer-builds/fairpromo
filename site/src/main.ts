@@ -1196,7 +1196,7 @@ function settingsSentence() {
   const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
   const names = [...new Set(s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'the EU' : countryLabel(c))))];
   const places = names.length > 1 ? `${names.slice(0, -1).join(', ')} and ${names[names.length - 1]}` : (names[0] ?? '');
-  const about = report.products.length < PRODUCTS.length ? ` about ${listAnd(report.products.map((p) => PRODUCT_LABELS[p]))}` : '';
+  const about = report.products.length < PRODUCTS.length ? ` about ${listAnd(report.products.map((p, i, all) => (all.length > 1 && i < all.length - 1 ? PRODUCT_LABELS[p].replace(' and ', ', ') : PRODUCT_LABELS[p])))}` : '';
   return `Checked as ${typePhrase(s.contentType)}${about} for ${aud} in ${places || 'no country'}.`;
 }
 
@@ -1206,6 +1206,7 @@ function renderHead() {
   const done = eff.findings.filter(isFixed).length;
   const left = n - done + raisedByFixes().length;
   const byHand = eff.findings.filter((f) => isFixed(f) && f.alsoCheck).length;
+  const serious = eff.findings.filter((f) => f.severity !== 'low').length;
   $('s3-h').textContent =
     n === 0
       ? report.notCovered.length
@@ -1217,7 +1218,9 @@ function renderHead() {
           : `All ${n} fixed. Ready for review.`
         : done || left !== n
           ? `${left} left to fix`
-          : `${n} thing${n === 1 ? '' : 's'} to fix before you send this`;
+          : serious === 0
+            ? `Nothing to fix. ${n} thing${n === 1 ? '' : 's'} to check.`
+            : `${n} thing${n === 1 ? '' : 's'} to fix before you send this`;
   // A visible running total, so progress feels like progress.
   const progress = $('progress');
   progress.hidden = n === 0 || left === 0 && done === 0;

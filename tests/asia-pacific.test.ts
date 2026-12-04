@@ -820,3 +820,41 @@ describe('au-asic: finfluencer reminder is low', () => {
     expect(f.find((x) => x.ruleId === 'au-asic/finfluencer-licence')?.severity).toBe('low');
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+const NEGATED = [
+  'Nobody can guarantee returns, and there is no such thing as a risk-free investment.',
+  "We can't guarantee returns on the fund.",
+  'We cannot promise returns.',
+];
+runRows([
+  // Australia
+  { rule: 'au-asic/safety-guarantee', settings: au, catches: ['A low-risk way to grow your super.', 'Your savings are as secure as a term deposit in our fund.', 'Honestly a no-brainer for anyone with a pulse.'], fine: [...NEGATED, 'Our Balanced option charges 0.60% a year in fees and costs.'] },
+  { rule: 'au-asic/approval-endorsement', settings: au, catches: ['ASIC licensed, so you know you are protected.'], fine: ['Wattle Invest holds an Australian financial services licence (AFSL 123456).'] },
+  { rule: 'au-asic/short-period', settings: au, catches: ['The Wattle fund is up 14% since March.', 'Our growth option made 6% over the past two months.'], fine: ['The fund returned 7.1% a year over five years.'] },
+  { rule: 'au-asic/past-performance', settings: au, catches: ['Members received 8% last year in our balanced option.', 'Early backers got 3x on the Wattle fund.'], fine: ['We doubled our support team in 2025.'] },
+  { rule: 'au-asic/forecast-may-not-occur', settings: au, catches: ['We expect double-digit returns from Aussie shares next year.', 'Aussie banks look set to rally in 2027.'], fine: ['Returns can go up and down.'] },
+  { rule: 'au-asic/comparison-basis', settings: au, catches: ['Better than leaving your cash in a term deposit.', 'Our fund smashed the ASX 200 last year.'], fine: ['Compared with the ASX 200 over the same five years, according to Starwell Ratings data.'] },
+  { rule: 'au-asic/rating-one-factor', settings: au, catches: ['Starwell Ratings gave the Wattle fund five stars.'], fine: ['Starwell Ratings gave the Wattle fund five stars. A rating is only one factor to consider.'] },
+  // Hong Kong
+  { rule: 'hk-sfc/cannot-lose', settings: hk, catches: ['Income like clockwork from the Jadeport fund.', 'A safer harbour for your savings than equities: the Jadeport Bond Fund.'], fine: NEGATED },
+  { rule: 'hk-sfc/compare-like-with-like', settings: hk, catches: ['The Jadeport fund is smarter than keeping your money in a fixed deposit.', 'The fund earns twice what a time deposit pays.'], fine: ['Unlike a bank deposit, this fund can lose value and is not protected.'] },
+  { rule: 'hk-sfc/past-performance', settings: hk, catches: ['The fund ranked first in its sector over the past nine months.', 'Jadeport Income Fund holders received 6.5% last year.'], fine: ['The Jadeport Income Fund invests in Asian bonds.'] },
+  { rule: 'hk-sfc/no-forecast', settings: hk, catches: ['Asian shares look set to rebound in 2027, and our fund is ready.', 'We expect bumper gains for the Jadeport fund.'], fine: ['No one can predict how markets will move, so the fund holds many bonds.'] },
+  { rule: 'hk-sfc/sfc-approval-claim', settings: hk, catches: ['Authorised by the SFC, so you can invest in the fund with peace of mind.'], fine: ['SFC authorisation is not a recommendation or endorsement of a scheme.'] },
+  // Singapore
+  { rule: 'sg-mas/dpt-incentives', settings: sg, catches: ['Bring a friend to Merlion and you both earn 10 USDT.', 'Get S$20 in BTC for each friend you invite.'], fine: ['Share this guide to crypto risks with a friend.'] },
+  { rule: 'sg-mas/mas-approval-claim', settings: sg, catches: ['Regulated by MAS, so your crypto is safe with us.'], fine: ['Merlion is licensed by MAS. This advertisement has not been reviewed by the Monetary Authority of Singapore.'] },
+  { rule: 'sg-mas/past-performance', settings: sg, catches: ['The Merlion Asia Fund is up 11% this year.', 'Our model portfolio netted 9% last year.'], fine: ['The Merlion Asia Fund invests in Asian shares.'] },
+  { rule: 'sg-mas/no-risk-guarantee', settings: sg, catches: ['Better than leaving your savings in a fixed deposit: the Merlion Income Fund.', 'Your capital is safe and sound in our fund.'], fine: NEGATED },
+  { rule: 'sg-mas/unjustified-claims', settings: sg, catches: ['Our award-winning fund managers pick every stock.'], fine: ['Named Fund House of the Year 2025 by Lantern Fund Review.'] },
+  { rule: 'sg-mas/dpt-trivialise-risk', settings: sg, catches: ['Even newbies can profit from crypto in minutes.'], fine: ['Crypto prices can fall sharply and you could lose all your money.'] },
+]);
+
+describe('coverage notes for a market whose rules run for crypto', () => {
+  it('does not say only general checks ran when the Singapore or Hong Kong crypto rules ran', () => {
+    expect(check('Trade bitcoin on Merlion.', PACKS, { ...base, ...sg, products: ['crypto'] }).notCovered).toEqual([]);
+    expect(check('Trade bitcoin on Jadeport.', PACKS, { ...base, ...hk, products: ['crypto'] }).notCovered).toEqual([]);
+  });
+});

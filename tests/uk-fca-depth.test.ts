@@ -380,3 +380,112 @@ describe('uk-fca depth: crypto warning there but reworded', () => {
     expect(general).toContain('uk-fca/crypto-risk-warning');
   });
 });
+
+// Families from the final review on 4 December 2026. Each line is new wording, not the reviewer's own,
+// with close lines that must stay clean. Firm names are invented.
+describe('uk-fca final review: a denial is not a promise', () => {
+  const rules = ['uk-fca/guaranteed-protected-secure', 'uk-fca/risk-free-language', 'uk-fca/promised-returns'];
+  const fine = [
+    "We can't guarantee returns on the Ashgrove Growth Fund.",
+    'We cannot guarantee any return from your ISA.',
+    'Nobody can promise you a guaranteed income from shares.',
+    'There is no such thing as a risk-free investment.',
+    'No one can say our fund is 100% safe.',
+    'We cannot promise returns on our funds.',
+    'The Ashgrove fund is not risk-free.',
+    'We do not offer guaranteed returns on any fund.',
+  ];
+  for (const t of fine) it(`leaves alone: ${t}`, () => expect(ids(t).filter((id) => rules.includes(id))).toEqual([]));
+  it('leaves a guaranteed fixed savings rate alone', () => {
+    expect(ids('Our fixed rate is guaranteed for the full term.', { products: ['savings'] })).not.toContain('uk-fca/guaranteed-protected-secure');
+  });
+  it('still flags a promise near a denial word', () => {
+    expect(ids("Don't miss out on guaranteed returns from our fund.")).toContain('uk-fca/promised-returns');
+    expect(ids('Not only safe, our fund pays a guaranteed income.')).toContain('uk-fca/promised-returns');
+    expect(ids("You'll never lose money with the Ashgrove fund.")).toContain('uk-fca/risk-free-language');
+  });
+});
+
+describe('uk-fca final review: refer-a-friend rewards on crypto', () => {
+  const rule = 'uk-fca/incentives';
+  for (const t of [
+    "Invite a pal to Brindle and you'll both get £15 of bitcoin.",
+    'Earn £10 in ETH for every friend you refer.',
+    'Share your referral link and we add crypto to your wallet when friends sign up.',
+  ])
+    it(`catches: ${t}`, () => expect(ids(`${WARNING}\n${t}`)).toContain(rule));
+  it('leaves sharing a guide alone', () => expect(ids(`${WARNING}\nShare this guide to crypto risks with a friend.`)).not.toContain(rule));
+});
+
+describe('uk-fca final review: past gains as figures, multiples and beating an index', () => {
+  const rule = 'uk-fca/past-performance-warning';
+  for (const t of [
+    'Ashgrove Fund investors received 7.4% last year.',
+    'The Ashgrove Global Fund is up 18% this year.',
+    'Early investors in the fund got 4x on their stake.',
+    'My ISA portfolio has doubled since I opened it.',
+    'The Ashgrove fund beat the FTSE 100 last year.',
+  ])
+    it(`catches: ${t}`, () => expect(ids(`${t}\n${CAPITAL}`)).toContain(rule));
+  for (const t of ['Inflation is running at 3% this year.', 'We doubled our support team in 2025.'])
+    it(`leaves alone: ${t}`, () => expect(ids(t)).not.toContain(rule));
+  it('accepts the warning', () =>
+    expect(ids(`The Ashgrove Global Fund is up 18% this year. Past performance is not a reliable indicator of future results.\n${CAPITAL}`)).not.toContain(rule));
+  it('flags a short period with no five-year record', () => {
+    expect(ids(`The Ashgrove Fund is up 18% since March.\n${CAPITAL}`)).toContain('uk-fca/past-performance-period-source');
+    expect(
+      ids(`The Ashgrove Fund returned 6.1% a year over the five years to 30 June 2026 (source: Ashgrove, net of fees).\n${CAPITAL}`),
+    ).not.toContain('uk-fca/past-performance-period-source');
+  });
+});
+
+describe('uk-fca final review: forecasts in everyday words', () => {
+  const rule = 'uk-fca/forecast-warning';
+  for (const t of [
+    'We expect double-digit returns from UK small caps next year.',
+    'Our managers reckon the fund will keep climbing in 2027.',
+    'Shares in our Income portfolio should rally once rates fall.',
+    'Why 2028 belongs to emerging markets.',
+  ])
+    it(`catches: ${t}`, () => expect(ids(`${t}\n${CAPITAL}`)).toContain(rule));
+  it('leaves a plain remark about rates alone', () => expect(ids(`Rates could rise next year, which may affect bond prices.\n${CAPITAL}`)).not.toContain(rule));
+});
+
+describe('uk-fca final review: awards, star ratings and deposit comparisons', () => {
+  const rule = 'uk-fca/comparisons-rankings';
+  for (const t of [
+    'Our award-winning managers run every fund.',
+    'Starwell Ratings gave the Ashgrove fund five stars.',
+    'Better than leaving your cash in a savings account.',
+    'The fund has beaten its peers for three years.',
+  ])
+    it(`catches: ${t}`, () => expect(ids(t)).toContain(rule));
+  for (const t of ['Our investing app has five-star customer service reviews.', 'Rated five stars by Starwell Ratings, based on risk-adjusted returns to 30 June 2026.'])
+    it(`leaves alone: ${t}`, () => expect(ids(t)).not.toContain(rule));
+});
+
+describe('uk-fca final review: safety in everyday words and regulation as a seal of safety', () => {
+  const rule = 'uk-fca/guaranteed-protected-secure';
+  for (const t of [
+    'FCA regulated, so your money is in safe hands.',
+    'Authorised by the FCA, which means your investment is sound.',
+    'A safer home for your pension than cash.',
+    'Your ISA is as safe as a bank account.',
+    'Rock-solid returns from our bond fund.',
+  ])
+    it(`catches: ${t}`, () => expect(ids(t)).toContain(rule));
+  for (const t of ['Our ISA app has rock-solid security for your login.', 'Ashgrove is authorised and regulated by the Financial Conduct Authority.'])
+    it(`leaves alone: ${t}`, () => expect(ids(t)).not.toContain(rule));
+  it('leaves a correct deposit protection line alone', () =>
+    expect(ids('Your eligible deposits are protected up to £120,000 by the Financial Services Compensation Scheme.', { products: ['savings'] })).not.toContain(rule));
+});
+
+describe('uk-fca final review: urgency and easy profit on crypto', () => {
+  for (const t of ['Whitelist spots for the Brindle token are going fast.', 'Only two days left to buy bitcoin at this price.'])
+    it(`catches pressure: ${t}`, () => expect(ids(`${WARNING}\n${t}`)).toContain('uk-fca/time-pressure'));
+  it('leaves an unhurried line alone', () => expect(ids(`${WARNING}\nTake your time and read the risks before you buy any crypto.`)).not.toContain('uk-fca/time-pressure'));
+  for (const t of ['Even total beginners can make money with crypto on Brindle.', 'Earning money from bitcoin has never been easier.'])
+    it(`catches easy profit: ${t}`, () => expect(ids(`${WARNING}\n${t}`)).toContain('uk-fca/promised-returns'));
+  it('leaves a plain line about opening an account alone', () =>
+    expect(ids(`${WARNING}\nOpening an account is quick, but buying crypto is high risk.`)).not.toContain('uk-fca/promised-returns'));
+});

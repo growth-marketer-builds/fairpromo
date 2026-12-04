@@ -52,13 +52,18 @@ for (const file of readdirSync(dir).filter((f) => f.endsWith('.yaml')).sort()) {
       const t = tally(pack);
       t.planted++;
       const loose = documentLevel.has(kinds.get(e.rule) ?? '') || e.line === 0;
-      const i = unmatched.findIndex((f) => f.ruleId === e.rule && (loose || f.line + 1 === e.line));
+      // A finding that cites two rules (the same ask from two packs) counts for both.
+      const i = unmatched.findIndex((f) => (f.ruleId === e.rule || f.also?.some((a) => a.ruleId === e.rule)) && (loose || f.line + 1 === e.line));
       if (i >= 0) {
         t.caught++;
-        unmatched.splice(i, 1);
+        const f = unmatched[i]!;
+        // Keep a two-rule finding until each rule it cites has been matched.
+        if (f.also?.length && f.ruleId !== e.rule) unmatched[i] = { ...f, also: f.also.filter((a) => a.ruleId !== e.rule) };
+        else if (f.also?.length) unmatched[i] = { ...f, ruleId: f.also[0]!.ruleId, pack: f.also[0]!.ruleId.split('/')[0]!, also: f.also.slice(1) };
+        else unmatched.splice(i, 1);
       } else misses.push(`${c.id}: missed ${e.rule}${e.line ? ` on line ${e.line}` : ''}`);
     }
-    for (const f of report.findings) tally(f.pack).findings++;
+    for (const f of report.findings) for (const id of [f.ruleId, ...(f.also ?? []).map((a) => a.ruleId)]) tally(id.split('/')[0]!).findings++;
     for (const f of unmatched) {
       tally(f.pack).falseAlarms++;
       alarms.push(`${c.id}: unexpected ${f.ruleId}${f.line >= 0 ? ` on line ${f.line + 1} ("${f.match}")` : ''}`);

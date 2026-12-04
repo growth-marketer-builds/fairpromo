@@ -8,7 +8,7 @@ from the rules engine alone, with the optional AI second read turned off.
 Two kinds of test run on every change.
 
 1. **Fresh sets, one for every market.** Each set is about 20 ads, posts, emails and scripts written
-   by a reviewer who never saw the rules, in the way marketers really write: paraphrase, slang,
+   by an AI reviewer who never saw the rules, in the way marketers really write: paraphrase, slang,
    numbers written in words, emojis, claims split across sentences, and lines that look risky but
    are fine. Each set has problems planted in it, with the exact words and the rule behind each, and
    about six clean ads that must not get a must-fix or should-fix flag. The sets are in
@@ -81,17 +81,24 @@ dozen other ways. The fresh sets found these families, and each is now caught wi
 7. **Fine copy that looked risky.** "Your rate is guaranteed for the full term" on a fixed-rate
    saver, "free investing course", "we expect to keep paying our partners", a correct deposit
    protection sentence. These pass, and tests keep them passing.
+8. **Lines that deny a promise.** "Nobody can guarantee returns" and "there is no such thing as a
+   risk-free investment" are the right thing to say, so every guarantee and no-risk rule now reads
+   the words before it and stays quiet on a denial, while "no safer place for your money" still flags.
+9. **Boasts in everyday words.** "Crushed the S&P", "up 23% since January", "5x on our last drop",
+   "as secure as a GIC", "SEC registered, so you know we're legit", "even beginners can profit" and
+   "refer a mate and you both get 20 quid". A final review wrote these across every market; each
+   family now has its own tests.
 
 ## What reviewers changed
 
-Five reviewers played real buyers: a social lead at a crypto exchange, a content marketer at an asset
+Five AI reviewers played real buyers: a social lead at a crypto exchange, a content marketer at an asset
 manager, a compliance reviewer at a bank, a marketing director at a US fintech and a first-time
 visitor with ADHD. Their main findings, all fixed:
 
 1. **The wrong rules could run.** FairPromo now works out what the copy promotes (investments,
    crypto, savings, payments or credit), shows its guess on the questions page, and runs only the
    rules written for that.
-2. **A silent all-clear.** Copy for a country with no rules, such as Japan, now says plainly what
+2. **A silent pass.** Copy for a country with no rules, such as Japan, now says plainly what
    was not checked, and the command line exits with code 1.
 3. **The Word file had to match the signed text.** It adds only what the writer added, and a test
    checks that accepting every tracked change gives exactly the text that was signed off.

@@ -251,3 +251,33 @@ describe('saudi-cma: second round, wider wording', () => {
     expect(has('Past performance, 6.3% a year, does not guarantee future returns.', 'saudi-cma/past-performance-warning')).toBe(false);
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+describe('saudi-cma final review', () => {
+  it('flags forecasts in everyday words', () => {
+    expect(has('We expect double-digit returns from the Qarnet fund.', 'saudi-cma/forecast')).toBe(true);
+    expect(has('Saudi equities should rally once oil recovers, says the Qarnet fund team.', 'saudi-cma/forecast')).toBe(true);
+    expect(has('No one can predict how the fund will perform.', 'saudi-cma/forecast')).toBe(false);
+  });
+
+  it('flags safety wording and leaves a denial alone', () => {
+    expect(has('A low-risk way to grow your savings with the Qarnet fund.', 'saudi-cma/no-risk-claim')).toBe(true);
+    expect(has("You can't lose with the Qarnet sukuk fund.", 'saudi-cma/no-risk-claim')).toBe(true);
+    for (const t of ['There is no such thing as a risk-free investment.', "We can't guarantee returns on the Qarnet fund.", 'We cannot promise returns.']) {
+      expect(has(t, 'saudi-cma/no-risk-claim'), t).toBe(false);
+      expect(has(t, 'saudi-cma/guaranteed'), t).toBe(false);
+    }
+  });
+
+  it('asks for the warning, source, standard periods and benchmark on a one-year figure', () => {
+    const found = ids('The Qarnet Income Fund is open to new investors.\nUnitholders received 7.5% last year.');
+    for (const id of ['saudi-cma/past-performance-warning', 'saudi-cma/performance-source', 'saudi-cma/fund-standard-periods', 'saudi-cma/fund-benchmark']) expect(found).toContain(id);
+  });
+
+  it('flags awards and deposit comparisons without a basis', () => {
+    expect(has('Our award-winning fund team.', 'saudi-cma/comparison-claims')).toBe(true);
+    expect(has('The Qarnet fund is better than leaving your cash in a bank deposit.', 'saudi-cma/comparison-claims')).toBe(true);
+    expect(has('Ranked first by Najdline Fund Review as of 30 June 2026.', 'saudi-cma/comparison-claims')).toBe(false);
+  });
+});

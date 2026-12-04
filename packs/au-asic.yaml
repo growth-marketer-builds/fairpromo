@@ -53,6 +53,7 @@ rules:
     plain: 'Don''t overstate safety or call it guaranteed.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       ASIC says the safety or security of a product should not be overstated, very few products can
       claim to be fully insured or guaranteed, and credit ads should not say "guaranteed acceptance"
@@ -84,6 +85,15 @@ rules:
       - '\bnothing\s+to\s+lose\b|\bno\s+downside\b|\bcan(?:not|(?:''|’)?t)\s+go\s+wrong\b|\bsure\s+(?:thing|bet|win)\b|\beasy\s+money\b|\bno[- ]brainer\b'
       - '\bnever\s+(?:loses?|lost)\s+(?:money|value)\b|\bnever\s+(?:goes?|go|went)\s+down\b|\bcan(?:not|(?:''|’)?t)\s+(?:fall|go\s+down|lose\s+value)\b'
       - '\bguarantee(?:s|d)?\s+(?:that\s+)?you(?:''|’)?(?:ll|\s+will)\s+(?:get|receive|earn|make|have)\b'
+      # Added after the 2026-12-04 final review: safety in everyday words.
+      - '\b(?:safer|more\s+secure|less\s+risky|lower[- ]risk)\s+(?:home|place|bet|option|choice|way|investment|haven|harbou?r|spot)\b'
+      - '\b(?:as|just\s+as|every\s+bit\s+as)\s+(?:safe|secure|solid|safe\s+and\s+secure)\s+as\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+)?(?:GICs?|(?:high[- ]street\s+)?bank(?:\s+(?:accounts?|deposits?))?|savings(?:\s+accounts?)?|(?:term|time|fixed)\s+deposits?|deposits?|cash|gold|houses|government\s+bonds?|treasur(?:y|ies)|T-bills?|CDs?|gilts|bonds?)\b|\bsafe\s+as\s+houses\b'
+      - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
+      - '\brock[- ]solid\b(?!\s+(?:customer\s+)?(?:support|service|app|uptime|team|tech(?:nology)?|security|encryption|infrastructure|platform))|\bbullet[- ]?proof\s+(?:investment|returns?|income|portfolio|fund|strategy)\b|\bsafe\s+and\s+sound\b'
+      - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:way|route|path|approach|option|choice|investment|place|home|bet)\b'
+      - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
+      - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
+      - '\b(?:even\s+)?(?:complete\s+|total\s+)?(?:beginners?|newbies?|novices?|first[- ]timers?|noobs?|grandma|your\s+(?:mum|mom|nan|gran))\s+(?:can|could|will)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains|bank)|earn|win|get\s+rich|cash\s+in|turn\s+a\s+profit)\b|\b(?:anyone|anybody|everyone)\s+(?:can|could)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains)|get\s+rich|turn\s+a\s+profit)\b|\b(?:profits?|money|gains|returns|rich)\b[^.\n]{0,40}\bit(?:''|’)?s\s+(?:that|so|really|super|dead)\s+(?:simple|easy)\b|\bno[- ]brainer\b(?:\s+for\s+(?:anyone|anybody|everyone)(?:\s+with\s+a\s+pulse)?)?|\b(?:anyone|anybody)\s+with\s+a\s+pulse\b|\b(?:making|earning)\s+(?:money|profits?)\b[^.\n]{0,40}\bnever\s+been\s+(?:easier|simpler)\b|\beasy\s+(?:money|profits?|gains|wins)\b|\bprint(?:ing)?\s+money\b'
     unless:
       - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)(?:the\s+)?[A-Z]'
       - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
@@ -116,6 +126,7 @@ rules:
       - '\b(?:approved|endorsed|backed|certified|vetted|recommended|guaranteed)\s+by\s+(?:the\s+)?(?:ASIC|APRA|RBA|Reserve\s+Bank(?:\s+of\s+Australia)?|Australian\s+Securities\s+and\s+Investments\s+Commission|(?:Australian|federal)\s+Government|government)\b'
       - '\b(?:government|govt)[- ](?:backed|approved|guaranteed|endorsed)\b'
       - '\b(?:ASIC|the\s+regulator)\s+(?:has\s+)?(?:approved|endorsed|recommends?|vetted)\s+(?:us|our|this|the\s+(?:fund|product|app|platform|loan))\b'
+      - '\b(?:(?:ASIC|APRA|AFSL?|AFS\s+licen[cs]ee?|Australian\s+(?:financial\s+services|credit)\s+licen[cs]ee?)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:ASIC|APRA|AFSL?|AFS\s+licen[cs]ee?|Australian\s+(?:financial\s+services|credit)\s+licen[cs]ee?))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
     unless:
       - '\bFinancial\s+Claims\s+Scheme\b'
       - '\b(?:not|never)\s+(?:been\s+)?(?:approved|endorsed|backed|guaranteed|recommended)\b|\bdoes\s+not\s+(?:endorse|approve|guarantee)\b'
@@ -206,7 +217,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      ASIC says an ad should state clearly the effect fees and costs may have on returns, and
+      ASIC says an ad should spell out the effect fees and costs may have on returns, and
       returns should be shown net of fees and costs as far as practicable.
     source:
       citation: ASIC Regulatory Guide 234, RG 234.47(a)
@@ -253,6 +264,13 @@ rules:
       - '\b(?:up|down)\s+\d+(?:\.\d+)?\s*%\s+(?:year[- ]to[- ]date|YTD|since\s+launch|since\s+inception)\b'
       - '\btrack\s+record\b'
       - '\b(?:years?|months?)\s+ago\b[^\n]{0,60}\b(?:today|now)\b\W{0,3}(?:it(?:''|’)s\s+|it\s+is\s+)?(?:worth\s+)?(?:\$\s?\d|(?:one|two|three|four|five|six|seven|eight|nine|ten)\b)'
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))[^.\n]{0,30}?\b(?:last|past|previous|this|since|in\s+(?:19|20)\d\d|over\s+the|YTD|year[- ]to[- ]date|a\s+year|per\s+year|annually)\b'
+      - '(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
+      - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
+      - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
+      - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:over|in|for|during)\s+the\s+(?:last|past|previous)\s+(?:\w+\s+){0,2}?(?:months?|years?|quarters?|weeks?)\b'
+      - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
     requires:
       - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?(?:indicative|an?\s+(?:reliable\s+)?(?:indicator|guide))'
     fix: Add the warning next to the figures, in the ad itself.
@@ -266,7 +284,7 @@ rules:
     kind: requires
     explanation: >-
       Future performance should only be used in an ad where there are reasonable grounds for it,
-      and the ad should make clear that forecasts may not occur. A statement about the future made
+      and the ad should say plainly that forecasts may not occur. A statement about the future made
       without reasonable grounds is taken to be misleading.
     source:
       citation: ASIC Regulatory Guide 234, RG 234.109 and RG 234.110
@@ -282,6 +300,12 @@ rules:
       - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate|forecast)\s+(?:annual\s+)?(?:returns?|growth|yields?|gains?)\s+of\b'
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting|on\s+track)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*(?:%|per\s?cent)'
       - '\bwill\s+(?:return|deliver|earn|make|grow(?:\s+by)?|be\s+worth)\s+(?:you\s+)?(?:at\s+least\s+|over\s+|about\s+)?(?:\$?\d[\d,.]*k?|\d+(?:\.\d+)?\s*(?:%|per\s?cent))'
+      # Added after the 2026-12-04 final review: forecasts in everyday words.
+      - '\b(?:fund|funds|portfolios?|bonds|shares|stocks?|equities|tokens?|coins?|bitcoin|BTC|ETH|ether|crypto|prices?|markets?|small[- ]caps|sector|it|they|units|valuations|banks|miners|REITs?|gold|assets|index|indices|S&P(?:\s*500)?|FTSE(?:\s*100)?|ASX(?:\s*200)?|Nasdaq|TSX|Hang\s+Seng|TASI)\s+(?:(?:in|of)\s+(?:our|the|this|your)\s+[\w-]+(?:\s+[\w-]+)?\s+)?(?:should|will|(?:is|are)\s+(?:set|poised|primed|going|due|about)\s+to|looks?\s+(?:set|ready|poised)\s+to)\s+(?:\w+\s+)?(?:rally|soar|surge|rocket|skyrocket|climb|rise|jump|explode|moon|take\s+off|go\s+up|outperform|double|triple|bounce\s+back|rebound|recover|run\s+higher|do\s+(?:even\s+)?better|keep\s+(?:climbing|rising|growing|going\s+up))\b'
+      - '\b(?:reckons?|thinks?|believes?|expects?|predicts?|bets?|(?:feel|feels|are|is|we(?:''|’)re)\s+confident)\s+(?:that\s+)?(?:it|the\s+fund|this\s+fund|the\s+portfolio|prices?|the\s+market|markets|bitcoin|BTC|ETH|crypto|the\s+token|shares|stocks|small[- ]caps|(?:\w+\s+)?(?:fund|portfolio|token|coin|stock|shares))\s+(?:will|should|is\s+going\s+to|are\s+going\s+to)\s+(?:\w+\s+){0,2}?(?:do|perform|go\s+up|rise|climb|rally|grow|soar|beat|outperform|double|keep\s+(?:climbing|rising|growing)|deliver|return|be\s+worth|hit|reach)\b'
+      - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
+      - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
+      - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
     requires:
       - '\bmay\s+not\s+(?:occur|happen|be\s+(?:achieved|met|reached)|eventuate)\b'
       - '\bforecasts?\s+(?:are|is)\s+not\s+(?:guaranteed|a\s+reliable)\b'
@@ -348,6 +372,9 @@ rules:
       - '\b(?:up|returned|gained|grew|rose|delivered|earned|jumped)\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:in|over|within)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:(?:last|past|first)\s+)?(?:(?:a|one|two|three|four|five|six|seven|eight|nine|ten|eleven|\d{1,2})\s+)?(?:days?|weeks?|months?|quarter)\b'
       - '\b(?:up|returned|gained|grew|rose)\s+(?:by\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:this|last)\s+(?:week|month|quarter)\b'
       - '\b(?:last|this)\s+(?:week|month)\b[^.\n]{0,40}\balready\s+up\s+\d+(?:\.\d+)?\s*%|\balready\s+up\s+\d+(?:\.\d+)?\s*%'
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '(?:\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))|(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b))[^.\n]{0,30}?\b(?:(?:in|over|during)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:last|past|previous)\s+(?:month|quarter|week|(?:few|couple\s+of|\d|two|three|four|five|six|seven|eight|nine)\s+(?:weeks|months))|(?:last|this)\s+(?:month|quarter|week)|since\s+(?:(?:Jan(?:uary)?|Feb(?:ruary)?|March|Apr(?:il)?|May|June|July|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)|the\s+start\s+of\s+(?:the\s+)?year|New\s+Year)\b|(?:so\s+far\s+)?this\s+year|year[- ]to[- ]date|YTD|in\s+(?:just\s+|only\s+)?(?:\d|a\s+few|two|three|four|five|six)\s+(?:weeks|months))'
+      - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:(?:in|over|during)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:last|past|previous)\s+(?:month|quarter|week|(?:few|couple\s+of|\d|two|three|four|five|six|seven|eight|nine)\s+(?:weeks|months))|(?:last|this)\s+(?:month|quarter|week)|since\s+(?:(?:Jan(?:uary)?|Feb(?:ruary)?|March|Apr(?:il)?|May|June|July|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)|the\s+start\s+of\s+(?:the\s+)?year|New\s+Year)\b|(?:so\s+far\s+)?this\s+year|year[- ]to[- ]date|YTD|in\s+(?:just\s+|only\s+)?(?:\d|a\s+few|two|three|four|five|six)\s+(?:weeks|months))'
     unless:
       - '\b(?:five|5|three|3|seven|7|ten|10)\s+years?\b|\bsince\s+(?:launch|inception)\b'
     fix: >-
@@ -464,6 +491,8 @@ rules:
       - '\b(?:half|a\s+third|a\s+quarter|a\s+fraction)\s+(?:of\s+)?(?:those|that|the\s+fees)\s+(?:of|charged\s+by)\s+(?:the\s+)?(?:big\s+(?:four|4)|other|most|every|industry|retail|rival|average)\b'
       - '\b(?:cheaper|lower|better|higher|safer|faster)\s+than\s+(?:almost\s+|nearly\s+|virtually\s+|just\s+about\s+)?(?:every|all|most|any)\s+(?:other\s+)?(?:\w+\s+)?(?:funds?|super|banks?|brokers?|platforms?|accounts?|providers?|options?)\b'
       - '\b(?:simply\s+|by\s+far\s+)?the\s+(?:smartest|best|easiest|cheapest|fastest)\s+(?:way|option|choice)\b'
+      - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
+      - '\b(?:better|safer|smarter|higher|more\s+rewarding)\s+than\s+(?:leaving|keeping|putting|holding|parking|sticking|letting)\s+(?:\w+\s+){0,3}?(?:in|at|sit\s+in)\s+(?:a\s+|the\s+|your\s+)?(?:bank|(?:time|fixed|term|bank)\s+deposits?|savings\s+accounts?|deposit\s+accounts?|current\s+accounts?|cash\s+ISAs?|GICs?|CDs?|mattress)\b|\b(?:beats?|beating|outperforms?|trounces?|better\s+than|more\s+than|double|twice|triple)\s+(?:what\s+)?(?:\w+\s+){0,2}?(?:time|fixed|term|bank)\s+deposits?\b|\bwhy\s+settle\s+for\s+(?:\w+\s+)?(?:bank|deposit|savings)\s+(?:interest|rates?)\b|\b(?:bank|deposit|savings)\s+(?:interest|rates?)\s+(?:can(?:''|’)?t|won(?:''|’)?t|don(?:''|’)?t|doesn(?:''|’)?t)\s+(?:compete|match|beat|keep\s+up|come\s+close)\b|\bbeats?\s+(?:keeping|leaving|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:a\s+|the\s+)?(?:bank|savings\s+account|deposit)\b'
     unless:
       - '\b(?:source|according\s+to|based\s+on|as\s+at|rated\s+by|ranked\s+by|compared\s+with|published\s+by|peer\s+group)\b'
     fix: >-
@@ -492,6 +521,7 @@ rules:
       - '\brated\s+(?:\d|five|four)[- ]stars?\b'
       - '\b(?:gold|silver|platinum|AAA|highly\s+recommended|recommended|investment\s+grade)[- ]rat(?:ed|ing)\b'
       - '\brat(?:ed|ing)\s+(?:of\s+)?(?:gold|silver|platinum|AAA|highly\s+recommended)\b'
+      - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
     requires:
       - '\bonly\s+one\s+factor\b'
     fix: Add the statement next to the rating, with who gave it and when.
@@ -504,7 +534,7 @@ rules:
     check: comparisons-rankings
     severity: medium
     explanation: >-
-      Where an ad mentions an award, it should clearly identify who granted it, explain the award
+      Where an ad mentions an award, it should name who granted it, explain the award
       and say how current it is, in the ad itself. It should also say if the grantor is related to
       the promoter.
     source:
@@ -607,6 +637,7 @@ rules:
     plain: 'Don''t promise approval without proper checks.'
     check: promissory-language
     severity: high
+    skipNegated: true
     products: [credit]
     explanation: >-
       Credit licensees must assess whether a loan is not unsuitable, which usually means looking at
@@ -636,16 +667,15 @@ rules:
   # Influencers and sponsored content
 
   - id: au-asic/sponsored-label
-    title: Creator or sponsored post not clearly marked as an ad
-    plain: 'Mark the post clearly as sponsored, at the start.'
+    title: Creator or sponsored post not marked as an ad
+    plain: 'Mark the post as sponsored, at the very start.'
     check: testimonials-endorsements
     severity: high
     products: []
     kind: placement
     explanation: >-
       Sponsored content and paid commentary count as advertising. Where an ad looks like an online
-      product review or other ordinary content, it should be clearly marked as sponsored so people
-      can tell it apart. This check flags a creator post with no ad label in its first two lines.
+      product review or other ordinary content, it should be marked as sponsored where people will see it, so they can tell it apart. This check flags a creator post with no ad label in its first two lines.
     source:
       citation: ASIC Regulatory Guide 234, RG 234.161, RG 234.188 and RG 234.189
       url: https://asic.gov.au/regulatory-resources/find-a-document/regulatory-guides/rg-234-advertising-financial-products-and-services-including-credit-good-practice-guidance
@@ -662,7 +692,7 @@ rules:
     placement:
       top: 2
       missing: true
-    fix: Start the post with a clear label such as "Ad" or "Sponsored", before any other text.
+    fix: Start the post with a plain label such as "Ad" or "Sponsored", before any other text.
     insert: '#ad Sponsored by [firm name].'
     insertFirst: true
 

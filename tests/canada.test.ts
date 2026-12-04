@@ -336,3 +336,44 @@ describe('ca-ciro: finfluencers, 31-369', () => {
     expect(has('I own 200 units of the Northcairn Balanced Fund.', 'ca-ciro/finfluencer-vague-disclosure')).toBe(false);
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+describe('ca-ciro final review', () => {
+  it('leaves a denied guarantee or a denied lack of risk alone', () => {
+    for (const t of [
+      'Nobody can guarantee returns, and there is no such thing as a risk-free investment.',
+      "We can't guarantee any return from the Northcairn Balanced Fund.",
+      'We cannot promise returns.',
+    ]) {
+      expect(has(t, 'ca-ciro/promise-of-results'), t).toBe(false);
+      expect(has(t, 'ca-ciro/misleading-safety'), t).toBe(false);
+    }
+  });
+
+  it('asks for the standard periods on a short or one-off figure', () => {
+    expect(has('The Northcairn Dividend Fund paid out 5.2% last year.', 'ca-ciro/fund-standard-periods')).toBe(true);
+    expect(has('The Northcairn Fund is up 12% since February.', 'ca-ciro/fund-standard-periods')).toBe(true);
+    expect(has('Northcairn Fund returns: 1-year 4.1%, 3-year 5.0%, 5-year 6.2%, 10-year 6.8%.', 'ca-ciro/fund-standard-periods')).toBe(false);
+  });
+
+  it('flags a forecast in everyday words unless it is labelled as an opinion', () => {
+    expect(has('Our team reckons the fund will beat the TSX next year.', 'ca-ciro/unlabelled-forecast')).toBe(true);
+    expect(has('Bitcoin should rocket once the halving hits.', 'ca-ciro/unlabelled-forecast')).toBe(true);
+    expect(has('In our opinion, the fund could do well if rates fall.', 'ca-ciro/unlabelled-forecast')).toBe(false);
+  });
+
+  it('flags safety wording and comparisons with a GIC', () => {
+    expect(has('As safe as a GIC, with a better yield. Northcairn Income Fund.', 'ca-ciro/misleading-safety')).toBe(true);
+    expect(has('A lower-risk home for your RRSP investments.', 'ca-ciro/misleading-safety')).toBe(true);
+    expect(has('Unlike a GIC, this fund is not guaranteed and can lose value.', 'ca-ciro/misleading-safety')).toBe(false);
+    expect(has('The Northcairn Equity Fund trounced its benchmark in 2025.', 'ca-ciro/benchmark-comparison')).toBe(true);
+    expect(has('The Northcairn Income Fund is better than leaving cash in a GIC.', 'ca-ciro/benchmark-comparison')).toBe(true);
+  });
+
+  it('flags crypto urgency and easy profit', () => {
+    expect(has('Spots in our bitcoin staking pool are filling up fast.', 'ca-ciro/crypto-unbalanced-claims')).toBe(true);
+    expect(has('Bitcoin trading is open all week.', 'ca-ciro/crypto-unbalanced-claims')).toBe(false);
+    expect(has('Even beginners can profit from our crypto app.', 'ca-ciro/promise-of-results')).toBe(true);
+  });
+});

@@ -89,7 +89,7 @@ favicon size, and deliberately not a seal or stamp, because FairPromo does not a
 
 ## A proofreading desk, not a dashboard
 
-The page looks like a draft on a desk: warm paper, navy ink, a red pen for what must change, amber
+The page looks like a draft on a desk: warm paper, plum ink, a red pen for what must change, amber
 for what should, green for what is fixed. There is one page colour, and the draft is the only white
 sheet on it, so the eye knows where the copy is. The first screen shows the tool at work instead of
 describing it: a sheet that rotates through a social post, a newsletter, a blog, a press release and a
@@ -99,7 +99,7 @@ seconds what they can check. The rotation pauses on hover or focus, has a pause 
 move at all for anyone who has asked their device to reduce motion. Headlines are set in Newsreader,
 a serif made for reading on screens, which gives the page the feel of an edited document; everything
 else stays in Lexend. The examples are a plain list rather than a grid of matching cards, and the logo is the
-same navy tile, white P and green tick on every page, light or dark, because a mark that changes
+same plum tile, white price tag and gold bars on every page, light or dark, because a mark that changes
 colour is not a mark. Everyone sees the paper page first, even on a
 device set to dark, because the desk is the design; a labelled "Dark mode" button beside "Larger text" switches to a dark page
 and is remembered on that device.

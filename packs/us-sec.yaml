@@ -21,6 +21,7 @@ rules:
     plain: 'Don''t promise a guarantee or no risk.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       An adviser advertisement may not include untrue statements, statements the adviser cannot
       substantiate on demand, or anything that creates a misleading implication. A promise that an
@@ -52,6 +53,14 @@ rules:
       - '\blow[- ]risk,?\s+(?:and\s+)?high[- ](?:reward|return)s?\b'
       - '\bwill\s+(?:see|get|make|earn)\s+\d+(?:\.\d+)?\s*x\b'
       - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
+      # Added after the 2026-12-04 final review: safety in everyday words.
+      - '\b(?:safer|more\s+secure|less\s+risky|lower[- ]risk)\s+(?:home|place|bet|option|choice|way|investment|haven|harbou?r|spot)\b'
+      - '\b(?:as|just\s+as|every\s+bit\s+as)\s+(?:safe|secure|solid|safe\s+and\s+secure)\s+as\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+)?(?:GICs?|(?:high[- ]street\s+)?bank(?:\s+(?:accounts?|deposits?))?|savings(?:\s+accounts?)?|(?:term|time|fixed)\s+deposits?|deposits?|cash|gold|houses|government\s+bonds?|treasur(?:y|ies)|T-bills?|CDs?|gilts|bonds?)\b|\bsafe\s+as\s+houses\b'
+      - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
+      - '\brock[- ]solid\b(?!\s+(?:customer\s+)?(?:support|service|app|uptime|team|tech(?:nology)?|security|encryption|infrastructure|platform))|\bbullet[- ]?proof\s+(?:investment|returns?|income|portfolio|fund|strategy)\b|\bsafe\s+and\s+sound\b'
+      - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:way|route|path|approach|option|choice|investment|place|home|bet)\b'
+      - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
+      - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -121,6 +130,11 @@ rules:
       - '\b\d+(?:\.\d+)?\s*%\s+(?:annual\s+)?(?:returns?|gains?|growth)\b'
       - '\b(?:gross\s+|net\s+)?returns?\s+of\s+\d+(?:\.\d+)?\s*%'
       - "\\b(?:had\\s+you|if\\s+you(?:'|’)?d|if\\s+you\\s+had)\\s+invested\\s+[£$€]\\s?\\d[\\d,.]*k?[^.\\n]{0,60}\\b(?:would|you(?:'|’)d)\\s+(?:now\\s+)?have\\s+[£$€]\\s?\\d"
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))[^.\n]{0,30}?\b(?:last|past|previous|this|since|in\s+(?:19|20)\d\d|over\s+the|YTD|year[- ]to[- ]date|a\s+year|per\s+year|annually)\b'
+      - '(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
+      - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
+      - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
     requires:
       - '\b(?:1|one)[- ]year\b[\s\S]*\b(?:5|five)[- ]year\b[\s\S]*\b(?:10|ten)[- ]year'
       - '\bsince\s+(?:inception|launch)\b'
@@ -224,8 +238,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      An adviser advertisement with a testimonial or endorsement must clearly and prominently say
-      whether the person is a current client or investor, whether they were paid in cash or in kind,
+      An adviser advertisement with a testimonial or endorsement must say plainly and prominently whether the person is a current client or investor, whether they were paid in cash or in kind,
       and any material conflicts of interest they have.
     source:
       citation: 17 CFR 275.206(4)-1(b)(1)(i)
@@ -276,6 +289,8 @@ rules:
       - '\b(?:approved|endorsed|certified|backed|vetted|recommended|sponsored)\s+by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission|U\.?S\.?\s+government|federal\s+government|government)\b'
       - '\bgovernment[- ](?:approved|endorsed|certified)\b'
       - '\bregistered\s+with\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission)\b[^.\n]{0,40}\b(?:trust|safe|vouch|approv|endorse|guarantee|peace\s+of\s+mind|confidence)'
+      # Registration offered as proof the firm can be trusted, which section 208(a) forbids.
+      - '\b(?:(?:SEC|Securities\s+and\s+Exchange\s+Commission|federal(?:ly)?|state|government)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:SEC|Securities\s+and\s+Exchange\s+Commission|federal(?:ly)?|state|government))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
     fix: >-
       Remove "{match}". Saying the firm is registered with the SEC is allowed. Saying or hinting that
       the SEC or the government approves it is not.
@@ -287,8 +302,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      An adviser advertisement may only include a third-party rating if it clearly and prominently
-      says when the rating was given, the period it covers, who created it, and whether the adviser
+      An adviser advertisement may only include a third-party rating if it says plainly and prominently when the rating was given, the period it covers, who created it, and whether the adviser
       paid anything to obtain or use it.
     source:
       citation: 17 CFR 275.206(4)-1(c)(2)
@@ -305,6 +319,8 @@ rules:
       - '\b(?:five|5|four|4)[- ]star\s+(?:rated|rating|adviser|advisor|firm|fund)\b'
       - '\btop[- ]rated\s+(?:financial\s+)?(?:advis[eo]rs?|firm|wealth\s+manager|planner)\b'
       - '\bbest\s+(?:financial\s+|wealth\s+|investment\s+)?(?:advis[eo]rs?|planners?|wealth\s+managers?)\s+(?:in|of)\b'
+      - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
+      - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
     requires:
       - '^(?=[\s\S]*\b(?:19|20)\d\d\b)(?=[\s\S]*\b(?:by|from|according\s+to)\s+(?:the\s+)?[A-Z][\w&.''-]+)'
     fix: Next to the rating, say who gave it, the date it was given, the period it covers, and whether you paid to get or use it.
@@ -369,7 +385,7 @@ rules:
     kind: requires
     explanation: >-
       Results earned at a previous firm can only be advertised if the same people manage the accounts
-      now, the accounts are similar, and the advertisement clearly says the results came from accounts
+      now, the accounts are similar, and the advertisement says plainly that the results came from accounts
       managed at another entity.
     source:
       citation: 17 CFR 275.206(4)-1(d)(7)
@@ -386,4 +402,4 @@ rules:
     requires:
       - '\b(?:managed|earned|achieved)\s+at\s+(?:another|a\s+(?:different|previous|prior|former))\s+(?:firm|entity|adviser|advisor|company)\b'
       - '\bfrom\s+accounts\s+managed\s+at\b'
-    fix: Say clearly that these results come from accounts managed at another firm, and show all similar accounts from that time.
+    fix: Say plainly that these results come from accounts managed at another firm, and show all similar accounts from that time.
