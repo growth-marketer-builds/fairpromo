@@ -280,3 +280,104 @@ rules:
     fix: >-
       Make sure the member firm's name (as on its Form BD) appears prominently, not only in the fine
       print.
+
+  - id: us-finra/past-recommendations
+    title: Points to past picks that made money
+    plain: 'Don''t show off past winning picks.'
+    check: performance-claims
+    severity: high
+    audiences: [retail]
+    explanation: >-
+      A retail communication may not refer to past specific recommendations that were or would have
+      been profitable. It may list all recommendations of the same kind from at least the past year,
+      with prices and dates and the legend FINRA requires.
+    source:
+      citation: FINRA Rule 2210(d)(7)(C)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-04'
+      basis: >-
+        A retail communication or correspondence may not refer, directly or indirectly, to past specific
+        recommendations of the member that were or would have been profitable to any person.
+    patterns:
+      - '\b(?:our|we|my)\s+(?:last\s+\w+\s+|recent\s+|past\s+|top\s+|best\s+)?(?:stock\s+|trade\s+)?(?:picks?|calls?|recommendations?|ideas?|alerts?|signals?)\b[^.\n]{0,60}\b(?:returned|gained|rose|soared|jumped|surged|made|delivered|doubled|tripled|up\s+\d)\b'
+      - '\bwe\s+(?:called|recommended|flagged|picked|spotted|told\s+(?:you|members|subscribers|clients)\s+to\s+buy)\s+\$?[A-Z][\w$.]*\b[^.\n]{0,60}\b(?:at\s+\$\d|before\s+it|rose|gained|soared|jumped|doubled|tripled|up\s+\d)'
+      - '\b(?:if\s+you(?:''|’)d|had\s+you)\s+(?:followed|bought|taken)\s+(?:our|my)\s+(?:picks?|calls?|recommendations?|advice)\b'
+    unlessAnywhere:
+      - 'should\s+not\s+be\s+assumed\s+that\s+recommendations\s+made\s+in\s+the\s+future\s+will\s+be\s+profitable'
+    fix: Remove "{match}", or list every recommendation of the same kind from the past year with the FINRA legend.
+
+  - id: us-finra/fund-performance-costs
+    title: Fund performance without the expense ratio and sales charge
+    plain: 'Show the standard returns, expense ratio and any sales charge.'
+    check: missing-disclosure
+    severity: medium
+    audiences: [retail]
+    kind: requires
+    explanation: >-
+      A retail communication showing a mutual fund's performance must show the standardized
+      performance, the maximum sales charge and the total annual fund operating expense ratio from the
+      prospectus, set out prominently.
+    source:
+      citation: FINRA Rule 2210(d)(5)(A) and (B)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-04'
+      basis: >-
+        Retail communications and correspondence that present non-money market fund open-end management
+        investment company performance data must disclose the standardized performance information, the
+        maximum sales charge imposed on purchases or the maximum deferred sales charge, and the total
+        annual fund operating expense ratio, gross of any fee waivers or expense reimbursements.
+    when:
+      - '\b(?:mutual\s+fund|(?:the\s+)?\w+\s+fund)\b[^.\n]{0,60}\b(?:returned|gained|delivered|grew|was\s+up|is\s+up|up)\s+\d+(?:\.\d+)?\s?%'
+      - '\b\d+(?:\.\d+)?\s?%\s+(?:return|gain|growth)\b[^.\n]{0,40}\b(?:mutual\s+fund|fund)\b'
+    unless:
+      - '\b(?:money\s+market|private|hedge)\s+funds?\b'
+    requires:
+      - '\b(?:gross\s+)?expense\s+ratio\b|\btotal\s+annual\s+(?:fund\s+)?operating\s+expenses?\b'
+    fix: Add the standardized 1-, 5- and 10-year returns, the maximum sales charge and the gross expense ratio from the prospectus, in a prominent box.
+    alsoCheck: Money market and private funds follow different rules.
+
+  - id: us-finra/brokercheck-link
+    title: A broker-dealer web page without a link to BrokerCheck
+    plain: 'Add a link to FINRA BrokerCheck.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    contentTypes: [landing-page]
+    explanation: >-
+      A FINRA member's website must include a readily apparent reference and link to BrokerCheck on the
+      first page meant for retail investors and on any page with a registered person's profile.
+    source:
+      citation: FINRA Rule 2210(d)(8)(A)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-04'
+      basis: >-
+        Each of a member's websites must include a readily apparent reference and hyperlink to
+        BrokerCheck on the initial webpage that the member intends to be viewed by retail investors; and
+        any other webpage that includes a professional profile of one or more registered persons who
+        conduct business with retail investors.
+    when:
+      - '\b(?:member\s+(?:of\s+)?FINRA|FINRA\s+member|broker[- ]dealer|registered\s+representatives?|securities\s+offered\s+through)\b'
+    requires:
+      - '\bBrokerCheck\b'
+    fix: Add "Check the background of this firm on FINRA's BrokerCheck" with a link to brokercheck.finra.org.
+    insert: 'Check the background of our firm and investment professionals on FINRA''s BrokerCheck: brokercheck.finra.org'
+
+  - id: us-finra/finra-review-wording
+    title: Describes FINRA's review in words other than "Reviewed by FINRA"
+    plain: 'Only say "Reviewed by FINRA" or "FINRA Reviewed".'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      A reference to FINRA's review of a communication must be limited to "Reviewed by FINRA" or "FINRA
+      Reviewed". Anything more, such as "FINRA has checked this offer", implies an endorsement.
+    source:
+      citation: FINRA Rule 2210(e)(1)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-04'
+      basis: >-
+        Any reference to the Department's review of a communication is limited to either "Reviewed by
+        FINRA" or "FINRA Reviewed".
+    patterns:
+      - '\bFINRA\s+(?:has\s+|have\s+)?(?:checked|vetted|cleared|signed\s+off|looked\s+at|verified|validated|okayed|ok(?:''|’)d)\b'
+      - '\b(?:checked|vetted|cleared|verified|validated|signed\s+off)\s+by\s+FINRA\b'
+    fix: Remove "{match}", or replace it with exactly "Reviewed by FINRA" if FINRA reviewed it.

@@ -11,10 +11,10 @@ description: >-
   government approval. Pattern checks only catch wording. They cannot judge whether a claim can be
   substantiated or whether the adviser's policies and procedures meet the rule.
 
-# The eCFR blocks automated readers, so the rule wording below was read on 2026-12-02 from the
-# Cornell Legal Information Institute copy of the eCFR
-# (https://www.law.cornell.edu/cfr/text/17/275.206(4)-1, amended through 87 FR 22447, 15 April 2022).
-# The official location is linked on each rule.
+# The first rules below were read on 2026-12-02 from the Cornell Legal Information Institute copy of
+# the eCFR (https://www.law.cornell.edu/cfr/text/17/275.206(4)-1, amended through 87 FR 22447,
+# 15 April 2022). On 2026-12-04 the official eCFR text was read in a browser, and the rules checked
+# on that date were written from it. The official location is linked on each rule.
 rules:
   - id: us-sec/misleading-promises
     title: Guarantee or no-risk claim in an adviser advertisement
@@ -273,3 +273,109 @@ rules:
     fix: >-
       Remove "{match}". Saying the firm is registered with the SEC is allowed. Saying or hinting that
       the SEC or the government approves it is not.
+
+  - id: us-sec/third-party-ratings
+    title: A rating or award without its date and who gave it
+    plain: 'Say who gave the rating, when, and for what period.'
+    check: comparisons-rankings
+    severity: medium
+    kind: requires
+    explanation: >-
+      An adviser advertisement may only include a third-party rating if it clearly and prominently
+      says when the rating was given, the period it covers, who created it, and whether the adviser
+      paid anything to obtain or use it.
+    source:
+      citation: 17 CFR 275.206(4)-1(c)(2)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement may not include any third-party rating, unless the investment adviser clearly
+        and prominently discloses the date on which the rating was given and the period of time upon
+        which the rating was based; the identity of the third party that created and tabulated the
+        rating; and if applicable, that compensation has been provided directly or indirectly by the
+        adviser in connection with obtaining or using the third-party rating.
+    when:
+      - '\b(?:rated|ranked|named|voted|awarded)\s+(?:as\s+)?(?:the\s+)?(?:#\s?1|no\.\s?1|number\s+one|top(?:[- ]\d+)?|best|(?:five|5|four|4)[- ]stars?|a\s+top)\b'
+      - '\b(?:five|5|four|4)[- ]star\s+(?:rated|rating|adviser|advisor|firm|fund)\b'
+      - '\btop[- ]rated\s+(?:financial\s+)?(?:advis[eo]rs?|firm|wealth\s+manager|planner)\b'
+      - '\bbest\s+(?:financial\s+|wealth\s+|investment\s+)?(?:advis[eo]rs?|planners?|wealth\s+managers?)\s+(?:in|of)\b'
+    requires:
+      - '^(?=[\s\S]*\b(?:19|20)\d\d\b)(?=[\s\S]*\b(?:by|from|according\s+to)\s+(?:the\s+)?[A-Z][\w&.''-]+)'
+    fix: Next to the rating, say who gave it, the date it was given, the period it covers, and whether you paid to get or use it.
+    insert: 'Rated [rating] by [name of the third party] on [date], based on [period]. [We paid / did not pay] to obtain or use this rating.'
+
+  - id: us-sec/performance-review-claim
+    title: Says the SEC approved or reviewed the performance figures
+    plain: 'Don''t say the SEC approved or checked your returns.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      An adviser advertisement may not say or imply that the SEC approved or reviewed how its
+      performance was calculated or presented. The SEC does not do this.
+    source:
+      citation: 17 CFR 275.206(4)-1(d)(3)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-04'
+      basis: >-
+        An investment adviser may not include in any advertisement any statement, express or implied,
+        that the calculation or presentation of performance results in the advertisement has been
+        approved or reviewed by the Commission.
+    patterns:
+      - '\b(?:performance|returns?|results?|track\s+record|figures|numbers)\b[^.\n]{0,60}\b(?:approved|reviewed|verified|audited|checked|certified)\s+by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission)\b'
+      - '\bSEC[- ](?:verified|reviewed|audited|checked)\s+(?:performance|returns?|results?|track\s+record)\b'
+    fix: Remove "{match}". If an independent firm verified the figures, name that firm instead.
+
+  - id: us-sec/cherry-picked-performance
+    title: Shows only the best account, holding or part of a portfolio
+    plain: 'Show all similar accounts, or the whole portfolio, not the best.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Showing the return of the best account, or of one part of a portfolio, makes results look better
+      than clients got. Related performance must include all related portfolios unless leaving some out
+      does not make results materially higher, and extracted performance needs the whole portfolio's
+      results offered alongside it.
+    source:
+      citation: 17 CFR 275.206(4)-1(a)(6), (d)(4) and (d)(5)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement may not include or exclude performance results, or present performance time
+        periods, in a manner that is not fair and balanced. An investment adviser may not include in any
+        advertisement any related performance, unless it includes all related portfolios, or any
+        extracted performance, unless the advertisement provides, or offers to provide promptly, the
+        performance results of the total portfolio from which the performance was extracted.
+    patterns:
+      - '\b(?:our|the|my)\s+(?:best|top|strongest|star)[- ]?(?:performing\s+)?(?:client\s+)?(?:account|portfolio|strategy|model|sleeve|fund|pick|holding|position)s?\b[^.\n]{0,40}\b(?:returned|gained|grew|made|delivered|was\s+up|rose|did)\b'
+      - '\b(?:our|the)\s+(?:\w+\s+){0,2}(?:sleeve|holdings?|positions?|allocation|segment|picks?)\s+(?:alone\s+)?(?:returned|gained|grew|delivered|was\s+up|rose)\s+\d'
+    unlessAnywhere:
+      - '\b(?:total|whole|entire|full)\s+portfolio\b[^.\n]{0,60}\b(?:returned|performance|results?|available|on\s+request)\b'
+      - '\ball\s+(?:related|similar|client)\s+(?:accounts|portfolios)\b'
+    fix: Show the results of all similar accounts, or offer the whole portfolio's results next to "{match}".
+
+  - id: us-sec/predecessor-performance
+    title: Track record from a previous firm without saying so
+    plain: 'Say the results were from accounts managed at another firm.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      Results earned at a previous firm can only be advertised if the same people manage the accounts
+      now, the accounts are similar, and the advertisement clearly says the results came from accounts
+      managed at another entity.
+    source:
+      citation: 17 CFR 275.206(4)-1(d)(7)
+      url: https://www.ecfr.gov/current/title-17/chapter-II/part-275/section-275.206(4)-1
+      checked: '2026-12-04'
+      basis: >-
+        An investment adviser may not include in any advertisement any predecessor performance unless
+        the advertisement clearly and prominently includes all relevant disclosures, including that the
+        performance results were from accounts managed at another entity.
+    when:
+      - '\b(?:at|with)\s+(?:my|our|his|her|their)\s+(?:previous|former|prior|old|last)\s+(?:firm|employer|fund|shop|bank|company)\b[^.\n]{0,80}\b(?:returned|returns?|gained|grew|delivered|track\s+record|outperform\w*|beat)\b'
+      - '\b(?:returned|returns?|gained|grew|delivered|track\s+record|outperform\w*|beat)\b[^.\n]{0,80}\b(?:at|with)\s+(?:my|our|his|her|their)\s+(?:previous|former|prior|old|last)\s+(?:firm|employer|fund|shop|bank|company)\b'
+      - '\b(?:before|prior\s+to)\s+(?:founding|launching|starting|joining)\b[^.\n]{0,80}\b(?:returned|returns?|gained|track\s+record|outperform\w*)\b'
+    requires:
+      - '\b(?:managed|earned|achieved)\s+at\s+(?:another|a\s+(?:different|previous|prior|former))\s+(?:firm|entity|adviser|advisor|company)\b'
+      - '\bfrom\s+accounts\s+managed\s+at\b'
+    fix: Say clearly that these results come from accounts managed at another firm, and show all similar accounts from that time.
