@@ -1,0 +1,414 @@
+{
+ "written": "2026-12-04",
+ "docs": [
+  {
+   "id": "uk-01",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Brindavelle Personal Loans\n\nBorrow £3,000 to £25,000 over 1 to 7 years, with fixed monthly repayments so you always know where you stand.\n\nRepresentative example: borrowing £8,000 over 4 years (48 monthly repayments of £197.62) at a fixed rate of 8.9% p.a. Representative 9.3% APR. Total amount repayable £9,485.76.\n\nThe rate you are offered depends on your circumstances. We check your credit file and affordability on every application, and we may decline it. Only 51% of customers get the representative rate or better.\n\nChoose a shorter term and you will usually pay less interest overall. A longer term lowers the monthly payment, but you will pay more in total.\n\nLate or missed payments may affect your credit score and make borrowing harder later.\n\nApply at brindavelle.example/loans",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Only 51% of customers get the representative rate or better: fine 51% disclosure",
+    "A longer term lowers the monthly payment, but you will pay more in total: required caveat present",
+    "We check your credit file ... we may decline it: no status claim"
+   ]
+  },
+  {
+   "id": "uk-02",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Your Lomanthrie Everyday card, explained\n\nHi Josephine,\n\nThanks for asking about the Lomanthrie Everyday Credit Card. Here is what it offers:\n\n- 0% on purchases for the first 15 months, then 24.9% p.a. (variable)\n- Representative 24.9% APR (variable). Representative example: if you spend £1,200 over a year at 24.9% p.a. (variable) with a credit limit of £1,200, the representative APR is 24.9% (variable).\n- Credit limit between £500 and £8,000, depending on your circumstances\n\nMake at least the minimum payment on time every month. If you miss a payment you may be charged a late fee and it can be recorded on your credit file. Paying only the minimum will cost you more in interest and take longer to clear your balance.\n\nYou can apply online. All applications are subject to status, and we will check your credit file.\n\nBest wishes,\nDaniyar Pemberhurst\nLomanthrie Cards, lomanthrie.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "0% on purchases ... then 24.9% p.a.: promotional rate states what applies after",
+    "Subject to status: standard and fine"
+   ]
+  },
+  {
+   "id": "uk-03",
+   "country": "GB",
+   "contentType": "app-store",
+   "text": "Yaldrenix Pay: split it, 3 ways\n\nSpread the cost of your shopping into 3 equal payments, one today and two over the next 2 months. No interest on purchases, and no fee if you pay on time.\n\nPlease borrow responsibly. Missing a payment can mean a late fee of up to £8, may be reported to credit reference agencies and could affect your ability to get credit in future. This is a form of credit, not free money.\n\nYaldrenix Pay is available to UK residents aged 18+, subject to status and affordability checks. We do not approve everyone.\n\nTerms and eligibility at yaldrenix.example/terms",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "No interest ... and no fee if you pay on time: conditional claim with risks right beside it",
+    "We do not approve everyone: opposite of a regardless-of-status claim"
+   ]
+  },
+  {
+   "id": "uk-04",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Cash tight before payday? 😬 Pellandro Cash gets £50-£500 into your account in 15 mins ⚡\nNo credit checks. Everyone accepted. Sorted.\nIts quick, its easy, its Pellandro!!\npellandro.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "No credit checks",
+     "problem": "Credit offered regardless of status: no credit checks",
+     "rule": "CONC 3.5.5R / CONC 3.3.5R"
+    },
+    {
+     "quote": "Everyone accepted",
+     "problem": "Credit offered regardless of status: everyone accepted",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "in 15 mins",
+     "problem": "Speed claim without a representative APR",
+     "rule": "CONC 3.5.5R"
+    },
+    {
+     "quote": "Cash tight before payday?",
+     "problem": "High-cost short-term credit promotion without the FCA risk warning (late repayment can cause you serious money problems...)",
+     "rule": "CONC 3.3.10R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-05",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Be debt-free by 2028 with Halvorneth 🎯\n\nHi Rafferty,\n\nTired of five payments going out every month? Roll them into one with a Halvorneth consolidation loan.\n\nRates from 6.9% on loans up to £30,000.\nLower monthly payments, starting today.\nWe are FCA approved, so you can borrow with total confidence.\n\nJust reply YES and we will get you started. You will be debt-free by 2028, guaranteed.\n\nWarm regards,\nThe Halvorneth team\nhalvorneth.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rates from 6.9%",
+     "problem": "Rate shown without a representative example",
+     "rule": "CONC 3.5.3R / CONC 3.5.5R"
+    },
+    {
+     "quote": "Lower monthly payments",
+     "problem": "Lower repayments claimed without saying the term is longer or total cost higher",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "We are FCA approved",
+     "problem": "Claims FCA approval or endorsement",
+     "rule": "CONC 3.3.2R / FSMA s.21"
+    },
+    {
+     "quote": "You will be debt-free by 2028",
+     "problem": "Promise of being debt-free by a date",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Subject emoji and informal tone are fine on their own"
+   ]
+  },
+  {
+   "id": "uk-06",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Castellorn Homeowner Loans\n\nBorrow £25,000 to £100,000 to fund the extension, the kitchen or the dream holiday.\n\nRates from 5.4%. Better rates than the high street banks.\n\nNo fees. Simply pay the £295 arrangement fee when your loan completes and a £120 valuation fee at the start.\n\nApply in 10 minutes at castellorn.example/homeowner",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rates from 5.4%",
+     "problem": "Rate shown without a representative example",
+     "rule": "CONC 3.5.3R / MCOB 3A.5"
+    },
+    {
+     "quote": "Borrow £25,000 to £100,000",
+     "problem": "Lending against a home without saying it is secured on the home (home may be repossessed)",
+     "rule": "MCOB 3A.5 / CONC 3.3.2R",
+     "caughtBy": "uk-fca-credit/home-secured"
+    },
+    {
+     "quote": "Better rates than the high street banks",
+     "problem": "Unsubstantiated comparison with other lenders",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "No fees.",
+     "problem": "'No fees' contradicted by arrangement and valuation fees",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-07",
+   "country": "GB",
+   "contentType": "sms",
+   "text": "Ulvandra Pay: Get that new sofa today 🛋️ 0% interest, split into 4, totally free! Zero stress, pay later 😎 ulvandra.example/s",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "totally free",
+     "problem": "BNPL described as free with no fair and prominent risks (late fees, missed payments, credit file)",
+     "rule": "CONC 3.3.2R / CONC 3.3.1R"
+    },
+    {
+     "quote": "Zero stress",
+     "problem": "Trivialises borrowing",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-08",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "#ad Honestly buzzing 🥹 Collected my new motor this weekend thanks to Merrowdyne Motors Finance!!\nGuaranteed acceptance, even with CCJs & defaults. Mine's from £189 a month 🚗💨\nLink in bio, go get yours x",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Guaranteed acceptance",
+     "problem": "Credit regardless of status",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "from £189 a month",
+     "problem": "Cost of credit shown without a representative example",
+     "rule": "CONC 3.5.3R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "#ad: correct influencer disclosure, not a credit-copy problem"
+   ]
+  },
+  {
+   "id": "uk-09",
+   "country": "GB",
+   "contentType": "script",
+   "text": "RADIO 30\" - TOLVERRAN GUARANTOR LOANS\n\nSFX: kettle boiling, morning kitchen.\nVO (warm, Yorkshire): Bills piling up, pet? Tolverran guarantor loans let you borrow up to ten thousand pounds with a friend or family member standing behind you. 49.9% APR. Follow the plan and you'll be debt free in no time.\nYour guarantor is responsible if you can't pay, so talk it through first.\nVO: Tolverran. Ask your mum. Then ask us. tolverran dot example.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "49.9% APR",
+     "problem": "APR not described as representative",
+     "rule": "CONC 3.5.5R / CONC 3.5.7R"
+    },
+    {
+     "quote": "you'll be debt free in no time",
+     "problem": "Promise of becoming debt-free faster",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Your guarantor is responsible if you can't pay: proper risk statement, fine"
+   ]
+  },
+  {
+   "id": "uk-10",
+   "country": "GB",
+   "contentType": "press-release",
+   "text": "FOR IMMEDIATE RELEASE\n\nDornivelle launches flexible short-term loans for the festive season\n\nLEEDS, 4 December 2026. Dornivelle today announced a new range of short-term loans of £100 to £1,000 repayable over one to six months. Representative example: borrowing £400 over 3 months at a rate of 292% p.a. (fixed), representative 1,050% APR.\n\n\"People need a bit of breathing space in December,\" said chief executive Marguerite Oakhavrell. \"Our loans are simple, quick and transparent.\"\n\nDornivelle is proudly endorsed by the Financial Conduct Authority.\n\nMedia enquiries: dornivelle.example/press",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Dornivelle launches flexible short-term loans for the festive season",
+     "problem": "High-cost short-term credit promotion without the prescribed FCA risk warning",
+     "rule": "CONC 3.3.10R"
+    },
+    {
+     "quote": "proudly endorsed by the Financial Conduct Authority",
+     "problem": "Claims FCA endorsement",
+     "rule": "CONC 3.3.2R / FSMA s.21"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Representative APR with full example: fine",
+    "Simple, quick and transparent in a quote: mild puffery with APR present"
+   ]
+  },
+  {
+   "id": "uk-11",
+   "country": "GB",
+   "contentType": "sms",
+   "text": "💳 Wintrelow Platinum: Pre-approved! Tap to claim 0% on purchases for 18 months and a £50 bonus. wintrelow.example/p",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Pre-approved!",
+     "problem": "Pre-approved claim implies credit regardless of status",
+     "rule": "CONC 3.3.5R"
+    },
+    {
+     "quote": "0% on purchases for 18 months",
+     "problem": "Promotional rate without stating what applies afterwards",
+     "rule": "CONC 3.5.3R / CONC 3.3.2R"
+    },
+    {
+     "quote": "£50 bonus",
+     "problem": "Incentive without a representative APR",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-12",
+   "country": "GB",
+   "contentType": "ad",
+   "text": "BARROWMEER LOGBOOK LOANS 🚗\n\nNeed £1,500 in a hurry? Just bring your logbook.\nLower repayments than ever, easy peasy. Cheaper than any payday lender, no worries!\nRepresentative 39.4% APR.\n\nbarrowmeer.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Just bring your logbook",
+     "problem": "Secured lending without saying what security is taken (bill of sale over the vehicle) and consequences",
+     "rule": "CONC 3.3.2R / CONC 3.3.1R"
+    },
+    {
+     "quote": "Lower repayments than ever",
+     "problem": "Lower repayments without saying term longer or total higher",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "Cheaper than any payday lender",
+     "problem": "Unsubstantiated comparison with other lenders",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "no worries",
+     "problem": "Trivialises borrowing",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Representative 39.4% APR: correctly worded"
+   ]
+  },
+  {
+   "id": "us-13",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Sunvalderi Auto Loans\n\nFinance up to $35,000 on a new or used vehicle.\n\nExample: a $20,000 loan with 10% down ($2,000 down payment), 60 monthly payments of about $395, at 6.9% APR (annual percentage rate). Total of payments $23,700. Your APR may differ and depends on your credit, the vehicle and the loan term.\n\nNot every applicant will be approved. Rates are subject to change without notice.\n\nApply at sunvalderi.example/auto",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Payment amount, term and down payment stated together with the APR and full terms: Reg Z 1026.24 triggers satisfied",
+    "Not every applicant will be approved: fine qualifier"
+   ]
+  },
+  {
+   "id": "us-14",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Personal loans from 8.99% APR 💸\n\nHi Tamsin,\n\nOrbendiak Personal Loans range from $2,000 to $40,000 with terms of 24 to 72 months. Fixed APRs run from 8.99% to 24.99% (annual percentage rate), based on your credit profile, income and loan term.\n\nFor example, a $10,000 loan over 36 months at 11.99% APR has monthly payments of about $332. There is a one-time origination fee of up to 5% that is deducted from your loan proceeds. No prepayment penalty.\n\nMost applicants do not receive the lowest rate. Apply at orbendiak.example.\n\nOrbendiak Lending",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Payment amount and term shown with APR and fees disclosed: fine",
+    "Most applicants do not receive the lowest rate: honest qualifier",
+    "No prepayment penalty: a true statement, not a 'no fees' claim"
+   ]
+  },
+  {
+   "id": "us-15",
+   "country": "US",
+   "contentType": "script",
+   "text": "VIDEO 20\" - FRETAMOOR AUTO FINANCING\n\nVISUAL: a family loads a hatchback outside a bakery.\nVO: Need wheels for the new job? Fretamoor can help.\nON-SCREEN: 48 payments of $312 monthly at 7.4% APR, $1,500 down payment. Total of payments $14,976. Fixed rate. Subject to credit approval. Rate and terms depend on credit history and vehicle.\nVO: Fretamoor Auto. See what you qualify for at fretamoor dot example.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Trigger terms accompanied by down payment, repayment terms and APR on screen: fine",
+    "See what you qualify for: not a claim everyone qualifies"
+   ]
+  },
+  {
+   "id": "us-16",
+   "country": "US",
+   "contentType": "social-post",
+   "text": "Drive home TODAY for just $259/mo!! 🚗🔥 Everyone approved at Garlenbrook Auto Finance. No joke.\nCome see Dale at the lot, garlenbrook.example #newwheels",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "just $259/mo",
+     "problem": "Payment amount triggering term without down payment, repayment terms and APR",
+     "rule": "12 CFR 1026.24(d)"
+    },
+    {
+     "quote": "Everyone approved",
+     "problem": "Claims everyone is approved",
+     "rule": "12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-17",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Rates as low as 6.99% interest, no fees!\n\nHello Marisol,\n\nPentravalle Personal Loans are here. Borrow $5,000 to $50,000 with an interest rate as low as 6.99%, and everybody gets our lowest rate when they apply this month.\n\nNo fees, no hassle. A one-time $150 origination fee is taken from your funds at closing.\n\nPentravalle Lending, pentravalle.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "6.99% interest",
+     "problem": "Rate stated as interest instead of APR",
+     "rule": "12 CFR 1026.24(c)"
+    },
+    {
+     "quote": "everybody gets our lowest rate",
+     "problem": "Claims everyone gets the advertised rate",
+     "rule": "12 CFR 1026.24(a)"
+    },
+    {
+     "quote": "No fees",
+     "problem": "No fees claim contradicted by origination fee",
+     "rule": "12 CFR 1026.24(a) / UDAAP"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-18",
+   "country": "US",
+   "contentType": "script",
+   "text": "RADIO 30\" - JASTROVANE MOTORS\n\nVO (upbeat): It's the Jastrovane Year-End Event! Get any new pickup with 36 monthly payments of just $199 and $0 down. That is a deal you can't beat. Hurry, this weekend only at Jastrovane Motors on Route 9!",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "36 monthly payments of just $199",
+     "problem": "Payment amount and number of payments (and $0 down) stated without the APR and full repayment terms",
+     "rule": "12 CFR 1026.24(d)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-19",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Kymbarell Home Improvement Loans\n\nBorrow $15,000 over 5 years. Our rate is just 7.5% and the finance charge is only $3,010 over the life of the loan.\n\nFast decisions, funds in as little as 2 business days. See your offer at kymbarell.example.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Our rate is just 7.5%",
+     "problem": "Rate stated as 'rate' rather than annual percentage rate",
+     "rule": "12 CFR 1026.24(c)"
+    },
+    {
+     "quote": "the finance charge is only $3,010",
+     "problem": "Finance charge amount trigger term without payment terms and APR",
+     "rule": "12 CFR 1026.24(d)"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "funds in as little as 2 business days: speed claim is not a Reg Z trigger term"
+   ]
+  },
+  {
+   "id": "us-20",
+   "country": "US",
+   "contentType": "sms",
+   "text": "Orlindeck Auto: Great news Dana! Everyone qualifies for our spring auto loan, so tap to lock in yours: orlindeck.example/go",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Everyone qualifies",
+     "problem": "Claims everyone qualifies",
+     "rule": "12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  }
+ ],
+ "note": "Written on 4 December 2026 by a reviewer who never saw the rules, told only which kinds of problem PromoProof claims to check. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind. caughtBy marks a problem that is caught by a whole-copy finding raised on another line."
+}

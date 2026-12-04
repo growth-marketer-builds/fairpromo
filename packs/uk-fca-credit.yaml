@@ -50,6 +50,9 @@ rules:
       - '\bevery(?:one|body)(?:(?:''|’)s|\s+is)\s+(?:in|accepted|approved)\b'
       - '\b(?:bad|poor|no)\s+credit\?\s*(?:you(?:''|’)?re\s+in|no\s+worries|we\s+say\s+yes)\b'
       - '\bwe\s+say\s+yes\s+(?:to\s+every(?:one|body)|when\s+others\s+say\s+no)\b'
+      - '\bevery(?:one|body)\s+gets\s+(?:a\s+)?(?:yes|approved|accepted|a\s+loan|the\s+loan)\b'
+      - '\byour\s+(?:credit\s+)?(?:score|history|rating|record)\s+(?:doesn(?:''|’)?t|does\s+not|won(?:''|’)?t|will\s+not)\s+matter\b'
+      - '\bno(?:body|\s+one)(?:(?:''|’)s|\s+is|\s+gets)?\s+(?:ever\s+)?turned\s+(?:away|down)\b'
     unless:
       # A soft search that does not affect the credit score is a true feature, not a promise of credit.
       - '\b(?:won(?:''|’)?t|will\s+not|doesn(?:''|’)?t|does\s+not)\s+(?:affect|harm|impact)\s+your\s+credit\s+(?:score|rating|file|record)\b(?![\s\S]*\bguaranteed\b)'
@@ -85,11 +88,12 @@ rules:
     when:
       - '\b\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?(?:APR|p\.?a\.?|interest|(?:interest\s+)?rate|a\s+(?:year|month)|per\s+(?:year|month|annum))\b'
       - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?(?:APR|interest)\b'
-      - '\b(?:APR|interest\s+rate|rate)\s+(?:of|from|at|is)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
+      - '\b(?:APR|interest\s+rates?|rates?)\s+(?:of|from|at|is|are|starting\s+(?:at|from)|as\s+low\s+as)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'
       - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?=[\s\S]*\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR)\b)'
       - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
       - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'
+      - '\b(?:rates?|APR)\s+(?:from|of|at|as\s+low\s+as)\s+(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)\s+point\s+\w+'
       - '\b(?:borrow|get)\b[^.\n]{0,80}?\b(?:re)?pay\s+(?:back\s+)?(?:just\s+|only\s+)?(?:£\d|(?:one|two|three|four|five|six|seven|eight|nine|a)\s+hundred\b|\w+\s+pounds\b)'
     requires:
       - '\brepresentative\s+example\b'
@@ -141,6 +145,8 @@ rules:
       - '\b(?:apply|approved|decision)\s+in\s+(?:\d+|a\s+few|two|five|ten)\s+(?:minutes|seconds)\b'
       - '(?:\b(?:cashback|free\s+gift)|£\d[\d,]*\s+(?:bonus|reward|voucher|gift\s+card|shopping\s+voucher|(?:Amazon\s+|high\s+street\s+)?gift\s+card))\b'
       - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
+      - '\b(?:sorted|approved|accepted|paid\s+out|cash\s+in\s+hand|money\s+in\s+your\s+(?:account|pocket))\s+(?:by|before)\s+(?:teatime|lunch(?:time)?|tonight|tomorrow|bedtime|the\s+weekend)\b'
+      - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|overdrafts?|lend\w*)\b'
     requires:
@@ -180,6 +186,8 @@ rules:
     patterns:
       - '\b(?:instant|same[- ]day|fast|quick|rapid|60[- ]second|one[- ]minute)\s+(?:decisions?|approvals?|payouts?|loans?|cash|money|funding)\b'
       - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
+      - '\b(?:sorted|approved|accepted|paid\s+out|cash\s+in\s+hand|money\s+in\s+your\s+(?:account|pocket))\s+(?:by|before)\s+(?:teatime|lunch(?:time)?|tonight|tomorrow|bedtime|the\s+weekend)\b'
+      - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
       - '\b(?:money|cash|funds)\s+(?:in\s+your\s+account\s+)?(?:today|in\s+minutes|within\s+(?:the\s+)?(?:hour|minutes))\b'
       - '\bcheaper\s+than\b'
       - '(?:\b(?:cashback|free\s+gift)|£\d[\d,]*\s+(?:bonus|reward|voucher|gift\s+card|shopping\s+voucher|(?:Amazon\s+|high\s+street\s+)?gift\s+card))\b'
@@ -202,6 +210,8 @@ rules:
       basis: 'In a financial promotion an APR must be shown as "%APR".'
     patterns:
       - '\bAPR\s*(?:of|:|is|at|=)\s*(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
+    unless:
+      - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
     fix: 'Rewrite "{match}" so the figure comes first, for example "29.9% APR".'
 
   - id: uk-fca-credit/representative-word
@@ -286,6 +296,8 @@ rules:
         total amount payable will be higher.
     patterns:
       - '\b(?:lower|reduce|cut|shrink|halve|slash)\s+(?:your\s+)?(?:monthly\s+)?(?:repayments?|payments?|outgoings)\b'
+      - '\bpay\s+less\s+(?:every|each|a|per)\s+month\b'
+      - '\bstretch\s+(?:it\s+|your\s+loan\s+|the\s+loan\s+)?(?:to|over|out\s+(?:to|over))\s+\d+\s+(?:months|years)\b'
       - '\b(?:one|a\s+single|just\s+one)\s+(?:lower|smaller|easy|affordable|manageable)\s+(?:monthly\s+)?(?:repayment|payment)\b'
       - '\b(?:lower|smaller|reduced)\s+monthly\s+(?:repayments?|payments?)\b'
     unlessAnywhere:
@@ -376,6 +388,8 @@ rules:
     when:
       - '\bsecured\s+(?:loans?|lending|credit|borrowing)\b'
       - '\blogbook\s+loans?\b'
+      - '\b(?:keep|carry\s+on)\s+(?:driving|using)\s+your\s+(?:car|motor|vehicle|van)\b|\byour\s+(?:car|motor|vehicle|van)\s+keeps?\s+(?:on\s+)?(?:rolling|running|driving)\b|\bkeys\s+stay\s+in\s+your\s+pocket\b'
+      - '\b(?:bring|use|with)\s+(?:in\s+)?(?:just\s+)?your\s+(?:car(?:\s+|(?:''|’)s\s+)?)?(?:logbook|V5C?)\b'
     requires:
       - '\bsecured\s+(?:on|against|by)\s+(?:your\s+)?\w+'
       - '\bsecurity\s+(?:is|may\s+be|will\s+be)\s+required\b'
@@ -421,7 +435,7 @@ rules:
       basis: >-
         A firm must ensure that each communication and each financial promotion is accurate.
     alsoWhen:
-      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|£\d[\d,]*(?:\.\d{2})?\s+(?:late\s+|missed\s+payment\s+|monthly\s+|service\s+|account\s+)?(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\bservice\s+fee\b'
+      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|£\d[\d,]*(?:\.\d{2})?\s+(?:[a-z]+\s+){0,2}(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\b(?:fee|charge)\s+of\s+£\d|\bservice\s+fee\b'
     patterns:
       - '\b(?:never\s+any|no|zero|without\s+any)\s+(?:hidden\s+)?fees?\b(?![^.\n]{0,20}\b(?:if|when|as\s+long\s+as|unless)\b)'
       - '\b(?:completely|totally|100\s?%)\s+free\b'
@@ -480,6 +494,7 @@ rules:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+later|pay\s+in\s+(?:3|4|three|four)|BNPL|instal?lments?)\b'
     patterns:
       - '\bworry\s+(?:never|later)\b'
+      - '\b(?:a\s+)?piece\s+of\s+cake\b|\beasy\s+peasy\b|\bno[- ]brainer\b|(?<!\bnot\s)(?<!\bnot\sjust\s)\bfree\s+money\b'
       - '\b(?:no|zero)\s+(?:worries|stress|drama)\b'
       - '\bsort\s+(?:the\s+money|it|the\s+bill)\s+out\s+later\b'
       - '\bforget\s+about\s+(?:paying|the\s+bill|repayments?|the\s+cost)\b'
@@ -508,7 +523,7 @@ rules:
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|consolidat\w*)\b'
     patterns:
-      - '\b(?:become\s+|be\s+|get\s+)?debt[- ]free\s+(?:faster|sooner|quicker|in\s+(?:just\s+)?(?:\d+|a|one|two|three|six|twelve|eighteen)\s+(?:months?|years?|weeks?))\b'
+      - '\b(?:become\s+|be\s+|get\s+)?debt[- ]free\s+(?:faster|sooner|quicker|in\s+(?:just\s+)?(?:\d+|a|one|two|three|six|twelve|eighteen)\s+(?:months?|years?|weeks?)|by\s+(?:20\d\d|next\s+(?:year|summer|christmas)|christmas|the\s+end\s+of\s+(?:the\s+year|20\d\d|\w+)))\b'
       - '\b(?:clear|pay\s+off)\s+(?:your\s+|all\s+your\s+)?debts?\s+(?:faster|sooner|quicker)\b'
     fix: Remove "{match}" unless the example shows it is true, and say if the new term is longer.
 
@@ -533,7 +548,8 @@ rules:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|APR|cards?)\b'
     patterns:
       - '\bnobody\s+(?:on\s+the\s+market\s+|else\s+)?(?:beats|can\s+beat)\s+(?:us|our|that|this|it)\b'
-      - '\bbeats?\s+(?:every|any|all)\s+(?:other\s+)?(?:lenders?|banks?|providers?|cards?|loans?|deals?)\b'
+      - '\bbeats?\s+(?:every|any|all)\s+(?:other\s+)?(?:\w+\s+)?(?:lenders?|banks?|providers?|cards?|loans?|deals?|dealers?|dealerships?|brokers?|quotes?|offers?)\b'
+      - '\b(?:cheapest|lowest[- ]cost|best[- ]value)\s+(?:\w+\s+){0,2}(?:finance|loans?|credit|rates?|deals?|cards?)\s+(?:in\s+(?:Britain|the\s+UK|England|Scotland|Wales|town|the\s+country)|on\s+the\s+(?:market|high\s+street)|anywhere|around)\b'
       - '\b(?:a\s+)?fraction\s+of\s+what\s+you(?:''|’)?d\s+pay\s+elsewhere\b'
       - '\bsave\s+(?:over\s+|up\s+to\s+|more\s+than\s+|at\s+least\s+|around\s+)?£\d[\d,]*\b[^.\n]{0,40}\b(?:compared|than|vs\.?|versus|by\s+switching)\b'
       - '\b(?:cheapest|lowest|best)\s+(?:rates?|deals?|loans?|APRs?)\s+(?:on\s+the\s+market|in\s+the\s+UK|anywhere|around)\b'
@@ -564,6 +580,7 @@ rules:
     when:
       - '\b(?:borrow\w*|loans?|raise|release)\b[^.\n]{0,60}\b(?:against|secured\s+on)\s+(?:your\s+)?(?:home|house|property)\b'
       - '\bhome\s*owner\s+loans?\b|\bsecond[- ]charge\b'
+      - '\b(?:release|unlock|raise|free\s+up)\s+(?:cash|money|equity|funds)\s+(?:from|tied\s+up\s+in)\s+your\s+(?:home|house|property|gaff|pad|place|bricks)\b|\bunlock\s+the\s+equity\b'
     alsoWhen:
       - '\d+(?:\.\d+)?\s?%|£\d'
     requires:

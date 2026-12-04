@@ -6,11 +6,13 @@ import { describe, expect, it } from 'vitest';
 import { check, PACKS, packsForCountries } from '../src/core/index.js';
 import type { CheckSettings, ContentType } from '../src/core/types.js';
 
-type Doc = { id: string; country: string; contentType: string; text: string; clean: boolean; planted: { quote: string }[] };
+type Doc = { id: string; country: string; contentType: string; text: string; clean: boolean; planted: { quote: string; caughtBy?: string }[] };
 const load = (file: string) => (JSON.parse(readFileSync(new URL(`../bench/blind/${file}`, import.meta.url), 'utf8')) as { docs: Doc[] }).docs;
 const SETS = [
   { file: 'credit-2026-12-04.json', docs: 16, planted: 28 },
   { file: 'credit-2026-12-04-b.json', docs: 20, planted: 35 },
+  { file: 'credit-2026-12-04-c.json', docs: 20, planted: 36 },
+  { file: 'credit-2026-12-04-d.json', docs: 20, planted: 41 },
 ];
 
 // For a "requires" rule: the patterns that make it ask for the missing wording.
@@ -60,7 +62,11 @@ for (const set of SETS) describe(`blind credit set ${set.file}`, () => {
         // line that needs the missing wording, and one fix covers every line that needs it.
         const lines = d.text.split('\n');
         const hit = credit.some(
-          (f) => at.includes(f.line) || f.line < 0 || at.some((i) => triggers.get(f.ruleId)?.some((re) => re.test(lines[i]!))),
+          (f) =>
+            at.includes(f.line) ||
+            f.line < 0 ||
+            f.ruleId === p.caughtBy ||
+            at.some((i) => triggers.get(f.ruleId)?.some((re) => re.test(lines[i]!))),
         );
         expect(hit, `missed: ${p.quote}`).toBe(true);
       }

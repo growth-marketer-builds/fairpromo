@@ -39,10 +39,11 @@ rules:
       - '\bdollars?\s+(?:a|per|each|every)\s+(?:month|week)\b'
       - '\b(?:\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight|sixty)\s+(?:easy\s+|low\s+|monthly\s+|weekly\s+|fixed\s+)*(?:payments|installments|instalments)\b'
       - '\b(?:pay\s+(?:it\s+)?(?:back\s+)?over|repay\s+over|terms?\s+(?:of|up\s+to))\s+(?:up\s+to\s+)?\d+\s+(?:months|years)\b'
+      - '\b(?:borrow|loans?\s+of)\s+\$\d[\d,]*\s+(?:over|for)\s+\d+\s+(?:months|years)\b'
       - '(?:\$\d[\d,]*|\b\d+\s?%|\bnothing|\bzero|\bno\s+money)\s+down\b'
-      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charge\s+of\s+\$\d'
+      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charges?\s+(?:of|is|are|totals?|comes\s+to)\s+(?:just\s+|only\s+)?\$\d'
     alsoWhen:
-      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b'
+      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b|\b\d+\s+(?:monthly\s+)?payments\s+of\b|\$0\s+down\b|\bdown\s+payment\b|\bfinance\s+charge'
     requires:
       - '\bannual\s+percentage\s+rate\b'
       - '\bAPR\b'
@@ -78,9 +79,9 @@ rules:
       - '(?:\$|USD\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b'
       - '\bdollars?\s+(?:a|per|each|every)\s+(?:month|week)\b'
       - '(?:\$\d[\d,]*|\b\d+\s?%|\bnothing|\bzero|\bno\s+money)\s+down\b'
-      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charge\s+of\s+\$\d'
+      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charges?\s+(?:of|is|are|totals?|comes\s+to)\s+(?:just\s+|only\s+)?\$\d'
     alsoWhen:
-      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b'
+      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b|\b\d+\s+(?:monthly\s+)?payments\s+of\b|\$0\s+down\b|\bdown\s+payment\b|\bfinance\s+charge'
     requires:
       - '\b(?:\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight|sixty|seventy[- ]two)\s+(?:equal\s+|monthly\s+|weekly\s+|bi-?weekly\s+)*(?:payments|installments|instalments)\b'
       - '\b(?:for|over)\s+\d+\s+(?:months|years)\b'
@@ -118,6 +119,8 @@ rules:
       - '\bwe\s+say\s+yes\s+when\s+others\s+say\s+no\b'
       - '\b(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
       - '\bevery(?:one|body)\s+who\s+applies\s+is\b'
+      - '\bno(?:body|\s+one)(?:(?:''|’)s|\s+is|\s+gets)?\s+(?:ever\s+)?turned\s+(?:away|down)\b'
+      - '\byour\s+(?:credit\s+)?(?:score|history|rating)\s+(?:doesn(?:''|’)?t|does\s+not|won(?:''|’)?t)\s+matter\b'
     unless:
       - '\bnot\s+(?:everyone|all\s+applicants)\b'
     fix: Remove "{match}". Say that approval and rates depend on credit, and who qualifies for the best rate.
@@ -145,7 +148,7 @@ rules:
       - '\b(?:loans?|borrow\w*|financ\w*|lend\w*)\b'
     patterns:
       - '(?<!(?:APR|annual\s+percentage\s+rate)[^.\n]{0,30})\b\d+(?:\.\d+)?\s?%\s*(?:interest(?:\s+rate)?|(?:simple\s+|fixed\s+)?rate|a\s+year|per\s+year|p\.?a\.?)\b(?![^.\n]{0,30}\b(?:APR|annual\s+percentage\s+rate)\b)'
-      - '\b(?:interest\s+rate|rates?)\s+(?:of|from|as\s+low\s+as|starting\s+at)\s+\d+(?:\.\d+)?\s?%(?!\s*(?:APR|annual\s+percentage))'
+      - '\b(?:interest\s+rate|rates?)\s+(?:of|from|as\s+low\s+as|starting\s+at|is|are)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%(?!\s*(?:APR|annual\s+percentage))'
     unless:
       # Savings and deposit rates are not a finance charge.
       - '\b(?:APY|savings|deposits?|CDs?|certificates?\s+of\s+deposit)\b'
@@ -170,6 +173,10 @@ rules:
       - '\b(?:loans?|borrow\w*|financ\w*|lend\w*|credit)\b'
     patterns:
       - '\b(?:as\s+low\s+as|from|starting\s+(?:at|from)|rates?\s+from)\s+\d+(?:\.\d+)?\s?%\s*(?:APR|annual\s+percentage\s+rate)\b'
+    unlessAnywhere:
+      - '\b(?:most|many|not\s+all)\s+(?:applicants|borrowers|customers)\s+(?:do\s+not|don(?:''|’)?t|won(?:''|’)?t|will\s+not)\s+(?:receive|get|qualify\s+for)\b'
+      - '\blowest\s+rates?\s+(?:is|are)\s+(?:only\s+)?(?:for|available\s+(?:only\s+)?to)\b'
+      - '\b(?:rates?|APRs?)\s+(?:depend|are\s+based|is\s+based|vary)\b|\bbased\s+on\s+your\s+credit'
     fix: Keep "{match}" only if you actually offer it, and say who qualifies for it.
 
   - id: us-credit/no-fees-contradicted
@@ -189,7 +196,7 @@ rules:
         If an advertisement for credit states specific credit terms, it shall state only those terms
         that actually are or will be arranged or offered by the creditor.
     alsoWhen:
-      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|\$\d[\d,]*(?:\.\d{2})?\s+(?:late\s+|monthly\s+|service\s+|origination\s+)?(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\b(?:service|origination)\s+fee\b'
+      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|\$\d[\d,]*(?:\.\d{2})?\s+(?:[a-z]+\s+){0,2}(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\b(?:fee|charge)\s+of\s+\$\d|\b(?:service|origination)\s+fee\b'
     patterns:
       - '\b(?:never\s+any|no|zero|without\s+any)\s+(?:hidden\s+)?fees?\b(?![^.\n]{0,20}\b(?:if|when|as\s+long\s+as|unless)\b)'
       - '\b(?:completely|totally|100\s?%)\s+free\b'

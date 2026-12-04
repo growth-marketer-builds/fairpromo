@@ -57,18 +57,21 @@ export function ruleApplies(rule: Rule, settings: CheckSettings, products: Produ
 const PRODUCT_WORDS: Record<Product, string> = {
   crypto: String.raw`\b(crypto\w*|bitcoin|btc|eth(ereum)?|solana|tokens?|tokeni[sz]\w*|stablecoins?|usdt|usdc|defi|nfts?|web3|blockchain|altcoins?|memecoins?|coins?|(virtual|digital)\s+assets?|staking|airdrops?|hodl|on-?chain)\b`,
   // A promise that money will grow, double or be worth more is an investment claim, whatever the copy calls the pot.
-  investments: String.raw`\b(invest\w*|funds?\b(?!\s+(in|into|to|could|will|can|arrive|reach|available|sent|paid|released?|as\s+soon|same|the\s+same|today|tomorrow|next)\b)|portfolios?|shares|(?<!in\s)stocks?|equit(y|ies)|bonds?|isas?|sipps?|pensions?|etfs?|returns?|dividends?|wealth|trading|trade|brokerage|securities|pots?|will\s+(double|triple|\d+x)|(grow|worth)\b[^.\n]{0,25}\d+(\.\d+)?\s?%)`,
+  investments: String.raw`\b(invest\w*|funds?\b(?!\s+(in|into|to|could|will|can|arrive|reach|available|sent|paid|released?|as\s+soon|at\s+(closing|completion)|same|the\s+same|today|tomorrow|next|the|your|a|an|it|this|that|my|our)\b)|portfolios?|shares|(?<!in\s)stocks?|equit(y|ies)|bonds?|isas?|sipps?|pensions?|etfs?|returns?|dividends?|wealth|trading|trade|brokerage|securities|pots?|will\s+(double|triple|\d+x)|(grow|worth)\b[^.\n]{0,25}\d+(\.\d+)?\s?%)`,
   savings: String.raw`\b(savings?|savers?|aer|easy[\s-]access|fixed[\s-]rate\s+(saver|bond|account)s?|(notice|deposit|current)\s+accounts?|interest\s+rates?|deposits?)\b`,
   payments: String.raw`\b(payments?|pay\s+(anyone|friends|in\s+store|online)|send(ing)?\s+money|money\s+transfers?|transfers?|e-?money|debit\s+cards?|prepaid|remittances?|fx|exchange\s+rates?|cards?)\b`,
-  credit: String.raw`\b(loans?|apr|credit\s+cards?|borrow\w*|mortgages?|overdrafts?|bnpl|buy\s+now,?\s+pay\s+later|pay\s+(in\s+(3|4|three|four)|later|monthly)|credit\s+(limit|line|score|check|history)s?|(car|motor|vehicle|0\s?%|interest[- ]free)\s+finance|finance\s+(options?|available|deals?)|financ(e|ing)\s+(your|a|the)\b|financing\s+(provided|offered|through|by)|auto\s+(loans?|credit|financing)|0\s?%\s+on\s+(purchases|balance\s+transfers)|purchase\s+rate|credit\s+(trouble|problems|is\s+subject\s+to\s+status)|subject\s+to\s+status|logbook|guarantor\s+loans?|financing\s+(options?|available|plans?|offers?)|payday|lend(er|ers|ing)|instal?lments?|representative\s+example|balance\s+transfers?|(\$|£)0\s+down|(nothing|zero|no\s+money)\s+down|finance\s+rates?|credit\s+approval|annual\s+percentage\s+rates?|(a|per)\s+month\s+for\s+\d+\s+months|split\s+(it|(the|your|any)(\s+\w+){1,3})\s+(into|over|across)\s+(\d+|three|four|six|twelve)|(interest[- ]free|equal)\s+(payments|instal?ments))\b`,
+  credit: String.raw`\b(loans?|apr|credit\s+cards?|borrow\w*|mortgages?|overdrafts?|bnpl|buy\s+now,?\s+pay\s+later|pay\s+(in\s+(3|4|three|four)|later|monthly)|credit\s+(limit|line|score|check|history)s?|(car|motor|vehicle|0\s?%|interest[- ]free)\s+finance|finance\s+(options?|available|deals?)|financ(e|ing)\s+(your|a|the)\b|financing\s+(provided|offered|through|by)|auto\s+(loans?|credit|financing)|0\s?%\s+on\s+(purchases|balance\s+transfers)|purchase\s+rate|credit\s+(trouble|problems|is\s+subject\s+to\s+status)|subject\s+to\s+status|logbook|guarantor\s+loans?|financing\s+(options?|available|plans?|offers?)|payday|lend(er|ers|ing)|instal?lments?|representative\s+example|balance\s+transfers?|(nothing|zero|no\s+money)\s+down|\d+\s+monthly\s+payments\s+of|down\s+payments?|finance\s+charges?|finance\s+rates?|credit\s+approval|annual\s+percentage\s+rates?|(a|per)\s+month\s+for\s+\d+\s+months|split\s+(it|(the|your|any)(\s+\w+){1,3})\s+(into|over|across)\s+(\d+|three|four|six|twelve)|(interest[- ]free|equal)\s+(payments|instal?ments))\b`,
 };
 
 /** The products the copy seems to promote, from its own words. Empty when it does not say. */
 // Tickers are only read in capitals, so "sol" or "link" in a sentence is not a coin. "$KORA" is a ticker, "$30" is not.
 const TICKERS = /\b(?:BTC|ETH|SOL|XRP|ADA|DOGE|BNB|DOT|AVAX|MATIC|LTC|TRX|SHIB|LINK|TON|PEPE)\b|\$[A-Z]{2,6}\b/;
 
+// "$0 down" starts with a currency sign, which a word boundary never matches after a space.
+const ZERO_DOWN = /(?:\$|£)0\s+down\b/i;
+
 export function detectProducts(text: string): Product[] {
-  return PRODUCTS.filter((p) => re(PRODUCT_WORDS[p]).test(text) || (p === 'crypto' && TICKERS.test(text)));
+  return PRODUCTS.filter((p) => re(PRODUCT_WORDS[p]).test(text) || (p === 'crypto' && TICKERS.test(text)) || (p === 'credit' && ZERO_DOWN.test(text)));
 }
 
 /** What the rules run for: what the person chose, else what the words say, else everything. */
