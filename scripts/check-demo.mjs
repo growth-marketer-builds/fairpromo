@@ -172,7 +172,8 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       p2.on('pageerror', (e) => problems.push(`${where} sign-off file: page error ${e.message}`));
       await p2.goto(url);
       await p2.setInputFiles('#file', { name: d.suggestedFilename(), mimeType: 'application/json', buffer: readFileSync(await d.path()) });
-      await p2.waitForSelector('section[data-step="4"]:not([hidden])');
+      await p2.waitForSelector('section[data-step="3"]:not([hidden])');
+      if (!(await p2.isVisible('#handoff-note'))) problems.push(`${where}: the opened sign-off file does not say who reviewed it last`);
       if (!(await p2.textContent('#handoff-status')).includes('3 earlier decisions')) problems.push(`${where}: the sign-off file lost its decisions`);
       if (!(await p2.textContent('#log-status')).includes('nothing has changed')) problems.push(`${where}: the opened sign-off record does not check out`);
       if ((await p2.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: the opened sign-off file is not shown as signed off`);
@@ -250,10 +251,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.click('.example[data-id="lena-post"]');
     await axePage.locator('details.item:has(.item-title:has-text("exactly as written")) > summary').click();
     await axePage.click('details.item[open] button:has-text("Swap it in for me")');
-    await axePage.click('details.item[open] button:has-text("Not an issue?")');
-    await axePage.click('details.item[open] button:has-text("Rewrite these words")');
+    await axePage.click('details.item[open] button:has-text("Mark as not a problem")');
+    await axePage.click('details.item[open] button:has-text("Edit these words")');
     // While a rewrite is open, Save and Cancel are the only buttons in that item.
-    if (await axePage.isVisible('details.item[open] button:has-text("Not an issue?")')) problems.push(`${where}: other buttons still show while a rewrite is open`);
+    if (await axePage.isVisible('details.item[open] button:has-text("Mark as not a problem")')) problems.push(`${where}: other buttons still show while a rewrite is open`);
     await runAxe('step 3 after fixes');
     await axePage.click('[data-go="2"]');
     await axePage.evaluate(() => document.querySelectorAll('details:not(#reading)').forEach((d) => (d.open = true)));

@@ -302,7 +302,13 @@ rules:
       - '\b(?:token\s+sale|pre-?sale|ICO|IEO|initial\s+(?:coin|exchange)\s+offering|public\s+(?:offer|sale)|airdrop)\b'
       - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
       - '\bnow\s+trading\s+(?:on|at)\b'
-      - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
+      - '\blaunch(?:es|ed|ing)?\s+(?:of\s+)?(?:our|the|its|their)\s+(?:very\s+)?(?:(?:own|new|native|first)\s+)*(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?:token|coin)\b'
+      # A firm's own token: "our own NVL token", "our new token", "token launch", "$NVL is live", "introducing the NVL coin".
+      - '\b(?:our|its|their)\s+(?:very\s+)?(?:own|new|native|first|official)\s+(?:(?:governance|utility|community|platform|reward|loyalty|ecosystem)\s+)?(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)(?:tokens?|coins?)\b(?!\s+(?:swaps?|converter|tracker|lists?|listings|prices?|charts?|search|picker|wallets?|portfolios?|alerts?|feature|section|page))'
+      - '\btoken\s+(?:launch(?:es)?|generation\s+event|offering|drop|presale|listing)\b|\bTGE\b|\bIDO\b|\bfair\s+launch\b|\blaunchpad\b'
+      - '(?:^|[\s(])\$[A-Z][A-Z0-9]{1,9}\s+(?:token\s+)?(?:is\s+)?(?:now\s+)?(?:live|launch(?:es|ing|ed)?|listed|trading|available)\b'
+      - '\b(?:introducing|meet|say\s+hello\s+to|announcing|unveiling|launching|presenting)\s+(?:the\s+|our\s+)?(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)(?:token|coin)\b(?!\s+(?:swaps?|converter|tracker|lists?|prices?|charts?|search|wallets?|feature|section|page))'
+      - '\b(?:token|coin)\s+(?:is\s+)?(?:now\s+)?live\b'
       - '\bwhite\s*paper\b'
     requires:
       - 'has\s+not\s+been\s+reviewed\s+or\s+approved\s+by\s+any\s+competent\s+authority'
@@ -364,7 +370,13 @@ rules:
     when:
       - '\b(?:token\s+sale|pre-?sale|ICO|IEO|initial\s+(?:coin|exchange)\s+offering|public\s+(?:offer|sale)|airdrop)\b'
       - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
-      - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
+      - '\blaunch(?:es|ed|ing)?\s+(?:of\s+)?(?:our|the|its|their)\s+(?:very\s+)?(?:(?:own|new|native|first)\s+)*(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?:token|coin)\b'
+      # A firm's own token: "our own NVL token", "our new token", "token launch", "$NVL is live", "introducing the NVL coin".
+      - '\b(?:our|its|their)\s+(?:very\s+)?(?:own|new|native|first|official)\s+(?:(?:governance|utility|community|platform|reward|loyalty|ecosystem)\s+)?(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)(?:tokens?|coins?)\b(?!\s+(?:swaps?|converter|tracker|lists?|listings|prices?|charts?|search|picker|wallets?|portfolios?|alerts?|feature|section|page))'
+      - '\btoken\s+(?:launch(?:es)?|generation\s+event|offering|drop|presale|listing)\b|\bTGE\b|\bIDO\b|\bfair\s+launch\b|\blaunchpad\b'
+      - '(?:^|[\s(])\$[A-Z][A-Z0-9]{1,9}\s+(?:token\s+)?(?:is\s+)?(?:now\s+)?(?:live|launch(?:es|ing|ed)?|listed|trading|available)\b'
+      - '\b(?:introducing|meet|say\s+hello\s+to|announcing|unveiling|launching|presenting)\s+(?:the\s+|our\s+)?(?:\$?[A-Z][A-Z0-9]{1,9}\s+)?(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)(?:token|coin)\b(?!\s+(?:swaps?|converter|tracker|lists?|prices?|charts?|search|wallets?|feature|section|page))'
+      - '\b(?:token|coin)\s+(?:is\s+)?(?:now\s+)?live\b'
       - '\be-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?\b'
       - '\basset-referenced\s+tokens?\b'
     requires:
@@ -763,13 +775,14 @@ rules:
       past performance is not a reliable guide to the future.
 
   - id: eu-mica/scarcity-pressure
-    title: Scarcity or deadline used to rush buyers
-    plain: 'Don''t rush buyers with scarcity or "last chance" claims.'
+    title: Scarcity, a deadline or a time-limited bonus used to rush buyers
+    plain: 'Don''t rush buyers with deadlines, scarcity or time-limited bonuses.'
     check: incentives
     severity: medium
     explanation: >-
-      Claims that only a few tokens are left or that the chance is gone for good push people to buy
-      before they understand the risks, and are misleading if supply is not really limited. Token
+      Claims that only a few tokens are left, that a bonus ends on Friday, or that people will miss
+      the next rally push them to buy before they understand the risks, and are misleading if the
+      limit is not real. A reward that only runs for a short time works the same way. Crypto
       marketing must be fair, clear and not misleading.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(b) and Article 66(2)
@@ -781,6 +794,16 @@ rules:
       - '\b(?:only|just)\s+(?:a\s+handful|a\s+few|few|\d+)\s+(?:\w+\s+){0,3}(?:left|remaining)\b'
       - '\bgone\s+for\s+good\b|\b(?:last|final)\s+chance\b|\bselling\s+out\s+fast\b|\bwhile\s+(?:stocks|supplies)\s+last\b'
       - "\\b(?:the\\s+)?(?:rally|pump|price|train)\\s+(?:will\\s+not|won(?:'|’)t)\\s+wait\\b|\\bbefore\\s+it(?:'|’)?s\\s+too\\s+late\\b|\\bbefore\\s+it\\s+is\\s+too\\s+late\\b"
+      # A bonus or offer that only runs for a short time: "limited-time bonus", "sign up before Friday", "offer ends tonight".
+      - '\blimited[- ]time\s+(?:only\s+)?(?:bonus(?:es)?|offers?|deals?|rewards?|promo(?:tion)?s?|airdrops?|prices?|discounts?|allocations?|cashback)\b|\b(?:bonus(?:es)?|offers?|rewards?|deals?|promo(?:tion)?s?|cashback)\s+(?:for\s+a\s+limited\s+time|(?:for\s+)?(?:today|this\s+week(?:end)?)\s+only)\b'
+      - '\b(?:sign\s+up|join|register|buy|deposit|act|claim|get\s+in|lock\s+in|grab\s+it)(?:\s+[\w-]+){0,2}?\s+(?:now\s+|today\s+)?(?:before|by)\s+(?:(?:this|next)\s+)?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday|midnight|tonight|tomorrow|the\s+(?:end\s+of\s+(?:the\s+)?(?:day|week|month)|weekend|deadline)|(?:the\s+)?\d{1,2}(?:st|nd|rd|th)?(?:\s+(?:of\s+)?(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*)?|(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)\w*\s+\d{1,2})\b'
+      - '\b(?:offer|bonus|deal|promo(?:tion)?|reward|cashback)\s+(?:ends|closes|expires|runs\s+out)\s+(?:tonight|today|soon|at\s+midnight|(?:on\s+)?(?:Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sunday)|this\s+(?:week(?:end)?|month)|in\s+\d+\s+(?:hours?|days?))\b|\b(?:today|this\s+week(?:end)?)\s+only\b|\bends\s+(?:tonight|at\s+midnight|soon)\b'
+      - "(?<!(?:no\\s+need\\s+to|don(?:'|’)?t|do\\s+not|never)\\s)\\bhurry\\b|\\bact\\s+(?:now|fast|quickly)\\b|\\bdon(?:'|’)?t\\s+miss\\s+out\\b|\\bFOMO\\b|\\btime\\s+is\\s+running\\s+out\\b|\\bnow\\s+or\\s+never\\b|\\b(?:don(?:'|’)?t|do\\s+not)\\s+(?:get|be)\\s+left\\s+behind\\b"
+      # Fear of missing the next rise. "We don't want you to miss our webinar" is not pressure to buy.
+      - '\b(?:don(?:''|’)?t|do\s+not|never)\s+(?:miss|sleep\s+on)\s+(?:out\s+on\s+)?(?:the\s+|this\s+|that\s+|a\s+)?(?:next\s+|coming\s+|upcoming\s+)?(?:big\s+|huge\s+|massive\s+)?(?:bull\s+(?:run|market)|run|rally|pump|moon(?:shot)?|surge|breakout|boom|rocket|wave|leg\s+up|dip|opportunity|chance|boat|train)\b(?!\s+to\s+(?:learn|hear|join|attend|meet|ask|watch|see|read|find\s+out|talk|chat|register))'
+      - '\bmiss(?:ed|ing)?\s+(?:out\s+on\s+)?(?:the\s+)?(?:next|last|first)\s+(?:big\s+)?(?:bull\s+(?:run|market)|run|rally|pump|boom|surge|moon)\b'
+      - "\\bwhile\\s+(?:it(?:'|’)?s|it\\s+is|prices?\\s+(?:is|are)|the\\s+price\\s+is|they(?:'|’)?re|they\\s+are|(?:bitcoin|BTC|ETH|crypto)\\s+is)\\s+(?:still\\s+)?(?:cheap|low|affordable|early|under\\s+[£$€]?\\s?\\d|below\\s+[£$€]?\\s?\\d|on\\s+sale)\\b|\\bwhile\\s+you\\s+still\\s+can\\b"
+      - '\bbefore\s+(?:it|the\s+price|prices?|bitcoin|BTC|ETH|this\s+(?:coin|token))\s+(?:pumps?|moons?|rall(?:y|ies)|explodes?|takes\s+off|skyrockets?|rockets?|goes\s+(?:up|parabolic)|rises?|jumps?)\b|\bbefore\s+the\s+(?:next\s+)?(?:bull\s+run|run|rally|surge|boom|breakout|pump)\b|\b(?:buy|get\s+in|grab|load\s+up|stack|ape\s+in)\b[^.\n]{0,25}?\bbefore\s+the\s+(?:listing|launch)\b'
     fix: Remove "{match}" unless it is literally true, and give people time to read the white paper and the risks.
 
   - id: eu-mica/no-fees-contradicted
@@ -789,9 +812,10 @@ rules:
     check: promissory-language
     severity: medium
     explanation: >-
-      The copy says there are no fees, but also mentions a spread or another charge. A cost hidden in
-      the price is still a cost, so "no fees" is unlikely to be fair, clear and not misleading. MiCA
-      also requires service providers to publish their pricing, costs and fees prominently.
+      The copy says there are no fees, but also mentions a spread or another charge, or says there
+      are no fees at all. A cost hidden in the price, a network fee or a withdrawal charge is still a
+      cost, so "no fees" is unlikely to be fair, clear and not misleading. MiCA also requires service
+      providers to publish their pricing, costs and fees prominently.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2) and Article 66(4)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
@@ -801,8 +825,17 @@ rules:
         available, in a prominent place on their website (Article 66(4)).
     alsoWhen:
       - '\bspreads?\b|\bmark[- ]?ups?\b|\b\d+(?:\.\d+)?\s*%\s+(?:fee|charge|commission|spread)\b'
+      # Other charges named anywhere in the copy. "Network costs are paid by Quillan" is not a charge to the reader.
+      - '\b(?:network|gas|withdrawal|deposit|conversion|FX|currency|card|processing|transaction|transfer|custody|service|platform|inactivity|blockchain|miner|payout)\s+(?:fees?|charges?|costs?)\b(?!\s+(?:are|is|will\s+be)\s+(?:paid|covered|absorbed|waived)\s+by)'
+      - '(?:€|EUR\s?|\$|£)\s?\d[\d.,]*\s+(?:fee|charge)\b|\b(?:fee|charge)\s+of\s+(?:€|EUR\s?|\$|£)?\s?\d|\b(?:fees?|charges?)\s+(?:may\s+|will\s+|still\s+)?apply\b|\bsmall\s+(?:fee|charge)\b'
+      # "No fees at all" is a claim about every charge, so it is read whatever else the copy says.
+      - '\b(?:no|zero)\s+(?:\w+\s+)?(?:fees?|charges?|commissions?|costs?)\s*,?\s+(?:at\s+all|whatsoever|of\s+any\s+kind)\b'
     patterns:
-      - '\b(?:no|zero)\s+(?:trading\s+)?(?:fees?|charges?|commissions?)\b(?:,?\s+(?:ever|at\s+all|whatsoever))?|\b(?:fee|commission)[- ]free\b'
+      - '\b(?:no|zero)\s+(?:trading\s+)?(?:fees?|charges?|commissions?)\b(?:,?\s+(?:ever|at\s+all|whatsoever|of\s+any\s+kind))?|\b(?:fee|commission)[- ]free\b'
+    unless:
+      # The same line says what still costs money, or the claim is about one free step.
+      - '\b(?:other|some|network|withdrawal|card|conversion)\s+(?:fees?|charges?|costs?)\s+(?:may\s+|still\s+|will\s+)?apply\b|\bspread\s+(?:of\s+[^\n]{1,30}?\s+)?applies\b'
+      - '\b(?:fees?|charges?|commissions?)(?:\s+at\s+all)?\s+(?:on|for|to|when\s+you)\s+(?:(?:your|bank|card|SEPA)\s+)?(?:deposits?|depositing|withdraw\w*|open(?:ing)?|sign(?:ing)?\s+up|join(?:ing)?|transfer(?:s|ring)?\s+in)\b'
     fix: >-
       Replace "{match}" with the real cost, for example "No trading fee. A spread of up to 1.2%
       applies", with the spread as prominent as the claim.

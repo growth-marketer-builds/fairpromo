@@ -31,7 +31,16 @@ export function approvalLogPdf(
   const bottom = doc.internal.pageSize.getHeight() - margin;
   let y = margin;
 
-  const write = (text: string, size = 10, style: 'normal' | 'bold' = 'normal', gap = 4) => {
+  // The built-in PDF font only has Western European letters, so an emoji or other symbol would print
+  // as junk. Those show as [symbol] instead, and the record says so. The fingerprint is of the real text.
+  let swapped = false;
+  const printable = (t: string) =>
+    t.replace(/[^\x09\x0a\x0d\x20-\x7e\xa0-\xff\u2018\u2019\u201c\u201d\u2013\u2014\u2022\u2026\u20ac\u2122]+/gu, () => {
+      swapped = true;
+      return '[symbol]';
+    });
+  const write = (raw: string, size = 10, style: 'normal' | 'bold' = 'normal', gap = 4) => {
+    const text = printable(raw);
     doc.setFont('helvetica', style).setFontSize(size);
     for (const line of doc.splitTextToSize(text, width) as string[]) {
       if (y + size > bottom) {
@@ -105,6 +114,7 @@ export function approvalLogPdf(
   }
 
   write(LOG_LIMITS, 8, 'normal', 6);
+  if (swapped) write('Emoji and other symbols the PDF font cannot show are printed as [symbol]. The fingerprints are of the real text.', 8);
   write(DISCLAIMER, 8);
   return doc;
 }

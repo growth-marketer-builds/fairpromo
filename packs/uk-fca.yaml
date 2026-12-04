@@ -200,7 +200,7 @@ rules:
       # An account statement or service message to an existing customer is not a promotion.
       - '^(?![\s\S]*\b(?:invest\s+(?:now|today)|top\s+up|sign\s+up|open\s+an?\s+account|join|buy|offer|bonus|returns?\s+of)\b)[\s\S]*\byour\s+(?:monthly\s+|quarterly\s+|annual\s+|yearly\s+)?(?:statement|tax\s+certificate|contract\s+note)\s+(?:is|for)\b'
     # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
-    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording]
+    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording, uk-fca/crypto-warning-reworded]
     fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
     insert: 'Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.'
 
@@ -242,35 +242,46 @@ rules:
       can fall. Avoid making the yield the only thing the reader sees.
 
   - id: uk-fca/regulated-unregulated-mix
-    title: FCA regulation mentioned alongside products the FCA may not regulate
+    title: FCA named as regulator next to products the FCA may not regulate
     plain: 'Don''t imply the FCA covers products it may not regulate.'
     check: missing-disclosure
     severity: medium
     products: []
-    kind: requires
     explanation: >-
       If a promotion names the FCA as regulator and also refers to things the FCA does not regulate,
-      such as most cryptoassets, it should say which parts are not regulated.
+      such as most cryptoassets, it should say which parts are not regulated. Most UK crypto firms are
+      only registered with the FCA to check for money laundering. That does not mean the FCA
+      regulates their crypto services, so calling such a firm "FCA authorised" or "FCA regulated"
+      tells readers they have protections they do not have.
     source:
-      citation: FCA Handbook COBS 4.2.4G(4)
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.4G(4)
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
-        A financial promotion that names the FCA, PRA or both as its regulator and refers to matters
-        not regulated by either should make clear that those matters are not regulated.
-    when:
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). A financial promotion that names the FCA, PRA or both as its regulator
+        and refers to matters not regulated by either should make clear that those matters are not
+        regulated (4.2.4G(4)).
+    # The line that names the FCA is flagged, so the reader sees which claim to fix.
+    patterns:
       # "Registered with the FCA for anti money laundering purposes" says what the registration is for, so it is not read as regulation.
-      - '(?:\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed|registered)\b|\b(?:registered|regulated|authori[sz]ed)\s+with\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b)(?![^.\n]{0,40}\b(?:anti[- ]?money[- ]laundering|money[- ]laundering|AML|MLRs?)\b)'
+      - '(?:\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed|registered|licen[sc]ed|supervised)\b|\b(?:registered|regulated|authori[sz]ed|licen[sc]ed|supervised)\s+(?:and\s+(?:regulated|authori[sz]ed|supervised)\s+)?(?:with|by|under)\s+the\s+(?:UK(?:''|’)?s?\s+)?(?:FCA|Financial\s+Conduct\s+Authority)\b|\b(?:an?\s+)?FCA\s+(?:licen[sc]e|authori[sz]ation)\b)(?![^.\n]{0,40}\b(?:anti[- ]?money[- ]laundering|money[- ]laundering|AML|MLRs?)\b)'
     # Only when the copy also mentions something the FCA may not regulate.
     alsoWhen:
       - '\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|NFTs?|DeFi|staking|memecoins?|altcoins?|property\s+development|loan\s+notes?|mini[- ]bonds?|unregulated)\b'
-    requires:
+    # A line anywhere that says what is not regulated answers the rule.
+    unlessAnywhere:
       - '\bnot\s+(?:regulated|covered)\b'
       - '\bunregulated\b'
       - '\bnot\s+protected\b'
+    unless:
+      # "Money Laundering Regulations" said before the FCA, on the same line.
+      - '\b(?:anti[- ]?money[- ]laundering|money[- ]laundering|AML|MLRs?)\b[^.\n]{0,60}\b(?:FCA|Financial\s+Conduct\s+Authority)\b'
     fix: >-
-      Say clearly which products or services are not regulated by the FCA, for example
-      "Cryptoassets are not regulated by the FCA" if that applies.
+      Next to "{match}", say clearly which products or services are not regulated by the FCA, for
+      example "Cryptoassets are not regulated by the FCA" if that applies. If the firm is only
+      registered for money laundering checks, don't call it authorised or regulated: say "registered
+      with the FCA under the Money Laundering Regulations".
 
   # Past and future performance (retail)
   - id: uk-fca/past-performance-warning
@@ -457,6 +468,11 @@ rules:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
     requires:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
+    # For this kind of check, unless is read across the whole copy. A warning that is there but reworded
+    # is shown on its own line by uk-fca/crypto-warning-reworded, so the full warning is not added twice.
+    unless:
+      - "\\b(?:don(?:'|’)?t|do\\s+not|never)\\s+(?:invest|buy|trade|put|spend|stake|risk)\\b[^.\\n]{0,40}?\\bunless\\s+(?:you(?:'|’)?re|you\\s+are)\\s+(?:\\w+\\s+){0,2}?(?:prepared|ready|willing|happy|able|comfortable|okay|OK)\\s+to\\s+lose\\b"
+      - "\\b(?:don(?:'|’)?t|do\\s+not|never)\\s+(?:invest|buy|trade|put|spend|stake|risk)\\b[^.\\n]{0,40}?\\bunless\\s+you\\s+can\\s+(?:afford|accept)\\s+(?:to\\s+)?(?:lose|losing)\\s+(?:it\\s+all|all|everything|the\\s+lot)\\b"
     fix: >-
       Add the prescribed risk warning exactly as written. On a website or app, keep it fixed at the
       top of the screen in its own box, in bold. In a social post or email, put it first. If the
@@ -499,6 +515,36 @@ rules:
       Replace "{match}" with the prescribed warning, word for word. Note that the crypto version
       says "you should not expect to be protected", not "unlikely to be protected".
     insert: 'Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk investment and you should not expect to be protected if something goes wrong.'
+
+  - id: uk-fca/crypto-warning-reworded
+    title: Crypto risk warning is there but reworded
+    plain: 'Use the exact words of the FCA''s crypto warning.'
+    check: missing-disclosure
+    severity: medium
+    explanation: >-
+      The copy has a line close to the FCA's crypto risk warning, such as "Don't put money in crypto
+      unless you're prepared to lose it all" or "Do not invest unless you are prepared to lose all
+      your money". The warning is prescribed, so it must use the exact words. Change this line
+      rather than adding the warning a second time.
+    source:
+      citation: FCA Handbook COBS 4.12A.10R and COBS 4.12A.11R(1)(d)
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/12A.html
+      checked: '2026-12-04'
+      basis: >-
+        Don’t invest unless you’re prepared to lose all the money you invest. This is a high-risk
+        investment and you should not expect to be protected if something goes wrong.
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
+    patterns:
+      - "\\b(?:don(?:'|’)?t|do\\s+not|never)\\s+(?:invest|buy|trade|put|spend|stake|risk)\\b[^.\\n]{0,40}?\\bunless\\s+(?:you(?:'|’)?re|you\\s+are)\\s+(?:\\w+\\s+){0,2}?(?:prepared|ready|willing|happy|able|comfortable|okay|OK)\\s+to\\s+lose\\b[^.!\\n]*"
+      - "\\b(?:don(?:'|’)?t|do\\s+not|never)\\s+(?:invest|buy|trade|put|spend|stake|risk)\\b[^.\\n]{0,40}?\\bunless\\s+you\\s+can\\s+(?:afford|accept)\\s+(?:to\\s+)?(?:lose|losing)\\s+(?:it\\s+all|all|everything|the\\s+lot)\\b[^.!\\n]*"
+    # Extra plain-English risk lines are fine once the prescribed warning is there in full.
+    unlessAnywhere:
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
+    fix: >-
+      Replace "{match}" with the prescribed words exactly: "Don’t invest unless you’re prepared to
+      lose all the money you invest." Keep the second sentence word for word too.
 
   - id: uk-fca/learn-more-link
     title: Digital crypto promotion without the "Take 2 mins to learn more" link
@@ -561,6 +607,9 @@ rules:
       - '\b(?:cheaper|lower[- ]cost|better(?:\s+value)?|faster|safer|higher|bigger|smarter|easier)\s+than\s+(?:every|any|all)\s+(?:(?:the\s+)?other\s+)?(?:\w+\s+){0,2}?(?:platforms?|brokers?|providers?|banks?|apps?|firms?|exchanges?|ISAs?|funds?|accounts?|competitors?|rivals?|lenders?|one|else|rest)\b'
       - "\\b(?:no(?:body|\\s+one|\\s+other\\s+(?:platform|broker|provider|app|bank|firm|exchange))|nothing)\\s+(?:else\\s+)?(?:is\\s+)?(?:beats?|cheaper|better|comes\\s+close|can\\s+(?:beat|match))\\b|\\b(?:unbeatable|can(?:'|’)?t\\s+be\\s+beaten)\\b|\\bbeats?\\s+(?:all|every)\\s+(?:the\\s+)?(?:others?|rest|competition)\\b"
       - '\b(?:the\s+)?(?:best|cheapest|lowest|highest|top(?![- ]?up)|leading|biggest|fastest|safest)\b(?:\s+[\w-]+){0,3}?\s+(?:on\s+the\s+market|in\s+the\s+(?:UK|country|business|industry|market)|in\s+Britain|anywhere|around|out\s+there)\b'
+      # "The only exchange with zero fees", "the UK's only app that pays you": being the only one is a comparison with every rival.
+      # "The only app I use" or "you are the only one with your keys" claim nothing about rivals.
+      - '\b(?:the|(?:UK|world|country|Britain|Europe)(?:''|’)s)\s+only\s+(?:[\w-]+\s+){0,2}?(?:exchanges?|platforms?|apps?|brokers?|providers?|banks?|wallets?|firms?|compan(?:y|ies)|ISAs?|SIPPs?|funds?|accounts?|lenders?|services?)\s+(?:in\s+the\s+(?:UK|country|market|world)\s+)?(?:with|offering|giving|paying|charging|letting|that\s+(?:offers?|gives?|pays?|charges?|lets?|has|have|doesn(?:''|’)?t|don(?:''|’)?t)|to\s+(?:offer|give|pay|charge|let))\b[^.\n]{0,60}'
     unless:
       # "According to our chief executive" is an opinion from inside the firm, not a source.
       - '\b(?:source|according\s+to(?!\s+(?:(?:our|the|its|their|my)\s+(?:own\s+)?(?:chief|CEO|founders?|boss|team|staff|managing|MD|directors?|head|chair\w*|spokes\w+|people|customers|users|members)\b|us\b))|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
@@ -665,7 +714,55 @@ rules:
     patterns:
       - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now|loading\s+up\s+on|get\s+in\s+early|before\s+the\s+(?:halving|listing|launch|pump))\b'
       - '\b(?:zero|no|0%|free\s+of)\s+(?:trading\s+|staking\s+|deposit\s+)?(?:fees?|commission|charges?)\b[^.\n]{0,40}?\b(?:this\s+(?:week|weekend|month)|until\s+\w+|today|for\s+a\s+limited\s+(?:time|period)|for\s+(?:the\s+first\s+)?\d+\s+(?:days|weeks|months))'
+      # Fear of missing the next rise: "don't miss the next bull run", "missed the last rally?".
+      # "We don't want you to miss our webinar" or "don't miss the chance to learn" are not pressure to buy.
+      - '\b(?:don(?:''|’)?t|do\s+not|never)\s+(?:miss|sleep\s+on)\s+(?:out\s+on\s+)?(?:the\s+|this\s+|that\s+|a\s+)?(?:next\s+|coming\s+|upcoming\s+)?(?:big\s+|huge\s+|massive\s+)?(?:bull\s+(?:run|market)|run|rally|pump|moon(?:shot)?|surge|breakout|boom|rocket|wave|leg\s+up|dip|opportunity|chance|boat|train)\b(?!\s+to\s+(?:learn|hear|join|attend|meet|ask|watch|see|read|find\s+out|talk|chat|register))'
+      - '\bmiss(?:ed|ing)?\s+(?:out\s+on\s+)?(?:the\s+)?(?:next|last|first)\s+(?:big\s+)?(?:bull\s+(?:run|market)|run|rally|pump|boom|surge|moon)\b'
+      # "Last chance to get in", "before it is too late", "while it's still cheap", "before it moons".
+      - '\bbefore\s+it\s+is\s+too\s+late\b|\btime\s+is\s+running\s+out\b|\bnow\s+or\s+never\b'
+      - "\\bwhile\\s+(?:it(?:'|’)?s|it\\s+is|prices?\\s+(?:is|are)|the\\s+price\\s+is|they(?:'|’)?re|they\\s+are|(?:bitcoin|BTC|ETH|crypto)\\s+is)\\s+(?:still\\s+)?(?:cheap|low|affordable|early|under\\s+[£$€]?\\s?\\d|below\\s+[£$€]?\\s?\\d|on\\s+sale)\\b|\\bwhile\\s+you\\s+still\\s+can\\b"
+      - '\bbefore\s+(?:it|the\s+price|prices?|bitcoin|BTC|ETH|this\s+(?:coin|token))\s+(?:pumps?|moons?|rall(?:y|ies)|explodes?|takes\s+off|skyrockets?|rockets?|goes\s+(?:up|parabolic)|rises?|jumps?)\b|\bbefore\s+the\s+(?:next\s+)?(?:bull\s+run|run|rally|surge|boom|breakout)\b'
+      - "\\b(?:don(?:'|’)?t|do\\s+not)\\s+(?:get|be)\\s+left\\s+behind\\b|\\b(?:these|this|today(?:'|’)s)\\s+prices?\\s+won(?:'|’)?t\\s+last\\b|\\bwon(?:'|’)?t\\s+stay\\s+(?:this\\s+)?(?:cheap|low)\\b"
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
+
+  - id: uk-fca/no-fees-claim
+    title: '"Zero fees" or "commission free" with no word on other charges'
+    plain: 'Don''t say "no fees" unless you say what people still pay.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Crypto and investment platforms usually earn from something even when there is no trading fee:
+      a spread in the price, a currency conversion charge, a network or withdrawal fee. A bare "zero
+      fees" or "commission free" tells readers it costs nothing, which is unlikely to be fair, clear
+      and not misleading. Say what the claim covers and that other charges apply, on the same line.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and FCA FG24/1 paras 2.22 and 2.32
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (COBS 4.2.1R). Firms should ensure that consumers will be presented with a
+        balanced view of the benefits and risks (FG24/1 para 2.22). Consumers are informed not only
+        of the potential benefits but also of the relevant risks (FG24/1 para 2.32).
+    patterns:
+      - '\b(?:zero|no|nil|0%?)\s+(?:trading\s+|transaction\s+|platform\s+|account\s+|dealing\s+|exchange\s+)?(?:fees?|commissions?|charges)\b(?!\s+(?:from|to\s+(?:us|advisers?)|is\s+paid))(?:,?\s+(?:ever|at\s+all|whatsoever|of\s+any\s+kind))?'
+      - '\b(?:fee|commission|charge)[- ]free\b'
+      - '\bfree\s+(?:trading|trades|investing)\b|\b(?:trade|invest|buy\s+crypto|buy\s+bitcoin)\s+for\s+free\b'
+    unless:
+      # The line says what the claim covers or that other charges apply.
+      - '\b(?:fees?|charges?|costs?)\s+(?:may\s+|still\s+|will\s+|can\s+)?apply\b|\bspreads?\b|\bmark[- ]?ups?\b|\bsee\s+(?:our\s+|all\s+)?(?:fees|charges|pricing|costs)\b|\bexcept\b|\bexcluding\b'
+      - '\b(?:FX|currency|conversion|network|withdrawal|card|exchange\s+rate)\s+(?:fees?|charges?|costs?|margin)\b'
+      # A narrow claim about one free step, such as "no fees on deposits" or "no fee to open an account".
+      - '\b(?:fees?|charges?|commissions?)\s+(?:on|for|to|when\s+you)\s+(?:(?:your|bank|card|cash)\s+)?(?:deposits?|depositing|pay(?:ing)?\s+in|withdraw\w*|tak(?:e|ing)\s+(?:your\s+)?money\s+out|top(?:ping)?[- ]?ups?|transfer(?:s|ring)?\s+in|open(?:ing)?|sign(?:ing)?\s+up|join(?:ing)?|switch\w*)\b'
+      # The line gives the fee that does apply, such as "Fees are 0.45% a year".
+      - '\b(?:fees?|charges?|costs?)\s+(?:are|is|of)\s+(?:just\s+|only\s+)?[£$€]?\s?\d'
+      # Read by uk-fca/incentives or uk-fca/time-pressure: a free first trade or a fee holiday.
+      - '\b(?:fees?|commission|charges?)\s+(?:on|for)\s+(?:your\s+)?first\b|\b(?:this\s+(?:week|weekend|month)|for\s+a\s+limited\s+(?:time|period)|until\s+\w+day)\b'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:\\w+\\s+){0,2}(?:free|fee[- ]free)\\b"
+    fix: >-
+      Replace "{match}" with what is actually free and what still costs money, for example "No
+      trading fee. A spread of up to 1% applies to each trade." Keep the charges as prominent as the
+      claim.
 
   - id: uk-fca/crypto-derivatives-retail
     title: Crypto derivatives or leverage marketed to retail customers
