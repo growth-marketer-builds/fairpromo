@@ -1,5 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="PromoProof">
-  <rect width="64" height="64" rx="14" fill="#1b3558"/>
-  <path d="M21 51V13h12.5a13.5 13.5 0 0 1 0 27H21" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linejoin="round"/>
-  <path d="M29.5 27l3.2 3.2 6-6.5" fill="none" stroke="#3ccf86" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="FairPromo">
+  <rect width="64" height="64" rx="14" fill="#4a1d4f"/>
+  <path d="M12 21.5a4 4 0 0 1 4-4h26.5l11 14.5-11 14.5H16a4 4 0 0 1-4-4z" fill="none" stroke="#ffffff" stroke-width="4" stroke-linejoin="round"/>
+  <circle cx="43.5" cy="32" r="2.6" fill="#ffffff"/>
+  <path d="M21 27.5h12M21 36.5h12" stroke="#f2b233" stroke-width="5" stroke-linecap="round"/>
 </svg>

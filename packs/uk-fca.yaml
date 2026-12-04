@@ -41,6 +41,9 @@ rules:
       - '\bregulated\s+and\s+(?:secure|safe)\b'
       - '\bin\s+safe\s+hands\b'
       - '\b(?:covered|protected)\s+by\s+(?:the\s+)?(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      # The same claim, said the other way round or with a different verb.
+      - '\bFSCS[- ](?:covered|protected|backed|insured|guaranteed)\b'
+      - '\b(?:backed|insured|guaranteed|underwritten)\s+by\s+(?:the\s+)?(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
       - '\b(?:coins?|crypto(?:assets?)?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|funds|money|investments?|portfolio)\s+(?:is|are)\s+(?:fully\s+|100%\s+)?insured\b'
       - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|backed|guaranteed|endorsed)\b'
       - '\b(?:safe|secure)\s+and\s+regulated\b'
@@ -57,12 +60,20 @@ rules:
       - '\b(?:not|never)\s+(?:a\s+|any\s+)?guarantee'
       - "\\b(?:does|do|did|will|can|could)(?:\\s+not|n(?:'|’)?t)\\s+guarantee"
       - '\bcannot\s+guarantee'
-      - "(?:nothing|none\\s+of\\s+this)\\s+is\\s+guaranteed"
+      - "(?:nothing|none\\s+of\\s+(?:this|it|these|our|the))\\s+(?:\\w+\\s+){0,3}?(?:is|are)\\s+guaranteed"
       - "(?:is|are)n(?:'|’)?t\\s+guaranteed"
       - "(?:never|cannot|can(?:'|’)?t)\\s+(?:be\\s+)?guaranteed"
+      # "Not covered by the FSCS" is a warning, not a claim.
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:\\w+\\s+){0,2}(?:covered|protected)\\s+by\\s+(?:the\\s+)?FSCS\\b|\\bno\\s+FSCS\\s+(?:cover|protection)\\b"
       # Deposit protection by the compensation scheme is a fact the copy may state, if it is true.
       # Only for cash: FSCS cover says nothing about crypto or investment losses, so those lines are still checked.
-      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|innovative\s+finance|stocks\s+and\s+shares|P2P|peer[- ]to[- ]peer|loans?|bonds?|property)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      # The line has to say it is about cash, so "it's FSCS covered" in a stablecoin video is still read.
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|stablecoins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|innovative\s+finance|stocks\s+and\s+shares|P2P|peer[- ]to[- ]peer|loans?|bonds?|property)\b)(?=[^\n]*\b(?:deposits?|depositors?|savings?|savers?|cash|(?:current|bank|savings)\s+accounts?|banks?|building\s+societ(?:y|ies)|AER)\b)[^\n]*\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+      # A correct investment FSCS line: it gives the limit, says it only pays if the firm fails, and says
+      # it does not cover market falls. Never for crypto, P2P or loans, which the scheme does not cover.
+      - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|stablecoins?|P2P|peer[- ]to[- ]peer|loans?|innovative\s+finance)\b)(?=[^\n]*\bup\s+to\s+£\s?\d)(?=[^\n]*\b(?:if|should|when)\s+(?:we|the\s+firm|it|they|the\s+provider|the\s+platform|[A-Z]\w+)\s+(?:fails?|goes?\s+bust|collapses?|becomes?\s+insolvent|(?:stops?|ceases?)\s+trading))(?=[^\n]*\bnot\s+(?:for|against|cover\w*)\s+(?:any\s+)?(?:falls?|drops?|losses?|investment\s+losses|market\s+(?:falls?|losses|movements))(?:\s+in\s+(?:the\s+)?(?:market\s+)?value)?)[^\n]*\bFSCS\b'
+      # A line that overstates FSCS cover is read by uk-fca/fscs-overstated, so it is not reported twice.
+      - '\bFSCS\b[^.\n]{0,80}\b(?:no\s+(?:upper\s+)?(?:limit|cap|ceiling|maximum)|unlimited|uncapped)\b'
       # A fixed interest rate on a cash savings account is a true feature, not a promise about an investment.
       - '^(?![^\n]*\b(?:crypto\w*|bitcoin|BTC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?|invest(?:ing|ment|ments)?|shares|stocks|funds?|portfolio|returns?)\b)(?![^\n]*\b(?:capital|money|savings|deposits?)\s+(?:is|are)\s+guaranteed)[^\n]*\b(?:guaranteed\s+(?:fixed\s+)?(?:interest\s+)?rate|(?:interest\s+)?rates?\s+(?:is|are)\s+(?:fixed\s+and\s+)?guaranteed)\b'
     fix: >-
@@ -134,7 +145,8 @@ rules:
       - '\bpast\s+performance\s+is\s+an?\s+(?:good|reliable|strong|great)\s+(?:guide|indicator)\b'
       - '\bnever\s+(?:fallen|dropped|lost\s+value|gone\s+down)\b'
       - '\b(?:whatever|no\s+matter\s+what)\s+(?:the\s+)?markets?\s+(?:does|do)\b|\bregardless\s+of\s+(?:the\s+)?markets?\b'
-      - '\bas\s+safe\s+as\s+(?:a\s+)?(?:bank|cash|savings|deposits?|government\s+bonds?)\b'
+      # Safety compared with a bank or cash, however it is put: "as safe as money in your bank", "safer than the bank".
+      - '\b(?:(?:just|every\s+bit|basically)\s+)?(?:as\s+(?:safe|secure)\s+as|safer\s+than|more\s+secure\s+than|no\s+riskier\s+than|(?:just\s+)?as\s+good\s+as\s+cash\s+in)\s+(?:(?:keeping\s+)?(?:it|your\s+money|money|cash|savings)\s+(?:in|at|under)\s+)?(?:(?:a|the|your|any|an?\s+ordinary)\s+)?(?:high[- ]street\s+)?(?:bank(?:\s+(?:accounts?|deposits?))?|cash|savings(?:\s+accounts?)?|deposits?|government\s+bonds?|gilts|current\s+accounts?|mattress)\b'
       - '\b(?:steady|reliable|consistent)\s+\d+(?:\.\d+)?\s*%'
       - '\bno\s+catch(?:es)?\b'
       - '\bpaid\s+out\s+every\s+(?:single\s+)?(?:day|week|month)\b'
@@ -177,8 +189,9 @@ rules:
       - '\b(?:could|will|might|may|should)\s+(?:be\s+)?(?:worth|grow\s+(?:by\s+)?)\s*(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s*(?:more)?'
     requires:
       - 'capital\s+(?:is\s+)?at\s+risk'
-      - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+any\s+income\s+from\s+(?:them|it)\s+)?can\s+(?:go\s+down|fall)'
-      - 'may\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:invested|put\s+in)'
+      - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+(?:any\s+|the\s+)?income(?:\s+from\s+(?:them|it))?\s+)?(?:can|may|could)\s+(?:go\s+down|fall)'
+      - '(?:may|might|could)\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:originally\s+)?(?:invest(?:ed)?|put\s+in|paid\s+in)'
+      - '\binvestments?\s+(?:can|may|could)\s+(?:go\s+down|fall)\s+(?:in\s+value\s+)?as\s+well\s+as\s+(?:go\s+)?(?:up|rise)'
       - "prepared\\s+to\\s+lose\\s+(?:all\\s+)?(?:the\\s+)?money"
     # For this kind of check, unless is read across the whole copy: a cash ISA with no investing in it
     # does not put capital at risk.
@@ -246,7 +259,8 @@ rules:
         A financial promotion that names the FCA, PRA or both as its regulator and refers to matters
         not regulated by either should make clear that those matters are not regulated.
     when:
-      - '\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed|registered)\b|\b(?:registered|regulated|authori[sz]ed)\s+with\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+      # "Registered with the FCA for anti money laundering purposes" says what the registration is for, so it is not read as regulation.
+      - '(?:\b(?:FCA|Financial\s+Conduct\s+Authority)[- ]?(?:regulated|authori[sz]ed|registered)\b|\b(?:registered|regulated|authori[sz]ed)\s+with\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b|\b(?:regulated|authori[sz]ed)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b)(?![^.\n]{0,40}\b(?:anti[- ]?money[- ]laundering|money[- ]laundering|AML|MLRs?)\b)'
     # Only when the copy also mentions something the FCA may not regulate.
     alsoWhen:
       - '\b(?:crypto\w*|bitcoin|BTC|ethereum|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|NFTs?|DeFi|staking|memecoins?|altcoins?|property\s+development|loan\s+notes?|mini[- ]bonds?|unregulated)\b'
@@ -393,8 +407,13 @@ rules:
         indicator of future performance.
     audiences: [retail]
     when:
-      - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
+      - '\b(?:projected|forecast|expected|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b'
+      # A target stated with "this is a target and may not be achieved" on the same line is presented as a target, not a forecast.
+      - '\btarget(?:ed)?\s+(?:annual\s+)?(?:returns?|yield|growth|performance)\b(?![^\n]{0,200}?\bmay\s+not\s+be\s+(?:achieved|met|reached|hit)\b)'
       - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate|forecast)\s+(?:annual\s+)?(?:returns?|growth|yields?|gains?)\s+of\b'
+      # "Expect 9% a year", "you can count on around nine per cent", "you'll earn 7% a year".
+      - '\b(?:expect|anticipate|predict|count\s+on|bank\s+on|look\s+forward\s+to)\s+(?:to\s+(?:make|earn|get|see|receive)\s+)?(?:an?\s+)?(?:annual\s+|yearly\s+|average\s+)?(?:(?:returns?|growth|gains?|yields?|income)\s+of\s+)?(?:around\s+|about\s+|roughly\s+|up\s+to\s+|at\s+least\s+|over\s+|some\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s*cent|percent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\s+(?:per\s*cent|percent))'
+      - "\\b(?:you(?:'|’)ll|you\\s+will|you\\s+should|it\\s+will|it(?:'|’)ll|it\\s+should)\\s+(?:\\w+\\s+)?(?:earn|make|return|deliver|grow\\s+(?:by\\s+)?|see|generate)\\s+(?:you\\s+)?(?:an?\\s+)?(?:average\\s+(?:of\\s+)?)?(?:around\\s+|about\\s+|roughly\\s+|up\\s+to\\s+|at\\s+least\\s+|over\\s+)?(?:\\d+(?:\\.\\d+)?\\s*(?:%|per\\s*cent|percent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\\s+(?:per\\s*cent|percent))(?![^.\\n]{0,25}\\b(?:AER|gross|fixed|interest|cashback)\\b)"
       - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
       - '\b(?:expect|predict|anticipate|forecast|project)s?\s+(?:the\s+|our\s+|your\s+|it\s+|this\s+)?(?:\w+\s+){0,2}to\s+(?:return|deliver|grow|yield|earn|make|rise|gain)\b[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
@@ -430,6 +449,11 @@ rules:
         investment and you should not expect to be protected if something goes wrong.
     audiences: [retail]
     when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
+      # The call to action ("download the app", "link below") is where people act, so it is a trigger too.
+      - '\b(?:download|get|install|grab)\s+(?:the\s+|our\s+)?(?:\w+\s+)?app\b|\blink\s+(?:below|in\s+(?:my\s+|our\s+|the\s+)?(?:bio|description|comments))\b|\b(?:tap|click|hit)\s+(?:the\s+)?(?:link|button)\b|\bswipe\s+up\b|\b(?:buy|trade)\s+now\b|\bstart\s+(?:trading|buying)\b'
+    # Only crypto copy needs the crypto warning, whatever the call to action.
+    alsoWhen:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking)\b'
     requires:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all\\s+the\\s+money\\s+you\\s+invest"
@@ -498,7 +522,8 @@ rules:
     when:
       - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared"
     requires:
-      - 'take\s+2\s+mins\s+to\s+learn\s+more'
+      # "Take 2 minutes" spells out the same link text. The exact form is "Take 2 mins to learn more".
+      - 'take\s+(?:2|two)\s+min(?:ute)?s\s+to\s+learn\s+more'
     fix: Add the link text "Take 2 mins to learn more" after the risk warning, linking to the risk summary.
     insert: 'Take 2 mins to learn more'
     alsoCheck: >-
@@ -532,8 +557,13 @@ rules:
       - '\b(?:beat(?:s|en|ing)?|outperform(?:s|ed|ing)?|better\s+than)\s+(?:the\s+|a\s+|your\s+|every\s+|all\s+(?:the\s+)?)?(?:banks?|cash\s+ISAs?|savings\s+accounts?|high\s+street(?:\s+banks?)?|FTSE(?:\s+100)?|market|competitors?|index)\b'
       - "\\b(?:is|are|we(?:'|’)re|it(?:'|’)s)\\s+the\\s+(?:best|easiest|cheapest|safest|fastest|smartest|top|leading|number\\s+one|#\\s?1|no\\.\\s?1)\\b(?:\\s+[\\w-]+){0,4}"
       - '\b(?:the\s+)?lowest\s+(?:\w+\s+){0,2}(?:fees?|costs?|spreads?|prices?|charges?|commissions?)\s+(?:in|on)\s+the\s+(?:market|industry|UK)\b'
+      # "Cheaper than every other platform", "better than any broker", "nobody beats us".
+      - '\b(?:cheaper|lower[- ]cost|better(?:\s+value)?|faster|safer|higher|bigger|smarter|easier)\s+than\s+(?:every|any|all)\s+(?:(?:the\s+)?other\s+)?(?:\w+\s+){0,2}?(?:platforms?|brokers?|providers?|banks?|apps?|firms?|exchanges?|ISAs?|funds?|accounts?|competitors?|rivals?|lenders?|one|else|rest)\b'
+      - "\\b(?:no(?:body|\\s+one|\\s+other\\s+(?:platform|broker|provider|app|bank|firm|exchange))|nothing)\\s+(?:else\\s+)?(?:is\\s+)?(?:beats?|cheaper|better|comes\\s+close|can\\s+(?:beat|match))\\b|\\b(?:unbeatable|can(?:'|’)?t\\s+be\\s+beaten)\\b|\\bbeats?\\s+(?:all|every)\\s+(?:the\\s+)?(?:others?|rest|competition)\\b"
+      - '\b(?:the\s+)?(?:best|cheapest|lowest|highest|top(?![- ]?up)|leading|biggest|fastest|safest)\b(?:\s+[\w-]+){0,3}?\s+(?:on\s+the\s+market|in\s+the\s+(?:UK|country|business|industry|market)|in\s+Britain|anywhere|around|out\s+there)\b'
     unless:
-      - '\b(?:source|according\s+to|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
+      # "According to our chief executive" is an opinion from inside the firm, not a source.
+      - '\b(?:source|according\s+to(?!\s+(?:(?:our|the|its|their|my)\s+(?:own\s+)?(?:chief|CEO|founders?|boss|team|staff|managing|MD|directors?|head|chair\w*|spokes\w+|people|customers|users|members)\b|us\b))|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
     fix: >-
       Next to "{match}", name the source and date, say what was compared and on what basis, and
       include the key facts and assumptions. If you cannot, take the claim out.
@@ -596,7 +626,11 @@ rules:
       - '\b(?:sign[- ]?up|welcome|joining|deposit|trading|first[- ]trade)\s+bonus(?:es)?\b'
       - '\brefer[- ]a[- ]friend\b[^.!?\n]{0,80}|\breferral\s+(?:bonus|reward|code)\b|\bwhen\s+(?:you\s+)?refer\b'
       - '\bcash\s?back\b'
-      - '\bfree\s+(?:bitcoin|crypto|BTC|ETH|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
+      - '\bfree\s+(?:bitcoin|crypto\w*|BTC|ETH|ether(?:eum)?|solana|SOL|XRP|doge(?:coin)?|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|shares?|stocks?|£\d+|\$\d+|gifts?|iphone|laptop)\b'
+      # "£25 of free ether", "twenty quid of free bitcoin", "bitcoin on us", "we add a 10% bonus".
+      - '(?:£|\$|€)\s?\d[\d,.]*\s+(?:worth\s+)?of\s+free\b|\b(?:\d+|five|ten|twenty|fifty|a\s+hundred)\s+(?:quid|pounds?)\s+(?:worth\s+)?of\s+free\b'
+      - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|crypto\w*|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is\s+|are\s+)?on\s+us\b'
+      - "\\b(?:add|give\\s+you|get|earn|receive|claim|bag|grab)\\s+(?:a\\s+|an\\s+(?:extra\\s+)?)?\\d+(?:\\.\\d+)?\\s*%\\s+(?:bonus|extra|top[- ]?up|boost)\\b"
       - '\b(?:get|earn|receive|claim|win)\s+(?:a\s+)?(?:£|\$|€)\s?\d+[^.\n]{0,40}\b(?:when|after|if)\s+you\s+(?:invest|buy|trade|deposit|sign\s+up)\b'
       - '\bairdrops?\b'
       - '\bfree\s+spins?\b'
@@ -690,6 +724,245 @@ rules:
       minLines: 8
     fix: Move the risk warning to the top of the piece, in its own box, in bold, at least as large as the body text.
 
+  # Added after the fifth independent UK test set (December 2026)
+  - id: uk-fca/fscs-overstated
+    title: FSCS cover described as unlimited or covering every penny
+    plain: 'Give the real FSCS limit, not "no limit" or "every penny".'
+    check: promissory-language
+    severity: high
+    products: []
+    explanation: >-
+      The Financial Services Compensation Scheme pays up to a set limit per person, per firm, and
+      only for eligible money. Saying it covers every penny, all your money or has no upper limit
+      tells people their money is safe when part of it may not be. That is unlikely to be fair,
+      clear and not misleading, and the FCA says not to call a feature protected unless the word is
+      a fair description.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.5G
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). A communication or a financial promotion should not describe a feature
+        of a product or service as "guaranteed", "protected" or "secure", or use a similar term
+        unless that term is capable of being a fair, clear and not misleading description of it
+        (4.2.5G).
+    when:
+      - '\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+    patterns:
+      - '\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b[^.\n]{0,80}?\b(?:no\s+(?:upper\s+)?(?:limit|cap|ceiling|maximum)|unlimited|uncapped|without\s+(?:any\s+)?(?:limit|cap)|in\s+full|whatever\s+(?:the\s+amount|you\s+(?:save|deposit|invest|hold|have))|however\s+much(?:\s+you\s+(?:save|deposit|invest|hold|have))?|no\s+matter\s+how\s+much)\b'
+      - '\b(?:every\s+(?:single\s+)?(?:penny|pound)|all\s+(?:of\s+)?your\s+(?:money|savings|deposits?|cash|investments?|balance)|unlimited|100%\s+of\s+your\s+(?:money|savings|deposits?|cash|investments?|balance)|the\s+full\s+(?:amount|balance)|your\s+(?:whole|entire)\s+(?:balance|savings|deposit|pot))\b[^.\n]{0,60}?\b(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
+    unless:
+      # A line that gives the limit in pounds ("all your savings, up to £85,000") is stating the cover, not overstating it.
+      - '\bup\s+to\s+(?:£\s?)?\d|£\s?\d[\d,]*(?:k|,000)\s+(?:per|a|for\s+each|each)\s+(?:person|customer|depositor|eligible)'
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:\\w+\\s+){0,2}(?:covered|protected)\\b"
+    fix: >-
+      Replace "{match}" with the actual limit and what it covers, for example "Eligible deposits are
+      protected by the FSCS up to £120,000 per person per authorised firm group." Check the current
+      limit for the product before you publish.
+
+  - id: uk-fca/tax-free-overstated
+    title: Tax benefit stated as absolute, such as "never pay tax"
+    plain: 'Don''t say they will never pay tax. Say what the tax benefit is.'
+    check: tax-guaranteed-income
+    severity: high
+    products: [investments, crypto, savings]
+    explanation: >-
+      ISAs and pensions have real tax benefits, but they depend on each person's circumstances, have
+      limits, and the rules can change. Saying people will never pay a penny of tax, or that growth is
+      tax free for life, overstates the benefit. A tax warning elsewhere in the copy does not make an
+      absolute claim fair.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.5A.8R
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/5A.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). If any information refers to a particular tax treatment, a firm must
+        ensure that it prominently states that the tax treatment depends on the individual
+        circumstances of each client and may be subject to change in the future (4.5A.8R).
+    patterns:
+      - '\bnever\s+(?:have\s+to\s+|need\s+to\s+|again\s+)?pay\s+(?:a\s+(?:single\s+)?(?:penny|pound|cent|bean)\s+(?:of|in)\s+|any\s+|another\s+penny\s+(?:of|in)\s+)?(?:income\s+|capital\s+gains\s+|UK\s+)?tax\b(?:[^.\n]{0,40}\bfull\s+stop\b)?'
+      - "\\b(?:won(?:'|’)?t|will\\s+not|don(?:'|’)?t)\\s+(?:ever\\s+)?pay\\s+(?:a\\s+(?:single\\s+)?(?:penny|pound|cent|bean)\\s+(?:of|in)\\s+)(?:income\\s+|capital\\s+gains\\s+|UK\\s+)?tax\\b"
+      - '\b(?:never|won(?:''|’)?t\s+ever|will\s+never)\s+be\s+taxed\b'
+      - '\b(?:pay|owe)\s+(?:zero|no|nothing\s+in)\s+(?:income\s+|capital\s+gains\s+)?tax\s+(?:ever|forever|for\s+life|again|at\s+all|whatever\s+happens|full\s+stop)\b'
+      - '\btax[- ]free\s+(?:for\s+(?:life|ever|good)|forever|no\s+matter\s+what|whatever\s+happens|full\s+stop|guaranteed)\b'
+      - '\b(?:100%|completely|totally|entirely|always|guaranteed|permanently)\s+tax[- ]free\b'
+      - "\\b(?:HMRC|the\\s+tax\\s*man)\\s+(?:can(?:'|’)?t|cannot|will\\s+never|won(?:'|’)?t\\s+(?:ever\\s+)?)\\s*(?:touch|take|get)\\b"
+      - '\btax\b[^.\n]{0,60}\bfull\s+stop\b'
+    unless:
+      - "\\b(?:doesn(?:'|’)?t|does\\s+not|won(?:'|’)?t\\s+necessarily)\\s+mean\\b"
+    fix: >-
+      Replace "{match}" with what the tax benefit actually is, for example "You pay no UK income tax
+      or capital gains tax on investments held in the ISA", and keep the warning that tax treatment
+      depends on individual circumstances and may change.
+
+  - id: uk-fca/access-to-money
+    title: Investment described as instant access or withdraw any time
+    plain: 'Don''t promise people can take their money out any time.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Loans to businesses, peer to peer lending, crowdfunding, property schemes and many funds can
+      be hard or slow to sell, and some lock money in. Saying people can withdraw any time or have
+      instant access, with no word on how selling works or what it costs, tells them the money is as
+      easy to reach as cash. That is unlikely to be fair, clear and not misleading.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and FCA FG24/1 para 2.32
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). FG24/1 para 2.32: there should be balance in how financial products and
+        services are promoted, so that consumers are informed not only of the potential benefits
+        but also of the relevant risks.
+    # Peer to peer lending often reads as a loan to the product detector, so this runs for every product.
+    products: []
+    when:
+      - '\b(?:P2P|peer[- ]to[- ]peer|lend(?:ing)?\s+(?:to|your\s+money|money)|invest\w*|fund|portfolio|shares|stocks|bonds?|crypto\w*|bitcoin|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stak(?:e|ing)|crowdfunding|loan\s+notes?)\b'
+    # Borrowing copy ("access your funds instantly" on a credit line) is checked by the credit rules.
+    unlessAnywhere:
+      # Only the borrower's side: "borrowers default" in a lending pitch is still about the lender's money.
+      - '\b(?:borrow\s+(?:up\s+to|from|money|between|any)|APR|repayments?|repay\s+(?:it|the\s+loan|over|in)|credit\s+(?:limits?|cards?|lines?)|overdrafts?|representative\s+example)\b'
+    patterns:
+      - '\b(?:withdraw|cash\s+out|take\s+(?:your\s+|it\s+|the\s+)?(?:money\s+)?out|get\s+(?:your\s+)?money\s+(?:back|out)|access\s+(?:your\s+)?(?:money|cash|funds|savings|investment))\s+(?:at\s+)?(?:any\s?time|whenever\s+you\s+(?:like|want|need|fancy)|instantly|immediately|on\s+demand|in\s+(?:seconds|a\s+click|one\s+tap)|with\s+no\s+(?:notice|penalty|lock[- ]in))\b'
+      - '\b(?:instant|same[- ]day|on[- ]demand|anytime)\s+(?:access|withdrawals?|liquidity|exit)\b'
+      - '\b(?:no|zero)\s+lock[- ]?(?:in|up)s?\b(?![^.\n]{0,30}\bperiod\s+of\b)'
+      - '\b(?:fully|totally|always|100%)\s+liquid\b'
+    unless:
+      - "\\b(?:not|can(?:'|’)?t|cannot|may\\s+not|might\\s+not|won(?:'|’)?t|isn(?:'|’)?t|aren(?:'|’)?t)\\b[^.\\n]{0,30}\\b(?:withdraw|access|sell|cash\\s+out|instant|liquid|any\\s?time)"
+      - '\b(?:cash\s+ISA|savings\s+account|easy[- ]access\s+(?:saver|savings|account)|current\s+account|AER)\b'
+      # A line that says what selling depends on, or that it may cost or take time, is balanced.
+      - '\b(?:subject\s+to|depends?\s+on|may\s+take|could\s+take|can\s+take|less\s+than\s+you|may\s+be\s+worth\s+less|fees?\s+(?:may\s+)?apply|notice)\b'
+    fix: >-
+      Remove "{match}" or say plainly how people get their money back, how long it can take, what it
+      can cost, and that they may not be able to sell or may get back less than they put in.
+
+  - id: uk-fca/vague-growth
+    title: Steady or typical growth claimed with no figures or risks
+    plain: 'Don''t say people see steady growth without the risks.'
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      Saying most customers see steady growth, or that a portfolio grows year after year, is a
+      performance claim even without a number. It suggests gains are normal and reliable, with no
+      period, no source and no word that values can fall. Promotions must give a balanced view of
+      benefits and risks.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and FCA FG24/1 paras 2.22 and 2.32
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (COBS 4.2.1R). Firms should ensure that consumers will be presented with a
+        balanced view of the benefits and risks (FG24/1 para 2.22). Consumers are informed not only
+        of the potential benefits but also of the relevant risks (FG24/1 para 2.32).
+    patterns:
+      - '\b(?:steady|reliable|consistent|dependable|smooth|solid|predictable|stable|regular|strong|healthy)\s+(?:growth|gains|returns|income|profits?|rises?)\s+(?:year\s+after\s+year|year\s+(?:on|in)\s+year|every\s+(?:single\s+)?(?:year|month|quarter)|(?:month|quarter)\s+after\s+(?:month|quarter)|without\s+fail|like\s+clockwork|time\s+after\s+time|whatever\s+the\s+market\s+does)\b'
+      - '\b(?:grows?|grew|growing|rises?|rose|goes\s+up|went\s+up|climbs?|climbed)\s+(?:steadily\s+|reliably\s+|consistently\s+)?(?:year\s+after\s+year|every\s+(?:single\s+)?year|year\s+(?:on|in)\s+year|without\s+fail|like\s+clockwork|month\s+after\s+month)\b'
+      - '\b(?:most|all|nearly\s+all|almost\s+all|the\s+majority\s+of|\d+(?:\.\d+)?\s*%\s+of)\s+(?:of\s+)?(?:our\s+)?(?:customers|clients|investors|members|users)\s+(?:\w+\s+)?(?:see|saw|get|got|enjoy|enjoyed|make|made|earn|earned|have\s+(?:seen|made|had|enjoyed)|are\s+(?:seeing|making|enjoying))\s+(?:\w+\s+){0,2}?(?:growth|gains|returns|profits?|money)\b'
+    unless:
+      - '\b(?:can|may|could|might)\s+(?:also\s+)?(?:fall|go\s+down|drop|lose)\b|\bnot\s+guaranteed\b|\bpast\s+performance\b|\bcapital\s+(?:is\s+)?at\s+risk\b|\bless\s+than\s+(?:you|they)\s+(?:invest|put)'
+      # "Guaranteed to rise every year" is a promise, read by uk-fca/guaranteed-protected-secure instead.
+      - '\b(?:guaranteed|promised|certain)\b'
+    fix: >-
+      Remove "{match}" or replace it with real figures for each of the last five years, with the
+      period and source, next to a warning that values can fall and past performance is not a
+      reliable indicator of future results.
+
+  - id: uk-fca/upside-without-risk
+    title: Big upside promised with no word on the risk of loss
+    plain: 'Don''t sell the upside without saying they can lose money.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Lines such as "small stake, big upside" or "limited downside, unlimited upside" sell the gain
+      and hide the loss. With trading on margin or multiplied positions, losses grow as fast as gains
+      and can exceed the stake. A promotion must give a balanced view of benefits and risks.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and FCA FG24/1 paras 2.22 and 2.32
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg24-1.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (COBS 4.2.1R). Firms should ensure that consumers will be presented with a
+        balanced view of the benefits and risks (FG24/1 para 2.22). Consumers are informed not only
+        of the potential benefits but also of the relevant risks (FG24/1 para 2.32).
+    patterns:
+      - '\b(?:small|tiny|little|low|modest|minimal|minimum)\s+(?:stake|outlay|bet|risk|deposit|investment|entry|amount)s?\W{1,3}(?:but\s+|for\s+(?:a\s+)?|with\s+(?:a\s+)?|and\s+(?:a\s+)?)?(?:big|huge|massive|large|potentially\s+huge|unlimited|enormous|serious|life[- ]changing|maximum|max)\s+(?:upside|returns?|gains?|rewards?|profits?|wins?|payouts?|potential)\b'
+      - '\b(?:limited|capped|small|low|no|zero)\s+downside\b[^.\n]{0,25}\b(?:unlimited|big|huge|massive|uncapped|endless|serious)\s+upside\b'
+      - '\b(?:huge|massive|big|enormous|unlimited|uncapped|insane|serious|endless)\s+upside\b'
+      - '\brisk\s+(?:a\s+little|little|pennies|a\s+few\s+quid)\s+(?:to\s+)?(?:make|win|earn|gain)\s+(?:a\s+lot|big|lots|loads)\b'
+      - '\b(?:multipl(?:y|ies)|magnif(?:y|ies)|amplif(?:y|ies)|turbocharge|boost)\s+(?:your\s+)?(?:gains|profits|returns|winnings)\b(?![^.\n]{0,40}\b(?:and|or)\s+(?:your\s+)?loss)'
+    unless:
+      - '\b(?:lose|losses|loss|at\s+risk)\b'
+    fix: >-
+      Remove "{match}" or put the risk next to it in the same words: losses can be as large as the
+      gains, and people can lose all the money they put in.
+
+  - id: uk-fca/cooling-off
+    title: First purchase offered instantly, against the 24 hour cooling off period
+    plain: 'Don''t promise an instant first purchase. New customers wait 24 hours.'
+    check: promissory-language
+    severity: high
+    audiences: [retail]
+    explanation: >-
+      For crypto and other restricted mass market investments, a first-time investor with the firm
+      must wait at least 24 hours after asking to see the offer before they can be shown it and buy.
+      Copy that says the very first purchase goes through instantly, or that there is no waiting,
+      describes a journey the rules do not allow, and is misleading.
+    source:
+      citation: FCA PS23/6 Financial promotion rules for cryptoassets, paras 3.19 and 3.25 (COBS 4.12A)
+      url: https://www.fca.org.uk/publication/policy/ps23-6.pdf
+      checked: '2026-12-04'
+      basis: >-
+        In CP22/2 we proposed a minimum 24-hour cooling-off period for first-time investors with a
+        firm (3.19). Firms must not show the DOFP until at least 24 hours have elapsed since the
+        consumer requested to view the DOFP (3.25).
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|DeFi|staking|peer[- ]to[- ]peer|P2P|crowdfunding|mini[- ]bonds?)\b'
+      - "don(?:'|’)?t\\s+invest\\s+unless\\s+you(?:'|’)?re\\s+prepared\\s+to\\s+lose\\s+all"
+    patterns:
+      - '\b(?:no|zero|without\s+(?:any\s+)?|skip\s+the|never\s+any)\s+(?:waiting(?:\s+(?:around|period|time))?|wait(?:ing)?\s+(?:period|time)|cooling[- ]off(?:\s+period)?|(?:24|twenty[- ]four)[- ]hours?\s+(?:wait|cooling[- ]off)|delays?)\b(?!\s+(?:on\s+hold|lists?|for\s+(?:support|help|a\s+reply|an?\s+answer)|in\s+(?:line|queues?)))'
+      - '\bfirst\s+(?:ever\s+)?(?:crypto\s+|bitcoin\s+)?(?:purchase|buy|trade|order|investment)\b[^.\n]{0,40}?\b(?:instant(?:ly)?|immediate(?:ly)?|straight\s+away|right\s+away|in\s+(?:seconds|a\s+second|a\s+few\s+seconds)|the\s+(?:second|moment|instant)\s+you|as\s+soon\s+as\s+you\s+(?:sign\s+up|join|register|hit|tap|click)|within\s+(?:seconds|\d+\s+seconds))\b'
+      - '\b(?:sign\s+up|join|register|open\s+an\s+account)\b[^.\n]{0,30}\band\s+(?:buy|trade|invest)\b[^.\n]{0,30}\b(?:instantly|immediately|in\s+seconds|straight\s+away|right\s+away|within\s+(?:seconds|minutes))\b'
+    unless:
+      - '^(?![^\n]*\b(?:no|skip|without|zero)\s+(?:the\s+)?(?:24|twenty[- ]four)[- ]hours?)[^\n]*\b(?:after|once|following)\s+(?:a|the|your)\s+(?:24|twenty[- ]four)[- ]hours?\b'
+    fix: >-
+      Remove "{match}". Say that new customers see a risk warning and wait at least 24 hours before
+      their first purchase.
+
+  - id: uk-fca/forecast-basis-professional
+    title: Return stated as an expectation in professional copy, with no basis or warning
+    plain: 'Give the basis and a warning for any expected return.'
+    check: forward-looking
+    severity: medium
+    kind: requires
+    audiences: [professional, institutional]
+    explanation: >-
+      Professional investors get fewer prescribed warnings, but the copy must still be fair, clear
+      and not misleading. A bare "expect 9% a year" reads as a promise. Give the assumptions behind
+      the figure, call it a target or forecast, and warn that it may not be achieved.
+    source:
+      citation: FCA Handbook COBS 4.2.1R and COBS 4.2.2G
+      url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (4.2.1R). A communication addressed to a professional client may not need to
+        include the same information, or be presented in the same way, as a communication addressed
+        to a retail client (4.2.2G).
+    when:
+      - '\b(?:expect|anticipate|predict|count\s+on|bank\s+on)\s+(?:to\s+(?:make|earn|get|see|receive)\s+)?(?:an?\s+)?(?:annual\s+|yearly\s+|average\s+)?(?:(?:returns?|growth|gains?|yields?|income)\s+of\s+)?(?:around\s+|about\s+|roughly\s+|up\s+to\s+|at\s+least\s+|over\s+|some\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s*cent|percent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty)\s+(?:per\s*cent|percent))'
+      - "\\b(?:you(?:'|’)ll|you\\s+will|it\\s+will|it(?:'|’)ll|the\\s+(?:fund|strategy|portfolio)\\s+will)\\s+(?:earn|make|return|deliver|generate)\\s+(?:an?\\s+)?(?:average\\s+(?:of\\s+)?)?(?:around\\s+|about\\s+|roughly\\s+|at\\s+least\\s+|over\\s+)?\\d+(?:\\.\\d+)?\\s*(?:%|per\\s*cent|percent)"
+    requires:
+      - 'forecasts?\s+(?:are|is)\s+not\s+a\s+reliable\s+indicator'
+      - '\b(?:assum(?:es|ing|ptions?)|scenarios?|based\s+on|may\s+not\s+be\s+(?:achieved|met|reached)|not\s+guaranteed)\b'
+    fix: >-
+      Call the figure a target or forecast, state the assumptions behind it, and add that it is not
+      guaranteed and may not be achieved.
+    insert: 'This is a target, not a forecast or guarantee, and may not be achieved.'
+
   # Social media and influencers (FCA FG24/1, March 2024)
   - id: uk-fca/social-warning-upfront
     title: Risk warning not in the opening lines of a social post
@@ -765,6 +1038,9 @@ rules:
       basis: >-
         A breach of s21 is a criminal offence which is punishable by up to 2 years imprisonment.
     contentTypes: [influencer-post]
+    # A post that names the FCA-authorised firm that approved it already shows the approval.
+    unlessAnywhere:
+      - '\bapproved\s+by\s+[^.\n]{1,80}?\b(?:authori[sz]ed|regulated)\s+(?:and\s+regulated\s+)?by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
     when:
       - '\b(?:invest(?:ing|ment|ments|or|ors)?|crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|ethereum|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stocks?|shares|trading|ISA|pension|fund|loans?|credit|mortgage|insurance)\b'
     fix: >-
