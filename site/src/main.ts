@@ -4,6 +4,8 @@ import type { Audience, Channel, CheckSettings, ContentType, Finding, Product, R
 import { addApproval, formatWhen, LOG_LIMITS, logToCsv, nextStage, normalise, sha256, STAGES, verifyLog } from '../../src/core/approval.js';
 import type { ApprovalEntry, Decision, Stage } from '../../src/core/approval.js';
 import { SAMPLES } from './samples.js';
+import { SECOND_READ_PROVIDERS, secondRead } from '../../src/core/second-read.js';
+import type { SecondReadProvider } from '../../src/core/second-read.js';
 import { ACCEPT, parseFile } from './parse.js';
 
 // ---------- Small DOM helpers. User text is only ever set with textContent, never as HTML. ----------
@@ -239,6 +241,21 @@ const COVERS: [string, string][] = [['uk-fca/crypto-warning-wording', 'uk-fca/cr
 function runCheck(text: string): Report {
   return tidy(check(text, PACKS, runSettings()));
 }
+// The optional AI second read. Its extra findings belong to the piece it read. When the copy changes,
+// each one stays only while the words it pointed at are still on that line.
+let ai: { docId: string; findings: Finding[]; provider: string } | null = null;
+function withAi(r: Report): Report {
+  if (!ai || ai.docId !== state.docId) return r;
+  const lines = splitLines(state.text);
+  const keep = ai.findings.filter(
+    (f) => (f.line < 0 || lines[f.line]?.slice(f.start, f.end) === f.match) && !r.findings.some((x) => x.ruleId === f.ruleId && (x.line === f.line || x.line < 0)),
+  );
+  if (!keep.length) return r;
+  const findings = [...r.findings, ...keep];
+  const counts = { high: 0, medium: 0, low: 0 };
+  for (const f of findings) counts[f.severity]++;
+  return { ...r, findings, counts };
+}
 function tidy(r: Report): Report {
   const kept: Finding[] = [];
   for (const f of r.findings) {
@@ -269,7 +286,7 @@ function tidy(r: Report): Report {
   return { ...r, findings: kept, counts };
 }
 // Credit promotions follow their own rules, which PromoProof does not cover yet.
-let report: Report = runCheck(state.text);
+let report: Report = withAi(runCheck(state.text));
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
 // so the page can say honestly which problems are now cleared.
@@ -290,6 +307,12 @@ function buildFixed(): Fixed {
 }
 
 function isFixed(f: Finding) {
+  if (f.ai) {
+    if (f.missing) return !!state.added[keyOf(f)];
+    if (fixed.text === state.text) return false;
+    const now = splitLines(fixed.text)[fixed.lineMap[f.line] ?? -1] ?? '';
+    return !now.toLowerCase().includes(f.match.toLowerCase());
+  }
   if (fixed.report === report) return false;
   const same = fixed.report.findings.filter((x) => x.ruleId === f.ruleId);
   return isInline(f) ? !same.some((x) => x.line === fixed.lineMap[f.line]) : same.length === 0;
@@ -1130,7 +1153,7 @@ const norm = (t: string) => t.toLowerCase().replace(/\s+/g, ' ').trim();
 const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.ruleId && a.words === norm(f.match));
 
 function rerun() {
-  report = runCheck(state.text);
+  report = withAi(runCheck(state.text));
   renderResults();
   void renderSignoff();
 }
@@ -1452,6 +1475,9 @@ function item(f: Finding): HTMLElement {
             openNextAfterDismiss(key);
           } }, 'Skip it, it is approved'))
       : null,
+    f.ai
+      ? h('p', { class: 'note ai-note' }, h('strong', {}, `Found by the AI second read (${f.ai.provider}). `), f.ai.why, ' An AI can be wrong, so check this one yourself.')
+      : null,
     f.line >= 0 && !f.missing ? h('p', { class: 'quote' }, h('span', { class: 'visually-hidden' }, `${where}: `), lines[f.line] ?? f.match) : null,
     h('h3', {}, 'The fix'),
     h('p', {}, f.suggestion),
@@ -1610,6 +1636,7 @@ function item(f: Finding): HTMLElement {
         'span',
         { class: 'item-title' },
         h('span', { class: 'item-plain' }, ...keepHyphens(f.plain)),
+        f.ai ? h('span', { class: 'ai-tag' }, 'AI read') : null,
         isInline(f) && f.match.trim() ? h('span', { class: 'item-quote' }, `“${f.match.trim().length > 48 ? `${f.match.trim().slice(0, 46).trimEnd()}…` : f.match.trim()}”`) : null,
       ),
       h('span', { class: `status-word ${done ? 'ok' : stuck ? 'sev-should' : `sev-${sev.cls}`}` }, h('span', { class: 'visually-hidden' }, ', '), status),
@@ -2024,3 +2051,46 @@ if (!restoreWork()) {
   history.replaceState({ step: 1 }, '');
   goTo(1, false, false);
 }
+
+// The optional AI second read panel. Off unless the user runs it. The key is kept only in this page's
+// memory for this visit and goes only to the company that issued it.
+function setupSecondRead() {
+  const sel = $('ai-provider') as HTMLSelectElement;
+  const model = $('ai-model') as HTMLInputElement;
+  const key = $('ai-key') as HTMLInputElement;
+  const hint = $('ai-key-hint');
+  const status = $('ai-status');
+  const run = $('ai-run') as HTMLButtonElement;
+  sel.replaceChildren(...SECOND_READ_PROVIDERS.map((p) => h('option', { value: p.id }, p.label)));
+  const pick = () => {
+    const p = SECOND_READ_PROVIDERS.find((x) => x.id === sel.value)!;
+    model.value = p.model;
+    hint.textContent = p.keyHint;
+  };
+  sel.addEventListener('change', pick);
+  pick();
+  run.addEventListener('click', async () => {
+    if (!key.value.trim()) {
+      status.textContent = 'Paste your key first.';
+      key.focus();
+      return;
+    }
+    run.disabled = true;
+    status.textContent = 'Reading your copy. This can take up to a minute.';
+    const provider = sel.value as SecondReadProvider['id'];
+    try {
+      const base = runCheck(state.text);
+      const found = await secondRead(provider, key.value, model.value, state.text, base, PACKS);
+      ai = { docId: state.docId, findings: found, provider };
+      rerun();
+      status.textContent = found.length
+        ? `The AI found ${plural(found.length, 'more thing', 'more things')} to check. ${found.length === 1 ? 'It is' : 'They are'} in the list, marked AI read.`
+        : 'The AI found nothing more than the rules did.';
+    } catch (e) {
+      status.textContent = `The AI second read did not run: ${(e as Error).message}`;
+    } finally {
+      run.disabled = false;
+    }
+  });
+}
+setupSecondRead();

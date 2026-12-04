@@ -133,7 +133,7 @@ function notCoveredNotes(packs: RulePack[], settings: CheckSettings, products: P
   return notes;
 }
 
-function finding(rule: Rule, line: number, start: number, end: number, match: string): Finding {
+export function finding(rule: Rule, line: number, start: number, end: number, match: string): Finding {
   return {
     ruleId: rule.id,
     pack: rule.pack,

@@ -9,14 +9,15 @@ const files = execSync('git ls-files --cached --others --exclude-standard', { en
   .filter((f) => f && /\.(md|ya?ml|ts|mjs|js|html|css|json|txt)$/.test(f))
   .filter((f) => f !== 'package-lock.json' && f !== 'scripts/lint-copy.mjs');
 
-// Rule packs and tests quote the words they look for, so hype words are only checked in prose and UI.
+// Rule packs, tests and the bench's sample ads quote the words they look for, so hype words are only
+// checked in prose and UI.
 const HYPE = [
   'revolutionary', 'game-changing', 'game changer', 'cutting-edge', 'seamless', 'seamlessly', 'robust',
   'leverage', 'unlock', 'supercharge', 'effortless', 'world-class', 'best-in-class', 'delve', 'elevate',
   'empower', 'streamline', 'next-generation', 'blazing', 'magic', 'magical',
 ];
 const hypeRe = new RegExp(`\\b(${HYPE.join('|')})\\b`, 'i');
-const proseOnly = (f) => !f.startsWith('packs/') && !f.startsWith('tests/');
+const proseOnly = (f) => !f.startsWith('packs/') && !f.startsWith('tests/') && !f.startsWith('bench/blind/') && !f.startsWith('bench/cases/');
 // Quoting the word, as in the rule never to say "compliant", is allowed.
 const saysCompliant = (line) =>
   /\bcompliant\b/i.test(line) && !/\b(not|never|non)\b|n't|non-compliant|"compliant"/i.test(line);
