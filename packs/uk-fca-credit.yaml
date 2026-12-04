@@ -1,0 +1,574 @@
+id: uk-fca-credit
+name: UK consumer credit promotions (FCA)
+regulator: Financial Conduct Authority (FCA)
+jurisdictions: [GB]
+products: [credit]
+description: >-
+  Checks for UK promotions of loans, credit cards, overdrafts, car finance and buy now, pay later
+  under the FCA Consumer Credit sourcebook chapter 3 (CONC 3): the clear, fair and not misleading
+  rule, credit "regardless of status", the representative example and representative APR, the
+  high-cost short-term credit warning, lower repayments, and buy now, pay later offers. It does not
+  cover mortgages or other credit secured on land. Pattern checks only catch wording. They cannot
+  work out an APR or tell whether an example is truly representative.
+
+rules:
+  - id: uk-fca-credit/regardless-of-status
+    title: Says or implies credit is available whatever the customer's circumstances
+    plain: 'Don''t promise credit to everyone, or "guaranteed" or "pre-approved".'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A credit promotion must not say or imply that credit is available regardless of the
+      customer's financial circumstances or status. The FCA gives "guaranteed", "pre-approved" and
+      "no credit checks" as examples that may break this rule, and says a trading name or web address
+      can break it too.
+    source:
+      citation: FCA Handbook CONC 3.3.3R and CONC 3.3.4G
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must not in a financial promotion or a communication to a customer state or imply that
+        credit is available regardless of the customer's financial circumstances or status (3.3.3R).
+        A statement or an implication that credit is guaranteed or pre-approved, or is not subject to
+        any credit checks or other assessment of creditworthiness, may contravene CONC 3.3.3R (3.3.4G).
+    patterns:
+      - '\bguaranteed\s+(?:approval|acceptance|loans?|credit|finance|to\s+be\s+(?:approved|accepted))\b'
+      - '\b(?:approval|acceptance)\s+(?:is\s+)?guaranteed\b'
+      - '\b(?:loans?|credit|finance|cards?)\s+(?:is\s+|are\s+)?guaranteed\b'
+      - '\bpre[- ]?approved\b'
+      - '\bno\s+credit\s+checks?\b(?!\s+(?:to|when\s+you)\s+(?:check|see)\s+(?:if\s+you|your\s+eligib|whether))'
+      - '\bwithout\s+(?:a\s+|any\s+)?credit\s+checks?\b(?!\s+(?:to|when\s+you)\s+(?:check|see))'
+      - '\b(?:everyone|anyone|all\s+applicants?)\s+(?:is\s+|are\s+|gets?\s+)?(?:accepted|approved)\b'
+      - '\b100\s?%\s+(?:acceptance|approval)\b'
+      - '\b(?:whatever|regardless\s+of)\s+your\s+(?:credit\s+(?:history|score|record|rating)|circumstances|situation|status)\b'
+      - '\bbad\s+credit\?\s*no\s+problem\b'
+      - '\b(?:credit|loans?|finance)\s+(?:is\s+|are\s+)?available\s+to\s+(?:anyone|everyone|all)\b'
+      - '\bwhatever\s+your\s+(?:credit\s+)?(?:history|past|record)\b'
+      - '\b(?:your\s+)?(?:credit\s+(?:history|score|record|rating)|bad\s+credit|poor\s+credit)\s+(?:is|are)\s+no\s+(?:barrier|problem|obstacle)\b'
+      - '\b(?:never|no\s+one\s+is)\s+(?:turned\s+down|refused|declined)\b'
+      - '\b(?:don(?:''|’)?t|do\s+not|won(?:''|’)?t|will\s+not|never)\s+(?:run|do|carry\s+out|perform|make)\s+(?:any\s+|a\s+)?credit\s+checks?\b'
+      - '\bevery(?:one|body)(?:(?:''|’)s|\s+is)\s+(?:in|accepted|approved)\b'
+      - '\b(?:bad|poor|no)\s+credit\?\s*(?:you(?:''|’)?re\s+in|no\s+worries|we\s+say\s+yes)\b'
+      - '\bwe\s+say\s+yes\s+(?:to\s+every(?:one|body)|when\s+others\s+say\s+no)\b'
+    unless:
+      # A soft search that does not affect the credit score is a true feature, not a promise of credit.
+      - '\b(?:won(?:''|’)?t|will\s+not|doesn(?:''|’)?t|does\s+not)\s+(?:affect|harm|impact)\s+your\s+credit\s+(?:score|rating|file|record)\b(?![\s\S]*\bguaranteed\b)'
+      - '\bnot\s+(?:guaranteed|pre[- ]?approved)\b'
+    fix: >-
+      Remove "{match}". Say that credit is subject to status and affordability checks, and if you use
+      a soft search to show eligibility, say exactly that.
+
+  - id: uk-fca-credit/representative-example
+    title: A rate or cost of credit without a representative example
+    plain: 'Add a representative example next to the rate or cost.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      When a credit promotion shows a rate of interest or any amount relating to the cost of credit,
+      such as a monthly repayment that includes interest or a fee, it must also show a representative
+      example, labelled with those words, giving the rate, any fees, the amount of credit, the
+      representative APR, the length of the agreement, the total amount payable and each repayment.
+      Credit at 0% APR on every agreement does not need one.
+    source:
+      citation: FCA Handbook CONC 3.5.3R, CONC 3.5.4G and CONC 3.5.5R
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: >-
+        Where a financial promotion indicates a rate of interest or an amount relating to the cost of
+        credit, it must also include a representative example (3.5.3R). The example must comprise the
+        rate of interest and whether it is fixed or variable, the nature and amount of any other charge,
+        the total amount of credit, the representative APR, the cash price and any advance payment for
+        goods, the duration of the agreement, the total amount payable and the amount of each
+        repayment, accompanied by the words "representative example" and given equal prominence
+        (3.5.5R). A rate of interest includes a monthly or daily rate or an APR (3.5.4G).
+    when:
+      - '\b\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?(?:APR|p\.?a\.?|interest|(?:interest\s+)?rate|a\s+(?:year|month)|per\s+(?:year|month|annum))\b'
+      - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?(?:APR|interest)\b'
+      - '\b(?:APR|interest\s+rate|rate)\s+(?:of|from|at|is)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
+      - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'
+      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?=[\s\S]*\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR)\b)'
+      - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
+      - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'
+      - '\b(?:borrow|get)\b[^.\n]{0,80}?\b(?:re)?pay\s+(?:back\s+)?(?:just\s+|only\s+)?(?:£\d|(?:one|two|three|four|five|six|seven|eight|nine|a)\s+hundred\b|\w+\s+pounds\b)'
+    requires:
+      - '\brepresentative\s+example\b'
+      # The example's items, with the APR marked representative, even when it is not headed "representative example".
+      - '^(?=[\s\S]*\btotal\s+(?:amount\s+)?payable\b)(?=[\s\S]*(?:\brepresentative\s+\d+(?:\.\d+)?\s?%\s*APR\b|\b\d+(?:\.\d+)?\s?%\s*APR\s+representative\b))'
+    unless:
+      # Only 0% anywhere in the copy, and no fee or charge: CONC 3.5.3R(2A) means no example is needed.
+      - '^(?![\s\S]*(?<![\d.,])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s?%)(?![\s\S]*\b(?:fee|charge)s?\b)[\s\S]*\b0\s?%'
+    fix: >-
+      Add a representative example, labelled with those words, with every item given equal
+      prominence and at least as prominent as the rate or cost you show.
+    insert: 'Representative example: borrowing £[amount] over [term] months at a [fixed or variable] interest rate of [rate]% a year, with [fees or no fees]. Representative [APR]% APR. Total amount payable £[total]. [Number] monthly repayments of £[repayment].'
+    alsoCheck: >-
+      Fill in figures that are representative of the agreements you expect at least 51% of customers
+      to get from this promotion, not the best case.
+
+  - id: uk-fca-credit/apr-trigger
+    title: A claim that needs the representative APR, with no APR shown
+    plain: 'Show the representative APR next to this claim.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A credit promotion must show the representative APR, at least as prominently, when it says or
+      implies credit is open to people who may find it hard to borrow, compares the credit favourably
+      with others, or gives an incentive to apply. The FCA says speed or ease of approval, gifts,
+      discounts and rewards can all be incentives.
+    source:
+      citation: FCA Handbook CONC 3.5.7R and CONC 3.5.8G
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: >-
+        A financial promotion must include the representative APR if it states or implies that credit
+        is available to individuals who might otherwise consider their access to credit restricted,
+        includes a favourable comparison relating to the credit, or includes an incentive to apply for
+        credit. The representative APR must be given no less prominence than any of those matters
+        (3.5.7R). A statement about the speed or ease of processing, considering or granting an
+        application, or of making funds available, may be an incentive; so may gifts, special offers,
+        discounts and rewards (3.5.8G).
+    when:
+      - '\b(?:bad|poor|low|limited|thin|less\s+than\s+perfect|imperfect)\s+credit(?:\s+(?:history|score|rating|record|file))?\b'
+      - '\bno\s+credit\s+(?:history|record|file)\b'
+      - '\b(?:had\s+)?credit\s+(?:trouble|problems|issues|difficulties)\b'
+      - '\bcheaper\s+than\b|\b(?:lower|better)\s+than\s+(?:any|other|most|your)\b'
+      - '\b(?:CCJs?|county\s+court\s+judgm?ents?|been\s+(?:refused|turned\s+down|declined)(?:\s+(?:before|elsewhere))?)\b'
+      - '\b(?:cheapest|cheaper|lowest|best|better|lower|beat(?:s|ing)?)\s+(?:loan\s+|card\s+|credit\s+|finance\s+)?(?:rates?|deals?|APRs?|loans?|credit\s+cards?|than\s+(?:your\s+bank|the\s+banks|high\s+street))\b'
+      - '\b(?:instant|same[- ]day|fast|quick|rapid|60[- ]second|one[- ]minute)\s+(?:decisions?|approvals?|payouts?|loans?|cash|money|funding)\b'
+      - '\b(?:money|cash|funds)\s+(?:in\s+your\s+account\s+)?(?:today|in\s+minutes|within\s+(?:the\s+)?(?:hour|minutes))\b'
+      - '\b(?:apply|approved|decision)\s+in\s+(?:\d+|a\s+few|two|five|ten)\s+(?:minutes|seconds)\b'
+      - '(?:\b(?:cashback|free\s+gift)|£\d[\d,]*\s+(?:bonus|reward|voucher|gift\s+card|shopping\s+voucher|(?:Amazon\s+|high\s+street\s+)?gift\s+card))\b'
+      - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|overdrafts?|lend\w*)\b'
+    requires:
+      - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
+      - '\bAPR\s+(?:of\s+)?\d+(?:\.\d+)?\s?%'
+      # Said in words, as in a radio script.
+      - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?APR\b'
+    unless:
+      # Credit at 0% APR, including interest-free buy now, pay later, is outside this rule (CONC 3.5.7R(3)(b)).
+      - '^(?![\s\S]*(?<![\d.,])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s?%)[\s\S]*(?:\b0\s?%\s*APR\b|\binterest[- ]free\s+(?:payments|instal?lments)\b)'
+    fix: >-
+      Show the representative APR, written as for example "29.9% APR representative", at least as
+      prominently as the claim about speed, rewards, comparisons or who can borrow.
+    insert: 'Representative [APR]% APR.'
+    alsoCheck: >-
+      Use the APR you expect at least 51% of customers who take credit because of this promotion to
+      get, not the lowest rate.
+
+  - id: uk-fca-credit/apr-prominence
+    title: A claim that needs the APR, with the APR somewhere else in the copy
+    plain: 'Make the APR at least as prominent as this claim.'
+    check: prominence
+    severity: low
+    explanation: >-
+      When a promotion talks about speed, rewards, comparisons or borrowing with poor credit, the
+      representative APR must be given no less prominence than that claim. The claim is in a headline
+      and the APR is not, so check the APR is at least as easy to see.
+    source:
+      citation: FCA Handbook CONC 3.5.7R(2)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: 'The representative APR must be given no less prominence than any of the matters in (1).'
+    # Prominence is most at risk where the claim is the headline: the first line, a subject line or a line in capitals.
+    headline: true
+    alsoWhen:
+      - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
+    patterns:
+      - '\b(?:instant|same[- ]day|fast|quick|rapid|60[- ]second|one[- ]minute)\s+(?:decisions?|approvals?|payouts?|loans?|cash|money|funding)\b'
+      - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
+      - '\b(?:money|cash|funds)\s+(?:in\s+your\s+account\s+)?(?:today|in\s+minutes|within\s+(?:the\s+)?(?:hour|minutes))\b'
+      - '\bcheaper\s+than\b'
+      - '(?:\b(?:cashback|free\s+gift)|£\d[\d,]*\s+(?:bonus|reward|voucher|gift\s+card|shopping\s+voucher|(?:Amazon\s+|high\s+street\s+)?gift\s+card))\b'
+    unless:
+      - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
+    fix: Put the representative APR next to "{match}", in text at least as large and as easy to see.
+
+  - id: uk-fca-credit/apr-format
+    title: An APR not written as "%APR"
+    plain: 'Write the APR as "%APR", for example "29.9% APR".'
+    check: prominence
+    severity: medium
+    explanation: >-
+      The FCA says an APR in a promotion must be shown as "%APR". Writing "APR of 29.9%" or
+      "APR: 29.9%" puts it in a different form from the one customers are used to comparing.
+    source:
+      citation: FCA Handbook CONC 3.5.9R(1)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: 'In a financial promotion an APR must be shown as "%APR".'
+    patterns:
+      - '\bAPR\s*(?:of|:|is|at|=)\s*(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
+    fix: 'Rewrite "{match}" so the figure comes first, for example "29.9% APR".'
+
+  - id: uk-fca-credit/representative-word
+    title: An APR without the word "representative"
+    plain: 'Add "representative" next to the APR.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      A representative APR must carry the word "representative", unless the APR shown is the one
+      every customer who takes the credit will get.
+    source:
+      citation: FCA Handbook CONC 3.5.9R(3)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: >-
+        The representative APR must be accompanied by the word "representative", except where the APR
+        stated is the APR that would apply to all credit agreements entered into as a result of the
+        financial promotion.
+    when:
+      - '\d+(?:\.\d+)?\s?%\s*APR\b'
+      - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+APR\b'
+    requires:
+      - '\brepresentative\b'
+      # Someone who says every customer gets this rate is using the one exception.
+      - '\b(?:every|all)\s+(?:customers?|borrowers?|applicants?)\s+(?:gets?|pays?|receives?)\b'
+    unless:
+      - '^(?![\s\S]*(?<![\d.,])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s?%\s*APR)[\s\S]*\b0\s?%\s*APR'
+    fix: 'Add "representative" next to the APR, for example "29.9% APR representative".'
+    alsoCheck: Leave it out only if every customer who takes this credit will get exactly this APR.
+
+  - id: uk-fca-credit/hcstc-warning
+    title: High-cost short-term credit without the required risk warning
+    plain: 'Add the FCA''s warning for short-term loans, word for word.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A promotion for high-cost short-term credit, such as a payday loan, must carry this exact risk
+      warning, shown prominently. High-cost short-term credit is lending at an APR of 100% or more that
+      is due to be repaid within 12 months.
+    source:
+      citation: FCA Handbook CONC 3.4.1R
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/4.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must not communicate or approve for communication a financial promotion in relation to
+        high-cost short-term credit, unless it contains the following risk warning: "Warning: Late
+        repayment can cause you serious money problems. For help, go to moneyhelper.org.uk". The risk
+        warning must be included in a financial promotion in a prominent way.
+    when:
+      - '\b(?:payday|short[- ]term|cash\s+advance)\s+loans?\b'
+      - '\b(?:till|until|before|to|tide\s+you\s+over\s+(?:to|until))\s+payday\b'
+      - '\b(?:borrow|loans?)\b[^.\n]{0,80}\bfor\s+(?:\d{1,2}|seven|ten|fourteen|twenty[- ]one|twenty[- ]eight|thirty|thirty[- ]one|forty[- ]five|sixty)\s+days\b'
+      - '\b(?:[1-9]\d{2,}|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
+      - '\bAPR\s+(?:of\s+)?(?:[1-9]\d{2,}|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\s?%'
+    requires:
+      - 'late\s+repayment\s+can\s+cause\s+you\s+serious\s+money\s+problems'
+    fix: Add the warning exactly as the FCA words it, and make it prominent, not small print.
+    insert: 'Warning: Late repayment can cause you serious money problems. For help, go to moneyhelper.org.uk'
+    alsoCheck: >-
+      This warning is required for loans at 100% APR or more that are repaid within 12 months. If your
+      loan is not high-cost short-term credit, you do not need it.
+
+  - id: uk-fca-credit/lower-repayments
+    title: Lower monthly repayments without saying the total cost or term may rise
+    plain: 'Say the loan may last longer or cost more in total.'
+    check: missing-disclosure
+    severity: high
+    explanation: >-
+      The FCA gives this as an example of a misleading promotion: suggesting a customer's repayments
+      will be lower, for example by consolidating debts, without also saying that the agreement will
+      run longer or that the total amount payable will be higher, where that is the case.
+    source:
+      citation: FCA Handbook CONC 3.3.10G
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        An example of a practice that is likely to contravene the clear, fair and not misleading rule
+        is suggesting that a customer's repayments will be lower under a proposed agreement without
+        also mentioning (where applicable) that the duration of the agreement will be longer or that the
+        total amount payable will be higher.
+    patterns:
+      - '\b(?:lower|reduce|cut|shrink|halve|slash)\s+(?:your\s+)?(?:monthly\s+)?(?:repayments?|payments?|outgoings)\b'
+      - '\b(?:one|a\s+single|just\s+one)\s+(?:lower|smaller|easy|affordable|manageable)\s+(?:monthly\s+)?(?:repayment|payment)\b'
+      - '\b(?:lower|smaller|reduced)\s+monthly\s+(?:repayments?|payments?)\b'
+    unlessAnywhere:
+      - '\b(?:longer|extend\w*)\s+(?:term|period|agreement|time)\b|\bover\s+a\s+longer\b|\btotal\s+(?:amount\s+)?(?:payable|repayable|you\s+repay|cost)\s+(?:may|could|will|can|is\s+likely\s+to)\s+(?:be\s+)?(?:higher|more|increase|go\s+up)\b|\bpay\s+(?:more|back\s+more)\s+(?:interest\s+)?(?:overall|in\s+total)\b|\bcost\s+(?:you\s+)?more\s+(?:overall|in\s+total)\b|\bmore\s+interest\s+overall\b'
+    fix: >-
+      Next to "{match}", say plainly that spreading the debt over a longer term may mean you pay more
+      in total, and show the total amount payable.
+
+  - id: uk-fca-credit/bnpl-risks
+    title: Buy now, pay later offer with no risks shown
+    plain: 'Show the risks next to the 0% or interest-free offer.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A buy now, pay later promotion that leans on 0%, interest-free or another promotional offer is
+      likely to be unfair or misleading unless it also shows, fairly and prominently, the material
+      risks: when interest or charges could become payable, from when, at what rate and on what
+      amount.
+    source:
+      citation: FCA Handbook CONC 3.3.11AG
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A communication or financial promotion in relation to a BNPL agreement is likely to be unfair or
+        misleading if it refers to a zero percentage or low interest, introductory or other promotional
+        offer, does so in a way that is likely to influence a customer's decision, and does not also
+        include in a fair and prominent manner material information about relevant risks. Relevant
+        risks include the circumstances in which interest or charges could become payable and how these
+        would be calculated.
+    when:
+      - '\b(?:buy\s+now,?\s+pay\s+later|BNPL|pay\s+(?:in\s+(?:3|4|three|four)|later)|split\s+(?:it|(?:the|your)(?:\s+(?!into\b|over\b|across\b)\w+){1,3})\s+(?:into|over|across)|(?:3|4|three|four)\s+interest[- ]free\s+(?:payments|instal?ments|installments))\b'
+    alsoWhen:
+      - '\b(?:0\s?%|zero\s+per\s?cent|zero\s+(?:interest|fees?)|interest[- ]free|no\s+interest|no\s+fees?|fee[- ]free|no\s+extra\s+cost|(?:completely|totally|100\s?%)\s+free)\b'
+    requires:
+      - '\blate\s+(?:fees?|payment\s+(?:fees?|charges?))\b'
+      - '\bmissed\s+(?:payments?|repayments?)\s+(?:may|could|will|can)\b'
+      - '\b(?:interest|charges?|fees?)\s+(?:may|could|will|can)\s+(?:be\s+)?(?:charged|apply|become\s+payable)\b'
+      - '\b(?:affect|harm|impact)\s+your\s+(?:credit\s+(?:score|rating|file|record)|ability\s+to\s+borrow)\b'
+    fix: >-
+      Next to the offer, say what happens if a payment is missed: any late fees or interest, from when,
+      at what rate and on what amount, and that missed payments could affect the customer's credit score.
+    insert: 'Missed payments could affect your credit score and your ability to borrow. [Late fee or interest, the date it starts, the rate and the amount it is charged on.]'
+
+  - id: uk-fca-credit/promo-rate-end
+    title: A rate for a limited period without the rate that follows
+    plain: 'Say what the rate goes up to after the offer ends.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      When a rate or charge only lasts for a limited period, such as 0% for 12 months, the promotion
+      should say how long it lasts and what the rate or charge will be afterwards, if that is known.
+    source:
+      citation: FCA Handbook CONC 3.5.4G(2)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: >-
+        If a rule in CONC 3.5 applies to a rate of interest or a charge, and the rate or charge applies
+        for only a limited period, the duration of the period and the rate or amount following that
+        period, if known or ascertainable, should be shown.
+    when:
+      - '\b\d+(?:\.\d+)?\s?%[^.\n]{0,40}?\bfor\s+(?:up\s+to\s+|the\s+first\s+)?\d+\s+(?:months?|days|weeks|years?)\b'
+      - '\b(?:introductory|intro|promotional|teaser|launch)\s+(?:rate|APR|offer)\b'
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|balance\s+transfers?|purchases|APR)\b'
+    requires:
+      - '\b(?:then|after\s+(?:that|which|this|the\s+(?:offer|promotional\s+period))|afterwards|thereafter|reverts?\s+to|rising\s+to|rises\s+to|going\s+up\s+to)\b'
+    fix: Say when the offer ends and the rate or charge that applies after it, next to the offer.
+
+  - id: uk-fca-credit/security
+    title: A secured loan that does not say what security is needed
+    plain: 'Say that security is needed, and what it is.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      When a credit facility needs or may need security, the promotion must say so and say what the
+      security is, for example a car or a guarantor.
+    source:
+      citation: FCA Handbook CONC 3.5.11R
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-04'
+      basis: >-
+        Where a financial promotion concerns a facility for which security is or may be required, the
+        promotion must state that security is or may be required and specify the nature of the
+        security.
+    when:
+      - '\bsecured\s+(?:loans?|lending|credit|borrowing)\b'
+      - '\blogbook\s+loans?\b'
+    requires:
+      - '\bsecured\s+(?:on|against|by)\s+(?:your\s+)?\w+'
+      - '\bsecurity\s+(?:is|may\s+be|will\s+be)\s+required\b'
+      - '\b(?:guarantor|your\s+(?:car|vehicle|home|property))\b'
+    fix: Say that security is or may be required and what it is, for example "secured against your car".
+
+  - id: uk-fca-credit/regulator-approval
+    title: Says the FCA approves or backs the product
+    plain: 'Say "authorised and regulated by the FCA", not approved.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      The FCA authorises firms. It does not approve, endorse or guarantee their products, so saying it
+      does is not accurate and can make the credit look safer than it is.
+    source:
+      citation: FCA Handbook CONC 3.3.1R(1) and (1A)(b)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is clear, fair, and not
+        misleading. A firm must ensure that each communication and each financial promotion is
+        accurate.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+(?:later|in\s+(?:3|4|three|four))|BNPL|instal?lments?)\b'
+    patterns:
+      - '\b(?:fully\s+)?(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|endorsed|backed|guaranteed|certified)\b'
+      - '\b(?:approved|endorsed|backed|guaranteed|certified)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+    fix: Replace "{match}" with "authorised and regulated by the Financial Conduct Authority", if that is true.
+
+  - id: uk-fca-credit/no-fees-contradicted
+    title: Says there are no fees, but the copy mentions a fee or charge
+    plain: 'Don''t say "no fees" when there is a fee.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      The copy says there are no fees or that it is free, and elsewhere mentions a fee or charge, such
+      as a late payment fee. A promotion must be accurate, so the headline claim has to match the
+      terms.
+    source:
+      citation: FCA Handbook CONC 3.3.1R(1A)(b)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that each communication and each financial promotion is accurate.
+    alsoWhen:
+      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|£\d[\d,]*(?:\.\d{2})?\s+(?:late\s+|missed\s+payment\s+|monthly\s+|service\s+|account\s+)?(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\bservice\s+fee\b'
+    patterns:
+      - '\b(?:never\s+any|no|zero|without\s+any)\s+(?:hidden\s+)?fees?\b(?![^.\n]{0,20}\b(?:if|when|as\s+long\s+as|unless)\b)'
+      - '\b(?:completely|totally|100\s?%)\s+free\b'
+    fix: Remove "{match}", or say plainly which fees can apply, for example late payment fees.
+
+  - id: uk-fca-credit/bnpl-free-claim
+    title: Calls buy now pay later free without its risks
+    plain: 'Show the late fees and credit risks next to "free".'
+    check: missing-disclosure
+    severity: high
+    explanation: >-
+      Calling a buy now pay later offer free, or saying there are no fees, plays up the benefit. The
+      FCA says such a promotion is likely to be unfair or misleading unless it also shows, fairly and
+      prominently, the risks, such as late fees and the effect of missed payments on a credit file.
+    source:
+      citation: FCA Handbook CONC 3.3.11AG(2)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A communication or financial promotion in relation to a BNPL agreement is likely to be unfair or
+        misleading if it refers to a zero percentage or low interest, introductory or other promotional
+        offer available under a BNPL agreement; does so in a way that is likely to influence a
+        customer's decision about whether to enter into a BNPL agreement or whether and how to make use
+        of credit available under an existing BNPL agreement; and does not also include in a fair and
+        prominent manner material information about relevant risks.
+    alsoWhen:
+      - '\b(?:buy\s+now,?\s+pay\s+later|BNPL|pay\s+(?:in\s+(?:3|4|three|four)|later)|split\s+(?:it|(?:the|your|any)(?:\s+\w+){1,3})\s+(?:into|over|across)|(?:3|4|three|four)\s+(?:equal\s+|interest[- ]free\s+)?(?:payments|instal?ments|installments))\b'
+    unlessAnywhere:
+      - '\blate\s+(?:fees?|payment\s+(?:fees?|charges?))\b'
+      - '\bmissed\s+(?:payments?|repayments?)\s+(?:may|could|will|can)\b'
+      - '\b(?:affect|harm|impact)\s+your\s+(?:credit\s+(?:score|rating|file|record)|ability\s+to\s+borrow)\b'
+    patterns:
+      - '\b(?:completely|totally|100\s?%|always)\s+free\b'
+      - '\bnothing\s+(?:else\s+)?to\s+pay\s+but\b'
+      - '\b(?:no|zero|never\s+any)\s+(?:hidden\s+)?fees?\b'
+    fix: Next to "{match}", say what happens if a payment is missed, including any late fee and the effect on the customer's credit file.
+
+  - id: uk-fca-credit/plays-down-borrowing
+    title: Makes borrowing sound free of risk or consequence
+    plain: 'Don''t make borrowing sound worry-free.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Lines such as "buy now, worry never" or "sort the money out later" play down that credit has to
+      be repaid. A promotion must be balanced, and must not stress the benefits without a fair and
+      prominent indication of the risks.
+    source:
+      citation: FCA Handbook CONC 3.3.1R(1A)(c)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that each communication and each financial promotion is balanced and, in
+        particular, does not emphasise any potential benefits of a product or service without also
+        giving a fair and prominent indication of any relevant risks.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+later|pay\s+in\s+(?:3|4|three|four)|BNPL|instal?lments?)\b'
+    patterns:
+      - '\bworry\s+(?:never|later)\b'
+      - '\b(?:no|zero)\s+(?:worries|stress|drama)\b'
+      - '\bsort\s+(?:the\s+money|it|the\s+bill)\s+out\s+later\b'
+      - '\bforget\s+about\s+(?:paying|the\s+bill|repayments?|the\s+cost)\b'
+      - '\bstress[- ]free\s+(?:borrowing|credit|shopping|spending)\b'
+    fix: Remove "{match}" and give a fair view of what the customer has to repay.
+
+  - id: uk-fca-credit/debt-free-claim
+    title: Promises the customer will be debt-free faster or by a date
+    plain: 'Don''t promise "debt-free faster" or by a date.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Moving debts into one loan often spreads them over a longer term, so the customer is debt-free
+      later, not sooner. A promise of being debt-free faster, or by a date the terms do not support, is
+      not accurate.
+    source:
+      citation: FCA Handbook CONC 3.3.1R(1A)(b) and CONC 3.3.10G
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that each communication and each financial promotion is accurate. An example
+        of a practice that is likely to contravene the clear, fair and not misleading rule is suggesting
+        that a customer's repayments will be lower under a proposed agreement without also mentioning
+        (where applicable) that the duration of the agreement will be longer or that the total amount
+        payable will be higher.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|consolidat\w*)\b'
+    patterns:
+      - '\b(?:become\s+|be\s+|get\s+)?debt[- ]free\s+(?:faster|sooner|quicker|in\s+(?:just\s+)?(?:\d+|a|one|two|three|six|twelve|eighteen)\s+(?:months?|years?|weeks?))\b'
+      - '\b(?:clear|pay\s+off)\s+(?:your\s+|all\s+your\s+)?debts?\s+(?:faster|sooner|quicker)\b'
+    fix: Remove "{match}" unless the example shows it is true, and say if the new term is longer.
+
+  - id: uk-fca-credit/comparison
+    title: A comparison with other lenders that needs proof
+    plain: 'Back up any comparison with other lenders.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      A claim that you beat other lenders, or that customers save a set amount, must be accurate and
+      something you can prove. A favourable comparison with other credit also means the representative
+      APR must be shown with it.
+    source:
+      citation: FCA Handbook CONC 3.3.1R(1) and (1A)(b)
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
+      checked: '2026-12-04'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is clear, fair, and not
+        misleading. A firm must ensure that each communication and each financial promotion is
+        accurate.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|APR|cards?)\b'
+    patterns:
+      - '\bnobody\s+(?:on\s+the\s+market\s+|else\s+)?(?:beats|can\s+beat)\s+(?:us|our|that|this|it)\b'
+      - '\bbeats?\s+(?:every|any|all)\s+(?:other\s+)?(?:lenders?|banks?|providers?|cards?|loans?|deals?)\b'
+      - '\b(?:a\s+)?fraction\s+of\s+what\s+you(?:''|’)?d\s+pay\s+elsewhere\b'
+      - '\bsave\s+(?:over\s+|up\s+to\s+|more\s+than\s+|at\s+least\s+|around\s+)?£\d[\d,]*\b[^.\n]{0,40}\b(?:compared|than|vs\.?|versus|by\s+switching)\b'
+      - '\b(?:cheapest|lowest|best)\s+(?:rates?|deals?|loans?|APRs?)\s+(?:on\s+the\s+market|in\s+the\s+UK|anywhere|around)\b'
+    fix: Keep "{match}" only if you can prove it with current market data, and show the representative APR with it.
+
+  - id: uk-fca-credit/home-secured
+    title: Lending against a home that does not say it is secured on the home
+    plain: 'Say the loan is secured on the customer''s home.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A promotion for borrowing against a home that shows a rate or cost must say, clearly and
+      prominently, that the loan will be secured on the property. "Borrow against your home" alone
+      does not tell the customer their home is at risk. These loans fall under the FCA's mortgage rules
+      (MCOB), and PromoProof checks only this one of them.
+    source:
+      citation: FCA Handbook MCOB 3A.5.1R(1)(b)
+      url: https://www.handbook.fca.org.uk/handbook/MCOB/3A/5.html
+      checked: '2026-12-04'
+      basis: >-
+        When communicating or approving a financial promotion concerning an MCD regulated mortgage
+        contract which indicates an interest rate or any figures relating to the cost of the credit to
+        the consumer, a firm must ensure that the financial promotion includes standard information which
+        specifies in a clear, concise and prominent way, where applicable, that the MCD regulated
+        mortgage contract will be secured by a mortgage or another comparable security or by a right
+        related to residential immovable property.
+    when:
+      - '\b(?:borrow\w*|loans?|raise|release)\b[^.\n]{0,60}\b(?:against|secured\s+on)\s+(?:your\s+)?(?:home|house|property)\b'
+      - '\bhome\s*owner\s+loans?\b|\bsecond[- ]charge\b'
+    alsoWhen:
+      - '\d+(?:\.\d+)?\s?%|£\d'
+    requires:
+      - '\bsecured\s+(?:on|against)\s+(?:your\s+)?(?:home|house|property)\b'
+      - '\byour\s+home\s+(?:may|could|will)\s+be\s+repossessed\b'
+      - '\bsecured\s+by\s+a\s+(?:mortgage|charge)\b'
+    fix: Next to the offer, say plainly that the loan is secured on the customer's home.
+    insert: 'This loan is secured on your home. Your home may be repossessed if you do not keep up repayments.'

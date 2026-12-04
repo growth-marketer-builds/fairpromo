@@ -1,0 +1,197 @@
+id: us-credit
+name: US consumer credit advertising (Regulation Z)
+regulator: Consumer Financial Protection Bureau (CFPB)
+jurisdictions: [US]
+products: [credit]
+description: >-
+  Starter checks for US consumer loan advertising under Regulation Z, the Truth in Lending rules
+  (12 CFR 1026.24): rates stated as an annual percentage rate, and the trigger terms that require
+  the full credit terms. It does not cover credit card rules (12 CFR 1026.16), mortgages and other
+  credit secured by a dwelling, or state lending laws. Pattern checks only catch wording. They cannot
+  check that the terms shown are the ones you actually offer.
+
+rules:
+  - id: us-credit/trigger-terms
+    title: A payment, term, down payment or finance charge without the full terms
+    plain: 'Add the APR, the down payment and the repayment terms.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      If a credit ad states the amount or percentage of a down payment, the number of payments or the
+      repayment period, the amount of any payment, or the amount of any finance charge, it must also
+      state the down payment, the terms of repayment over the full term, and the "annual percentage
+      rate", using that term, and say if the rate may go up after the loan starts.
+    source:
+      citation: 12 CFR 1026.24(d) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        If any of the following terms is set forth in an advertisement, the advertisement shall meet
+        the requirements of paragraph (d)(2): the amount or percentage of any downpayment; the number of
+        payments or period of repayment; the amount of any payment; the amount of any finance charge.
+        An advertisement stating any of those terms shall state the amount or percentage of the
+        downpayment, the terms of repayment, which reflect the repayment obligations over the full term
+        of the loan, including any balloon payment, and the "annual percentage rate," using that term,
+        and, if the rate may be increased after consummation, that fact.
+    when:
+      - '(?:\$|USD\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b'
+      - '\bdollars?\s+(?:a|per|each|every)\s+(?:month|week)\b'
+      - '\b(?:\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight|sixty)\s+(?:easy\s+|low\s+|monthly\s+|weekly\s+|fixed\s+)*(?:payments|installments|instalments)\b'
+      - '\b(?:pay\s+(?:it\s+)?(?:back\s+)?over|repay\s+over|terms?\s+(?:of|up\s+to))\s+(?:up\s+to\s+)?\d+\s+(?:months|years)\b'
+      - '(?:\$\d[\d,]*|\b\d+\s?%|\bnothing|\bzero|\bno\s+money)\s+down\b'
+      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charge\s+of\s+\$\d'
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b'
+    requires:
+      - '\bannual\s+percentage\s+rate\b'
+      - '\bAPR\b'
+    unless:
+      # Pay in four with no interest or fees is usually outside Regulation Z, which covers credit
+      # with a finance charge or more than four installments.
+      - '^(?![\s\S]*\b(?:interest|finance\s+charges?|APR)\b(?![\s\S]{0,15}(?:free|-free)))[\s\S]*\b(?:4|four)\s+(?:interest[- ]free\s+)?(?:payments|installments|instalments)\b'
+    fix: >-
+      Next to the payment or term, state the down payment, the repayment terms over the full term
+      (including any balloon payment) and the APR, written as "annual percentage rate" or "APR".
+    insert: 'Example: a $[amount] loan repaid in [number] monthly payments of $[payment] at [rate]% annual percentage rate (APR), with $[down payment] down. [Say if the APR may increase after the loan starts.]'
+    alsoCheck: Use terms you actually offer to typical borrowers, and say if the rate can go up.
+
+  - id: us-credit/trigger-repayment
+    title: A payment or down payment without the repayment terms
+    plain: 'Say how many payments there are, or over how long.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A credit ad that states a payment amount, a down payment or a finance charge must also state the
+      terms of repayment over the full term of the loan, including any balloon payment, such as "60
+      monthly payments". An APR shown somewhere else in the ad does not cover this.
+    source:
+      citation: 12 CFR 1026.24(d)(2)(ii) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement stating any of the terms in paragraph (d)(1) shall state the terms of
+        repayment, which reflect the repayment obligations over the full term of the loan, including any
+        balloon payment.
+    when:
+      - '(?:\$|USD\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b'
+      - '\bdollars?\s+(?:a|per|each|every)\s+(?:month|week)\b'
+      - '(?:\$\d[\d,]*|\b\d+\s?%|\bnothing|\bzero|\bno\s+money)\s+down\b'
+      - '\$\d[\d,]*\s+(?:in\s+)?(?:interest|finance\s+charges?)\b|\bfinance\s+charge\s+of\s+\$\d'
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*)\b'
+    requires:
+      - '\b(?:\d+|twelve|twenty[- ]four|thirty[- ]six|forty[- ]eight|sixty|seventy[- ]two)\s+(?:equal\s+|monthly\s+|weekly\s+|bi-?weekly\s+)*(?:payments|installments|instalments)\b'
+      - '\b(?:for|over)\s+\d+\s+(?:months|years)\b'
+      - '\b\d+[- ](?:month|year)\s+(?:term|loan|plan)\b'
+    unless:
+      - '^(?![\s\S]*\b(?:interest|finance\s+charges?|APR)\b(?![\s\S]{0,15}(?:free|-free)))[\s\S]*\b(?:4|four)\s+(?:interest[- ]free\s+)?(?:payments|installments|instalments)\b'
+    fix: Next to "{match}", state the repayment terms over the full term, for example "60 monthly payments of $289".
+    alsoCheck: State the down payment too, even if it is $0, and any balloon payment.
+
+  - id: us-credit/everyone-qualifies
+    title: Says everyone qualifies, or gets the advertised terms
+    plain: 'Don''t say everyone is approved or gets this rate.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A credit ad may only state terms that are actually arranged or offered. Saying everyone
+      qualifies, or that approval is guaranteed whatever the borrower's credit, describes terms most
+      lenders do not actually offer to every applicant.
+    source:
+      citation: 12 CFR 1026.24(a) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        If an advertisement for credit states specific credit terms, it shall state only those terms
+        that actually are or will be arranged or offered by the creditor.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|financ\w*|credit|lend\w*|APR)\b'
+    patterns:
+      - '\b(?:everyone|anyone|all\s+applicants|every\s+applicant)\s+(?:who\s+applies\s+)?(?:qualifies|qualify|is\s+approved|are\s+approved|gets?\s+approved)\b'
+      - '\bguaranteed\s+(?:approval|financing|credit|loans?)\b'
+      - '\bno\s+matter\s+(?:what\s+)?your\s+credit(?:\s+(?:history|score))?\b'
+      - '\b(?:bad|no)\s+credit\?\s*no\s+problem\b'
+      - '\bevery(?:one|body)\s+(?:gets\s+(?:approved|financed|a\s+loan|our\s+(?:best|lowest|top)\s+rates?|the\s+(?:best|lowest|same)\s+rates?)|drives|rides)\b'
+      - '\b(?:a\s+)?(?:hundred|100)\s?(?:percent|per\s?cent|%)\s+(?:approval|approved|acceptance)\b'
+      - '\bwe\s+say\s+yes\s+when\s+others\s+say\s+no\b'
+      - '\b(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
+      - '\bevery(?:one|body)\s+who\s+applies\s+is\b'
+    unless:
+      - '\bnot\s+(?:everyone|all\s+applicants)\b'
+    fix: Remove "{match}". Say that approval and rates depend on credit, and who qualifies for the best rate.
+
+  - id: us-credit/apr-term
+    title: A rate stated as interest, not as an annual percentage rate
+    plain: 'State the rate as an "annual percentage rate" (APR).'
+    check: prominence
+    severity: medium
+    explanation: >-
+      If a credit ad states a rate of finance charge, it must state it as an "annual percentage rate",
+      using that term or "APR". Another rate, such as a simple interest rate, can only appear alongside
+      the APR and not more prominently.
+    source:
+      citation: 12 CFR 1026.24(c) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        If an advertisement states a rate of finance charge, it shall state the rate as an "annual
+        percentage rate," using that term. If the annual percentage rate may be increased after
+        consummation, the advertisement shall state that fact. A simple annual rate or periodic rate
+        that is applied to an unpaid balance may be stated in conjunction with, but not more
+        conspicuously than, the annual percentage rate.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|financ\w*|lend\w*)\b'
+    patterns:
+      - '(?<!(?:APR|annual\s+percentage\s+rate)[^.\n]{0,30})\b\d+(?:\.\d+)?\s?%\s*(?:interest(?:\s+rate)?|(?:simple\s+|fixed\s+)?rate|a\s+year|per\s+year|p\.?a\.?)\b(?![^.\n]{0,30}\b(?:APR|annual\s+percentage\s+rate)\b)'
+      - '\b(?:interest\s+rate|rates?)\s+(?:of|from|as\s+low\s+as|starting\s+at)\s+\d+(?:\.\d+)?\s?%(?!\s*(?:APR|annual\s+percentage))'
+    unless:
+      # Savings and deposit rates are not a finance charge.
+      - '\b(?:APY|savings|deposits?|CDs?|certificates?\s+of\s+deposit)\b'
+    fix: 'State "{match}" as an annual percentage rate (APR), and show any other rate no more prominently.'
+
+  - id: us-credit/available-terms
+    title: A headline rate or term to check against what you actually offer
+    plain: 'Check you really offer this rate or term.'
+    check: comparisons-rankings
+    severity: low
+    explanation: >-
+      A credit ad may only state terms that actually are or will be arranged or offered. "As low as"
+      and "from" rates are a common source of complaints when few borrowers ever get them.
+    source:
+      citation: 12 CFR 1026.24(a) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        If an advertisement for credit states specific credit terms, it shall state only those terms
+        that actually are or will be arranged or offered by the creditor.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|financ\w*|lend\w*|credit)\b'
+    patterns:
+      - '\b(?:as\s+low\s+as|from|starting\s+(?:at|from)|rates?\s+from)\s+\d+(?:\.\d+)?\s?%\s*(?:APR|annual\s+percentage\s+rate)\b'
+    fix: Keep "{match}" only if you actually offer it, and say who qualifies for it.
+
+  - id: us-credit/no-fees-contradicted
+    title: Says there are no fees, but the copy mentions a fee
+    plain: 'Don''t say "no fees" when there is a fee.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      The copy says there are no fees, and elsewhere mentions a fee, such as a late fee or a service
+      fee. A credit ad may only state terms that are actually offered, so a no-fee claim has to match
+      the terms.
+    source:
+      citation: 12 CFR 1026.24(a) (Regulation Z)
+      url: https://www.consumerfinance.gov/rules-policy/regulations/1026/24/
+      checked: '2026-12-04'
+      basis: >-
+        If an advertisement for credit states specific credit terms, it shall state only those terms
+        that actually are or will be arranged or offered by the creditor.
+    alsoWhen:
+      - '\blate\s+(?:payment\s+)?(?:fees?|charges?)\b|\$\d[\d,]*(?:\.\d{2})?\s+(?:late\s+|monthly\s+|service\s+|origination\s+)?(?:fee|charge)\b|\b(?:fees?|charges?)\s+(?:may|will|can)\s+apply\b|\b(?:service|origination)\s+fee\b'
+    patterns:
+      - '\b(?:never\s+any|no|zero|without\s+any)\s+(?:hidden\s+)?fees?\b(?![^.\n]{0,20}\b(?:if|when|as\s+long\s+as|unless)\b)'
+      - '\b(?:completely|totally|100\s?%)\s+free\b'
+    fix: Remove "{match}", or say plainly which fees can apply, such as late fees.
+

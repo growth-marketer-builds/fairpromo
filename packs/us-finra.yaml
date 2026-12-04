@@ -275,7 +275,8 @@ rules:
         as disclosed on the member's Form BD.
     audiences: [retail]
     when:
-      - '\b(?:invest(?:ing|ment|ments|or|ors)?|stocks?|shares|securities|ETFs?|funds?|bonds?|options|brokerage|trading|portfolio|IRA|401\(k\))\b'
+      # "In stock" and "see your options" are shop and loan words, not securities.
+      - '\b(?:invest(?:ing|ment|ments|or|ors)?|(?<!in\s)stocks?|shares|securities|ETFs?|funds?(?!\s+(?:in|into|could|will|can|arrive|reach|available))|bonds?|(?<!your\s)(?<!the\s)options|brokerage|trading|portfolio|IRA|401\(k\))\b'
     fix: >-
       Make sure the member firm's name (as on its Form BD) appears prominently, not only in the fine
       print.

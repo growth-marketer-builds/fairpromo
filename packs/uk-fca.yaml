@@ -219,6 +219,8 @@ rules:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated)\s+(?:annual\s+)?(?:returns?|yield|growth)\b'
       # Fee and charge figures are not yields.
       - '\b(?:fees?|charges?|costs?|commission)\b'
+      # A borrowing rate is a cost, checked by the credit rules, not a yield.
+      - '\b(?:loans?|borrow\w*|lend\w*|credit\s+cards?|finance|repay\w*|representative|overdrafts?)\b'
       # Fixed rates cannot fall, and cash savings are covered by banking rules, not these.
       - '\bfixed\b'
       - '\b(?:cash\s+ISA|savings\s+account|easy[- ]access|AER)\b'

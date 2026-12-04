@@ -263,6 +263,29 @@ SUPER: Moorvane Invest Ltd is authorised and regulated by the Financial Conduct 
     text: `Hollowmere Bank: Use your £20,000 ISA allowance before 5 April. Our Stocks and Shares ISA returned 11% last year, all tax-free. Open yours in the app today. Reply STOP to opt out.`,
   },
   {
+    id: 'loan-ad',
+    persona: 'Nadia',
+    role: 'Performance marketer, UK lender',
+    label: 'Loan ad with a fast decision',
+    settings: { contentType: 'ad', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['website'] },
+    text: `Need £5,000 for a new kitchen? Quillmere personal loans.
+Get an instant decision and the money in your account today.
+Bad credit? No problem. Borrow £1,000 to £25,000 from just 6.9% APR.
+Consolidate your cards into one lower monthly payment.
+Apply in 2 minutes.`,
+  },
+  {
+    id: 'bnpl-post',
+    persona: 'Nadia',
+    role: 'Social lead, buy now, pay later app',
+    label: 'Buy now, pay later post',
+    settings: { contentType: 'social-post', audience: 'retail', countries: ['GB'], excludedCountries: [], channels: ['public-social'] },
+    text: `Black Friday just got easier with Pellora.
+Buy now, pay later: split any basket into 3 interest-free payments.
+No fees, no fuss, and you're pre-approved in the app.
+Shop the deals before they're gone.`,
+  },
+  {
     id: 'us-webinar',
     persona: 'Daniel',
     role: 'PR manager, asset manager',

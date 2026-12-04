@@ -103,6 +103,8 @@ export interface Rule {
   patterns?: string[];
   /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
   unless?: string[];
+  /** Pattern rules only: check just the headline lines (the first line, a subject line, or a line in capitals). */
+  headline?: boolean;
   /** A second condition: the rule runs only when one of these also appears somewhere in the copy. */
   alsoWhen?: string[];
   /** Patterns that, if found anywhere in the document, turn the rule off. */
