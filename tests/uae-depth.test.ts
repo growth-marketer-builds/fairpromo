@@ -404,3 +404,25 @@ describe('uae blind fixes: licensed-firm reminder is low', () => {
     expect(f.find((x) => x.ruleId === 'uae/va-licensed-vasp-only')?.severity).toBe('low');
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+describe('uae final review', () => {
+  const rows: [string, string[], string[]][] = [
+    ['uae/past-performance-warning', ['Our top traders banked 35% last month on BTC.', 'Early holders of the Tarnvale token got 6x.'], ['Tarnvale lists 40 virtual assets.']],
+    ['uae/va-unrealistic-returns', ['The token is poised to surge after listing.', 'ETH is gearing up for the next leg up.'], ['Token prices can rise or fall.']],
+    ['uae/forecast-assumptions', ['Bitcoin is set to smash 150k by summer.'], ['Bitcoin traded between 60k and 90k in 2025, based on Tarnvale prices.']],
+    ['uae/va-easy-decisions', ['Even first-timers can make money trading crypto.'], ['Learn how crypto trading works before you start.']],
+    ['uae/va-safe-guaranteed', ['Your crypto stays safe and sound with Tarnvale.'], ['There is no such thing as a safe crypto investment.', "We can't guarantee returns on any token."]],
+    ['uae/va-regulator-endorsement', ['VARA licensed, so you can trade bitcoin with peace of mind.'], [FIRM]],
+    ['uae/va-incentive', ['Refer a friend to Tarnvale and you both get 50 AED in bitcoin.'], ['Share this guide to crypto risks with a friend.']],
+    ['uae/va-urgency', ['Presale allocations are almost gone, buy your tokens now.'], ['The token sale runs for the period set out in the white paper.']],
+    ['uae/va-comparison', ['Our award-winning crypto exchange.'], ['Winner of Best Crypto App at the Dunebridge Awards 2025, awarded by Dunebridge Media.']],
+  ];
+  for (const [rule, catches, fine] of rows) {
+    describe(rule, () => {
+      for (const t of catches) it(`catches: ${t}`, () => expect(ids(t, crypto)).toContain(rule));
+      for (const t of fine) it(`leaves alone: ${t}`, () => expect(ids(t, crypto)).not.toContain(rule));
+    });
+  }
+});

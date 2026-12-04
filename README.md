@@ -12,7 +12,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 - **Every market tested on fresh ads:** 263 rules across the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, copy one numbered list of every change for the writer, export a Word file with tracked changes for legal, and keep a record of who signed off.
-- **Tested on ads from reviewers who never saw the rules:** 256 ads, posts, emails and scripts written by reviewers who never saw the rules, a fresh set for every market, with 462 problems planted in them. It catches all 462, with no must-fix or should-fix flags on the 76 clean ads, and every set now runs on each change. [How it was tested](docs/results.md).
+- **Tested on ads written without sight of the rules:** 256 ads, posts, emails and scripts, a fresh set for every market, written by AI reviewers who never saw the rules, with 462 problems planted in them. Each gap they found was fixed at its root, and today all 462 are caught with no must-fix or should-fix flags on the 76 clean ads. The sets now run on every change. [How it was tested](docs/results.md).
 
 It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
@@ -54,7 +54,7 @@ It takes about two minutes, on a phone or a laptop. There is **nothing to instal
 
 1. **Open the [live demo](https://growth-marketer-builds.github.io/fairpromo/).** Paste your copy, or
    pick one of the examples to see a finished check first.
-2. **Answer three quick questions:** what it is (an email, a social post, a web page), who will read it,
+2. **Answer a few quick questions:** what it is (an email, a social post, a web page), who will read it,
    and **which countries** it will run in.
 3. **Press Check my copy.** Each problem is marked in your text, worst first, with why it matters and a
    link to the rule. Most have a **one-click fix**. When you are done, press **Download edits for Word**
@@ -86,7 +86,7 @@ who approved what.
 
 ## Made to be easy
 
-The demo is four steps: your copy, three quick questions, fix what was found, sign-off. Each screen asks for
+The demo is four steps: your copy, a few quick questions, fix what was found, sign-off. Each screen asks for
 one thing. Problems are listed in the order to fix them, one open at a time with the fix first and the rule one click away, marked in the copy with a shape as well as a
 colour (Must fix, Should fix, Check). A missing warning shows as a dashed line in the copy, at the spot where it belongs. Most can be fixed with one click: "Add it for me" puts in
 the missing warning and "Swap it in for me" replaces the wording. Every fix is re-checked as you go,

@@ -60,7 +60,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     // The page is paper for everyone, even on a device set to dark; the dark page is opt-in.
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     if (bg !== 'rgb(246, 243, 236)') problems.push(`${where}: the page did not open on paper (${bg})`);
-    if (colorScheme === 'dark') await page.evaluate(() => document.getElementById('theme').click());
+    if (colorScheme === 'dark') await page.evaluate(() => (() => { const t = document.getElementById('theme'); if (!t.checked) t.click(); })());
     if (await wide(page)) problems.push(`${where}: step 1 scrolls sideways`);
 
     // The rotating showcase: every tab shows marked copy with notes, and pause stops the rotation.
@@ -227,7 +227,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.goto(url);
     await axePage.waitForSelector('.example');
     if (colorScheme === 'dark') {
-      await axePage.evaluate(() => document.getElementById('theme').click());
+      await axePage.evaluate(() => (() => { const t = document.getElementById('theme'); if (!t.checked) t.click(); })());
       await axePage.waitForTimeout(300); // let the colour change finish before measuring contrast
     }
     await axePage.addScriptTag({ path: axePath });

@@ -103,6 +103,11 @@ export interface Rule {
   patterns?: string[];
   /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
   unless?: string[];
+  /**
+   * Pattern rules only: leave a match alone when the words just before it deny it, as in "we can't
+   * guarantee returns" or "there is no such thing as a risk-free investment".
+   */
+  skipNegated?: boolean;
   /** Pattern rules only: check just the headline lines (the first line, a subject line, or a line in capitals). */
   headline?: boolean;
   /** A second condition: the rule runs only when one of these also appears somewhere in the copy. */

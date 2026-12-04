@@ -11,7 +11,9 @@ const base: CheckSettings = {
   channels: ['website'],
   packs: ['us-sec', 'us-finra'],
 };
-const ids = (text: string, s: Partial<CheckSettings> = {}) => check(text, PACKS, { ...base, ...s }).findings.map((f) => f.ruleId);
+// A finding can cite two rules that ask for the same thing on one line, so both ids count.
+const ids = (text: string, s: Partial<CheckSettings> = {}) =>
+  check(text, PACKS, { ...base, ...s }).findings.flatMap((f) => [f.ruleId, ...(f.also ?? []).map((a) => a.ruleId)]);
 
 describe('us-sec: rules added from the official Marketing Rule text', () => {
   it('asks who gave a rating and when', () => {
@@ -70,5 +72,73 @@ describe('us-finra: rules added from the official Rule 2210 text', () => {
     expect(ids('This offer has been vetted by FINRA.')).toContain('us-finra/finra-review-wording');
     expect(ids('FINRA has cleared our new fund.')).toContain('us-finra/finra-review-wording');
     expect(ids('Brackwell Securities LLC, Member FINRA/SIPC.')).not.toContain('us-finra/finra-review-wording');
+  });
+});
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+describe('us final review: a denial is not a promise', () => {
+  const rules = ['us-finra/promissory-claims', 'us-sec/misleading-promises'];
+  for (const t of [
+    'Nobody can guarantee returns, and no investment is risk-free.',
+    'We cannot guarantee any return on your account.',
+    "We can't promise our portfolios will never lose money.",
+    'We cannot promise returns.',
+    'No investment is completely safe, including our bond fund.',
+  ])
+    it(`leaves alone: ${t}`, () => expect(ids(t).filter((id) => rules.includes(id))).toEqual([]));
+  for (const t of ['There is no safer place for your 401(k) than our bond fund.', 'Our bond fund is as safe as a CD.', 'Your nest egg stays rock-solid with Kellbrook.'])
+    it(`catches safety wording: ${t}`, () => {
+      expect(ids(t)).toContain('us-finra/promissory-claims');
+      expect(ids(t)).toContain('us-sec/misleading-promises');
+    });
+});
+
+describe('us final review: registration offered as proof of trust (Advisers Act 208(a))', () => {
+  it('flags registration used to vouch for the firm', () => {
+    expect(ids('Registered with the SEC, which means your money is in good hands.')).toContain('us-sec/government-approval');
+    expect(ids('Kellbrook is SEC registered, so you can sleep easy.')).toContain('us-finra/regulator-endorsement');
+    expect(ids('Kellbrook is FINRA regulated, so you can trust us with your investments.')).toContain('us-finra/regulator-endorsement');
+  });
+  it('leaves a plain registration statement alone', () => {
+    const t = 'Kellbrook Advisers is an SEC-registered investment adviser. Registration does not imply a certain level of skill or training.';
+    expect(ids(t)).not.toContain('us-sec/government-approval');
+    expect(ids(t)).not.toContain('us-finra/regulator-endorsement');
+  });
+});
+
+describe('us final review: performance boasts with no standard periods', () => {
+  const rule = 'us-sec/performance-periods';
+  for (const t of ['Our Core Growth portfolio is up 27% since January.', 'Clients netted 14% last year in our managed accounts.', 'The strategy delivered a 3x for early clients.'])
+    it(`catches: ${t}`, () => expect(ids(t)).toContain(rule));
+  it('accepts 1, 5 and 10 year figures', () =>
+    expect(ids('Our Core Growth portfolio is up 27% since January. Average annual returns: 1-year 8.2%, 5-year 6.9%, 10-year 7.4%.')).not.toContain(rule));
+  it('flags beating an index as a comparison', () => {
+    expect(ids('Our strategy smashed the Nasdaq last year.')).toContain('us-finra/comparison-differences');
+    expect(ids('Better than leaving cash in a CD.')).toContain('us-finra/comparison-differences');
+  });
+});
+
+describe('us final review: forecasts in everyday words', () => {
+  const rule = 'us-finra/predictions';
+  for (const t of ['We think the fund will do even better next year.', 'Small caps look set to rally into 2027.', 'Our strategists expect strong returns from bonds.'])
+    it(`catches: ${t}`, () => expect(ids(t)).toContain(rule));
+  it('leaves a plain fact about bonds alone', () => expect(ids('Bond prices fall when interest rates rise.')).not.toContain(rule));
+});
+
+describe('us final review: star ratings, awards and easy profit', () => {
+  for (const t of ['Starwell Ratings gave our fund four stars.', 'Our award-winning advisers will call you.'])
+    it(`catches: ${t}`, () => {
+      expect(ids(t)).toContain('us-finra/exaggerated-claims');
+      expect(ids(t)).toContain('us-sec/third-party-ratings');
+    });
+  for (const t of ['Our investing app has five-star customer service reviews.', 'Rated four stars by Starwell Ratings as of 30 June 2026, out of 412 funds in its category.'])
+    it(`leaves alone: ${t}`, () => {
+      expect(ids(t)).not.toContain('us-finra/exaggerated-claims');
+      expect(ids(t)).not.toContain('us-sec/third-party-ratings');
+    });
+  it('flags easy profit', () => {
+    expect(ids('Anyone can make money with our stock picks.')).toContain('us-finra/exaggerated-claims');
+    expect(ids('Investing takes time, and you can lose money.')).not.toContain('us-finra/exaggerated-claims');
   });
 });

@@ -17,10 +17,11 @@ rules:
     plain: 'Don''t call it guaranteed, safe, secure or FCA approved.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       The FCA says a promotion should not describe a feature as guaranteed, protected or secure,
       or use a similar term, unless the word is a fair description and everything needed to make
-      it fair is shown clearly and prominently.
+      it fair is shown plainly and prominently.
     source:
       citation: FCA Handbook COBS 4.2.1R and COBS 4.2.5G
       url: https://www.handbook.fca.org.uk/handbook/COBS/4/2.html
@@ -53,6 +54,13 @@ rules:
       - '\b(?:coins?|crypto(?:assets?)?|bitcoin|BTC|money|funds|savings|investments?)\s+(?:is|are)\s+(?:kept|held|stored)\s+(?:safe(?:ly)?|secure(?:ly)?)\b'
       - '\bnever\s+(?:have\s+to\s+|need\s+to\s+)?worry\b'
       - '\bworry[- ]free\b'
+      # Added after the 2026-12-04 final review: safety in everyday words.
+      - '\b(?:safer|more\s+secure|less\s+risky|lower[- ]risk)\s+(?:home|place|bet|option|choice|way|investment|haven|harbou?r|spot)\b'
+      - '\b(?:as|just\s+as|every\s+bit\s+as)\s+(?:safe|secure|solid|safe\s+and\s+secure)\s+as\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+)?(?:GICs?|(?:high[- ]street\s+)?bank(?:\s+(?:accounts?|deposits?))?|savings(?:\s+accounts?)?|(?:term|time|fixed)\s+deposits?|deposits?|cash|gold|houses|government\s+bonds?|treasur(?:y|ies)|T-bills?|CDs?|gilts|bonds?)\b|\bsafe\s+as\s+houses\b'
+      - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
+      - '\brock[- ]solid\b(?!\s+(?:customer\s+)?(?:support|service|app|uptime|team|tech(?:nology)?|security|encryption|infrastructure|platform))|\bbullet[- ]?proof\s+(?:investment|returns?|income|portfolio|fund|strategy)\b|\bsafe\s+and\s+sound\b'
+      - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
+      - '\b(?:(?:FCA|Financial\s+Conduct\s+Authority|PRA)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:FCA|Financial\s+Conduct\s+Authority|PRA))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
     # Negated wording ("nothing is guaranteed", "cannot be guaranteed") is a warning, not a promise.
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
@@ -85,6 +93,7 @@ rules:
     plain: 'Don''t say it has no risk.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       Saying an investment is risk-free or cannot lose money is unlikely to be fair, clear and not
       misleading, and a promotion for a product that puts capital at risk should say so.
@@ -106,6 +115,7 @@ rules:
       - '\bnothing\s+to\s+lose\b'
       - "\\b(?:can(?:'|’)?t|cannot)\\s+go\\s+wrong\\b"
       - '\b(?:no|zero)\s+downside\b'
+      - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
     # A warning that something is not risk-free is the opposite of the claim this rule looks for.
     unless:
       - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
@@ -120,6 +130,7 @@ rules:
     plain: 'Don''t promise returns.'
     check: performance-claims
     severity: high
+    skipNegated: true
     explanation: >-
       Promising a return, or presenting a future gain as certain, is unlikely to be fair, clear and
       not misleading for an investment whose value can fall.
@@ -157,6 +168,8 @@ rules:
       - '\bpassive\s+income\s+for\s+life\b|\bnever\s+(?:have\s+to\s+)?worry\s+about\s+money\s+again\b'
       - '\b(?:only\s+(?:ever\s+)?|always\s+)(?:go(?:es)?\s+up|rises?|increases?)\b|\b(?:can|will)\s+only\s+go\s+up\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
+      - '\b(?:even\s+)?(?:complete\s+|total\s+)?(?:beginners?|newbies?|novices?|first[- ]timers?|noobs?|grandma|your\s+(?:mum|mom|nan|gran))\s+(?:can|could|will)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains|bank)|earn|win|get\s+rich|cash\s+in|turn\s+a\s+profit)\b|\b(?:anyone|anybody|everyone)\s+(?:can|could)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains)|get\s+rich|turn\s+a\s+profit)\b|\b(?:profits?|money|gains|returns|rich)\b[^.\n]{0,40}\bit(?:''|’)?s\s+(?:that|so|really|super|dead)\s+(?:simple|easy)\b|\bno[- ]brainer\b(?:\s+for\s+(?:anyone|anybody|everyone)(?:\s+with\s+a\s+pulse)?)?|\b(?:anyone|anybody)\s+with\s+a\s+pulse\b|\b(?:making|earning)\s+(?:money|profits?)\b[^.\n]{0,40}\bnever\s+been\s+(?:easier|simpler)\b|\beasy\s+(?:money|profits?|gains|wins)\b|\bprint(?:ing)?\s+money\b'
+      - '\b(?:steady|reliable|consistent|dependable)\s+\d+(?:\.\d+)?\s*%[^.\n]{0,30}?\b(?:month|year|week)\s+in,?\s+(?:and\s+)?(?:month|year|week)\s+out\b|\b(?:month|year|week)\s+in,?\s+(?:and\s+)?(?:month|year|week)\s+out\b|\blike\s+clockwork\b|\b(?:steady|reliable|consistent|dependable)\s+\d+(?:\.\d+)?\s*%'
     fix: >-
       Remove "{match}". If you show a projected return, base it on reasonable assumptions, show it
       next to the risks, and add a prominent warning that forecasts are not a reliable indicator of
@@ -278,7 +291,7 @@ rules:
       # "Money Laundering Regulations" said before the FCA, on the same line.
       - '\b(?:anti[- ]?money[- ]laundering|money[- ]laundering|AML|MLRs?)\b[^.\n]{0,60}\b(?:FCA|Financial\s+Conduct\s+Authority)\b'
     fix: >-
-      Next to "{match}", say clearly which products or services are not regulated by the FCA, for
+      Next to "{match}", say plainly which products or services are not regulated by the FCA, for
       example "Cryptoassets are not regulated by the FCA" if that applies. If the firm is only
       registered for money laundering checks, don't call it authorised or regulated: say "registered
       with the FCA under the Money Laundering Regulations".
@@ -310,6 +323,13 @@ rules:
       - '\btrack\s+record\b'
       - '\b\d{1,3}(?:\.\d+)?\s*%\s+(?:win|success|hit)\s+rate\b'
       - "\\b(?:had\\s+you|if\\s+you(?:'|’)?d|if\\s+you\\s+had)\\s+invested\\s+[£$€]\\s?\\d[\\d,.]*k?[^.\\n]{0,60}\\b(?:would|you(?:'|’)d)\\s+(?:now\\s+)?have\\s+[£$€]\\s?\\d"
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))[^.\n]{0,30}?\b(?:last|past|previous|this|since|in\s+(?:19|20)\d\d|over\s+the|YTD|year[- ]to[- ]date|a\s+year|per\s+year|annually)\b'
+      - '(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
+      - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
+      - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
+      - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:over|in|for|during)\s+the\s+(?:last|past|previous)\s+(?:\w+\s+){0,2}?(?:months?|years?|quarters?|weeks?)\b'
+      - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
     requires:
       - 'past\s+performance\s+is\s+not\s+a\s+(?:reliable\s+)?(?:indicator|guide)'
     fix: Add a prominent warning next to the figures, not only in the footer.
@@ -337,6 +357,10 @@ rules:
     patterns:
       - '\b(?:returned|grew|grown|gained|rose|outperformed|delivered|achieved)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*%'
       - '\b(?:seen|saw|watched|had)\s+their\s+(?:money|investments?|savings|pots?)\s+(?:double|triple|grow\s+(?:by\s+)?\d+(?:\.\d+)?\s*%)'
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))[^.\n]{0,30}?\b(?:last|past|previous|this|since|in\s+(?:19|20)\d\d|over\s+the|YTD|year[- ]to[- ]date|a\s+year|per\s+year|annually)\b'
+      - '(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
+      - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
     # A line that gives a five-year view or the history since launch, and names a source, is fine.
     unless:
       - '\bsource\b[\s\S]*\b(?:five|5|ten|10)[- ]years?\b|\b(?:five|5|ten|10)[- ]years?\b[\s\S]*\bsource\b'
@@ -428,6 +452,12 @@ rules:
       - '\b(?:could|could\s+be\s+worth|will\s+be\s+worth|on\s+track\s+to)\s+[^.\n]{0,30}\d+(?:\.\d+)?\s*%'
       - '\b(?:expected|set|forecast|projected|aims?|aiming|targets?|targeting)\s+to\s+(?:return|deliver|grow|yield|earn|make)\s+[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
       - '\b(?:expect|predict|anticipate|forecast|project)s?\s+(?:the\s+|our\s+|your\s+|it\s+|this\s+)?(?:\w+\s+){0,2}to\s+(?:return|deliver|grow|yield|earn|make|rise|gain)\b[^.\n]{0,20}\d+(?:\.\d+)?\s*%'
+      # Added after the 2026-12-04 final review: forecasts in everyday words.
+      - '\b(?:fund|funds|portfolios?|bonds|shares|stocks?|equities|tokens?|coins?|bitcoin|BTC|ETH|ether|crypto|prices?|markets?|small[- ]caps|sector|it|they|units|valuations|banks|miners|REITs?|gold|assets|index|indices|S&P(?:\s*500)?|FTSE(?:\s*100)?|ASX(?:\s*200)?|Nasdaq|TSX|Hang\s+Seng|TASI)\s+(?:(?:in|of)\s+(?:our|the|this|your)\s+[\w-]+(?:\s+[\w-]+)?\s+)?(?:should|will|(?:is|are)\s+(?:set|poised|primed|going|due|about)\s+to|looks?\s+(?:set|ready|poised)\s+to)\s+(?:\w+\s+)?(?:rally|soar|surge|rocket|skyrocket|climb|rise|jump|explode|moon|take\s+off|go\s+up|outperform|double|triple|bounce\s+back|rebound|recover|run\s+higher|do\s+(?:even\s+)?better|keep\s+(?:climbing|rising|growing|going\s+up))\b'
+      - '\b(?:reckons?|thinks?|believes?|expects?|predicts?|bets?|(?:feel|feels|are|is|we(?:''|’)re)\s+confident)\s+(?:that\s+)?(?:it|the\s+fund|this\s+fund|the\s+portfolio|prices?|the\s+market|markets|bitcoin|BTC|ETH|crypto|the\s+token|shares|stocks|small[- ]caps|(?:\w+\s+)?(?:fund|portfolio|token|coin|stock|shares))\s+(?:will|should|is\s+going\s+to|are\s+going\s+to)\s+(?:\w+\s+){0,2}?(?:do|perform|go\s+up|rise|climb|rally|grow|soar|beat|outperform|double|keep\s+(?:climbing|rising|growing)|deliver|return|be\s+worth|hit|reach)\b'
+      - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
+      - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
+      - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
     requires:
       - 'forecasts?\s+(?:are|is)\s+not\s+a\s+reliable\s+indicator'
     fix: >-
@@ -610,6 +640,11 @@ rules:
       # "The only exchange with zero fees", "the UK's only app that pays you": being the only one is a comparison with every rival.
       # "The only app I use" or "you are the only one with your keys" claim nothing about rivals.
       - '\b(?:the|(?:UK|world|country|Britain|Europe)(?:''|’)s)\s+only\s+(?:[\w-]+\s+){0,2}?(?:exchanges?|platforms?|apps?|brokers?|providers?|banks?|wallets?|firms?|compan(?:y|ies)|ISAs?|SIPPs?|funds?|accounts?|lenders?|services?)\s+(?:in\s+the\s+(?:UK|country|market|world)\s+)?(?:with|offering|giving|paying|charging|letting|that\s+(?:offers?|gives?|pays?|charges?|lets?|has|have|doesn(?:''|’)?t|don(?:''|’)?t)|to\s+(?:offer|give|pay|charge|let))\b[^.\n]{0,60}'
+      # Added after the 2026-12-04 final review: beating an index or peers, awards, star ratings and deposit comparisons.
+      - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
+      - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
+      - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
+      - '\b(?:better|safer|smarter|higher|more\s+rewarding)\s+than\s+(?:leaving|keeping|putting|holding|parking|sticking|letting)\s+(?:\w+\s+){0,3}?(?:in|at|sit\s+in)\s+(?:a\s+|the\s+|your\s+)?(?:bank|(?:time|fixed|term|bank)\s+deposits?|savings\s+accounts?|deposit\s+accounts?|current\s+accounts?|cash\s+ISAs?|GICs?|CDs?|mattress)\b|\b(?:beats?|beating|outperforms?|trounces?|better\s+than|more\s+than|double|twice|triple)\s+(?:what\s+)?(?:\w+\s+){0,2}?(?:time|fixed|term|bank)\s+deposits?\b|\bwhy\s+settle\s+for\s+(?:\w+\s+)?(?:bank|deposit|savings)\s+(?:interest|rates?)\b|\b(?:bank|deposit|savings)\s+(?:interest|rates?)\s+(?:can(?:''|’)?t|won(?:''|’)?t|don(?:''|’)?t|doesn(?:''|’)?t)\s+(?:compete|match|beat|keep\s+up|come\s+close)\b|\bbeats?\s+(?:keeping|leaving|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:a\s+|the\s+)?(?:bank|savings\s+account|deposit)\b'
     unless:
       # "According to our chief executive" is an opinion from inside the firm, not a source.
       - '\b(?:source|according\s+to(?!\s+(?:(?:our|the|its|their|my)\s+(?:own\s+)?(?:chief|CEO|founders?|boss|team|staff|managing|MD|directors?|head|chair\w*|spokes\w+|people|customers|users|members)\b|us\b))|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'
@@ -685,6 +720,8 @@ rules:
       - '\bfree\s+spins?\b'
       - '\b(?:zero|no|free\s+of)\s+(?:fees?|commission|charges?)\s+(?:on|for)\s+(?:your\s+)?first\b'
       - '\b(?:discount|rebate)s?\s+on\s+(?:fees|trading)\b[^.\n]{0,40}\b(?:volume|trade\s+more|the\s+more\s+you\s+trade)\b'
+      # Refer-a-friend rewards in other words: "you both get", "for every friend you refer".
+      - '\byou\s+(?:both|each)\s+(?:get|earn|receive|bag|grab|pocket|score|win)\b|\bboth\s+of\s+you\s+(?:get|earn|receive)\b|\b(?:refer|invite|bring)\s+(?:a\s+|your\s+|one\s+|two\s+|three\s+|\d+\s+)?(?:mates?|friends?|pals?|buddies|family(?:\s+members?)?|someone)\b[^.!?\n]{0,60}?\b(?:get|earn|receive|bag|grab|pocket|score|win|bonus|reward)\w*|\bfor\s+(?:every|each)\s+(?:\w+\s+)?(?:friend|mate|pal|person|buddy|referral)\s+(?:you\s+)?(?:refer|invite|bring)\w*\b|\b(?:every|each)\s+(?:friend|mate|pal)\s+(?:who|that)\s+(?:signs?\s+up|joins?|registers?|trades?)\b|\breferral\s+(?:codes?|links?|bonus(?:es)?|rewards?|scheme|programmes?|programs?)\b'
     fix: >-
       Remove the incentive "{match}". If it relates only to transferring an existing holding from
       another provider, check the narrow exception in COBS 4.12A.7R(4) with your compliance team.
@@ -723,6 +760,7 @@ rules:
       - "\\bwhile\\s+(?:it(?:'|’)?s|it\\s+is|prices?\\s+(?:is|are)|the\\s+price\\s+is|they(?:'|’)?re|they\\s+are|(?:bitcoin|BTC|ETH|crypto)\\s+is)\\s+(?:still\\s+)?(?:cheap|low|affordable|early|under\\s+[£$€]?\\s?\\d|below\\s+[£$€]?\\s?\\d|on\\s+sale)\\b|\\bwhile\\s+you\\s+still\\s+can\\b"
       - '\bbefore\s+(?:it|the\s+price|prices?|bitcoin|BTC|ETH|this\s+(?:coin|token))\s+(?:pumps?|moons?|rall(?:y|ies)|explodes?|takes\s+off|skyrockets?|rockets?|goes\s+(?:up|parabolic)|rises?|jumps?)\b|\bbefore\s+the\s+(?:next\s+)?(?:bull\s+run|run|rally|surge|boom|breakout)\b'
       - "\\b(?:don(?:'|’)?t|do\\s+not)\\s+(?:get|be)\\s+left\\s+behind\\b|\\b(?:these|this|today(?:'|’)s)\\s+prices?\\s+won(?:'|’)?t\\s+last\\b|\\bwon(?:'|’)?t\\s+stay\\s+(?:this\\s+)?(?:cheap|low)\\b"
+      - '\b(?:spots?|places?|seats?|slots?|allocations?|spaces?|whitelist(?:\s+spots?)?)\s+(?:are\s+|is\s+)?(?:filling\s+(?:up\s+)?(?:fast|quickly)|going\s+fast|running\s+out|almost\s+gone|nearly\s+gone|selling\s+out)\b|\b(?:filling\s+up|going|selling)\s+fast\b|\bonly\s+(?:\d+|one|two|three|four|five|a\s+(?:few|handful\s+of))\s+(?:days?|hours?|spots?|places?|seats?|slots?)\s+(?:left|remaining|to\s+go)\b|\bape\s+in(?:\s+before\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?)?\b|\bbefore\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?\b|\b(?:ends|closes|expires)\s+in\s+(?:\d+|one|two|three)\s+(?:days?|hours?)\b|\bclock\s+is\s+ticking\b'
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
 
   - id: uk-fca/no-fees-claim

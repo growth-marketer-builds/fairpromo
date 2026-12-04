@@ -28,6 +28,7 @@ rules:
     plain: 'Don''t overstate crypto gains or play down the risk.'
     check: promissory-language
     severity: high
+    skipNegated: true
     explanation: >-
       MiCA requires crypto-asset marketing to be fair, clear and not misleading, and bars service
       providers from misleading clients about the real or perceived advantages of a crypto-asset.
@@ -99,6 +100,12 @@ rules:
       - '\b(?:doubled|tripled|made|earned|gained|turned|grew|profited)\b[^.\n]{0,60}\b(?:(?:so|and)\s+can\s+you|you\s+can\s+too)\b'
       - '\bretirement\s+(?:plan|fund|savings|pot|income)\s+(?:is\s+)?sorted\b|\b(?:perfect|ideal|great)\s+for\s+(?:your\s+)?(?:retirement|pension|first[- ]time\s+savers?|savers|an?\s+emergency\s+fund)\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
+      # Added after the 2026-12-04 final review: safety in everyday words.
+      - '\b(?:even\s+)?(?:complete\s+|total\s+)?(?:beginners?|newbies?|novices?|first[- ]timers?|noobs?|grandma|your\s+(?:mum|mom|nan|gran))\s+(?:can|could|will)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains|bank)|earn|win|get\s+rich|cash\s+in|turn\s+a\s+profit)\b|\b(?:anyone|anybody|everyone)\s+(?:can|could)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains)|get\s+rich|turn\s+a\s+profit)\b|\b(?:profits?|money|gains|returns|rich)\b[^.\n]{0,40}\bit(?:''|’)?s\s+(?:that|so|really|super|dead)\s+(?:simple|easy)\b|\bno[- ]brainer\b(?:\s+for\s+(?:anyone|anybody|everyone)(?:\s+with\s+a\s+pulse)?)?|\b(?:anyone|anybody)\s+with\s+a\s+pulse\b|\b(?:making|earning)\s+(?:money|profits?)\b[^.\n]{0,40}\bnever\s+been\s+(?:easier|simpler)\b|\beasy\s+(?:money|profits?|gains|wins)\b|\bprint(?:ing)?\s+money\b'
+      - '\b(?:safer|more\s+secure|less\s+risky|lower[- ]risk)\s+(?:home|place|bet|option|choice|way|investment|haven|harbou?r|spot)\b'
+      - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
+      - '\brock[- ]solid\b(?!\s+(?:customer\s+)?(?:support|service|app|uptime|team|tech(?:nology)?|security|encryption|infrastructure|platform))|\bbullet[- ]?proof\s+(?:investment|returns?|income|portfolio|fund|strategy)\b|\bsafe\s+and\s+sound\b'
+      - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -169,6 +176,8 @@ rules:
       - '\b(?:trade|invest|buy|hold|stake|earn)\s+(?:\w+\s+){0,2}with\s+(?:total\s+|complete\s+|full\s+)?(?:confidence|peace\s+of\s+mind)\b[^.\n]{0,40}\b(?:MiCA|regulated|licen[sc]ed|authori[sz]ed)\b'
       - '\b(?:MiCA|regulated|licen[sc]ed|authori[sz]ed)\b[^.\n]{0,40}\b(?:trade|invest|buy|hold|stake|earn)\s+(?:\w+\s+){0,2}with\s+(?:total\s+|complete\s+|full\s+)?(?:confidence|peace\s+of\s+mind)\b'
       - '\b(?:MiCA[- ])?(?:regulated|licen[sc]ed|authori[sz]ed)\s*(?:=|means|and\s+therefore)\s*(?:fully\s+)?(?:safe|protected|secure|risk[- ]free)\b'
+      - '\b(?:fully|100%)\s+MiCA[- ](?:licen[sc]ed|regulated|authori[sz]ed|compliant|approved)\b'
+      - '\b(?:(?:MiCA|ESMA|BaFin|AMF|CySEC|AFM|CONSOB|CNMV|EU)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:MiCA|ESMA|BaFin|AMF|CySEC|AFM|CONSOB|CNMV|EU))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
     unless:
       # Already reported by eu-mica/misleading-advantages on the same line.
       - '\b(?:MiCA|regulated|licensed|authori[sz]ed)\b[^.\n]{0,30}\bso\s+your\s+(?:crypto|money|funds|assets|coins|tokens)\s+(?:is|are)\s+(?:protected|safe|secure)\b'
@@ -183,8 +192,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      ESMA expects every marketing communication from a crypto-asset service provider to say clearly
-      whether each product or service is regulated. Staking, lending, earn products, NFTs and copy
+      ESMA expects every marketing communication from a crypto-asset service provider to say plainly whether each product or service is regulated. Staking, lending, earn products, NFTs and copy
       trading are often outside a MiCA authorisation, and derivatives fall under other rules. This
       check runs when the copy names a MiCA licence or authorisation, also mentions one of those
       products, and never says what is not regulated.
@@ -207,7 +215,7 @@ rules:
       - '\bunregulated\b'
       - '\boutside\s+(?:the\s+scope\s+of\s+)?(?:MiCA|our\s+(?:MiCA\s+)?(?:licen[sc]e|authori[sz]ation))\b'
     fix: >-
-      Next to the products, say clearly which ones are not covered by the firm's MiCA authorisation,
+      Next to the products, say plainly which ones are not covered by the firm's MiCA authorisation,
       in the main text, not only in the terms and conditions.
     insert: '[Product names] are not regulated under MiCA and are not covered by our MiCA authorisation.'
 
@@ -318,7 +326,7 @@ rules:
     unless:
       - '\bredeem\w*\b[^.\n]{0,40}\bat\s+par\b|\be-money\s+tokens?\b|\bright\s+of\s+redemption\b'
     fix: >-
-      Add the statement word for word, clearly and prominently. Replace "offeror" with "person seeking
+      Add the statement word for word, where readers will see it. Replace "offeror" with "person seeking
       admission to trading" or "operator of the trading platform" if that is who prepared it.
     insert: 'This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.'
 
@@ -329,8 +337,7 @@ rules:
     severity: medium
     kind: placement
     explanation: >-
-      The statement that no authority has reviewed or approved the marketing must be clear and
-      prominent. This check flags the statement when it first appears in the last 30% of a piece of
+      The statement that no authority has reviewed or approved the marketing must be easy to see. This check flags the statement when it first appears in the last 30% of a piece of
       eight lines or more, where readers are least likely to see it.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(e)
@@ -354,8 +361,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      Marketing for a token offer or listing, or for an e-money or asset-referenced token, must say
-      clearly that a crypto-asset white paper has been published, and give the website of the
+      Marketing for a token offer or listing, or for an e-money or asset-referenced token, must say plainly that a crypto-asset white paper has been published, and give the website of the
       offeror, issuer, person seeking admission or trading platform, with a phone number and an email
       address to contact them.
     source:
@@ -453,7 +459,7 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      Marketing for an e-money token must say clearly that holders can redeem it from the issuer at
+      Marketing for an e-money token must say plainly that holders can redeem it from the issuer at
       any time and at par value.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 53(2)
@@ -481,7 +487,7 @@ rules:
     kind: requires
     explanation: >-
       Marketing for an asset-referenced token, a token that tracks a basket of currencies, goods or
-      other assets, must say clearly that holders have a right to redeem it from the issuer at any
+      other assets, must say plainly that holders have a right to redeem it from the issuer at any
       time.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 29(2)
@@ -566,12 +572,12 @@ rules:
 
   - id: eu-mica/identify-as-marketing
     title: Influencer post not identified as marketing
-    plain: 'Make clear the post is marketing.'
+    plain: 'Make it obvious the post is marketing.'
     check: testimonials-endorsements
     severity: medium
     kind: requires
     explanation: >-
-      Crypto-asset marketing must be clearly identifiable as marketing. A paid or affiliate post
+      Readers must be able to tell at once that crypto-asset marketing is marketing. A paid or affiliate post
       that reads like a personal opinion is not.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(a) and Article 66(2)
@@ -584,7 +590,7 @@ rules:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
     requires:
       - '(?:^|\s)#ad\b|(?<!\bnot\s+(?:an?\s+)?)\badvert(?:isement)?\b|(?<!\bnot\s+(?:a\s+)?)\bpaid\s+(?:partnership|promotion|post|content)\b|(?<!\bnot\s+)(?:#|\b)sponsored\b|(?<!\bnot\s+)\bpromoted\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|(?:#|\b)werbung\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
-    fix: Label the post clearly as an advert or marketing communication at the start, for example "#ad".
+    fix: Label the post plainly as an advert or marketing communication at the start, for example "#ad".
     insert: '#ad'
 
   # Added after the 2026-12-04 blind review
@@ -596,7 +602,7 @@ rules:
     severity: high
     explanation: >-
       A crypto-asset service provider must give fair, clear and not misleading information, and ESMA
-      expects the regulatory status of every product and service to be clear. Calling a crypto firm a
+      expects the regulatory status of every product and service to be plain. Calling a crypto firm a
       "licensed bank", saying it is "supervised like a bank", or that its licence means "you are
       covered", tells readers they have protections they do not have. If the firm really is a bank,
       check the claim is exact.
@@ -628,8 +634,7 @@ rules:
     explanation: >-
       The copy says the firm holds a MiCA licence or is authorised, but elsewhere says its application
       is pending, under review or only approved in principle. Claiming a status the firm does not yet
-      have misleads readers about the protections they get, and ESMA expects regulatory status to be
-      clear in every communication.
+      have misleads readers about the protections they get, and ESMA expects every communication to state regulatory status plainly.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2); ESMA Public Statement ESMA35-1872330276-2329 (11 July 2025)
       url: https://www.esma.europa.eu/sites/default/files/2025-07/ESMA35-1872330276-2329_-_MiCA_Statement_Access_to_Unregulated_Activities.pdf
@@ -675,13 +680,12 @@ rules:
       something has changed.
 
   - id: eu-mica/white-paper-location
-    title: White paper not clearly pointed to
+    title: White paper not plainly pointed to
     plain: 'Say exactly where the white paper is published.'
     check: missing-disclosure
     severity: medium
     explanation: >-
-      Token marketing must clearly state that the white paper has been published and clearly give
-      the website address. "It is somewhere on our site" or "ask support" does neither.
+      Token marketing must say plainly that the white paper has been published and give the website address in full. "It is somewhere on our site" or "ask support" does neither.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(d)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
@@ -730,7 +734,7 @@ rules:
     check: testimonials-endorsements
     severity: high
     explanation: >-
-      Crypto-asset marketing must be clearly identifiable as marketing. Saying "not an ad" or "not
+      Readers must be able to tell at once that crypto-asset marketing is marketing. Saying "not an ad" or "not
       sponsored", or dropping the sponsor label, hides it.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(a) and Article 66(2)
@@ -744,8 +748,7 @@ rules:
       - '#not(?:an)?(?:ad|sponsored)\b|\bno\s+one\s+(?:paid|is\s+paying)\s+me\b'
       - '\b(?:skip|drop|remove|hide|leave\s+out)\s+the\s+(?:#?ad|sponsor(?:ship|ed)?|paid)\s+(?:tag|label|disclosure|hashtag)\b'
     fix: >-
-      Remove "{match}". If the post is paid for in any way, label it clearly as an advert at the
-      start, for example "#ad".
+      Remove "{match}". If the post is paid for in any way, label it plainly as an advert at the start, for example "#ad".
 
   - id: eu-mica/past-results
     title: Past results presented as proof or as typical
@@ -755,7 +758,7 @@ rules:
     explanation: >-
       Saying the average user made a set return, or that past performance proves a strategy works,
       misleads people about the real advantages of a crypto-asset or service. Past results need a
-      source, a period and a clear warning that they do not show future results.
+      source, a period and a plain warning that they do not show future results.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
@@ -768,6 +771,10 @@ rules:
       - '\b(?:our\s+)?(?:users|clients|customers|investors|members|traders|holders)\s+(?:made|earned|gained|got|saw|make|earn)\s+(?:an?\s+(?:average\s+)?(?:of\s+)?)?\d+(?:\.\d+)?\s*%'
       - '\bpast\s+(?:performance|results?)\s+(?:proves?|shows?\s+(?:it\s+)?works|guarantees?|means\s+(?:it|you)\s+will)\b'
       - '\b(?:worked|paid\s+off|delivered|won)\s+every\s+(?:single\s+)?time\b|\bnever\s+(?:once\s+)?(?:failed|missed)\b'
+      # Added after the 2026-12-04 final review: past gains as a figure, a multiple or a ranking over a period.
+      - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
+      - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
+      - '(?:\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))|(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b))[^.\n]{0,30}?\b(?:(?:in|over|during)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:last|past|previous)\s+(?:month|quarter|week|(?:few|couple\s+of|\d|two|three|four|five|six|seven|eight|nine)\s+(?:weeks|months))|(?:last|this)\s+(?:month|quarter|week)|since\s+(?:(?:Jan(?:uary)?|Feb(?:ruary)?|March|Apr(?:il)?|May|June|July|Aug(?:ust)?|Sept?(?:ember)?|Oct(?:ober)?|Nov(?:ember)?|Dec(?:ember)?)|the\s+start\s+of\s+(?:the\s+)?year|New\s+Year)\b|(?:so\s+far\s+)?this\s+year|year[- ]to[- ]date|YTD|in\s+(?:just\s+|only\s+)?(?:\d|a\s+few|two|three|four|five|six)\s+(?:weeks|months))'
     unless:
       - '\bsource\b|\bnot\s+(?:a\s+)?(?:reliable\s+)?(?:guide|indicator)\b'
     fix: >-
@@ -804,6 +811,7 @@ rules:
       - '\bmiss(?:ed|ing)?\s+(?:out\s+on\s+)?(?:the\s+)?(?:next|last|first)\s+(?:big\s+)?(?:bull\s+(?:run|market)|run|rally|pump|boom|surge|moon)\b'
       - "\\bwhile\\s+(?:it(?:'|’)?s|it\\s+is|prices?\\s+(?:is|are)|the\\s+price\\s+is|they(?:'|’)?re|they\\s+are|(?:bitcoin|BTC|ETH|crypto)\\s+is)\\s+(?:still\\s+)?(?:cheap|low|affordable|early|under\\s+[£$€]?\\s?\\d|below\\s+[£$€]?\\s?\\d|on\\s+sale)\\b|\\bwhile\\s+you\\s+still\\s+can\\b"
       - '\bbefore\s+(?:it|the\s+price|prices?|bitcoin|BTC|ETH|this\s+(?:coin|token))\s+(?:pumps?|moons?|rall(?:y|ies)|explodes?|takes\s+off|skyrockets?|rockets?|goes\s+(?:up|parabolic)|rises?|jumps?)\b|\bbefore\s+the\s+(?:next\s+)?(?:bull\s+run|run|rally|surge|boom|breakout|pump)\b|\b(?:buy|get\s+in|grab|load\s+up|stack|ape\s+in)\b[^.\n]{0,25}?\bbefore\s+the\s+(?:listing|launch)\b'
+      - '\b(?:spots?|places?|seats?|slots?|allocations?|spaces?|whitelist(?:\s+spots?)?)\s+(?:are\s+|is\s+)?(?:filling\s+(?:up\s+)?(?:fast|quickly)|going\s+fast|running\s+out|almost\s+gone|nearly\s+gone|selling\s+out)\b|\b(?:filling\s+up|going|selling)\s+fast\b|\bonly\s+(?:\d+|one|two|three|four|five|a\s+(?:few|handful\s+of))\s+(?:days?|hours?|spots?|places?|seats?|slots?)\s+(?:left|remaining|to\s+go)\b|\bape\s+in(?:\s+before\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?)?\b|\bbefore\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?\b|\b(?:ends|closes|expires)\s+in\s+(?:\d+|one|two|three)\s+(?:days?|hours?)\b|\bclock\s+is\s+ticking\b'
     fix: Remove "{match}" unless it is literally true, and give people time to read the white paper and the risks.
 
   - id: eu-mica/no-fees-contradicted

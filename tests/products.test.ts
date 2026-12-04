@@ -96,3 +96,14 @@ describe('products: crypto words marketers really use', () => {
     expect(detectProducts('Pay with your digital wallet. A price of $30 is at stake. Link your card.')).not.toContain('crypto');
   });
 });
+
+describe('coverage notes name only what really was not checked', () => {
+  it('says nothing for Singapore, Hong Kong or Canada crypto copy, whose crypto rules run', () => {
+    for (const c of ['SG', 'HK', 'CA']) expect(run('Trade bitcoin and ether on Pellow.', { countries: [c], products: ['crypto'] }).notCovered, c).toEqual([]);
+  });
+
+  it('gives one note, not two, for a UK payments page', () => {
+    const notes = run('Pellow Pay settles card payments the next working day.', { products: ['payments'] }).notCovered;
+    expect(notes).toEqual(["FairPromo's UK rules are written for investments and funds or crypto. This copy looks like payments, cards and e-money, so only a few general UK checks ran."]);
+  });
+});

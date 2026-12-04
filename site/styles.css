@@ -2133,6 +2133,10 @@ section.panel[aria-labelledby='log-h'] {
   counter-reset: line;
   max-height: 65vh;
   overflow: auto;
+  /* A soft shade at the bottom while there is more copy below, gone once you reach the end. */
+  background:
+    linear-gradient(var(--paper), var(--paper)) bottom / 100% 28px no-repeat local,
+    linear-gradient(to top, rgb(36 29 34 / 16%), transparent) bottom / 100% 20px no-repeat scroll;
 }
 
 .doc li {

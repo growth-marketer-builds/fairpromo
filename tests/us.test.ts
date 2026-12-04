@@ -11,8 +11,9 @@ const retailUs: CheckSettings = {
   packs: ['us-sec', 'us-finra'],
 };
 
+// A finding can cite two rules that ask for the same thing on one line, so both ids count.
 function ids(text: string, settings: Partial<CheckSettings> = {}): string[] {
-  return check(text, PACKS, { ...retailUs, ...settings }).findings.map((f) => f.ruleId);
+  return check(text, PACKS, { ...retailUs, ...settings }).findings.flatMap((f) => [f.ruleId, ...(f.also ?? []).map((a) => a.ruleId)]);
 }
 
 describe('US packs are picked for the United States', () => {
@@ -216,5 +217,17 @@ describe('us: fourth final review', () => {
     expect(ids('We pick stocks that double.')).toContain('us-finra/exaggerated-claims');
     expect(ids('Our last five recommendations all gained over 100%.')).toContain('us-sec/specific-advice');
     expect(ids('Our bond fund is as safe as a bank deposit and pays three times the interest.')).toContain('us-finra/promissory-claims');
+  });
+});
+
+describe('one finding for one ask', () => {
+  it('shows the SEC and FINRA testimonial statements as one finding that cites both rules', () => {
+    const r = check('"Kellbrook turned my investment plan around," says Dana, a client.', PACKS, retailUs);
+    const asks = r.findings.filter((f) => f.plain === 'Add the required statements to the testimonial.');
+    expect(asks).toHaveLength(1);
+    expect([asks[0]!.ruleId, ...(asks[0]!.also ?? []).map((a) => a.ruleId)].sort()).toEqual(['us-finra/testimonial-disclosures', 'us-sec/testimonial-disclosures']);
+    // Both texts to add are kept, so one fix covers both rules.
+    expect(asks[0]!.insert).toMatch(/current client/);
+    expect(asks[0]!.insert).toMatch(/not be representative/);
   });
 });

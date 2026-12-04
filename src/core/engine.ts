@@ -41,6 +41,23 @@ function re(pattern: string, global = false): RegExp {
   return r;
 }
 
+/**
+ * Words that deny the claim that follows them: "we can't guarantee", "nobody can promise you a",
+ * "there is no such thing as a", "not". Only a short run of linking words may sit between the denial
+ * and the match, so "don't miss out on guaranteed returns" is still read as a promise.
+ */
+const NEGATION = new RegExp(
+  String.raw`(?:^|[^\w'’])(?:can(?:'|’)?t|cannot|can\s+not|could(?:n(?:'|’)?t|\s+not)|nobody|no[\s-]?one|nothing|none|no|not|never|do\s+not|don(?:'|’)?t|does\s+not|doesn(?:'|’)?t|did\s+not|didn(?:'|’)?t|will\s+not|won(?:'|’)?t|isn(?:'|’)?t|aren(?:'|’)?t|wasn(?:'|’)?t|no\s+such\s+thing\s+as)` +
+    String.raw`(?:\s+(?:can|could|will|would|be|ever|always|really|fully|completely|totally|entirely|truly|honestly|100%|an?|any|the|your|you|our|its?|this|that|such|is|are|offer|offers|promise|promises|give|gives|provide|provides|make|makes|say|says|claim|claims|call|calls|guarantee|guarantees|investments?|funds?|products?|portfolios?|money|capital|returns?|income|profits?|crypto|coins?|tokens?|thing|as))*\s+$`,
+  'i',
+);
+// "There is no safer place" and "never been a better time" deny nothing: a comparative after the denial still makes the claim.
+const COMPARATIVE = /^(?:safer|better|more|less|lower|higher|bigger|greater|easier|surer)\b/i;
+function negated(lineText: string, start: number, match: string): boolean {
+  if (COMPARATIVE.test(match)) return false;
+  return NEGATION.test(lineText.slice(Math.max(0, start - 80), start));
+}
+
 function anyMatch(patterns: string[] | undefined, text: string): boolean {
   return (patterns ?? []).some((p) => re(p).test(text));
 }
@@ -102,33 +119,39 @@ function listWords(items: string[]): string {
 
 /**
  * Plain notes on what FairPromo could not check: a country with no rules at all, or a country whose
- * rules are written for other products. A clean result never hides one of these.
+ * rules are written for other products. A clean result never hides one of these. A market counts as
+ * covering a product when one of its packs is written for it, or when it has rules written for that
+ * product alone (such as the Singapore crypto rules in a pack written for funds).
  */
 function notCoveredNotes(packs: RulePack[], settings: CheckSettings, products: Product[]): string[] {
   const notes: string[] = [];
   const seen = new Set<string>();
+  const add = (note: string) => {
+    if (!seen.has(note)) notes.push(note), seen.add(note);
+  };
   const productWords = listWords(products.map((p) => PRODUCT_LABELS[p]));
+  const wanted = (list: Product[] | undefined) => !!list?.some((x) => products.includes(x));
   for (const country of settings.countries) {
     const code = country.toUpperCase();
     const ids = COUNTRY_PACKS[code];
     if (!ids) {
-      const note = `FairPromo has no rules for ${countryLabel(code)} yet, so nothing was checked against its rules.`;
-      if (!seen.has(note)) notes.push(note), seen.add(note);
+      add(`FairPromo has no rules for ${countryLabel(code)} yet, so nothing was checked against its rules.`);
       continue;
     }
     const here = packs.filter((p) => ids.includes(p.id));
-    for (const pack of here) {
-      if (!pack.products || pack.products.some((x) => products.includes(x))) continue;
-      // Another pack for the same place covers what this copy promotes, such as the UK credit rules.
-      if (here.some((o) => o !== pack && o.products?.some((x) => products.includes(x)))) continue;
-      const place = PACK_PLACES[pack.id] ?? countryLabel(code);
-      const anyRule = pack.rules.some((r) => !r.products || r.products.some((x) => products.includes(x)));
-      const covers = listWords(pack.products.map((p) => PRODUCT_LABELS[p]));
-      const note = anyRule
-        ? `FairPromo's ${place} rules are written for ${covers}. This copy looks like ${productWords}, so only a few general ${place} checks ran.`
-        : `FairPromo has no ${place} rules for ${productWords} yet, so this copy was not checked against them.`;
-      if (!seen.has(note)) notes.push(note), seen.add(note);
-    }
+    if (!here.length) continue;
+    // A pack with no products set is written for every product.
+    const covered = here.some(
+      (pack) => !pack.products || wanted(pack.products) || pack.rules.some((r) => wanted(r.products) && !r.products!.some((x) => pack.products!.includes(x))),
+    );
+    if (covered) continue;
+    const place = PACK_PLACES[here[0]!.id] ?? countryLabel(code);
+    // Packs here with at least one rule that still runs for this copy, general or shared with these products.
+    const running = here.filter((pack) => pack.rules.some((r) => !r.products || wanted(r.products)));
+    if (running.length) {
+      const covers = listWords([...new Set(running.flatMap((p) => p.products ?? []))].map((p) => PRODUCT_LABELS[p]));
+      add(`FairPromo's ${place} rules are written for ${covers}. This copy looks like ${productWords}, so only a few general ${place} checks ran.`);
+    } else add(`FairPromo has no ${place} rules for ${productWords} yet, so this copy was not checked against them.`);
   }
   return notes;
 }
@@ -205,6 +228,7 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
           if (rule.headline && !isHeadline(lines, i)) return;
           if (anyMatch(rule.unless, lineText)) return;
           for (const h of lineMatches(rule.patterns ?? [], lineText)) {
+            if (rule.skipNegated && negated(lineText, h.start, h.match)) continue;
             findings.push(finding(rule, i, h.start, h.end, h.match));
           }
         });
@@ -262,6 +286,7 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
     if (skip?.some((id) => found.has(id))) findings.splice(i, 1);
   }
   findings.sort((a, b) => sevRank(a.severity) - sevRank(b.severity) || a.line - b.line || a.start - b.start);
+  mergeSameAsk(findings);
   const counts: Record<Severity, number> = { high: 0, medium: 0, low: 0 };
   for (const f of findings) counts[f.severity]++;
   const total = findings.length;
@@ -281,6 +306,26 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
       : `FairPromo found ${total} possible issue${total === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`;
 
   return { settings, packs: packIds, findings, counts, products, notCovered, readability: readability(text), summary, disclaimer: DISCLAIMER };
+}
+
+/**
+ * Two rules that ask for the same thing on the same line, such as the SEC and FINRA testimonial
+ * statements, show as one finding that cites both. Each fix and each text to add is kept.
+ */
+function mergeSameAsk(findings: Finding[]): void {
+  for (let i = 0; i < findings.length; i++) {
+    const keep = findings[i]!;
+    for (let j = findings.length - 1; j > i; j--) {
+      const f = findings[j]!;
+      if (f.line !== keep.line || f.line < 0 || f.plain !== keep.plain || f.ruleId === keep.ruleId) continue;
+      if (!!f.missing !== !!keep.missing) continue;
+      keep.also = [...(keep.also ?? []), { ruleId: f.ruleId, title: f.title, source: f.source }, ...(f.also ?? [])];
+      if (f.suggestion !== keep.suggestion) keep.suggestion = `${keep.suggestion} ${f.suggestion}`;
+      if (f.insert && f.insert !== keep.insert) keep.insert = keep.insert ? `${keep.insert} ${f.insert}` : f.insert;
+      if (f.alsoCheck && f.alsoCheck !== keep.alsoCheck) keep.alsoCheck = keep.alsoCheck ? `${keep.alsoCheck} ${f.alsoCheck}` : f.alsoCheck;
+      findings.splice(j, 1);
+    }
+  }
 }
 
 /** The first line with words, a subject line, or a line written in capitals. */

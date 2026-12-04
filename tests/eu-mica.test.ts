@@ -514,3 +514,20 @@ describe('eu-mica buyer fixes: a firm launching its own token (Article 7(1)(d) a
     );
   });
 });
+
+// Families from the final review on 4 December 2026, in new wording, with close lines that must stay
+// clean. Firm names are invented.
+describe('eu-mica final review', () => {
+  const rows: [string, string[], string[]][] = [
+    ['eu-mica/past-results', ['Early holders of the token saw a 20x.', 'I tripled my stake in ETH in a month.'], ['Past performance is not a reliable indicator of future results for this token.']],
+    ['eu-mica/licence-halo', ['Fully MiCA licensed, so trade crypto with us.', 'Authorised by BaFin, so your crypto is in safe hands.'], ['Kestrel Exchange is authorised under MiCA by BaFin to offer crypto custody.']],
+    ['eu-mica/misleading-advantages', ['Your coins stay rock-solid with us.', 'Even beginners can profit from crypto.'], ['Nobody can guarantee returns, and no crypto is risk-free.', "We can't guarantee returns on any token."]],
+    ['eu-mica/scarcity-pressure', ['Presale closes in 2 days, ape in now.', 'Whitelist spots for the token are filling up fast.'], ['The token sale runs until the end date in the white paper.']],
+  ];
+  for (const [rule, catches, fine] of rows) {
+    describe(rule, () => {
+      for (const t of catches) it(`catches: ${t}`, () => expect(ids(t)).toContain(rule));
+      for (const t of fine) it(`leaves alone: ${t}`, () => expect(ids(t)).not.toContain(rule));
+    });
+  }
+});
