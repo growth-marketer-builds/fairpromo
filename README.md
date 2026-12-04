@@ -4,7 +4,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 **[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
 
-![The front page switching between a video script and a web page, each marked up, then picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
+![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing](docs/images/showcase.gif)
 
 - **101 rules across nine markets:** the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
@@ -89,7 +89,7 @@ event invites, decks and factsheets, and FAQs. You tell PromoProof what it is, t
 professional or institutional), where it will run, where it must not reach and the channels. It runs
 the rule packs for those places.
 
-![The front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing](docs/images/formats.gif)
+![The front page switching between a video script and a web page, each marked up, then picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
