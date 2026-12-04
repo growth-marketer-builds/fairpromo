@@ -390,7 +390,7 @@ function signoffReport(): Report {
 
 // ---------- Steps ----------
 
-function goTo(step: number, focus = true) {
+function goTo(step: number, focus = true, push = true) {
   if (step > 1 && !state.text.trim()) {
     step = 1;
     $('file-status').textContent = 'Paste some copy first, or pick an example.';
@@ -398,8 +398,11 @@ function goTo(step: number, focus = true) {
     focus = false;
   }
   if (step >= 3) rerun();
+  // The browser's own Back button moves between steps instead of leaving the page.
+  if (push && history.state?.step !== step) history.pushState({ step }, '');
   state.step = step;
   state.reached = Math.max(state.reached, step);
+  keepWork();
   document.querySelectorAll<HTMLElement>('section.step').forEach((s) => (s.hidden = Number(s.dataset.step) !== step));
   if (step === 1) {
     fitEditor();
@@ -753,16 +756,11 @@ function setupStatic() {
       ),
     ),
   );
-  $<HTMLInputElement>('file').accept = ACCEPT;
+  $<HTMLInputElement>('file').accept = `${ACCEPT},.json`;
   $('log-limits').textContent = LOG_LIMITS;
 
   $('rule-total').textContent = String(total);
   setupShow();
-  $('start-own').addEventListener('click', (e) => {
-    e.preventDefault();
-    $('own-h').scrollIntoView({ block: 'start' });
-    $('editor').focus({ preventScroll: true });
-  });
   $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLLIElement => !!x));
   $('more-examples').replaceChildren(
     ...SAMPLES.filter((s) => !MAIN_EXAMPLES.includes(s.id)).map((s) => exampleTile(s.id)).filter((x): x is HTMLLIElement => !!x),
@@ -839,6 +837,7 @@ function setupStatic() {
       state.title = 'Your copy';
     }
     setText(editor.value);
+    keepWork();
     $('file-status').textContent = '';
     $('file-status').classList.remove('error');
   });
@@ -912,6 +911,7 @@ function setupStatic() {
   // Step 4
   $('signoff').addEventListener('submit', onSignoff);
   $('export-pdf').addEventListener('click', exportPdf);
+  $('export-handoff').addEventListener('click', exportHandoff);
   $('export-csv').addEventListener('click', () => download(`${fileBase()}.approval-record.csv`, logToCsv(log()), 'text/csv'));
   $('clear-log').addEventListener('click', clearLog);
 
@@ -1043,6 +1043,10 @@ function loadSample(id: string) {
 async function readFile(file: File) {
   const status = $('file-status');
   status.textContent = `Reading ${file.name} on your device...`;
+  if (/\.json$/i.test(file.name)) {
+    if (!openHandoff(await file.text())) status.textContent = 'That is not a PromoProof sign-off file. Ask the person who sent it to save it again from the Sign-off step.';
+    return;
+  }
   try {
     const parsed = await parseFile(file);
     if (!parsed.text.trim()) throw new Error('No text was found in that file. If it is a scanned PDF, its text is a picture PromoProof cannot read.');
@@ -1101,6 +1105,7 @@ function renderResults() {
   renderDoc();
   renderChecklist();
   renderReadability();
+  keepWork();
 }
 
 const rulesRun = () =>
@@ -1870,8 +1875,119 @@ function clearLog() {
   void renderSignoff();
 }
 
+// ---------- Work kept while the tab is open ----------
+
+// The copy and every decision on it are kept for this tab only, so a reload or the Back button never loses
+// them, and nothing is left behind on a shared computer once the tab is closed.
+interface Work {
+  docId: string;
+  title: string;
+  text: string;
+  hasImages: boolean;
+  settings: CheckSettings;
+  typeTouched: boolean;
+  productsTouched?: boolean;
+  dismissed: Record<string, string>;
+  rewrites: Record<string, string>;
+  rewriteEnds: Record<string, number>;
+  added: Record<string, true>;
+  step: number;
+  reached: number;
+}
+let restoring = false;
+function work(): Work {
+  const { docId, title, text, hasImages, settings, typeTouched, productsTouched, dismissed, rewrites, added, step, reached } = state;
+  return { docId, title, text, hasImages, settings, typeTouched, productsTouched, dismissed, rewrites, rewriteEnds: { ...rewriteEnds }, added, step, reached };
+}
+function keepWork() {
+  if (restoring) return;
+  try {
+    sessionStorage.setItem('promoproof:work', JSON.stringify(work()));
+  } catch {
+    // Private windows can block storage. The page still works; it just forgets on reload.
+  }
+}
+/** Puts saved work back: the copy, the answers and every fix, skip and added warning. */
+function applyWork(w: Partial<Work>): boolean {
+  if (typeof w.text !== 'string' || !w.text.trim()) return false;
+  restoring = true;
+  setDocument(String(w.docId ?? 'custom'), String(w.title ?? 'Your copy'), w.text, !!w.hasImages, w.settings && Array.isArray(w.settings.countries) ? { ...DEFAULT_SETTINGS, ...w.settings } : undefined);
+  state.typeTouched = !!w.typeTouched;
+  state.productsTouched = !!w.productsTouched;
+  state.dismissed = { ...(w.dismissed ?? {}) };
+  state.rewrites = { ...(w.rewrites ?? {}) };
+  state.added = { ...(w.added ?? {}) };
+  Object.assign(rewriteEnds, w.rewriteEnds ?? {});
+  state.reached = Math.max(1, Math.min(4, Number(w.reached) || 1));
+  restoring = false;
+  return true;
+}
+function restoreWork(): boolean {
+  try {
+    const raw = sessionStorage.getItem('promoproof:work');
+    const w = raw ? (JSON.parse(raw) as Partial<Work>) : null;
+    if (!w || !applyWork(w)) return false;
+    goTo(Math.max(1, Math.min(state.reached, Number(w.step) || 1)), false, false);
+    history.replaceState({ step: state.step }, '');
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+// ---------- Passing the sign-off on ----------
+
+// One file holds the copy, every decision on it and the sign-off record, so the next reviewer opens it
+// on their own computer and carries on. The record's fingerprints show if the words changed on the way.
+function exportHandoff() {
+  // Pasted copy gets a name of its own, so its record never mixes with other pasted copy on the next computer.
+  if (state.docId === 'custom') {
+    const id = `copy:${Date.now().toString(36)}`;
+    if (state.logs.custom) state.logs[id] = state.logs.custom;
+    delete state.logs.custom;
+    state.docId = id;
+    save('logs', state.logs);
+  }
+  const file = { promoproof: 1, saved: new Date().toISOString(), usFirm, work: work(), log: log() };
+  download(`${fileBase()}.sign-off.json`, JSON.stringify(file, null, 2), 'application/json');
+  const next = log().length ? 'Send it to the next reviewer. They open it in PromoProof, by uploading it or dropping it on the first page.' : 'Send it to the first reviewer. They open it in PromoProof, by uploading it or dropping it on the first page.';
+  $('handoff-status').textContent = `Saved ${fileBase()}.sign-off.json. ${next}`;
+}
+
+function openHandoff(raw: string): boolean {
+  try {
+    const data = JSON.parse(raw) as { promoproof?: number; usFirm?: UsFirm; work?: Partial<Work>; log?: ApprovalEntry[] };
+    if (data.promoproof !== 1 || !data.work || !applyWork(data.work)) return false;
+    if (data.usFirm === 'adviser' || data.usFirm === 'broker' || data.usFirm === 'both') {
+      usFirm = data.usFirm;
+      document.querySelectorAll<HTMLInputElement>('input[name="us-firm"]').forEach((i) => (i.checked = i.value === usFirm));
+    }
+    const entries = Array.isArray(data.log) ? data.log : [];
+    // The longer record wins, so opening an older copy never wipes decisions made since.
+    if (entries.length >= log().length) {
+      state.logs[state.docId] = entries;
+      save('logs', state.logs);
+    }
+    state.reached = 4;
+    goTo(4);
+    $('handoff-status').textContent = entries.length
+      ? `Opened the sign-off file with ${entries.length} earlier ${entries.length === 1 ? 'decision' : 'decisions'}. Add yours above.`
+      : 'Opened the sign-off file. Nobody has signed off yet.';
+    return true;
+  } catch {
+    return false;
+  }
+}
+
 // ---------- Start ----------
 
 setupStatic();
 syncSettingsForm();
-goTo(1, false);
+window.addEventListener('popstate', (e) => {
+  const step = Number((e.state as { step?: number } | null)?.step) || 1;
+  goTo(Math.min(step, state.reached), true, false);
+});
+if (!restoreWork()) {
+  history.replaceState({ step: 1 }, '');
+  goTo(1, false, false);
+}

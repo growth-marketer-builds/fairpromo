@@ -63,9 +63,21 @@
         <div class="hero">
           <h1 id="s1-h" tabindex="-1">See what compliance would likely flag, before you send it.</h1>
           <p class="lede">Paste a social post, newsletter, ad, web page, video or podcast script, text message or press release. PromoProof checks it against the rules for each market you pick, marks what a regulator would likely object to, shows you the rule, and gives you the fix.</p>
-          <div class="hero-actions">
-            <a class="button primary" href="#own-h" id="start-own">Check your copy</a>
-          </div>
+          <section class="own hero-own" aria-labelledby="own-h">
+            <h2 id="own-h" class="visually-hidden" tabindex="-1">Check your copy</h2>
+            <label for="editor" class="field-label">Paste it here, or upload a file</label>
+            <textarea id="editor" class="editor" rows="4" spellcheck="true" aria-describedby="editor-hint"></textarea>
+            <p id="editor-hint" class="hint">Word, PDF, Markdown, text and web page files work too, or drop one here. A sign-off file from a colleague opens where they left off. English only for now.</p>
+            <p id="file-status" class="status" role="status" aria-live="polite"></p>
+            <div class="own-row">
+              <label class="button ghost file-button">
+                <input id="file" type="file" class="visually-hidden" />
+                <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
+                Upload a file
+              </label>
+              <button id="to-2" type="button" class="button primary">Next: three quick questions</button>
+            </div>
+          </section>
           <section class="showcase" aria-labelledby="show-h">
             <h2 id="show-h" class="visually-hidden">Examples of copy PromoProof has checked</h2>
             <div class="show-bar">
@@ -99,21 +111,6 @@
           <p class="made-for"><b>Made for</b> marketing, content, social and PR teams at hedge funds, asset and wealth managers, banks, brokers and trading apps, crypto exchanges, payments firms and fintechs, and the agencies and compliance teams who work with them.</p>
         </div>
 
-        <section class="own" aria-labelledby="own-h">
-          <h2 id="own-h" tabindex="-1">Check your copy</h2>
-          <label for="editor" class="field-label">Paste it here, or upload a file</label>
-          <textarea id="editor" class="editor" rows="4" spellcheck="true" aria-describedby="editor-hint"></textarea>
-          <p id="editor-hint" class="hint">Word, PDF, Markdown, text and web page files work too, or drop one here. English only for now.</p>
-          <p id="file-status" class="status" role="status" aria-live="polite"></p>
-          <div class="own-row">
-            <label class="button ghost file-button">
-              <input id="file" type="file" class="visually-hidden" />
-              <svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 16V4M7 9l5-5 5 5M5 20h14" /></svg>
-              Upload a file
-            </label>
-            <button id="to-2" type="button" class="button primary">Next: three quick questions</button>
-          </div>
-        </section>
 
         <section class="examples-block" aria-labelledby="ex-h">
           <h2 id="ex-h">Or try an example</h2>
@@ -269,10 +266,12 @@
         <section class="panel" aria-labelledby="log-h">
           <h2 id="log-h" tabindex="-1">Sign-off record</h2>
           <p id="log-status" class="status" role="status" aria-live="polite"></p>
+          <p id="handoff-status" class="status" role="status" aria-live="polite"></p>
           <ol id="log" class="log"></ol>
           <div class="actions-row">
             <button id="export-pdf" type="button" class="button secondary">Download sign-off record (PDF)</button>
             <button id="export-csv" type="button" class="button ghost">Download sign-off record (spreadsheet)</button>
+            <button id="export-handoff" type="button" class="button secondary">Save a file for the next reviewer</button>
             <button id="clear-log" type="button" class="button link">Delete this record</button>
           </div>
           <details class="small-print">
