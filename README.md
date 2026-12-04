@@ -2,7 +2,7 @@
 
 See what compliance would likely flag in your financial marketing copy, before you send it.
 
-**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
+**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
 ![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
@@ -60,7 +60,7 @@ It takes about two minutes, on a phone or a laptop. There is **nothing to instal
    link to the rule. Most have a **one-click fix**. When you are done, press **Download edits for Word**
    to send your compliance team a file with tracked changes.
 
-Everything runs in your browser. **Nothing you paste or upload leaves the page.**
+Everything runs in your browser. **Nothing you paste or upload leaves the page**, unless you choose the optional AI second read with your own key.
 
 To run it on your own machine:
 
@@ -143,8 +143,14 @@ a guide, not a rule.
 ![How PromoProof works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to a sign-off record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
 
 The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
-and gives the same answer every time, which is what a reviewer needs to trust it. An optional AI
-review for context and tone is planned, off by default, and will only ever use your own key.
+and gives the same answer every time, which is what a reviewer needs to trust it.
+
+Pattern rules can miss new wording, so there is an **optional AI second read**. It is off unless you
+run it, and it uses your own key for Anthropic (Claude), OpenAI or Google (Gemini). The AI reads the
+copy for meaning and may only point at rules PromoProof already has, quoting words that are really in
+the copy. Anything else it says is dropped. Its findings are marked "AI read" and tell you to check
+them, because an AI can be wrong. Your copy goes from your browser to that company and nowhere else,
+and your key is not saved.
 
 ## Sign-off record
 
@@ -198,6 +204,9 @@ can run in a pipeline. Formats: `text`, `json`, `docx` and `github`. For US copy
 always adds a low-level reminder to check the FINRA member firm's name is prominent, because a
 text match cannot judge prominence. The demo shows it only when you say you are a broker-dealer.
 
+Add `--ai anthropic`, `--ai openai` or `--ai google` for the optional AI second read. It reads your key
+from `ANTHROPIC_API_KEY`, `OPENAI_API_KEY` or `GEMINI_API_KEY`.
+
 ## In a GitHub workflow
 
 Teams that keep copy in a repository can check it on every pull request. Each finding shows as an
@@ -216,7 +225,8 @@ annotation on the exact line, with the rule and its source.
 
 The demo and the command line run entirely on your machine. There is no server, no account, no
 analytics and no tracking. The page's content security policy stops it loading anything from
-anywhere else. The sign-off record is kept in your browser's local storage until you delete it.
+anywhere else, and lets it connect only to the three AI companies, only when you run the optional
+AI second read. The sign-off record is kept in your browser's local storage until you delete it.
 
 ## Disclaimer
 
@@ -239,8 +249,7 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 2. **More markets and products:** mortgages and US credit card ads, Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
 3. **More formats:** app store listings and event slides.
 4. **Re-review only what changed,** so compliance sees just the lines edited since they last looked.
-5. **Optional AI review** with your own key, off by default. The rules engine stays first and free.
-6. **Weekly rule watch** that flags when a regulator changes a rule or guidance note.
+5. **Weekly rule watch** that flags when a regulator changes a rule or guidance note.
 
 The full list, and what was cut, is in [next steps](docs/next-steps.md).
 

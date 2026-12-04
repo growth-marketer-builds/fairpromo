@@ -8,8 +8,9 @@ Compliance reviewers need to trust a flag before they act on it. A pattern rule 
 every time, runs offline in under a second, costs nothing and points to the exact rule it came from.
 A language model can catch things patterns miss, such as an implied promise or a misleading picture,
 but it can also be wrong in ways that are hard to see. So the rules engine always runs first and
-alone. An optional AI review is planned for later, off by default and only with the user's own key.
-It will add to the rules, never replace them.
+alone. The optional AI second read, added in December 2026, is off unless the user runs it and only
+uses their own key. It adds to the rules, never replaces them: it may only name a rule PromoProof
+already has and quote words that are really in the copy, and anything else it says is dropped.
 
 ## Every rule shows its source
 

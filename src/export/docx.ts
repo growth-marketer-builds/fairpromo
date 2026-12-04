@@ -41,6 +41,7 @@ function commentText(f: Finding, resolved: boolean, inserted: boolean): string[]
   if (resolved) return [`Fixed in this draft: ${f.title}`, `Why it was flagged: ${f.explanation}`, source];
   return [
     `${SEV[f.severity]}: ${f.title}`,
+    ...(f.ai ? [`Found by the AI second read (${f.ai.provider}): ${f.ai.why} An AI can be wrong, so check it.`] : []),
     `Why: ${f.explanation}`,
     `Suggested fix: ${f.suggestion}`,
     ...(f.insert && !f.missing ? [`Use this wording: ${f.insert}`] : []),

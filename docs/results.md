@@ -418,7 +418,7 @@ and each fix was checked against the FCA text before it went in:
 - **Missed: "Your Growth Pot could be worth 20% more by next summer."** The forecast warning fires,
   but the capital at risk check does not, because "Growth Pot" is a product name and nothing in the
   sentence says "invest" or "fund". A pattern can only see words, not what a product is. This is the
-  kind of gap the planned AI review is for.
+  kind of gap the optional AI second read is for.
 - **False alarm on a quarterly statement email.** "how each fund has moved" triggers the capital at
   risk check, which is high severity, on an email that is a service message and not a promotion.
   The engine cannot tell a promotion from a service message. Dismiss the flag with a reason; the
