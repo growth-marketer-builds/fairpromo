@@ -6,15 +6,22 @@ regulator: >-
 jurisdictions: [CA]
 products: [investments]
 description: >-
-  Checks for marketing in Canada. The dealer rules come from CIRO's Mutual Fund Dealer Rules
-  (Rule 2.7.2): no false or misleading content, no unjustified promise of specific results and no
-  unlabelled forecasts. The investment dealer rules (Rule 3600) say much the same; their numbering
-  will change as CIRO merges its two rulebooks. Fund performance rules come from National Instrument
-  81-102, Part 15, including the warning every mutual fund sales communication must carry. Crypto trading platform rules come from CSA and CIRO staff notices 21-330 and
-  21-333. Pattern checks only catch wording. They cannot tell how long a fund has been offered or
-  whether a platform is registered.
+  Checks for marketing in Canada. Dealer rules come from CIRO's Mutual Fund Dealer Rules (Rule
+  2.7.2) and the Investment Dealer and Partially Consolidated Rules (sections 3602 and 3640): no
+  false or misleading content, no unjustified promise of results, no unrepresentative statistics,
+  forecasts labelled as such, risks fairly shown, no "free" or "no obligation" offers that carry
+  conditions, no titles based on sales, and a low reminder to check unfamiliar designations. Fund rules come from
+  National Instrument 81-102, Part 15, and its companion policy: the set warnings for mutual funds,
+  money market funds, compound growth tables and preliminary prospectuses, standard performance
+  periods, returns shown before fees, comparisons with indexes and other investments, fund ratings and rankings, "no-load" and
+  "no fee" claims, guarantees and deposit insurance, and registered plans. Crypto trading platform
+  rules come from CSA and CIRO staff notices 21-330 and 21-333, and paid social media promotion from
+  CSA and CIRO Staff Notice 31-369 on finfluencers. Pattern checks only catch wording. They cannot
+  tell how long a fund has been offered, whether a figure is true, whether a platform is registered
+  or whether the firm approved the piece before use.
 
 rules:
+  # CIRO dealer rules: Mutual Fund Dealer Rule 2.7.2 and Investment Dealer Rule 3602(1)
   - id: ca-ciro/promise-of-results
     title: Unjustified promise of specific results
     plain: 'Don''t promise specific results.'
@@ -25,23 +32,36 @@ rules:
       An advertisement or sales communication must not contain an unjustified promise of specific
       results, such as a set return, doubling your money or beating the market.
     source:
-      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(b)
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(b); Investment Dealer and Partially Consolidated Rules, clause 3602(1)(ii)
       url: https://www.ciro.ca/media/21/download
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         No Member shall issue to the public, participate in or knowingly allow its name to be used
         in respect of any advertisement or sales communication in connection with its business which
-        contains an unjustified promise of specific results.
+        contains an unjustified promise of specific results (MFD Rule 2.7.2(b)). A Dealer Member must
+        not issue, participate in or knowingly allow the use of its name in any advertisement, sales
+        literature or correspondence that contains an unjustified promise of specific results (IDPC
+        3602(1)(ii)).
     patterns:
       - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|distributions?|payouts?)\b'
       - '\b(?:returns?|income|profits?|gains?|yield|distributions?)\b[^.\n]{0,25}\bguaranteed\b'
-      - '\b(?:you\s+)?will\s+(?:double|triple)\s+your\s+(?:money|savings|investment)\b'
-      - '\b(?:you\s+will|you(?:''|’)ll)\s+(?:earn|make|get)\s+(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+      - '\bguaranteed\s+to\s+(?:grow|rise|double|triple|earn|make|pay|beat|outperform|go\s+up)\b'
+      - '\b(?:will|(?:is|are)\s+(?:going|set)\s+to|guaranteed\s+to)\s+(?:double|triple|quadruple)\s+(?:your\s+)?(?:money|savings|investments?|portfolio)\b'
+      - '\bdouble\s+your\s+(?:money|savings|investment)\s+in\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten)\s+(?:years?|months?)\b'
+      - '\b(?:you\s+will|you(?:''|’)ll|you\s+are\s+going\s+to|you(?:''|’)re\s+going\s+to)\s+(?:earn|make|get|see|receive)\s+(?:at\s+least\s+|a\s+minimum\s+of\s+)?(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s*(?:%|per\s?cent\b|percent\b)'
       - '\b(?:will|guaranteed\s+to)\s+(?:beat|outperform)\s+the\s+(?:market|index|TSX)\b'
-      - '\bearn\s+\d+(?:\.\d+)?\s*%\s+every\s+(?:year|month)\b'
-      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise)\s+(?:by\s+)?(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+      - '\bearn\s+(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s*(?:%|per\s?cent\b|percent\b)\s+every\s+(?:single\s+)?(?:year|month)\b'
+      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise|pay)\s+(?:you\s+)?(?:by\s+)?(?:at\s+least\s+)?(?:\d+(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty)\s*(?:%|per\s?cent\b|percent\b)'
+      - '\bsure[- ]fire\s+(?:returns?|profits?|gains?|winner|investment)\b'
+      - '\b(?:double|triple|quadruple)\s+your\s+(?:money|savings|investments?|portfolio)\b'
+      - '\bretire\s+(?:a\s+)?(?:millionaire|rich|wealthy)\b'
+      - '\b(?:will|could|can|is\s+going\s+to)\s+make\s+you\s+(?:rich|wealthy|a\s+millionaire)\b'
+      - '\b(?:can|will|should|could)\s+expect\s+(?:\w+\s+){0,2}(?:double[- ]digit|\d+(?:\.\d+)?\s*%|strong|high|big|steady|great|bumper)\s+(?:annual\s+)?(?:returns?|gains?|growth|income|profits?)\b'
+      - '\bguarantee[sd]?\s+(?:you\s+)?(?:your|a|the)\s+(?:returns?|income|profits?|gains?)\b'
     unless:
       - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+      - '\b(?:no\s+one|nobody|cannot|can(?:''|’)?t|won(?:''|’)?t)\b[^.\n]{0,30}\b(?:double|triple)\s+your\b'
+      - '\b(?:beware|avoid|scams?|fraud\w*)\b'
       - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)(?:the\s+)?[A-Z]'
     fix: Remove "{match}". Describe what the product aims to do and the risks, without promising an outcome.
 
@@ -53,26 +73,42 @@ rules:
     products: [investments, crypto]
     explanation: >-
       An advertisement must not be false or misleading, and must fairly present the potential risks.
-      Calling an investment risk-free, or as safe as a guaranteed investment certificate (GIC), does
-      neither.
+      Calling an investment risk-free, saying you cannot lose, or calling it as safe as a guaranteed
+      investment certificate (GIC) does neither.
     source:
-      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(a) and (e)
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(a) and (e); Investment Dealer and Partially Consolidated Rules, clauses 3602(1)(i) and (v)
       url: https://www.ciro.ca/media/21/download
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         No Member shall issue any advertisement or sales communication which (a) contains any untrue
         statement or omission of a material fact or is otherwise false or misleading; or (e) fails to
         fairly present the potential risks to the client.
     patterns:
       - '\brisk[- ]free\b'
-      - '\b(?:no|zero)\s+risk\b'
+      - '\b(?:no|zero)[- ]risk\b'
+      - '\bwithout\s+(?:any\s+)?risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
+      - '\b(?:will\s+not|never)\s+lose\s+(?:money|a\s+(?:cent|penny|dime)|your\s+(?:money|capital|savings))\b'
+      - '\bnothing\s+to\s+lose\b'
+      - '\b(?:no|zero)\s+downside\b'
+      - "\\b(?:can(?:'|’)?t|cannot)\\s+go\\s+wrong\\b"
+      - '\bsafe\s+as\s+houses\b'
       - '\bas\s+safe\s+as\s+(?:a\s+)?(?:GICs?|bank\s+deposits?|savings\s+accounts?|cash)\b'
       - '\b(?:capital|principal)\s+(?:is\s+)?(?:fully\s+|100%\s+)?(?:protected|safe)\b'
       - '\b(?:100%|completely|totally)\s+safe\b'
       - '\b(?:your\s+)?(?:money|savings|investment)\s+is\s+(?:always\s+|completely\s+|100%\s+)?safe\b'
+      - '\b(?:coins?|crypto(?:\s+assets?)?|bitcoin|BTC|assets|funds|money|savings|investments?|holdings|portfolios?|deposits|units)\s+(?:is|are)\s+(?:always\s+|fully\s+|completely\s+|100%\s+|totally\s+)?(?:protected|safe|secure|insured)\b'
+      - '\b(?:protected|guaranteed|insured|backed)\s+by\s+(?:the\s+)?(?:government|federal\s+government|state|regulators?)\b'
+      - '\b(?:never|not\s+once)\s+(?:had\s+a\s+(?:client|investor|customer)\s+lose|lost\s+(?:a\s+client(?:''|’)?s\s+)?(?:money|a\s+(?:cent|penny|dollar)))\b'
+      - '\bno\s+way\s+(?:it|prices?|the\s+market|markets|stocks|shares|bitcoin|crypto)\s+(?:keeps?\s+(?:falling|dropping|going\s+down)|falls?\s+further|goes?\s+(?:lower|down))\b'
+      - '\b(?:only|can\s+only)\s+(?:goes?|go)\s+(?:one\s+way|up)\b'
+      - '\bcan(?:''|’)?t\s+(?:go|fall|drop)\s+(?:any\s+)?(?:lower|further)\b'
+      - '\b(?:basically|just\s+like|essentially|the\s+same\s+as|no\s+different\s+from|as\s+good\s+as)\s+(?:a\s+|an\s+)?(?:savings\s+account|GIC|bank\s+deposit|cash)\b'
     unless:
       - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|safe)\\b"
+      - '\bno\s+investment\s+is\s+(?:risk[- ]free|safe|without\s+risk)\b|\bnothing\s+is\s+risk[- ]free\b|\bnot\s+without\s+risk\b'
+      - '\b(?:guaranteed|insured)\s+by\s+(?!us\b|our\b|the\s+fund\b|the\s+government\b|government\b)\w'
+      - '\b(?:not|never)\s+(?:protected|insured|covered)\b'
     fix: Remove "{match}" and set out the main risks plainly.
 
   - id: ca-ciro/unlabelled-forecast
@@ -80,23 +116,83 @@ rules:
     plain: 'Label the forecast as an opinion.'
     check: forward-looking
     severity: medium
+    products: [investments, crypto]
     explanation: >-
       An advertisement must not contain an opinion or forecast of future events that is not clearly
       labelled as such. A flat statement that a market or price will move reads as fact.
     source:
-      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(d)
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(d); Investment Dealer and Partially Consolidated Rules, clause 3602(1)(iv)
       url: https://www.ciro.ca/media/21/download
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         No Member shall issue any advertisement or sales communication which contains any opinion or
         forecast of future events which is not clearly labelled as such.
     patterns:
-      - '\b(?:the\s+)?(?:TSX|S&P(?:\s+500)?|markets?|stocks|shares|rates|gold|oil|bitcoin|BTC|prices?|the\s+loonie|the\s+dollar|this\s+(?:fund|stock))\s+(?:will|is\s+going\s+to|are\s+going\s+to)\s+(?:hit|reach|rise|fall|drop|climb|soar|double|recover|top|be\s+(?:up|down|higher|lower))\b'
+      - '\b(?:the\s+)?(?:TSX|S&P(?:/TSX)?(?:\s+500)?|markets?|stocks|shares|equities|bonds|(?:bond\s+)?yields|(?:interest\s+)?rates|gold|oil|bitcoin|BTC|ether(?:eum)?|ETH|crypto|house\s+prices|home\s+prices|real\s+estate|prices?|the\s+loonie|the\s+(?:Canadian\s+)?dollar|this\s+(?:fund|stock|coin|token))\s+(?:will|(?:is|are)\s+(?:going|set|about|poised)\s+to)\s+(?:hit|reach|rise|fall|drop|climb|soar|surge|rally|crash|plunge|double|triple|recover|top|break|explode|moon|go\s+up|go\s+down|be\s+(?:up|down|higher|lower|worth))\b'
       - '\b(?:rates|prices|markets)\s+will\s+(?:fall|rise|drop|climb)\s+in\s+20\d\d\b'
+      - '\b(?:expect|see|predict|forecast|anticipate|call)\s+(?:a|the)\s+(?:\w+\s+)?(?:rebound|recovery|rally|bounce|correction|crash|bull\s+run|turnaround|downturn)\b'
+      - '\b(?:a|the)\s+(?:\w+\s+)?(?:rebound|recovery|rally|bounce|crash|correction)\s+(?:is\s+(?:coming|near|imminent|on\s+the\s+way)|by\s+(?:spring|summer|fall|autumn|winter|year[- ]end|the\s+end|20\d\d|January|February|March|April|May|June|July|August|September|October|November|December))\b'
+      - '\b(?:the\s+)?(?:TSX|markets?|stocks|shares|prices?|bitcoin|crypto|the\s+economy)\s+(?:will|is\s+going\s+to|are\s+going\s+to)\s+(?:\w+\s+)?(?:by|before)\s+(?:spring|summer|fall|autumn|winter|year[- ]end|20\d\d)\b'
     unless:
-      - '\b(?:we\s+(?:believe|think|expect)|in\s+our\s+(?:opinion|view)|our\s+(?:forecast|view|outlook)|forecasts?\s+(?:is|are)|opinion)\b'
+      - '\b(?:we\s+(?:believe|think)|I\s+(?:believe|think)|in\s+(?:our|my)\s+(?:opinion|view)|our\s+(?:forecast|view|outlook)|forecasts?\s+(?:is|are)|forecast\s*:|opinion)\b'
     fix: Label "{match}" clearly as your opinion or forecast, for example "In our opinion", and say what it is based on.
 
+  - id: ca-ciro/unrepresentative-statistics
+    title: Figures picked to make results look better than they were
+    plain: 'Don''t pick a start date or period that flatters the figures.'
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      An advertisement must not use unrepresentative statistics to suggest unwarranted or
+      exaggerated conclusions, or leave out the assumptions behind them. Measuring from a market low,
+      quoting the best month, a few weeks of gains or the share of clients who made money all
+      pick the period or group that looks best.
+    source:
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(c); Investment Dealer and Partially Consolidated Rules, clause 3602(1)(iii)
+      url: https://www.ciro.ca/sites/default/files/2026-04/IDPC-Rules-042726-EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A Dealer Member must not issue, participate in or knowingly allow the use of its name in any
+        advertisement, sales literature or correspondence that uses unrepresentative statistics to
+        suggest unwarranted or exaggerated conclusions, or fails to identify the material assumptions
+        made in arriving at these conclusions.
+    patterns:
+      - '\b(?:since|from)\s+(?:the\s+)?(?:(?:March\s+)?(?:20\d\d\s+)?(?:market\s+|pandemic\s+|COVID\s+)?)(?:low|lows|bottom|dip|crash)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)[^.\n]{0,40}\b(?:since|from)\s+the\s+(?:\w+\s+){0,2}(?:low|lows|bottom|dip|crash)\b'
+      - '\b(?:best|top|strongest)\s+(?:single\s+)?(?:day|week|month|quarter)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\bin\s+(?:just|only)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:days?|weeks?|months?)\b[^.\n]{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+(?:return\s+|gain\s+|growth\s+)?in\s+(?:just|only)\s+(?:\d+|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)\s+(?:days?|weeks?|months?)\b'
+      - '\b\d{2}(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+of\s+(?:our\s+)?(?:clients|investors|customers|users|traders|members)\s+(?:made|make|earned|earn|profit(?:ed)?|won|gained|beat)\b'
+    fix: >-
+      Replace "{match}" with figures for full, standard periods, or explain plainly why this period or
+      group was chosen and what assumptions sit behind it.
+
+  - id: ca-ciro/sales-based-title
+    title: Title or award based on sales
+    plain: 'Remove titles or awards that are based on sales.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      An adviser who deals with clients must not use a title, designation, award or recognition that
+      is based partly or entirely on their sales or the revenue they bring in, such as "top producer"
+      or a president's club. These can mislead clients about the adviser's skill.
+    source:
+      citation: CIRO Investment Dealer and Partially Consolidated Rules, subsection 3640(2), clause (i)
+      url: https://www.ciro.ca/sites/default/files/2026-04/IDPC-Rules-042726-EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        An Approved Person who interacts with clients must not use any of the following: (i) if based
+        partly or entirely on that Approved Person's sales activity or revenue generation, a title,
+        designation, award, or recognition.
+    products: []
+    patterns:
+      - '\btop\s+(?:producer|producing\s+advis[eo]r|seller|revenue\s+(?:producer|generator))s?\b'
+      - '\b(?:president|chairman|chair)(?:''|’)?s\s+(?:club|council|circle)\b'
+      - '\bmillion[- ]dollar\s+(?:club|producer|round\s*table)\b'
+      - '\b(?:#\s?1|number\s+one|top)\s+(?:advis[eo]r|broker|rep(?:resentative)?)\s+(?:by|in)\s+(?:sales|revenue|assets\s+gathered|new\s+assets)\b'
+    fix: Remove "{match}". Use only titles your firm has approved that are not based on sales or revenue.
+
+  # National Instrument 81-102, Part 15, and Companion Policy 81-102CP, Part 13
   - id: ca-ciro/fund-standard-periods
     title: Fund performance without the standard periods
     plain: 'Show the 1, 3, 5 and 10 year returns.'
@@ -122,6 +218,7 @@ rules:
       - '\b(?:fund|ETF|portfolio)\b[^.\n]{0,60}\b(?:returned|gained|grew|delivered|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%'
       - '\b(?:returned|gained|grew|delivered)\s+\d+(?:\.\d+)?\s*%[^.\n]{0,60}\b(?:fund|ETF)\b'
       - '[+]\s?\d+(?:\.\d+)?\s*%\s+(?:YTD|year[- ]to[- ]date|this\s+(?:quarter|year))'
+      - '(?<![^\n])[ \t]*(?:it\s+|we\s+)?(?:returned|gained|grew|delivered|was\s+up|is\s+up|rose)\s+(?:by\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
     requires:
       - '\b(?:1|one)[- ]year\b[\s\S]{0,160}\b(?:3|three)[- ]year\b[\s\S]{0,160}\b(?:5|five)[- ]year\b[\s\S]{0,160}\b(?:10|ten)[- ]year\b'
       - '\bsince\s+inception\b'
@@ -147,8 +244,170 @@ rules:
     patterns:
       - '\b(?:in\s+its|in\s+our|in\s+the)\s+first\s+(?:\d|one|two|three|four|five|six|seven|eight|nine|ten|eleven)\s+months?\b[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
       - '\bsince\s+(?:its|our)\s+launch\s+(?:in|last|this)\s+\w+[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
+      - '\bsince\s+(?:we|it)\s+launched\s+(?:in\s+\w+\s+)?(?:this|last)\s+(?:year|month|spring|summer|fall|autumn|winter)\b[^.\n]{0,60}\d+(?:\.\d+)?\s*%'
       - '\b(?:new|newly\s+launched)\s+(?:fund|ETF)\b[^.\n]{0,60}\b(?:returned|gained|up|delivered)\s+\d+(?:\.\d+)?\s*%'
     fix: Remove "{match}" unless the fund has been offered for at least 12 consecutive months.
+
+  - id: ca-ciro/benchmark-comparison
+    title: Fund compared with an index or other investment without the full picture
+    plain: 'Compare like with like, over the same period, with the key facts.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      A sales communication may compare a fund's performance with a benchmark or another investment
+      only if it uses the same periods for each, includes every fact that would change the
+      conclusion and explains anything needed to make the comparison fair. The companion policy adds
+      that unexplained comparisons with other investments, such as GICs or savings accounts, are
+      misleading. This check flags a comparison with no period or source on the same line.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.3(1); Companion Policy 81-102CP, subsection 13.1(1)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication must not compare the performance of an investment fund or asset
+        allocation service with the performance or change of any benchmark or investment unless (a)
+        it includes all facts that, if disclosed, would be likely to alter materially the conclusions
+        reasonably drawn or implied by the comparison; (b) it presents data for each subject of the
+        comparison for the same period or periods; (c) it explains clearly any factors necessary to
+        make the comparison fair and not misleading. A statement would be misleading if it makes
+        unwarranted or incompletely explained comparisons to other investment vehicles or indices
+        (81-102CP).
+    patterns:
+      - '(?<!\bwill\s)(?<!\bto\s)\b(?:beat|beats|beaten|beating|outperform(?:s|ed|ing)?|better\s+than|ahead\s+of|crushed|trounced)\s+(?:the\s+|a\s+|your\s+|its\s+)?(?:TSX|S&P(?:/TSX)?(?:\s+500)?|index|indices|benchmark|market|GICs?|savings\s+accounts?|bank|banks|high[- ]interest\s+savings(?:\s+accounts?)?|competitors?|peers?|average\s+(?:fund|ETF))\b'
+      - '\b(?:beats?|beating|better\s+than|outperforms?)\s+(?:everything|anything|any\s+other\s+\w+|all\s+(?:the\s+)?(?:other|rest))\b'
+      - '\b(?:lower|cheaper|better|higher|safer)\s+(?:\w+\s+){0,2}than\s+any\s+other\b'
+      - '\b(?:are|is)\s+(?:a\s+)?(?:rip[- ]?offs?|scams?|for\s+suckers)\b'
+    unless:
+      - '\?\s*$'
+      - '\b(?:same\s+period|over\s+the\s+(?:same\s+)?period|source\s*:|according\s+to|for\s+the\s+(?:\d+|one|three|five|ten)[- ]year\s+period|from\s+\w+\s+\d{1,2},?\s+20\d\d\s+to)\b'
+    fix: >-
+      Next to "{match}", give both sets of figures for the same periods, name the index or product and
+      the source, and explain any differences in risk, fees or guarantees that matter.
+
+  - id: ca-ciro/past-performance-future
+    title: Past performance presented as a guide to future results
+    plain: 'Don''t suggest past returns will carry on.'
+    check: forward-looking
+    severity: medium
+    explanation: >-
+      The companion policy says a presentation of past performance is misleading if it implies that
+      future gains or income can be inferred or predicted from it. "It will keep delivering" or "the
+      track record shows it will" does exactly that.
+    source:
+      citation: Companion Policy 81-102CP Investment Funds, subsection 13.1(1)
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/unofficial-consolidation-companion
+      checked: '2026-12-04'
+      basis: >-
+        A representation about past or future investment performance would be misleading if it is a
+        representation or presentation of past investment performance that implies that future gains
+        or income may be inferred from or predicted based on past investment performance or portrayals
+        of past performance.
+    patterns:
+      - '\b(?:will|should|is\s+(?:set|going)\s+to|are\s+(?:set|going)\s+to)\s+(?:keep|continue\s+to)\s+(?:deliver|return|earn|pay|grow|outperform|beat|rise|go\s+up|climb|produce|compound)\w*\b'
+      - '\bimagine\s+(?:what|where)\s+(?:it|the\s+fund|this\s+fund|your\s+money|your\s+portfolio)\s+(?:will|could|might)\s+(?:do|be)\s+next\s+(?:year|decade)\b'
+      - '\b(?:track\s+record|past\s+(?:performance|returns?|results))\s+(?:is|are|shows?|proves?)\s+(?:a\s+|that\s+)?(?:(?:good|great|reliable|strong|clear)\s+)?(?:guide|indicator|proof|predictor|sign)\s+(?:to|of|for)\s+(?:the\s+)?future\b'
+      - '\b(?:history|past\s+performance|the\s+past|our\s+track\s+record)\s+(?:shows|proves|tells\s+us)\s+(?:that\s+)?(?:it|the\s+fund|this\s+fund|you|we|returns)\s+will\b'
+      - '\bmore\s+of\s+the\s+same\s+(?:next|this)\s+year\b'
+      - '\bwill\s+keep\s+(?:on\s+)?(?:doing|repeating)\s+(?:it|that|so|this)\b'
+      - '\b(?:see|is)\s+no\s+reason\s+(?:that|this|it|why\s+(?:that|this|it))\s+(?:will|would|should)\s+(?:change|stop)\b'
+    unless:
+      - '\bnot\s+(?:necessarily\s+)?(?:a\s+|an\s+)?(?:reliable\s+)?(?:guide|indicator)\b'
+    fix: Remove "{match}". Show past figures as history only, next to the warning that past performance may not be repeated.
+
+  - id: ca-ciro/management-skill-claim
+    title: Exaggerated claim about the manager's skill
+    plain: 'Don''t overstate the manager''s skill.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      The companion policy says a sales communication is misleading if it makes exaggerated or
+      unsubstantiated claims about management skill or techniques, such as a manager who never gets
+      it wrong or a system that always beats the market.
+    source:
+      citation: Companion Policy 81-102CP Investment Funds, subsection 13.1(1)
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/unofficial-consolidation-companion
+      checked: '2026-12-04'
+      basis: >-
+        A statement about the characteristics or attributes of an investment fund or an asset
+        allocation service would be misleading if it makes exaggerated or unsubstantiated claims about
+        management skill or techniques.
+    patterns:
+      - '\bnever\s+(?:gets?|got)\s+it\s+wrong\b'
+      - '\b(?:always|consistently|reliably|every\s+time)\s+(?:beats?|outperforms?|picks?\s+(?:the\s+)?winners?|gets?\s+it\s+right|times?\s+the\s+market)\b'
+      - '\b(?:can|will)\s+(?:spot|pick|find)\s+(?:every|the\s+next)\s+(?:winner|big\s+winner|ten[- ]bagger|10[- ]?bagger)\b'
+      - '\b(?:proprietary|secret|unique)\s+(?:formula|system|algorithm|model|strategy)\s+(?:that\s+)?(?:never\s+fails|always\s+wins|can(?:''|’)?t\s+lose|beats\s+the\s+market)\b'
+    unless:
+      - '\b(?:no\s+(?:one|manager)|nobody)\s+(?:always|consistently|can)\b'
+    fix: Remove "{match}". Describe the manager's approach plainly and back any claim with evidence.
+
+  - id: ca-ciro/fund-rating-ranking
+    title: Fund rating or ranking without the required details
+    plain: 'Add the full details required for a fund rating or ranking.'
+    check: comparisons-rankings
+    severity: medium
+    kind: requires
+    explanation: >-
+      A sales communication may refer to a mutual fund's rating or ranking only if a mutual fund
+      rating entity prepared it, the standard periods are shown, and the piece names the category,
+      the number of funds in it, the rating entity, the period and the criteria, with a statement
+      that the rating or ranking is subject to change every month.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.3(4)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication must not refer to a performance rating or ranking of a mutual fund or
+        asset allocation service unless (a) the rating or ranking is prepared by a mutual fund rating
+        entity; (e) the sales communication contains the following disclosure: (v) a statement that
+        the rating or ranking is subject to change every month.
+    when:
+      - '\b(?:[1-5]|one|two|three|four|five)[- ]stars?\b(?:\s+(?:rated|rating|fund))?'
+      - '\b(?:top|first|1st)[- ]quartile\b'
+      - '\b(?:ranked|rated)\s+(?:#\s?1|no\.\s?1|number\s+one|first|top)\b'
+      - '\brating\s+of\s+(?:[1-5]|one|two|three|four|five)\s+stars?\b'
+      - '\b(?:outperformed|beat|beaten|beats|ahead\s+of|better\s+than)\s+(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|(?:ninety|eighty|seventy|sixty|fifty)(?:[- ]\w+)?\s+(?:per\s?cent|percent))\s+of\s+(?:its\s+|their\s+|our\s+)?(?:peers|funds|competitors|rivals|category|managers)\b'
+      - '\btop\s+(?:decile|\d+\s*%|(?:ten|five|one)\s+per\s?cent)\b'
+    alsoWhen:
+      - '\b(?:mutual\s+funds?|funds?|ETFs?|portfolios?)\b'
+    requires:
+      - 'subject\s+to\s+change\s+every\s+month'
+    fix: >-
+      Next to the rating, name the rating entity, the category and who maintains it, the number of
+      funds in it, the period and the criteria, and say the rating is subject to change every month.
+    insert: '[Rating entity] rating, [category] category ([number] funds), for the period ending [date], based on [criteria]. Ratings are subject to change every month.'
+    alsoCheck: The rating must be given for each standard period and be no more than 45 days old when the piece appears.
+
+  - id: ca-ciro/compound-growth-illustration
+    title: Compound growth figure without the illustration statement
+    plain: 'Say the compound growth figure is only an illustration.'
+    check: forward-looking
+    severity: medium
+    kind: requires
+    explanation: >-
+      A sales communication that uses a rate of return or a table to show the effect of compound
+      growth must say that it only illustrates compound growth and does not reflect the fund's future
+      value or returns.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(2)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication that includes a rate of return or a mathematical table illustrating the
+        potential effect of a compound rate of return must contain a statement in substantially the
+        following words: The rate of return or mathematical table is used only to illustrate the
+        effects of the compound growth rate and is not intended to reflect future values of the
+        investment fund or returns on investment in the investment fund.
+    when:
+      - '\bcompound(?:ing)?\s+(?:growth|interest)\b|\bpower\s+of\s+compound(?:ing)?\b'
+      - '(?:\$\s?\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)?)\s+(?:becomes|grows\s+(?:in)?to|turns\s+into|will\s+be\s+worth|could\s+be\s+worth|would\s+be\s+worth)\s+(?:about\s+|over\s+|nearly\s+)?\$\s?\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)?\s+(?:in|over|after|within)\s+(?:\d+|five|ten|fifteen|twenty|twenty-five|thirty|forty)\s+years?\b'
+      - '\b(?:grows?|would\s+grow|could\s+grow|will\s+grow|turns?\s+into|becomes?)\s+(?:to\s+)?\$\s?\d[\d,]*(?:\.\d+)?\s*(?:k|thousand|million)?\b[^.\n]{0,60}\b(?:at|earning|with)\s+(?:an?\s+)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\bat\s+\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+(?:a\s+year|per\s+year|annually|a\s+yr)\b[^.\n]{0,60}\b(?:grows?|becomes?|turns?\s+into|would\s+be\s+worth|could\s+be\s+worth)\b'
+      - '\brule\s+of\s+72\b'
+    requires:
+      - 'used\s+only\s+to\s+illustrate\s+the\s+effects?\s+of\s+the\s+compound\s+growth\s+rate'
+      - '\b(?:illustration\s+only|for\s+illustration(?:\s+purposes)?\s+only|illustrative\s+only)\b[\s\S]*\bnot\s+(?:a\s+|intended\s+(?:as|to\s+be)\s+a\s+)?(?:forecast|projection|prediction)'
+    fix: Add the statement next to the figure or table.
+    insert: 'The rate of return is used only to illustrate the effects of the compound growth rate and is not intended to reflect future values of the fund or returns on investment in the fund.'
 
   - id: ca-ciro/mutual-fund-warning
     title: Mutual fund sales communication without the required warning
@@ -177,6 +436,7 @@ rules:
       - '\b(?:funds?|ETFs?)\b(?!\s+(?:your|my|their|an?\s+account|it|them|transfers?|manager\s+for\s+hire))'
     unlessAnywhere:
       - '\bmoney\s+market\b'
+      - '\bsegregated\s+funds?\b'
       - '\b(?:returned|gained|grew|delivered|earned|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%|[+]\s?\d+(?:\.\d+)?\s*%|\b(?:1|one|3|three|5|five|10|ten)[- ]year\s+(?:return\s+)?(?:of\s+)?\d+(?:\.\d+)?\s*%'
     requires:
       - 'past\s+performance\s+may\s+not\s+be\s+repeated'
@@ -216,12 +476,334 @@ rules:
       - '\b(?:returned|gained|grew|delivered|earned|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%|[+]\s?\d+(?:\.\d+)?\s*%|\b(?:1|one|3|three|5|five|10|ten)[- ]year\s+(?:return\s+)?(?:of\s+)?\d+(?:\.\d+)?\s*%'
     unlessAnywhere:
       - '\bmoney\s+market\b'
+      - '\bsegregated\s+funds?\b'
     requires:
       - 'historical\s+annual\s+compounded\s+total\s+returns?[\s\S]*past\s+performance\s+may\s+not\s+be\s+repeated'
+      - 'past\s+performance\s+may\s+not\s+be\s+repeated'
     fix: Add the warning in substantially these words, next to the figures.
     insert: 'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. The indicated rates of return are the historical annual compounded total returns including changes in unit value and reinvestment of all distributions and do not take into account sales, redemption, distribution or optional charges or income taxes payable by any securityholder that would have reduced returns. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.'
     alsoCheck: If the fund issues shares or pays dividends, change "unit value" and "distributions" to match.
 
+  - id: ca-ciro/mutual-fund-performance-wording
+    title: Short mutual fund warning where performance needs the longer one
+    plain: 'Add the sentence on historical compounded returns and charges.'
+    check: performance-claims
+    severity: low
+    kind: requires
+    explanation: >-
+      The copy shows mutual fund performance and has the short warning, but not the sentence that
+      the returns are historical annual compounded total returns that do not take account of sales
+      charges or income taxes. The rule asks for that wording in substance whenever performance data
+      appears.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(6)
+      url: https://fcnb.ca/sites/default/files/2026-04/81-102-NI-CONS-2026-04-22-E.pdf
+      checked: '2026-12-04'
+      basis: >-
+        The indicated rate[s] of return is [are] the historical annual compounded total return[s]
+        including changes in [share or unit] value and reinvestment of all [dividends or
+        distributions] and does [do] not take into account sales, redemption, distribution or
+        optional charges or income taxes payable by any securityholder that would have reduced
+        returns.
+    audiences: [retail]
+    skipIfFound: [ca-ciro/mutual-fund-performance-warning]
+    when:
+      - '\bmutual\s+funds?\b'
+      - '\b(?:funds?|ETFs?)\b(?!\s+(?:your|my|their|an?\s+account|it|them|transfers?|manager\s+for\s+hire))'
+    alsoWhen:
+      - '\b(?:returned|gained|grew|delivered|earned|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*%|[+]\s?\d+(?:\.\d+)?\s*%|\b(?:1|one|3|three|5|five|10|ten)[- ]years?\s+(?:return\s+)?(?:of\s+)?\d+(?:\.\d+)?\s*%'
+    unlessAnywhere:
+      - '\bmoney\s+market\b'
+      - '\bsegregated\s+funds?\b'
+    requires:
+      - 'historical\s+annual\s+compounded\s+total\s+returns?'
+    fix: Add the sentence on how the returns were worked out, next to the figures.
+    insert: 'The indicated rates of return are the historical annual compounded total returns including changes in unit value and reinvestment of all distributions and do not take into account sales, redemption, distribution or optional charges or income taxes payable by any securityholder that would have reduced returns.'
+
+  - id: ca-ciro/gross-of-fees
+    title: Returns shown before fees
+    plain: 'Show returns after fees, not before them.'
+    check: performance-claims
+    severity: medium
+    explanation: >-
+      Returns shown before fees give a better picture of results than investors actually got. The
+      companion policy says a portrayal of past gains is misleading if it gives an impression of net
+      results that is not justified. Standard performance data for a mutual fund is worked out after
+      its recurring fees.
+    source:
+      citation: Companion Policy 81-102CP, subsection 13.1(1), paragraph (a) of the performance bullet
+      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/8/81-102-81-102cp/unofficial-consolidation-companion
+      checked: '2026-12-04'
+      basis: >-
+        A representation about past or future investment performance would be misleading if it is
+        (a) a portrayal of past income, gain or growth of assets that conveys an impression of the
+        net investment results achieved by an actual or hypothetical investment that is not
+        justified under the circumstances.
+    patterns:
+      - '\b(?:returns?|performance|results?|figures?|growth|gains?)\s+(?:are\s+|is\s+|were\s+|was\s+)?(?:shown|quoted|stated|calculated|presented|measured|reported)?\s*(?:before|gross\s+of|excluding|without(?:\s+taking\s+off)?)\s+(?:all\s+|any\s+)?(?:the\s+)?(?:fees|charges|costs|expenses|MER)\b'
+      - '\bgross\s+of\s+(?:all\s+)?(?:fees|charges|expenses)\b[^.\n]{0,60}\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b(?:fees|charges|expenses|costs)\s+(?:are|were)\s+(?:not|never)\s+(?:included|deducted|taken\s+off|taken\s+out)\s+(?:in|of|from)\s+(?:the\s+)?(?:returns?|performance|figures?|results?)\b'
+      - '\b(?:returns?|performance|figures?)\b[^.\n]{0,30}\b(?:don(?:''|’)?t|do\s+not|doesn(?:''|’)?t|does\s+not)\s+(?:include|reflect|deduct|take\s+(?:off|out|account\s+of))\s+(?:the\s+)?(?:management\s+|advisory\s+|trailing\s+)?(?:fees?|charges?|expenses|MER)\b'
+    unless:
+      - '\b(?:net\s+of|after)\s+(?:all\s+)?(?:the\s+)?(?:fees|charges|expenses)\b'
+      - '\b(?:sales|redemption|distribution|optional)\s+(?:charges|fees)\b'
+    fix: Show returns after fees. If a before-fees figure is also shown, put the after-fees figure next to it, at least as large.
+
+  - id: ca-ciro/money-market-warning
+    title: Money market fund without the required warning
+    plain: 'Add the money market fund warning.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A sales communication for a money market fund, other than a report to securityholders, must
+      carry a set warning that the fund is not covered by deposit insurance and may not keep a
+      constant value per unit.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsections 15.4(4) and 15.4(7)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication, other than a report to securityholders, of a money market fund that
+        does not contain performance data must contain a warning in substantially the following
+        words: Commissions, trailing commissions, management fees and expenses all may be associated
+        with mutual fund investments. Please read the prospectus before investing. Mutual fund
+        securities are not covered by the Canada Deposit Insurance Corporation or by any other
+        government deposit insurer. There can be no assurances that the fund will be able to maintain
+        its net asset value per security at a constant amount or that the full amount of your
+        investment in the fund will be returned to you. Past performance may not be repeated.
+    audiences: [retail]
+    when:
+      - '\bmoney\s+market\s+(?:mutual\s+)?funds?\b'
+    requires:
+      - 'not\s+covered\s+by\s+the\s+Canada\s+Deposit\s+Insurance\s+Corporation'
+    fix: Add the warning in substantially these words.
+    insert: 'Commissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. Mutual fund securities are not covered by the Canada Deposit Insurance Corporation or by any other government deposit insurer. There can be no assurances that the fund will be able to maintain its net asset value per security at a constant amount or that the full amount of your investment in the fund will be returned to you. Past performance may not be repeated.'
+    alsoCheck: If you show the fund's yield, use the longer wording in subsection 15.4(7) and the seven day yield statement right after the figure.
+
+  - id: ca-ciro/free-offer-conditions
+    title: '"Free" or "no obligation" offer that has conditions'
+    plain: 'Don''t call an offer free or no obligation if it has conditions.'
+    check: incentives
+    severity: medium
+    products: []
+    explanation: >-
+      The copy calls something free, with no obligation or no strings, but elsewhere ties it to a
+      condition such as transferring a minimum amount. Saying there is no obligation and then adding
+      a condition leaves out or contradicts a material fact.
+    source:
+      citation: CIRO Mutual Fund Dealer Rules, Rule 2.7.2(a); Investment Dealer and Partially Consolidated Rules, clause 3602(1)(i)
+      url: https://www.ciro.ca/media/21/download
+      checked: '2026-12-04'
+      basis: >-
+        No Member or Approved Person shall, directly or indirectly, issue, publish or use any sales
+        communication that contains an untrue statement or omission of a material fact or is
+        otherwise false or misleading.
+    alsoWhen:
+      - '\b(?:only\s+)?(?:for|to|available\s+to|open\s+to)\s+(?:new\s+)?(?:accounts?|clients?|investors?|households?|people|those)\s+(?:who\s+)?(?:transferring|transfer|investing|invest|depositing|deposit|moving|move|with|holding|hold|opening|open)\b[^.\n]{0,40}\b(?:at\s+least|over|more\s+than|a\s+minimum|minimum|or\s+more)\b'
+      - '\b(?:minimum|at\s+least|a\s+minimum\s+of)\s+(?:transfer|deposit|investment|balance|account\s+size|assets)\b'
+      - '\b(?:requires?|required|conditional\s+on|subject\s+to)\s+(?:a\s+|an\s+)?(?:transfer|deposit|investment|account\s+opening|opening\s+an\s+account|minimum)\b'
+      - '\b(?:when|if|once)\s+you\s+(?:transfer|deposit|invest|move)\s+(?:at\s+least|over|more\s+than|[$]\s?\d)'
+    patterns:
+      - '\bno[- ](?:obligation|strings(?:\s+attached)?|catch|commitment)\b'
+      - '\b(?:free|complimentary|on\s+us|at\s+no\s+cost)\b[^.\n]{0,60}\b(?:worth|valued\s+at|a\s+value\s+of)\s+[$]?\s?\d[\d,]*'
+      - '\b(?:completely|totally|100%|absolutely)\s+free\b'
+    fix: Remove "{match}", or state the condition in the same place, as plainly and as prominently.
+
+  - id: ca-ciro/title-designation
+    title: Credential or designation that may not be recognized
+    plain: 'Check that each credential named is real and recognized.'
+    check: testimonials-endorsements
+    severity: low
+    products: []
+    explanation: >-
+      The copy names a credential, designation or title for advisers. A made-up or unrecognized
+      designation can mislead people about an adviser's qualifications. The rule cannot tell whether
+      a designation is real, so it asks you to check.
+    source:
+      citation: CIRO Investment Dealer and Partially Consolidated Rules, clause 3640(1)(i)
+      url: https://www.ciro.ca/sites/default/files/2026-04/IDPC-Rules-042726-EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        An Approved Person must not hold themselves out ... in a manner that could reasonably be
+        expected to deceive or mislead any person or company as to any of the following matters: (i)
+        the proficiency, experience, qualifications or category of registration or approval of the
+        Approved Person.
+    patterns:
+      - '\b(?:chartered|certified|accredited|registered|licensed|master|senior|elite|premier)\s+(?:[a-z]+\s+){0,3}(?:master|specialist|planner|advis[eo]r|consultant|analyst|expert|strategist|counsel(?:l?or)?|manager|professional|underwriter)s?\b(?=[^.\n]{0,40}\b(?:designation|credential|certification|title|qualification)s?\b)'
+      - '\b(?:hold|holds|held|earned|have|has|with)\s+(?:the\s+|a\s+)?(?:[a-z]+\s+){1,4}(?:designation|credential|certification)s?\b'
+    unless:
+      - '\b(?:CFP|CFA|CIM|FCSI|PFP|CPA|CLU|FMA|CIWM|QAFP|TEP|R\.?F\.?P)\b'
+      - '\b(?:Certified\s+Financial\s+Planner|Chartered\s+Financial\s+Analyst|Chartered\s+Investment\s+Manager|Chartered\s+Professional\s+Accountant|Chartered\s+Life\s+Underwriter|Qualified\s+Associate\s+Financial\s+Planner|Personal\s+Financial\s+Planner)\b'
+    fix: Confirm each designation is real and held, and name the body that grants it. Remove any that are not.
+
+  - id: ca-ciro/deposit-insurance-claim
+    title: Fund described as covered by deposit insurance
+    plain: 'Don''t say a fund is covered by deposit insurance.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Mutual fund securities are not covered by the Canada Deposit Insurance Corporation (CDIC) or
+      any other government deposit insurer, and the required fund warnings say so. Telling people a
+      fund is CDIC insured is false.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(4); CIRO Mutual Fund Dealer Rules, Rule 2.7.2(a)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        Mutual fund securities are not covered by the Canada Deposit Insurance Corporation or by any
+        other government deposit insurer (prescribed warning, 15.4(4)). No Member shall issue any
+        advertisement which contains any untrue statement or omission of a material fact or is
+        otherwise false or misleading (MFD Rule 2.7.2(a)).
+    patterns:
+      - '\b(?:mutual\s+funds?|funds?|ETFs?|units|investments?|portfolios?)\s+(?:is|are)\s+(?:fully\s+)?(?:CDIC|deposit)[- ](?:insured|protected|covered|guaranteed)\b'
+      - '\b(?:CDIC|deposit)[- ](?:insured|protected|covered|guaranteed)\s+(?:mutual\s+)?(?:funds?|ETFs?|investments?|portfolios?)\b'
+      - '\b(?:mutual\s+funds?|funds?|ETFs?|investments?|units)\s+(?:is|are)\s+(?:fully\s+)?(?:covered|protected|insured)\s+by\s+(?:the\s+)?(?:CDIC|Canada\s+Deposit\s+Insurance\s+Corporation)\b'
+    unless:
+      - '\bnot\s+(?:covered|insured|protected)\b'
+    fix: Remove "{match}". Say plainly that the fund is not covered by the CDIC or any other government deposit insurer.
+
+  - id: ca-ciro/guarantee-details
+    title: Fund guarantee or principal protection without the details
+    plain: 'Name the guarantor and the terms, including the maturity date.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A fund sales communication that offers a guarantee or insurance to protect some or all of the
+      money invested must name who provides it, give its main terms including the maturity date, and
+      say that money taken out before that date is paid at the fund's value at the time.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(10)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication for an investment fund or asset allocation service that purports to
+        arrange a guarantee or insurance in order to protect all or some of the principal amount of
+        an investment must (a) identify the person or company providing the guarantee or insurance;
+        (b) provide the material terms of the guarantee or insurance, including the maturity date.
+    when:
+      - '\b(?:principal|capital)[- ](?:protected|protection|guaranteed?)\b'
+      - '\b(?:guarantee|insurance)\s+(?:on|of|for)\s+(?:your\s+)?(?:principal|capital|initial\s+investment)\b'
+      - '\b(?:principal|capital|initial\s+investment)\s+(?:is\s+)?(?:fully\s+|100%\s+)?(?:guaranteed|insured)\b'
+    alsoWhen:
+      - '\b(?:mutual\s+funds?|funds?|ETFs?|asset\s+allocation\s+service)\b'
+    requires:
+      - '\b(?:guaranteed|insured|provided|issued|given)\s+by\b[\s\S]{0,400}\bmaturity\b'
+      - '\bmaturity\b[\s\S]{0,400}\b(?:guaranteed|insured|provided|issued|given)\s+by\b'
+    fix: Name the guarantor or insurer and give the main terms, including the maturity date, next to the claim.
+    insert: 'The guarantee is provided by [guarantor] and applies only at maturity on [date]. Money redeemed before that date is paid at the fund''s net asset value per unit at the time.'
+    alsoCheck: Adjust the other required warnings so they do not contradict the guarantee.
+
+  - id: ca-ciro/no-load-claim
+    title: '"No-load" claim without the required details'
+    plain: 'Say who sells it no-load and that the fund pays its fees.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      A fund called no-load, or described in words with the same effect, must name the distributor
+      or dealer through which it can be bought on a no-load basis, say that management fees and
+      operating expenses are paid by the fund, and disclose any trailing commissions.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.5(2)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        If a sales communication describes a mutual fund as no-load or uses words to like effect, the
+        sales communication must (a) indicate the principal distributor or a participating dealer
+        through which an investor may purchase the mutual fund on a no-load basis; (b) disclose that
+        management fees and operating expenses are paid by the mutual fund; and (c) disclose the
+        existence of any trailing commissions paid by a member of the organization of the mutual fund.
+    when:
+      - '\bno[- ]load\b'
+      - '\bno\s+(?:sales\s+charges?|front[- ]end\s+(?:loads?|charges?|fees?)|deferred\s+sales\s+charges?)\b'
+    requires:
+      - '\bmanagement\s+fees\s+and\s+(?:operating\s+)?expenses\s+are\s+paid\s+by\s+the\s+(?:mutual\s+)?fund\b'
+    fix: Add who sells the fund no-load, that the fund pays its management fees and expenses, and any trailing commissions.
+    insert: 'Available on a no-load basis through [dealer]. Management fees and operating expenses are paid by the fund. [Manager] pays trailing commissions to dealers.'
+    alsoCheck: Words with the same effect count too, and "no-load" is not allowed at all if investors pay purchase or redemption fees beyond the narrow exceptions in subsection 15.5(1).
+
+  - id: ca-ciro/fee-claim-types
+    title: '"No fees" claim without saying what fees exist'
+    plain: 'If you say there are no fees, list the fees that do apply.'
+    check: missing-disclosure
+    severity: medium
+    explanation: >-
+      A fund sales communication that refers to the existence or absence of fees or charges must
+      disclose the types of fees and charges that exist. "No fees" on its own hides the management
+      fees and expenses every fund pays.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.5(3)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication containing a reference to the existence or absence of fees or charges,
+        other than the disclosure required by section 15.4 or a reference to the term no-load, must
+        disclose the types of fees and charges that exist.
+    alsoWhen:
+      - '\b(?:mutual\s+funds?|ETFs?|(?:the|our|this)\s+(?:\w+\s+){0,3}funds?\b(?!\s+(?:your|my|an?\s+account)))'
+    patterns:
+      - '\b(?:no|zero|0)\s+(?:hidden\s+)?(?:fees|charges|commissions?)\b'
+      - '\b(?:commission|fee)[- ]free\b'
+      - '\bfree\s+of\s+(?:all\s+)?(?:fees|charges|commissions?)\b'
+    unless:
+      - '\b(?:management\s+fees?|MER|management\s+expense\s+ratio|trailing\s+commissions?|operating\s+expenses)\b'
+    skipIfFound: [ca-ciro/crypto-unbalanced-claims]
+    fix: Next to "{match}", list the fees and charges that do apply, such as management fees and operating expenses.
+
+  - id: ca-ciro/registered-plan-as-investment
+    title: RRSP, RRIF or RESP presented as the investment itself
+    plain: 'Say the fund is the investment, not the RRSP, RRIF or RESP.'
+    check: promissory-language
+    severity: low
+    explanation: >-
+      A sales communication must not state or imply that a registered retirement savings plan,
+      registered retirement income fund or registered education savings plan is itself an
+      investment, rather than the fund held in it. A plan does not earn a return; what is in it does.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.3(7)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication must not state or imply that a registered retirement savings plan,
+        registered retirement income fund or registered education savings plan in itself, rather
+        than the investment fund to which the sales communication relates, is an investment.
+    patterns:
+      - '\b(?:RRSPs?|RRIFs?|RESPs?)\s+(?:returned|returns|earns?|earned|pays?|paid|yields?|yielded|grew|grows|gained|gains)\s+(?:an?\s+)?(?:average\s+(?:of\s+)?)?(?:of\s+)?\d'
+      - '\b(?:RRSPs?|RRIFs?|RESPs?)\s+(?:is|are)\s+(?:a|an|the)\s+(?:\w+\s+){0,2}investments?\b'
+    fix: Rewrite "{match}" so it is clear the return comes from the fund held in the plan, not from the plan.
+
+  - id: ca-ciro/preliminary-prospectus-warning
+    title: Sales communication during a preliminary prospectus without the warning
+    plain: 'Say the fund cannot be bought until the final prospectus is receipted.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      A sales communication sent after a preliminary prospectus is receipted but before the final
+      prospectus must warn that a preliminary prospectus has been filed and that investors cannot buy
+      the fund until the regulators issue a receipt for the final prospectus.
+    source:
+      citation: National Instrument 81-102 Investment Funds, subsection 15.4(9)
+      url: https://docs.mbsecurities.ca/msc/ucv/en/521343/1/document.do
+      checked: '2026-12-04'
+      basis: >-
+        A sales communication distributed after the issue of a receipt for a preliminary prospectus
+        of the mutual fund but before the issue of a receipt for its prospectus must contain a warning
+        in substantially the following words: A preliminary prospectus relating to the fund has been
+        filed with certain Canadian securities commissions or similar authorities. You cannot buy
+        [units or shares] of the fund until the relevant securities commissions or similar authorities
+        issue receipts for the prospectus of the fund.
+    when:
+      - '\bpreliminary\s+prospectus\b'
+    requires:
+      - 'cannot\s+buy\s+(?:units|shares|securities)\s+of\s+the\s+fund\s+until'
+    fix: Add the warning in substantially these words.
+    insert: 'A preliminary prospectus relating to the fund has been filed with certain Canadian securities commissions or similar authorities. You cannot buy units of the fund until the relevant securities commissions or similar authorities issue receipts for the prospectus of the fund.'
+    alsoCheck: Use "shares" if the fund issues shares, and check the full wording in subsection 15.4(9).
+
+  # Crypto trading platforms: CSA and CIRO staff notices 21-330 and 21-333
   - id: ca-ciro/crypto-approval-claim
     title: Crypto platform claiming regulator approval
     plain: 'Don''t say a regulator approved or endorsed you.'
@@ -231,25 +813,52 @@ rules:
     explanation: >-
       Crypto trading platforms must not suggest they are registered when they are not, or that a
       securities regulator has approved or endorsed the platform, its products or its claims.
-      Saying assets are safe because the platform meets all regulatory requirements is given as an
-      example of a misleading claim.
+      Saying assets are safe because the platform meets all regulatory requirements, or because it
+      is registered as a money services business, is given as an example of a misleading claim.
     source:
       citation: Joint CSA/IIROC Staff Notice 21-330, section 4 and Appendix A
-      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/2/21-330/csa-iiroc-staff-notice-21-330-guidance-crypto-trading-platforms-requirements-relating-advertising
-      checked: '2026-12-03'
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-2/21330-CSA--IIROC-Joint-Staff-Notice-September-23-2021.pdf
+      checked: '2026-12-04'
       basis: >-
         These prohibitions can apply to statements that suggest that a CTP is registered under
         securities legislation where this is not the case, or that suggest that a securities
-        regulatory authority or regulator has approved or endorsed the CTP, any products offered on
-        the CTP or any disclosure or other representation made by the CTP.
+        regulatory authority or regulator has approved or endorsed the CTP. Appendix A example: "Your
+        crypto assets are safe with us because we meet all regulatory requirements".
     patterns:
       - '\b(?:approved|endorsed|backed|certified)\s+by\s+(?:the\s+)?(?:CSA|OSC|CIRO|IIROC|BCSC|ASC|AMF|Canadian\s+Securities\s+Administrators|Ontario\s+Securities\s+Commission|regulators?)\b'
       - '\b(?:CSA|OSC|CIRO|IIROC|regulator)[- ](?:approved|endorsed)\b'
       - '\b(?:we\s+)?meet\s+all\s+regulatory\s+requirements\b'
       - '\b(?:safe|protected)\s+(?:with\s+us\s+)?because\s+we(?:''|’)?re\s+regulated\b'
+      - '\b(?:fully\s+)?(?:licensed|registered)\s+(?:as\s+an?\s+)?(?:Money\s+Services\s+Business|MSB)\b[^.\n]{0,60}\b(?:safe|protected|secure)\b'
+      - '\b(?:safe|protected|secure)\b[^.\n]{0,60}\b(?:Money\s+Services\s+Business|MSB|FINTRAC)\b'
+      - '\b(?:registered|regulated|licensed)\b[^.\n]{0,30}\b(?:so|which\s+means|meaning)\b[^.\n]{0,40}\b(?:safe|protected|secure|insured|guaranteed)\b'
     fix: >-
       Remove "{match}". You can state your registration accurately, but not suggest a regulator
-      approves or endorses you or your products.
+      approves or endorses you or your products, or that registration keeps assets safe.
+
+  - id: ca-ciro/crypto-exchange-claim
+    title: Crypto platform calling itself an exchange
+    plain: 'Don''t call the platform an exchange unless it is recognized as one.'
+    check: promissory-language
+    severity: medium
+    products: [crypto]
+    explanation: >-
+      A crypto trading platform must not call itself or present itself as an exchange or marketplace
+      unless it is recognized as an exchange or authorized to operate as a marketplace. Staff give
+      "the leading global exchange" as an example.
+    source:
+      citation: Joint CSA/IIROC Staff Notice 21-330, Appendix A
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-2/21330-CSA--IIROC-Joint-Staff-Notice-September-23-2021.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A CTP must not refer to itself or hold itself out to investors as an exchange or marketplace
+        unless it is recognized as an exchange or authorized to operate as a marketplace.
+    patterns:
+      - '\b(?:crypto(?:currency)?|bitcoin|digital[- ]asset|virtual[- ]asset)\s+exchange\b'
+      - '\b(?:Canada(?:''|’)s|the)\s+(?:leading|largest|biggest|#\s?1|number\s+one|top)\s+(?:global\s+)?(?:crypto\s+)?(?:exchange|marketplace)\b'
+    unless:
+      - '\brecogni[sz]ed\s+(?:as\s+an?\s+)?exchange\b'
+    fix: Describe the business as a crypto trading platform, not an exchange or marketplace, unless it is recognized as one.
 
   - id: ca-ciro/crypto-unbalanced-claims
     title: Crypto platform superlative, "no commission" or fear of missing out
@@ -264,8 +873,8 @@ rules:
       or pressure investors. A disclaimer does not fix an unbalanced claim.
     source:
       citation: Joint CSA/IIROC Staff Notice 21-330, Appendix A and sections 3 and 5
-      url: https://www.osc.ca/en/securities-law/instruments-rules-policies/2/21-330/csa-iiroc-staff-notice-21-330-guidance-crypto-trading-platforms-requirements-relating-advertising
-      checked: '2026-12-03'
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-2/21330-CSA--IIROC-Joint-Staff-Notice-September-23-2021.pdf
+      checked: '2026-12-04'
       basis: >-
         CTPs should not make statements in advertising and marketing materials without sufficient
         evidence to verify these claims, or adequate support to substantiate these general
@@ -278,11 +887,48 @@ rules:
       - '\b(?:never|don(?:''|’)?t|do\s+not)\s+charge\s+(?:any\s+)?(?:commissions?|fees)\b'
       - '\b(?:zero|no|0)\s+(?:commissions?|trading\s+fees)\b'
       - "\\bdon(?:'|’)?t\\s+(?:get\\s+left\\s+behind|miss\\s+out)\\b"
+      - '\b(?:missed|missing|miss)\s+(?:out|the\s+boat)\b|\b(?:left|be\s+left)\s+behind\b|\bdon(?:''|’)?t\s+be\s+the\s+(?:only|last)\b'
+      - '\b(?:the\s+)?only\s+way\s+(?:you(?:''|’)?ll\s+|you\s+will\s+|to\s+)?(?:ever\s+)?(?:get\s+ahead|get\s+rich|build\s+wealth|retire)\b'
+      - '\b(?:Canada(?:''|’)s|the)\s+(?:safest|most\s+secure|most\s+trusted)\s+(?:\w+\s+){0,2}(?:exchange|platform|app|wallet)\b'
       - '\b(?:act\s+(?:now|fast)|last\s+chance|FOMO)\b'
-      - '\btrade\s+[$]?\d[\d,]*\s*(?:CAD|USD|\$)?[^.\n]{0,20}\bget\s+[$]?\d'
+      - '\b(?:rated|ranked|voted)\s+(?:the\s+)?(?:safest|most\s+trusted|best|#\s?1|number\s+one)\b'
     fix: >-
       Remove "{match}", or back it up with evidence in the copy itself. If the platform earns a
       spread or markup, say so next to any "no commission" claim.
+
+  - id: ca-ciro/crypto-trading-incentives
+    title: Crypto bonus, contest or deadline that pushes people to trade
+    plain: 'Remove bonuses, contests and deadlines tied to trading crypto.'
+    check: incentives
+    severity: medium
+    products: [crypto]
+    explanation: >-
+      Staff say contests, promotions, bonuses and time limits, such as a bonus for the first 500
+      investors who act within 24 hours or rewards based on how much someone trades, may push
+      investors into excessively risky trading.
+    source:
+      citation: Joint CSA/IIROC Staff Notice 21-330, section 3
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-2/21330-CSA--IIROC-Joint-Staff-Notice-September-23-2021.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Staff are concerned about "contests, promotions, bonuses and time-limits", such as a bonus for
+        "the first 500 investors who take an action within the next 24 hours", and "the offering of
+        bonuses or rewards based on the level of trading", which "may inappropriately encourage
+        investors to engage in excessively risky trading."
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|stablecoins?|memecoins?|DeFi|staking)\b'
+    patterns:
+      - '\b(?:first|next)\s+(?:\d[\d,]*|hundred|thousand)\s+(?:investors|users|customers|people|traders|sign-?ups|clients)\b'
+      - '\bwithin\s+(?:the\s+next\s+)?(?:\d+|twenty-four|forty-eight)\s+hours\b'
+      - '\b(?:bonus(?:es)?|rewards?|cash\s?back|rebates?)\b[^.\n]{0,50}\b(?:the\s+more\s+you\s+trade|trading\s+volume|per\s+trade|every\s+trade|each\s+trade|trade\s+more)\b'
+      - '\b(?:the\s+more\s+you\s+trade|trade\s+more)\b[^.\n]{0,50}\b(?:bonus(?:es)?|rewards?|cash\s?back|rebates?|you\s+earn)\b'
+      - '\b(?:sign[- ]?up|welcome|trading|deposit|first[- ]trade)\s+bonus(?:es)?\b'
+      - '\b(?:contest|giveaway|sweepstakes|prize\s+draw)s?\b'
+      - '\btrade\s+[$]?\d[\d,]*\s*(?:CAD|USD|\$)?[^.\n]{0,20}\bget\s+[$]?\d'
+      - '\bfree\s+[$]\s?\d[\d,]*\s+(?:in|of|worth\s+of)\s+(?:bitcoin|BTC|crypto|ETH|ether|tokens?|coins?)\b'
+      - '\b(?:sign\s?up|join|register|open\s+an\s+account|deposit)\b[^.\n]{0,40}\b(?:get|receive|earn|we(?:''|’)?ll\s+give\s+you)\s+[$]\s?\d'
+      - '\b(?:offer|bonus|promo(?:tion)?)\s+(?:ends|expires)\s+(?:tonight|today|soon|at\s+midnight|in\s+\d+\s+(?:hours|days))\b'
+    fix: Remove "{match}". Let people decide to trade in their own time, without a reward for trading more or faster.
 
   - id: ca-ciro/stablecoin-statement
     title: '"Stablecoin" used without the CSA statement'
@@ -310,3 +956,59 @@ rules:
       - 'there\s+is\s+no\s+guarantee\s+that\s+the\s+asset\s+will\s+maintain\s+a\s+stable\s+value'
     fix: Add the statement word for word, or a link to it where space is too tight.
     insert: 'Although the term "stablecoin" is commonly used, there is no guarantee that the asset will maintain a stable value in relation to the value of the reference asset when traded on secondary markets or that the reserve of assets, if there is one, will be adequate to satisfy all redemptions.'
+
+  # Finfluencers: Joint CSA and CIRO Staff Notice 31-369 (December 2025)
+  - id: ca-ciro/finfluencer-disclosure
+    title: Paid or interested post without disclosure at the start
+    plain: 'Say at the start who pays you or what you own.'
+    check: testimonials-endorsements
+    severity: high
+    products: [investments, crypto]
+    kind: placement
+    explanation: >-
+      Finfluencers must give clear and timely disclosure of any financial or other interest in the
+      securities they talk about, such as payment from the issuer or a commission on purchases. The
+      notice says it should be prominent and typically at the beginning, not at the end of a long
+      post or behind "show more". This check flags an influencer post with no such disclosure in its
+      first two lines.
+    source:
+      citation: Joint CSA and CIRO Staff Notice 31-369, Guidance on the Application of Securities Legislation to Finfluencer Activity, "How to Make a Required Disclosure"
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-3/31369-CSA-and-CIRO-Staff-Notice-December-11-2025.pdf
+      checked: '2026-12-04'
+      basis: >-
+        It is important that disclosure be clear and conspicuous. Disclosure must be made at a point
+        in a communication such as a video or post where the audience will connect it to the advice
+        or promotion. Typically, this will be at the beginning of the communication.
+    contentTypes: [influencer-post]
+    requires:
+      - '(?:^|\s)#ad\b|\b(?:paid|sponsored)\s+(?:partnership|promotion|post|content|by)\b|(?:#|\b)sponsored\b|\b(?:I\s+(?:was|am|get|got)|I(?:''|’)m)\s+(?:being\s+)?(?:paid|compensated)\b|\b(?:I|we)\s+(?:own|hold)\s+(?:shares|units|stock|a\s+position|\d)'
+    placement:
+      top: 2
+      missing: true
+    fix: >-
+      Start the post with a plain statement of who pays you, how, and for which security, and any
+      holding you have in it.
+    insert: 'Paid promotion: [company] pays me [how] to talk about [security].'
+    insertFirst: true
+
+  - id: ca-ciro/finfluencer-vague-disclosure
+    title: General "I may have an interest" disclaimer
+    plain: 'Say exactly what interest you have, not that you may have one.'
+    check: testimonials-endorsements
+    severity: medium
+    explanation: >-
+      CSA and CIRO staff say a general statement such as "I may have a financial interest in some of
+      the securities that I mention" is not enough. The disclosure must name the security, the kind
+      of payment or interest, who pays and who receives it.
+    source:
+      citation: Joint CSA and CIRO Staff Notice 31-369, Guidance on the Application of Securities Legislation to Finfluencer Activity, "How to Make a Required Disclosure"
+      url: https://www.bcsc.bc.ca/-/media/PWS/New-Resources/Securities-Law/Instruments-and-Policies/Policy-3/31369-CSA-and-CIRO-Staff-Notice-December-11-2025.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A general disclosure such as "I may have a financial interest in some of the securities that
+        I mention" will not be sufficient.
+    products: [investments, crypto]
+    patterns:
+      - '\bI\s+(?:may|might)\s+(?:have|hold|own)\s+(?:an?\s+)?(?:financial\s+)?(?:interests?|positions?|holdings?)\s+in\s+(?:some\s+of\s+)?(?:the\s+)?(?:securities|stocks|shares|companies|assets|coins|tokens|investments)\b'
+      - '\b(?:I|we)\s+(?:may|might)\s+(?:be\s+)?(?:compensated|paid)\s+(?:by\s+)?(?:some\s+of\s+)?(?:the\s+)?(?:companies|issuers|brands|platforms)\s+(?:I|we)\s+(?:mention|feature|discuss|talk\s+about)\b'
+    fix: Replace "{match}" with the specific security, what you hold or are paid, and who pays you.

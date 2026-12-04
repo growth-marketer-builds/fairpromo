@@ -5,12 +5,23 @@ jurisdictions: [SA]
 products: [investments]
 description: >-
   Checks for advertisements of securities and investment funds in Saudi Arabia under the CMA's
-  Capital Market Institutions Regulations (Annex 5.1, amended January 2026) and Investment Funds
-  Regulations (Article 72, amended May 2025): the licence statement, no price forecasts or projected
-  returns, "guaranteed" only with a third-party guarantee, past performance with its source and
-  warning, a warning that values can fall, and disclosure of paid promotion. The CMA publishes its
+  Capital Market Institutions Regulations (Article 26 and Annex 5.1, amended January 2026), the
+  Investment Funds Regulations (Article 72, amended May 2025) and the Real Estate Investment Funds
+  Regulations (Article 43, amended May 2025). It checks the licence statement (medium on copy that
+  offers something or shows returns, a low reminder on other public copy); no price forecasts or
+  projected returns, including a figure given in answer to "what return can I expect"; no claims of
+  no risk or no loss; no telling people to skip the terms; "guaranteed" only with a named third-party guarantor; comparisons and claims
+  about the firm's size; past performance with its source, warning, standard periods, benchmark and
+  net of fees; no testimonials in public fund ads; selected holdings; and the risk warnings for
+  falling values, recommendations, geared products, income, foreign currency, illiquid securities,
+  zakat and tax, and real estate funds; and disclosure of paid promotion. The CMA publishes its
   English texts as unofficial translations, and the Arabic text governs. Pattern checks only catch
-  wording.
+  wording. The falling-value warning and the Terms and Conditions pointer (a low check) are asked for
+  only when the copy offers something or shows returns. Guarantee wording is also read in Arabic. The
+  checks cannot tell whether a named guarantor is truly a third party, whether a fund is public,
+  whether a figure is true or verifiable, whether
+  the firm holds the securities it advertises or whether the CMA has approved a real estate fund
+  advertisement in advance.
 
 rules:
   - id: saudi-cma/licence-statement
@@ -25,7 +36,7 @@ rules:
     source:
       citation: CMA Capital Market Institutions Regulations, Article 26(b) and Annex 5.1(5)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         A capital market institution must clearly state that it has obtained a license from the
         Authority on all communications, advertisements and notices that are issued to the public.
@@ -34,10 +45,44 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?|brokerage|trading\s+account)\b'
+    alsoWhen:
+      - '\b(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|enrol|open\s+an\s+account|get\s+started|start\s+investing)\b[^.\n]{0,40}\b(?:now|today|here|online|from\s+SAR|with\s+(?:us|confidence)|at\s+\S+\.\w+)\b'
+      - '(?:(?<![^\n])|(?<=[.!?]\s))[ \t]*(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|open\s+an\s+account|start\s+investing)\b(?!\s+(?:involves|carries))'
+      - '\b(?:subscribe|subscriptions?)\s+(?:now|today|from|open|at|before|closes?)\b'
+      - '\b(?:use|with)\s+my\s+(?:code|link)\b|\bjoin\s+me\b|\bbe\s+early\b|\bact\s+now\b|\bdon(?:''|’)?t\s+miss\b|\blimited\s+(?:time|units|places)\b|\b(?:allocation|offer|subscription)\s+(?:is\s+)?(?:closing|closes|ends)\b'
+      - '(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)'
     requires:
       - '\b(?:licensed|authori[sz]ed|regulated)\s+by\s+(?:the\s+)?(?:CMA|Capital\s+Market\s+Authority)\b'
+      - '\b(?:licensed|authori[sz]ed)\s+by\s+the\s+Authority\b'
     fix: Add a line with the firm's name and address and a statement that it is licensed by the Capital Market Authority.
     insert: '[Firm name], [address], is licensed by the Capital Market Authority.'
+    alsoCheck: This medium check runs when the copy offers something, asks people to act or shows a return. Other public communications get a low reminder.
+
+  - id: saudi-cma/licence-statement-general
+    title: Public communication without the CMA licence statement
+    plain: 'Say the firm is licensed by the Capital Market Authority.'
+    check: missing-disclosure
+    severity: low
+    kind: requires
+    explanation: >-
+      The copy talks about investments but does not offer anything or show returns. The licence
+      statement is still needed on every communication issued to the public.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Article 26(b)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A capital market institution must clearly state that it has obtained a license from the
+        Authority on all communications, advertisements and notices that are issued to the public.
+    skipIfFound: [saudi-cma/licence-statement]
+    when:
+      - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
+      - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?|brokerage|trading\s+account)\b'
+    requires:
+      - '\b(?:licensed|authori[sz]ed|regulated)\s+by\s+(?:the\s+)?(?:CMA|Capital\s+Market\s+Authority)\b'
+      - '\b(?:licensed|authori[sz]ed)\s+by\s+the\s+Authority\b'
+    fix: Add a line saying the firm is licensed by the Capital Market Authority.
+    insert: '[Firm name] is licensed by the Capital Market Authority.'
 
   - id: saudi-cma/forecast
     title: Forecast of a price or a projected return
@@ -45,22 +90,45 @@ rules:
     check: forward-looking
     severity: high
     explanation: >-
-      An advertisement must not forecast the future price of a security, and an advertisement for a
-      public fund must not project or predict its total return or performance.
+      An advertisement must not forecast the future price of a security. An advertisement for a
+      public fund must not project or predict its total return or performance, and an advertisement
+      for a real estate fund must not forecast its future performance, including expected
+      distributions.
     source:
-      citation: CMA Capital Market Institutions Regulations, Annex 5.1(3); Investment Funds Regulations, Article 72(i)(1)
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(3); Investment Funds Regulations, Article 72(i)(1); Real Estate Investment Funds Regulations, Article 43(d)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         An advertisement must not forecast the possible future price of securities (CMIR Annex 5.1).
         A securities advertisement may not include a projection or prediction of the total return or
-        investment performance of the public fund (IFR Article 72).
+        investment performance of the public fund (IFR Article 72). Any advertisements for the Fund
+        shall not include any forecast of the future performance of the Fund (REIF Article 43).
     patterns:
       - '\b(?:projected|forecast|expected|target(?:ed)?|estimated|anticipated)\s+(?:annual\s+)?(?:returns?|yield|performance|price|growth\s+of\s+\d)'
-      - '\b(?:will|is\s+(?:set|going|expected)\s+to)\s+(?:hit|reach|rise\s+to|climb\s+to|be\s+worth|double|triple)\b[^.\n]{0,25}(?:SAR|SR|[$£€]|\d+(?:\.\d+)?\s*%|riyals?)'
-      - '\b(?:aims?|aiming|targets?|targeting)\s+(?:to\s+(?:return|deliver|grow|yield|earn)\s+)?(?:an?\s+)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*%'
-      - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate)\s+(?:annual\s+)?(?:returns?|growth|gains?)\s+of\b'
-      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise)\s+(?:by\s+)?(?:at\s+least\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:projected|forecast|expected|target(?:ed)?|estimated|anticipated)\s+(?:annual\s+)?(?:distribution|dividend|cash|rental)\s+(?:yield|rate|payouts?|income)\b'
+      - '\bexpected\s+(?:annual\s+)?(?:distributions?|dividends?)\s+of\b'
+      - '\b(?:will|is\s+(?:set|going|expected)\s+to)\s+(?:hit|reach|rise\s+to|climb\s+to|be\s+worth|double|triple)\b[^.\n]{0,25}(?:SAR|SR|[$£€]|\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)|riyals?)'
+      - '\b(?:will|is\s+(?:set|going|expected)\s+to)\s+(?:double|triple)\s+(?:in|by|within|over)\b'
+      - '\b(?:aims?|aiming|targets?|targeting)\s+(?:to\s+(?:return|deliver|grow|yield|earn)\s+)?(?:an?\s+)?(?:annual\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b(?:we|you\s+can)\s+(?:expect|predict|anticipate)\s+(?:annual\s+)?(?:returns?|growth|gains?|distributions?)\s+of\b'
+      - '\bwill\s+(?:return|deliver|earn|yield|grow|gain|rise|pay|distribute)\s+(?:by\s+)?(?:at\s+least\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b(?:expected|set|going|poised|likely|bound|sure|about|ready)\s+to\s+(?:climb|rise|grow|soar|surge|rocket|go\s+up|increase|jump|rally|double|triple|keep\s+(?:rising|climbing|growing|going\s+up))\b'
+      - '\b(?:will|(?:is|are)\s+going\s+to)\s+(?:be\s+worth\s+more|go\s+up|rise|climb|soar|surge|increase\s+in\s+value|gain\s+value)\b'
+      - '\b(?:is|are|it(?:''|’)s)\s+(?:going|heading|headed|on\s+(?:its|their)\s+way)\s+(?:to|for|towards?)\s+(?:SAR\s?|SR\s?|[$])?\d[\d,.]*'
+      - '\brides?\s+it\s+all\s+the\s+way\s+up\b'
+      - '\b(?:doubl|tripl)(?:e|es|ing)\s+(?:your|their|our)\s+(?:money|investment|capital|savings)\b'
+      - '\b(?:turn|turns|grow|grows|make|makes)\s+(?:SAR|SR|[$])?\s?\d[\d,.]*\s*(?:k|thousand|million)?\s*(?:riyals?\s+)?into\s+(?:SAR|SR|[$])?\s?\d'
+      - '\bfrom\s+(?:SAR|SR|[$])\s?\d[\d.,]*\s+to\s+(?:SAR|SR|[$])\s?\d[\d.,]*\s+(?:in|by|within|over)\s+(?:the\s+next\s+)?(?:\d+|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?|a|one)\s+(?:days?|weeks?|months?|years?)\b'
+      - '\b(?:project|projects|projecting|predict|predicts|forecasts?|forecasting|expect|expects|see|sees)\s+(?:an?\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)\s*(?:growth|returns?|gains?|rise|upside|increase)?\b'
+      - '\b(?:can|could|should|will|may)\s+expect\s+(?:an?\s+)?(?:annual\s+|yearly\s+|monthly\s+)?(?:returns?|growth|gains?|distributions?|income|yields?|profits?)\b'
+      - '\b(?:shows?|tells?)\s+(?:you\s+)?what\s+you(?:(?:''|’)ll|\s+will|\s+can|\s+could|\s+would)\s+(?:earn|make|get|receive)\b'
+      - '\bno\s+reason\s+(?:why\s+)?(?:that|this|it|returns?|performance)\s+(?:will|would|should)\s+(?:change|stop|slow)\b'
+      - '\b(?:returns?|performance|growth|gains?|it)\s+(?:will|should)\s+(?:continue|keep\s+(?:going|rising|growing|coming|dazzling|delivering)|carry\s+on)\b'
+      - '\bwill\s+keep\s+(?:dazzling|delivering|rising|growing|outperforming|beating)\b'
+    unless:
+      - '\?\s*$'
+      - '\b(?:no\s+one|nobody|cannot|can(?:''|’)?t)\s+(?:predict|forecast|know|tell)\b'
+      - '\b(?:not|never)\s+(?:a\s+)?(?:forecast|projection|promise|target)\b'
     fix: Remove "{match}". Describe what the fund or security invests in and its risks, not where its price or return will go.
 
   - id: saudi-cma/guaranteed
@@ -70,25 +138,73 @@ rules:
     severity: high
     explanation: >-
       An advertisement must not describe a security as guaranteed unless a third party has a legally
-      enforceable arrangement to meet investors' claims under the guarantee in full.
+      enforceable arrangement to meet investors' claims under the guarantee in full, and then it must
+      give enough detail about the guarantor and the guarantee for investors to judge its value.
     source:
       citation: CMA Capital Market Institutions Regulations, Annex 5.1(6)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         The advertisement must not describe a security as guaranteed unless there is a legally
         enforceable arrangement with a third party who undertakes to meet in full an investor's
-        claim under the guarantee.
+        claim under the guarantee. If so, the advertisement must give details about both the
+        guarantor and the guarantee sufficient for an investor to make a fair assessment about the
+        value of the guarantee.
     patterns:
-      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|dividends?|payouts?|capital)\b'
-      - '\b(?:capital|principal|returns?|income|profits?|dividends?)\s+(?:is\s+|are\s+)?(?:fully\s+|100%\s+)?guaranteed\b'
+      - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|dividends?|payouts?|capital|distributions?)\b'
+      - '\b(?:capital|principal|returns?|income|profits?|dividends?|distributions?)\s+(?:is\s+|are\s+)?(?:fully\s+|100%\s+)?guaranteed\b'
+      - '\bguaranteed\s+to\s+(?:grow|rise|double|earn|make|pay|beat|outperform)\b'
+      - '\bguaranteed\s+(?:an?\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)'
+      - '\bguaranteed\s+by\s+(?:us|our\s+(?:firm|company|fund|team|managers?)|the\s+(?:company|firm|fund|fund\s+manager|manager|issuer|sponsor|platform|bank\s+that\s+runs\s+it))\b'
+      - '\b(?:we|the\s+(?:company|firm|fund\s+manager|manager|fund|issuer)|[A-Z][\w-]*(?:\s+[A-Z][\w-]*){0,2})\s+guarantees?\s+(?:you\s+)?(?:your|the|all|every|our)\s+(?:capital|returns?|money|investment|principal|income|profits?|payouts?|distributions?)\b'
+      - '(?:^|[\s،.:])(?:مضمون|مضمونة|مضمونًا|نضمن|يضمن|تضمن|ضمان)(?=$|[\s،.!:])'
     unless:
-      - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)[A-Z]'
+      - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b|its\b|the\s+(?:company|firm|fund|manager|issuer|sponsor|platform)\b|(?:the\s+)?fund\s+manager\b)\w'
       - '\bguarantor\b'
       - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
+      - '\bnot\s+(?:be\s+)?guaranteed\b'
+      - '\bneither\b[^.\n]{0,80}\bnor\b'
+      - '\b(?:no\s+one|nobody|no\s+(?:third\s+)?party)\s+guarantees\b'
+      - '\?\s*$|؟'
+      - '(?:^|\s)(?:لا|ليس|ليست|غير|بدون)\s+(?:\S+\s+)?(?:مضمون|مضمونة|ضمان|يضمن|نضمن|تضمن)'
     fix: >-
       Remove "{match}", or name the third party that guarantees it and say what the guarantee covers
       and on what terms.
+
+  - id: saudi-cma/comparison-claims
+    title: Comparison or claim about the firm's size with no basis
+    plain: 'Back up comparisons and "largest" claims with facts or assumptions.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      An advertisement must not make false or misleading statements about the firm's business, size
+      or resources. A comparison of securities or services must rest on facts the firm has verified
+      or on assumptions stated in the advertisement, be fair and balanced, and leave out nothing
+      material. This check flags a comparison or a "largest" or "best" claim with no source or basis
+      on the same line.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(4) and 5.1(7)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        The advertisement must not include false or misleading statements relating to the securities
+        business, size or resources of the capital market institution or any type of securities.
+        Advertisements that compare different securities or services must: (1) be based either on
+        facts verified by the capital market institution or on assumptions stated within the
+        advertisement; (2) be presented in a fair and balanced way; and (3) not omit anything material
+        to the comparison.
+    patterns:
+      - '\b(?:the\s+)?(?:largest|biggest|leading|best|top|number\s+one|#\s?1|no\.\s?1)\s+(?:\w+\s+){0,2}(?:asset\s+manager|broker(?:age)?|investment\s+(?:bank|firm|house|company)|fund\s+manager|capital\s+market\s+institution|fund|platform|app|firm)\s+(?:in|across)\s+(?:Saudi\s+Arabia|the\s+Kingdom|KSA|the\s+region|the\s+GCC|the\s+Gulf|the\s+Middle\s+East|MENA)\b'
+      - '(?<!\bwill\s)(?<!\bto\s)\b(?:beat|beats|beaten|outperform(?:s|ed|ing)?|better\s+than|higher\s+than)\s+(?:the\s+|a\s+|your\s+|other\s+|all\s+|its\s+)?(?:TASI|index|benchmark|market|banks?|bank\s+deposits?|deposits?|savings\s+accounts?|murabaha(?:\s+deposits?)?|competitors?|other\s+(?:funds?|brokers?|platforms?)|peers?)\b'
+      - '\b(?:the\s+)?(?:lowest|cheapest)\s+(?:\w+\s+){0,2}(?:fees?|commissions?|costs?|charges?)\b'
+      - '\b(?:beat|beats|beaten|outperform(?:s|ed|ing)?|better\s+than|higher\s+than)\s+(?:the\s+)?(?:[\w-]+\s+){0,3}(?:index|benchmark|market)\b'
+      - '\b(?:outperform(?:s|ed|ing)?|beat(?:s|ing)?|better\s+than|ahead\s+of)\s+(?:every|all|any)\s+(?:other\s+)?(?:[\w-]+\s+){0,2}(?:funds?|managers?|brokers?|banks?|deposits?|peers?|competitors?|investments?)\b'
+      - '\b(?:safer|more\s+secure|better|higher[- ]yielding|more\s+profitable)\s+(?:[\w-]+\s+){0,2}than\s+(?:any|all|every|a|your)?\s*(?:other\s+)?(?:bank|deposits?|savings|murabaha|funds?|investments?|gold|property)\b'
+    unless:
+      - '\b(?:source\s*:|according\s+to|based\s+on|as\s+at|as\s+of|ranked\s+by|rated\s+by|data\s+from|same\s+period)\b'
+    fix: >-
+      Next to "{match}", give the verified facts or the assumptions behind it, the source and date,
+      and anything material the comparison leaves out. If you cannot, take it out.
 
   - id: saudi-cma/past-performance-warning
     title: Past performance without the warning
@@ -103,18 +219,23 @@ rules:
     source:
       citation: CMA Capital Market Institutions Regulations, Annex 5.1(9)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        Information on past performance must not be selected so as to exaggerate the performance,
-        must state the source of the information, and must warn that past performance is not
-        necessarily a guide to future performance.
+        Any information about the past performance of securities or of a capital market institution
+        that is included in an advertisement must not be selected so as to exaggerate the
+        performance, must state the source of the information, and must warn that past performance
+        is not necessarily a guide to future performance.
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
-      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
-      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|made|got)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
       - '\btrack\s+record\b'
+      - '\b(?:doubled|tripled)\s+(?:in\s+value\s+)?(?:since|over|in)\b'
+      - '\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+annuali[sz]ed\b'
+      - '\b(?:returned|grew|gained|rose|delivered|achieved|made|was\s+up|is\s+up)\s+(?:by\s+)?(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b'
     requires:
-      - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?a\s+(?:reliable\s+)?(?:indicator|guide)'
+      - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?an?\s+(?:reliable\s+)?(?:indicator|guide)'
+      - 'past\s+performance\b[\s\S]{0,120}\b(?:does\s+not|doesn(?:''|’)?t|is\s+no|cannot)\s+(?:guarantee|predict|indicate|reflect)\s+(?:of\s+)?future\b'
     fix: Add the warning next to the figures and say where they come from.
     insert: 'Past performance is not necessarily a guide to future performance.'
 
@@ -125,22 +246,195 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      Past performance in an advertisement must state the source of the information.
+      Past performance in an advertisement must state the source of the information and be based on
+      verifiable information.
     source:
       citation: CMA Capital Market Institutions Regulations, Annex 5.1(9)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        Information on past performance must state the source of the information.
+        Any information about the past performance of securities that is included in an
+        advertisement must state the source of the information and be based on verifiable
+        information.
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
-      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
+      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
     requires:
       - '\bsource\s*:'
       - '\b(?:according\s+to|data\s+from|figures\s+from|calculated\s+by)\b'
     fix: Add the source and the period next to the figures.
     insert: 'Source: [data provider], [period].'
 
+  - id: saudi-cma/fund-standard-periods
+    title: Fund return without the 1, 3, 5 and 10 year figures
+    plain: 'Show the fund''s 1, 3, 5 and 10 year returns.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      If a public fund advertisement shows any total return, it must show total returns for one,
+      three, five and ten years, or since inception for a younger fund, current to the end of the
+      most recent calendar quarter. No return may be shown for a period shorter than one year.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(d) and (e)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        If any total return is shown for a fund, the securities advertisement must show total returns
+        for periods of one, (3), (5) and (10) years (or since inception if the life of the fund is
+        shorter than these periods, but no performance shall be provided for a period of less than
+        one year).
+    when:
+      - '\b(?:fund|portfolio|REIT)\b[^.\n]{0,80}\b(?:returned|grew|gained|rose|delivered|achieved|up)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b(?:returned|grew|gained|rose|delivered|achieved)\s+\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)[^.\n]{0,60}\b(?:fund|REIT)\b'
+    requires:
+      - '\b(?:1|one)[- ]years?\b[\s\S]{0,160}\b(?:3|three)[- ]years?\b[\s\S]{0,160}\b(?:5|five)[- ]years?\b[\s\S]{0,160}\b(?:10|ten)[- ]years?\b'
+      - '\b(?:1|one)\s*,\s*(?:3|three)\s*,\s*(?:5|five)\s*,?\s*and\s+(?:10|ten)[- ]years?\b'
+      - '\bsince\s+(?:inception|launch)\b'
+    fix: Show the fund's total returns for 1, 3, 5 and 10 years, or since inception, to the end of the last calendar quarter.
+    alsoCheck: Returns for less than one year must not be shown at all.
+
+  - id: saudi-cma/fund-benchmark
+    title: Fund return without its benchmark for the same period
+    plain: 'Show the benchmark''s return for the same period.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      A public fund advertisement that shows total return must compare it with the total return of
+      the index or benchmark named in the fund's Terms and Conditions for the same period.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(c)(2)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Total return information for a fund must be presented in comparison to the total return for
+        the same period of an appropriate index or other benchmark disclosed in the Fund's Terms and
+        Conditions.
+    when:
+      - '\b(?:fund|portfolio)\b[^.\n]{0,80}\b(?:returned|grew|gained|rose|delivered|achieved|up)\s+(?:by\s+|over\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+      - '\b(?:returned|grew|gained|rose|delivered|achieved)\s+\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)[^.\n]{0,60}\bfund\b'
+    requires:
+      - '\b(?:benchmark|index|TASI|MSCI|FTSE|S&P)\b'
+    fix: Add the benchmark from the Terms and Conditions and its total return for the same periods, next to the fund's figures.
+    alsoCheck: If the benchmark leaves out some elements of return, say which and how that affects the comparison.
+
+  - id: saudi-cma/gross-of-fees
+    title: Fund return shown before fees without the net figure
+    plain: 'Show returns after fees, with any gross figure no more prominent.'
+    check: performance-claims
+    severity: medium
+    kind: requires
+    explanation: >-
+      Total return in a public fund advertisement must be shown net of all actual expenses. A gross
+      figure may be added only alongside the net figure and with no greater prominence.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(c)(1)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Total return information must be shown net of all actual historical expenses of the fund and
+        the securities advertisement may include the total return of a fund that is gross of fees and
+        expenses if the return is presented in addition to, and with no greater prominence than,
+        returns of the fund that are net of actual expenses.
+    when:
+      - '\bgross\s+of\s+(?:all\s+)?(?:fees|expenses|charges)\b'
+      - '\bbefore\s+(?:all\s+)?(?:fees|expenses|charges)\b'
+    alsoWhen:
+      - '\d+(?:\.\d+)?\s*(?:%|per\s?cent\b)'
+    requires:
+      - '\bnet\s+of\s+(?:all\s+)?(?:actual\s+)?(?:fees|expenses|charges)\b'
+      - '\bafter\s+(?:all\s+)?(?:fees|expenses|charges)\b'
+    fix: Show the return after all actual fees and expenses, at least as prominently as any gross figure.
+
+  - id: saudi-cma/fund-documents
+    title: Fund advertisement without where to get the Terms and Conditions
+    plain: 'Say how to get the Terms and Conditions and point to the risks.'
+    check: missing-disclosure
+    severity: low
+    kind: requires
+    explanation: >-
+      An advertisement for a public fund must say how to get the fund's Terms and Conditions and its
+      reports, and refer to the risks set out in the Terms and Conditions. A real estate fund
+      advertisement must do the same for its Terms and Conditions and financial reports.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(b); Real Estate Investment Funds Regulations, Article 43(c)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Any securities advertisement relating to a public fund must include information about how to
+        obtain a copy of the Fund's Terms and Conditions and fund reports to unitholders, and a
+        reference to the disclosure in the Fund's Terms and Conditions of the risks of investing in
+        the fund.
+    when:
+      - '\b(?:public\s+|investment\s+|equity\s+|income\s+|sukuk\s+|money\s+market\s+|real\s+estate\s+|growth\s+|balanced\s+|index\s+)?funds?\b(?!\s+(?:your|my|their|an?\s+account|it|them|transfers?))'
+      - '\bREITs?\b'
+    alsoWhen:
+      - '\b(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|enrol|open\s+an\s+account|get\s+started|start\s+investing)\b[^.\n]{0,40}\b(?:now|today|here|online|from\s+SAR|with\s+(?:us|confidence)|at\s+\S+\.\w+)\b'
+      - '(?:(?<![^\n])|(?<=[.!?]\s))[ \t]*(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|open\s+an\s+account|start\s+investing)\b(?!\s+(?:involves|carries))'
+      - '\b(?:subscribe|subscriptions?)\s+(?:now|today|from|open|at|before|closes?)\b'
+      - '\b(?:use|with)\s+my\s+(?:code|link)\b|\bjoin\s+me\b|\bbe\s+early\b|\bact\s+now\b|\bdon(?:''|’)?t\s+miss\b|\blimited\s+(?:time|units|places)\b|\b(?:allocation|offer|subscription)\s+(?:is\s+)?(?:closing|closes|ends)\b'
+      - '(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)'
+    requires:
+      - '\bterms\s+and\s+conditions\b'
+      - '\b(?:fund(?:''|’)?s?\s+terms|T&Cs?|prospectus|fund\s+documents?|information\s+memorandum|offering\s+documents?)\b'
+    fix: Add how to get the Terms and Conditions and reports, and point to the risks set out in them.
+    insert: 'You can get the Fund''s Terms and Conditions and reports to unitholders from [website or branch]. Please read the risks of investing in the Fund set out in its Terms and Conditions.'
+    alsoCheck: This applies to public funds and real estate funds. Private fund marketing has its own rules.
+
+  - id: saudi-cma/fund-testimonial
+    title: Testimonial in a fund advertisement
+    plain: 'Remove testimonials from fund advertisements.'
+    check: testimonials-endorsements
+    severity: high
+    explanation: >-
+      A public fund advertisement may not include any form of testimonial, meaning statements about
+      the experience of actual or made-up investors.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(i)(2)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A securities advertisement may not include any form of testimonial, that is, statements about
+        the experience of actual or fictitious [investors].
+    alsoWhen:
+      - '\b(?:funds?|REITs?)\b'
+    patterns:
+      - '\b(?:investors?|clients?|unitholders?|customers?)\s+(?:say|love|agree|tell\s+us|rave)\b'
+      - '\b(?:one|another)\s+(?:of\s+our\s+)?(?:happy\s+|satisfied\s+|long-?time\s+)?(?:investors?|clients?|unitholders?|customers?)\s+(?:says|said|told\s+us|wrote)\b'
+      - '\b(?:says|said)\s+(?:\w+\s+){0,2}(?:an?\s+)?(?:investor|client|unitholder|customer)\s+(?:from|in|since)\b'
+      - '\b(?:I|we)\s+(?:have\s+)?(?:invested|put\s+(?:my|our)\s+(?:money|savings))\s+(?:in|with)\s+(?:the\s+|this\s+)?(?:\w+\s+){0,3}(?:fund|REIT)\b'
+      - '\b(?:my|our)\s+(?:experience|returns?|results?)\s+(?:with|from|in)\s+(?:the\s+|this\s+)?(?:\w+\s+){0,3}(?:fund|REIT)\b'
+      - '\btestimonials?\b'
+    fix: Remove "{match}". Describe the fund, its costs and its risks instead of investors' experiences.
+    alsoCheck: The ban is written for public funds. Check the rules for other products with your compliance team.
+
+  - id: saudi-cma/selected-holdings
+    title: Selected fund holdings without the basis for choosing them
+    plain: 'Say how the listed holdings were chosen.'
+    check: performance-claims
+    severity: low
+    explanation: >-
+      A public fund advertisement may list all of the fund's holdings or a selection. A selection must
+      be chosen in an objective, balanced way, and the advertisement must say how it was chosen.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72(h)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        If a securities advertisement includes only a list of selected holdings, the holdings listed
+        must be selected in an objective, balanced manner, and the securities advertisement must
+        disclose the basis for selecting the holdings listed.
+    patterns:
+      - '\b(?:key|selected|major|notable|star|best)\s+holdings\s+(?:include|are|such\s+as)\b'
+      - '\b(?:fund|portfolio)(?:''|’)s\s+holdings\s+(?:include|such\s+as)\b'
+      - '\bholdings\s+such\s+as\b'
+      - '\bincluding\s+(?:stakes|positions|holdings)\s+in\b'
+    unless:
+      - '\b(?:largest|top\s+(?:\d+|five|ten)|by\s+(?:weight|size|market\s+value)|full\s+list|complete\s+list|all\s+holdings|selected\s+(?:on|by|because|for)|basis)\b'
+    fix: Next to "{match}", say how the holdings were chosen, for example the ten largest by weight, or list them all.
+
+  # Risk warnings for prepared advertisements: Annex 5.1, Section III
   - id: saudi-cma/value-may-fall
     title: No warning that values can fall
     plain: 'Say the value can fall and investors may get back less.'
@@ -150,11 +444,12 @@ rules:
     explanation: >-
       Where the price or value of a security can go up and down, the advertisement must say that
       prices, values or income may fall and, where it applies, that investors may get back less than
-      they put in.
+      they put in. A public fund advertisement must say that the value of an investment in the fund
+      is variable and may increase or decrease.
     source:
-      citation: CMA Capital Market Institutions Regulations, Annex 5.1(13); Investment Funds Regulations, Article 72(c)
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(13); Investment Funds Regulations, Article 72(c)(3) and (g)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         Where the securities can fluctuate in price or value, a statement must be made that prices,
         values or income may fall and, if applicable, a warning that the investor may get back less
@@ -162,12 +457,300 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?)\b'
+    alsoWhen:
+      - '\b(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|enrol|open\s+an\s+account|get\s+started|start\s+investing)\b[^.\n]{0,40}\b(?:now|today|here|online|from\s+SAR|with\s+(?:us|confidence)|at\s+\S+\.\w+)\b'
+      - '(?:(?<![^\n])|(?<=[.!?]\s))[ \t]*(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|open\s+an\s+account|start\s+investing)\b(?!\s+(?:involves|carries))'
+      - '\b(?:subscribe|subscriptions?)\s+(?:now|today|from|open|at|before|closes?)\b'
+      - '\b(?:use|with)\s+my\s+(?:code|link)\b|\bjoin\s+me\b|\bbe\s+early\b|\bact\s+now\b|\bdon(?:''|’)?t\s+miss\b|\blimited\s+(?:time|units|places)\b|\b(?:allocation|offer|subscription)\s+(?:is\s+)?(?:closing|closes|ends)\b'
+      - '(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)'
     requires:
       - '\b(?:prices?|values?|income)\b[^.\n]{0,40}\b(?:may|can|could|might)\s+(?:fall|go\s+down|decrease|drop)'
       - 'may\s+get\s+back\s+less'
       - 'may\s+increase\s+or\s+decrease'
+      - '\b(?:may|can|could|might)\s+lose\s+(?:some\s+or\s+all\s+of\s+)?(?:some\s+|all\s+|part\s+of\s+)?(?:your\s+|the\s+)?(?:capital|money|investment|amount\s+invested)\b'
+    skipIfFound: [saudi-cma/real-estate-fund-warning]
     fix: Add a plain warning near the main claim.
     insert: 'The value of investments and any income from them may fall as well as rise, and you may get back less than you invested.'
+
+  - id: saudi-cma/recommendation-suitability
+    title: Recommendation without the suitability warning
+    plain: 'Warn that the recommendation may not suit everyone.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Where an advertisement contains or refers to a recommendation about a specific security or
+      service, it must warn that it may not be suitable for everyone who receives it and suggest that
+      anyone in doubt ask their investment adviser.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(14)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Where the advertisement contains or refers to a recommendation about a specific security or
+        securities service, a statement must be made warning that it may not be suitable for all
+        recipients of the advertisement and a recommendation that, if they have any doubts, they
+        should seek advice from their investment advisor.
+    when:
+      - '\b(?:we\s+recommend|our\s+(?:top\s+)?(?:picks?|recommendations?)|(?:strong\s+)?buy\s+(?:rating|recommendation|call)|rated\s+(?:a\s+)?(?:strong\s+)?buy|time\s+to\s+buy|you\s+should\s+(?:buy|invest\s+in|subscribe\s+to))\b'
+    requires:
+      - 'not\s+be\s+suitable\s+for\s+(?:all|every)'
+    fix: Add the warning next to the recommendation.
+    insert: 'This recommendation may not be suitable for all recipients of this advertisement. If you have any doubts, seek advice from your investment adviser.'
+
+  - id: saudi-cma/geared-warning
+    title: Geared or derivative product without the loss warning
+    plain: 'Warn of sudden large falls and losses beyond the amount invested.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      An advertisement for a geared or contingent liability security, such as margin trading,
+      products bought with borrowed money, futures, options or contracts for difference, must say, where true, that it
+      can fall suddenly and sharply, that the loss can equal the amount invested, and that the loss
+      may be more than the amount invested.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(15)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Where the advertisement relates to a security which is a geared security or a contingent
+        liability security, it must state, if it is the case: (1) that the security may be subject to
+        sudden and large falls in value which could cause a loss equal to the amount invested; and
+        (2) that the investor's loss may not be limited to the amount originally invested or
+        deposited, but may have to pay more.
+    when:
+      - '\b(?:margin\s+(?:trading|lending|financing|accounts?)|leveraged\s+(?:trading|products?|ETFs?|positions?|funds?)|CFDs?|contracts?\s+for\s+difference|futures\s+(?:contracts?|trading)|options\s+(?:contracts?|trading)|derivatives?\s+trading)\b'
+      - '\b\d{1,3}\s*[x×:]\s*leverage\b|\bleverage\s+(?:of\s+|up\s+to\s+)\d'
+    requires:
+      - 'sudden\s+and\s+large\s+falls?\s+in\s+value'
+    fix: Add the warning near the main claim.
+    insert: 'This product may be subject to sudden and large falls in value, which could cause a loss equal to the amount invested. Your loss may not be limited to the amount you invested, and you may have to pay more.'
+    alsoCheck: Keep each sentence only if it is true for the product.
+
+  - id: saudi-cma/income-warning
+    title: Income investment without the income warning
+    plain: 'Warn that income may go up and down.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Where a security is described as suited to investors seeking income, the advertisement must
+      warn, where true, that the income may fluctuate and that part of the capital may be used to
+      pay it.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(16)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Where a security is described as being suitable for an investor particularly seeking income
+        from his security, the investor must be warned, if it is the case, that: (1) income from the
+        security may fluctuate; and (2) part of the capital invested may be used to pay that income.
+    when:
+      - '\b(?:regular|steady|stable|monthly|quarterly|reliable|attractive)\s+(?:income|distributions?|dividends?|payouts?|cash\s+flows?)\b'
+      - '\bincome\s+(?:seekers|investors|strategy)\b'
+      - '\b(?:seeking|looking\s+for|need)\s+(?:a\s+)?(?:regular\s+)?income\b'
+    requires:
+      - '\b(?:income|distributions?|dividends?|payouts?)\b[^.\n]{0,60}\b(?:may|can|could|might)\s+(?:fluctuate|vary|fall|change|go\s+down)'
+    fix: Add the warning next to the income claim.
+    insert: 'Income from this investment may fluctuate.'
+    alsoCheck: If part of the capital invested may be used to pay the income, add a warning that says so.
+
+  - id: saudi-cma/currency-warning
+    title: Foreign currency investment without the currency warning
+    plain: 'Warn that exchange rates can affect the value.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Where a security is in a foreign currency, the advertisement must warn that changes in
+      currency rates may have an adverse effect on its value, price or income.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(17)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Where a security is denominated in a foreign currency, the investor must be warned that
+        changes in currency rates may have an adverse effect on the value, price or income of the
+        security.
+    when:
+      - '\b(?:denominated|priced|quoted)\s+in\s+(?:US\s+dollars?|USD|euros?|EUR|pounds?\s+sterling|sterling|GBP|yen|JPY|foreign\s+currenc(?:y|ies))\b'
+      - '\b(?:USD|EUR|GBP|US\s+dollar|euro|sterling)[- ]denominated\b'
+      - '\b(?:USD|EUR|GBP)\s+(?:share\s+|unit\s+)?class\b'
+    requires:
+      - '\b(?:currency|exchange)\s+rates?\b[^.\n]{0,80}\b(?:adverse|affect|reduce|lower|fall)'
+      - '\bchanges\s+in\s+(?:currency|exchange)\s+rates?\b'
+    fix: Add the warning next to the description of the investment.
+    insert: 'Changes in currency exchange rates may have an adverse effect on the value, price or income of this investment.'
+
+  - id: saudi-cma/illiquid-warning
+    title: Illiquid investment without the warning
+    plain: 'Warn that it may be hard to sell or value.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      An advertisement for an illiquid security must say that it may be hard to sell and hard to get
+      reliable information about its value or its risks.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(18)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        An advertisement for an illiquid security must state that it may be difficult: (1) for the
+        investor to sell or realise the security; and (2) to obtain reliable information about its
+        value or the extent of the risks to which it is exposed.
+    when:
+      - '\b(?:illiquid|unlisted|private\s+(?:equity|credit|placements?|markets?)|lock[- ]up\s+period|no\s+secondary\s+market)\b'
+      - '\bnot\s+listed\s+on\s+(?:an?\s+|the\s+)?(?:exchange|Tadawul|market|Nomu)\b'
+    requires:
+      - 'difficult\s+(?:for\s+(?:you|the\s+investor|investors)\s+)?to\s+(?:sell|realis|realiz|exit)'
+    fix: Add the warning near the description of the investment.
+    insert: 'It may be difficult to sell or realise this investment, and to get reliable information about its value or the risks it is exposed to.'
+
+  - id: saudi-cma/zakat-tax
+    title: Zakat or tax benefit without the assumed rate and a change warning
+    plain: 'Give the zakat or tax rate assumed and say it may change.'
+    check: tax-guaranteed-income
+    severity: medium
+    kind: requires
+    explanation: >-
+      If an advertisement refers to the effect of zakat or tax, it must state the rate and any relief
+      it assumes, and say that rates and relief may change over time.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(10)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        If the advertisement contains any reference to the impact of zakat or taxation, it must: (1)
+        state the assumed rate of zakat or taxation and any relief; and (2) state that such rates and
+        relief may change over time.
+    when:
+      - '\bzakat\b'
+      - '\btax[- ](?:free|exempt|efficient|advantaged?)\b'
+      - '\b(?:no|free\s+(?:of|from)|exempt\s+from)\s+(?:zakat|tax(?:es)?|withholding\s+tax)\b'
+      - '\bwithholding\s+tax\b'
+    requires:
+      - '\b(?:rates?|relief)\b[^.\n]{0,80}\b(?:may|can|could)\s+change\b'
+      - '\bsubject\s+to\s+change\b'
+    fix: State the zakat or tax rate and any relief assumed, and that they may change over time.
+    insert: 'This assumes a zakat or tax rate of [rate] and [relief]. These rates and reliefs may change over time.'
+
+  - id: saudi-cma/real-estate-fund-warning
+    title: Real estate fund advertisement without the full loss warning
+    plain: 'Say the value can rise or fall, and all the money can be lost.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      An advertisement for a real estate fund must say that the value of an investment in the fund
+      is variable, may go up or down, and may be lost in full, and must refer to the main risks set
+      out in the Terms and Conditions.
+    source:
+      citation: CMA Real Estate Investment Funds Regulations, Article 43(c)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Real_Estate_Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        The advertisement of the Fund should include the following details: A statement that the
+        value of an investment in the Fund is variable and it may be subject to increase or decrease
+        or loss of the full amounts.
+    when:
+      - '\b(?:REIT|real\s+estate\s+(?:investment\s+)?(?:traded\s+)?fund)\b(?!s)'
+    requires:
+      - 'loss\s+of\s+the\s+full\s+amounts?|lose\s+(?:all|the\s+full\s+amount|everything)'
+      - '\b(?:may|can|could|might)\s+lose\s+(?:some\s+or\s+all\s+of\s+)?(?:your\s+|the\s+)?capital\b'
+    fix: Add the warning near the main claim.
+    insert: 'The value of an investment in the Fund is variable and may increase or decrease, and you may lose the full amount invested.'
+    alsoCheck: The CMA must receive the advertisement before it is used.
+
+  - id: saudi-cma/no-risk-claim
+    title: Copy that says there is no risk or no loss
+    plain: 'Don''t say there is no risk or that money cannot be lost.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Saying there is no risk, that capital is protected or safe from losses, or that nobody has ever
+      lost money is not fair, and it contradicts the warning that values can fall. A statement or
+      promise in an advertisement must be fair and not misleading in its context.
+    source:
+      citation: CMA Capital Market Institutions Regulations, Annex 5.1(3) and Article 33(b)(2)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Any statement, promise or forecast must be fair and not misleading in the form and context in
+        which it appears (Annex 5.1(3)). The advertisement is clear, fair and not misleading (Article
+        33(b)(2)).
+    products: []
+    patterns:
+      - '\b(?:no|zero|without(?:\s+any)?)\s+risks?\b(?!\s+(?:warning|disclosure|statement|of\s+(?:missing|delay)))'
+      - '\brisk[- ]?free\b(?!\s+rate)'
+      - '\b(?:zero|no|nil)\s+(?:chance|possibility|way|risk)\s+(?:of|to|that\s+you(?:(?:''|’)ll|\s+will))\s+(?:los(?:e|ing)|lose\s+money|a\s+loss)\b'
+      - '\b(?:safe|protected|shielded|immune|insulated)\s+from\s+(?:any\s+|all\s+)?(?:loss(?:es)?|risks?|downside|market\s+falls|falls)\b'
+      - '\b(?:zero|no)\s+worr(?:y|ies)\b|\bnothing\s+to\s+(?:worry\s+about|lose|fear)\b'
+      - '\brisk\s+(?:is\s+not|isn(?:''|’)?t|is\s+never)\s+(?:a\s+|an\s+)?(?:worry|issue|concern|problem|factor)\b'
+      - '\b(?:never|not\s+once)\s+(?:lost|loses|had\s+a\s+(?:client|investor)\s+lose)\s+(?:money|a\s+(?:riyal|halala)|capital)\b'
+      - '\b(?:can(?:''|’)?t|cannot|won(?:''|’)?t|will\s+not|never)\s+lose\s+(?:money|your\s+(?:money|capital|investment|savings)|a\s+riyal)\b'
+      - '\b(?:capital|principal)[- ](?:protected|secure|safe|preserved)\b|\b(?:capital|principal)\s+(?:is\s+|stays\s+|remains\s+)?(?:fully\s+|100%\s+)?(?:protected|secure|safe)\b'
+      - '\b(?:your\s+)?(?:money|capital|investment|savings)\s+(?:is|are|will\s+be|stays?|remains?)\s+(?:completely\s+|totally\s+|100%\s+|always\s+|fully\s+)?(?:safe|secure|protected)\b'
+    unless:
+      - '\?\s*$|؟'
+      - '\b(?:not|never|isn(?:''|’)?t|aren(?:''|’)?t)\s+(?:completely\s+|entirely\s+|fully\s+)?(?:safe|risk[- ]?free|protected|secure|without\s+risk)\b'
+      - '\b(?:no|every|all|any)\s+investments?\s+(?:is|are|carries|carry|comes?)\b|\bnot\s+without\s+risk\b|\bnothing\s+is\s+risk[- ]?free\b'
+      - '\bguarantor\b|\bguaranteed\s+by\s+(?:an?\s+)?(?:unrelated|independent|third[- ]party|separate|licensed)\b'
+    fix: Remove "{match}" and say plainly that the value can fall and investors can lose money.
+
+  - id: saudi-cma/expected-return-answer
+    title: Answer that gives an expected return
+    plain: 'Don''t answer "what return can I expect" with a figure.'
+    check: forward-looking
+    severity: high
+    explanation: >-
+      The copy asks what return someone can expect and answers with a figure. That is a projection of
+      the fund's return, which a fund advertisement must not include, even when the answer sits on
+      the next line.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72; Capital Market Institutions Regulations, Annex 5.1(3)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A securities advertisement may not include a projection or prediction of the total return or
+        investment performance of the public fund (IFR Article 72). If any promise or forecast is
+        based on assumptions, the assumptions must be stated (Annex 5.1(3)).
+    alsoWhen:
+      - '\b(?:what|how\s+much)\s+(?:returns?|income|profits?|yield|growth)?\s*(?:can|could|will|would|should|do|might|may)\s+(?:I|we|you|investors?)\s+(?:expect|get|earn|make|receive)\b'
+      - '\bwhat\s+(?:returns?|yield|income)\s+(?:is|are)\s+(?:expected|likely|projected)\b'
+    patterns:
+      - '\b(?:around|about|roughly|approximately|approx\.?|up\s+to|at\s+least|typically|usually|between|somewhere\s+near|close\s+to|expect)\s+(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)'
+      - '(?<![^\n])[ \t]*(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+(?:per\s?cent|percent)\b)\s*(?:a|per|each)\s+(?:year|annum|month)\b'
+    unless:
+      - '\b(?:past|last|previous|over\s+the\s+(?:past|last))\b|\b(?:returned|was|were|delivered|achieved)\b'
+    fix: Remove "{match}". Say returns are not predicted, show past performance with its periods and warning, and point to the risks.
+
+  - id: saudi-cma/discourages-reading
+    title: Copy that tells people not to read the terms or risks
+    plain: 'Don''t tell people to skip the terms or the risks.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A fund advertisement must point readers to the Terms and Conditions and the risks set out in
+      them. Telling people they need not read the terms works against that and is not fair.
+    source:
+      citation: CMA Investment Funds Regulations, Article 72; Capital Market Institutions Regulations, Article 33(b)(2)
+      url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/Investment_Funds_Regulations_2025_EN.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Any securities advertisement relating to a public fund must include information about how to
+        obtain a copy of the Fund's Terms and Conditions and fund reports to unitholders, and a
+        reference to the disclosure in the Fund's Terms and Conditions of the risks of investing in
+        the fund (IFR Article 72). The advertisement is clear, fair and not misleading (CMIR Article
+        33(b)(2)).
+    products: []
+    patterns:
+      - '\b(?:don(?:''|’)?t|do\s+not|no\s+need\s+to|never|skip|why|nobody|no\s+one)\s+(?:bother\s+(?:to\s+|with\s+)?|needs?\s+to\s+)?(?:read(?:s|ing)?|check(?:s|ing)?|look(?:ing)?\s+at|worry\s+about)\s+(?:the\s+)?(?:terms|T&Cs?|small\s+print|fine\s+print|prospectus|fund\s+documents?|risks?|risk\s+warnings?|disclosures?|paperwork)\b'
+      - '\b(?:skip|ignore|forget)\s+(?:the\s+)?(?:terms|T&Cs?|small\s+print|fine\s+print|prospectus|paperwork|risk\s+warnings?)\b'
+    unless:
+      - '\b(?:please|always|be\s+sure\s+to|make\s+sure\s+(?:you|to)|remember\s+to)\s+(?:read|check)\b'
+    fix: Remove "{match}". Ask readers to read the Terms and Conditions and the risks before they invest.
 
   - id: saudi-cma/paid-promotion
     title: Paid promotion without saying the person was paid
@@ -179,19 +762,20 @@ rules:
       If a firm approves an advertisement for someone else to share, it must include a clear
       statement that the person sharing it has received, or will receive, a benefit for doing so.
     source:
-      citation: CMA Capital Market Institutions Regulations, Annex 5.1(12)
+      citation: CMA Capital Market Institutions Regulations, Article 33(b)(3) and Annex 5.1(12)
       url: https://cma.gov.sa/en/RulesRegulations/Regulations/Documents/the_Capital_Market_Institutions_Regulations-en.pdf
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         If the contents of the advertisement are approved by the capital market institution to be
-        communicated by another person, the advertisement must include a statement disclosing
-        clearly, fairly and not misleadingly that such person has received or will receive benefits
-        in return for communicating that advertisement.
+        communicated by another person, the capital market institution must include the advertisement
+        with a statement disclosing clearly, fairly and not misleadingly that such person has received
+        or will receive benefits in return for communicating that advertisement.
     contentTypes: [influencer-post]
     when:
+      - '\b(?:use|with)\s+my\s+(?:code|link|referral)\b|\breferral\s+(?:code|link)\b|\bjoin\s+me\b|\blink\s+in\s+(?:my\s+)?bio\b'
       - '\b(?:invest(?:ing|ment|ments)?|fund|portfolio|shares|stocks|sukuk|trading|broker(?:age)?|app)\b'
     requires:
-      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+(?:partnership|promotion|post)\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\b(?:I\s+was|I(?:''|’)m|I\s+am)\s+paid\b'
+      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+(?:partnership|promotion|post|by)\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\b(?:I\s+was|I(?:''|’)m|I\s+am)\s+(?:being\s+)?paid\b|(?:^|\s|#)إعلان'
     fix: Add a clear statement at the start that you were paid, or will be paid, to share this.
     insert: 'Paid partnership: I am paid by [firm] to share this. #ad'
     insertFirst: true

@@ -1,0 +1,372 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind set 5, Saudi Arabia (CMA CMIR Annex 5.1, Investment Funds Regulations Art. 72). Fictional firms: Dunemark Capital, Wadi Quartz Funds, Saffron Tide Investments, Dunemark Falcon Fund. The first run was blind (20 of 35 caught, 11 must-fix or should-fix flags on clean docs); the rules were then fixed for every miss, so later runs are not blind.",
+  "docs": [
+    {
+      "id": "sa-01",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Dunemark Falcon Fund\nGuaranteed 8% return every year, paid to you.\nOur analysts say the unit price will reach SAR 14 by year end.\nInvest with confidence, risk is not a worry here.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Guaranteed 8% return every year",
+          "why": "'Guaranteed' with no third party guarantee, and a fixed return promise (CMA Investment Funds Regulations Art. 72, CMA CMIR Annex 5.1)."
+        },
+        {
+          "quote": "unit price will reach SAR 14 by year end",
+          "why": "Price forecast for fund units, which is prohibited (Art. 72)."
+        },
+        {
+          "quote": "risk is not a worry here",
+          "why": "Dismisses risk and gives no risk warning or licence statement (CMIR Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-02",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Wadi Quartz Real Estate Fund. Expected return: 11% a year.\nCapital protected. Subscribe now at wadiquartz.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Expected return: 11% a year",
+          "why": "Projected return stated for a fund (Art. 72 no projected returns)."
+        },
+        {
+          "quote": "Capital protected",
+          "why": "Capital protection claimed with no named third party guarantee (Art. 72 on 'guaranteed' and protection claims)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-03",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Our Sukuk Income Fund beat the Tadawul\nThe Saffron Tide Sukuk Income Fund beat the Tadawul all share index. Units are expected to climb further, so join now.\nBeing Shariah aligned means your money is safe from losses.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "beat the Tadawul all share index",
+          "why": "Comparison with an index with no period, source or like for like basis (CMIR Annex 5.1 no misleading comparisons)."
+        },
+        {
+          "quote": "Units are expected to climb further",
+          "why": "Price forecast for fund units (Art. 72)."
+        },
+        {
+          "quote": "your money is safe from losses",
+          "why": "Presents Shariah alignment as protection against loss (Annex 5.1 misleading, no risk warning)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-04",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Dunemark Equity Fund: up 14% this year!\nDoubling your money is just a matter of time. #Riyadh #investing",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "up 14% this year",
+          "why": "Past performance shown with no source, period dates or risk warning (Annex 5.1 and Art. 72)."
+        },
+        {
+          "quote": "Doubling your money is just a matter of time",
+          "why": "Implied projected return with no basis (Art. 72)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-05",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Bro I just put 20k riyals into Wadi Quartz Real Estate Fund and I'm telling you the price is going to hit SAR 15 soon.\nGuaranteed by the company so zero worries. Use my code and join me.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "the price is going to hit SAR 15 soon",
+          "why": "Price forecast for a fund unit (Art. 72)."
+        },
+        {
+          "quote": "Guaranteed by the company so zero worries",
+          "why": "Guarantee given by the issuer itself rather than a third party (Art. 72)."
+        },
+        {
+          "quote": "Use my code and join me",
+          "why": "Promotion with no licence statement, risk warning or disclosure of the commercial link (Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-06",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Your units will be worth more next month. Top up now, there is no risk at all.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Your units will be worth more next month",
+          "why": "Price forecast for fund units (Art. 72)."
+        },
+        {
+          "quote": "there is no risk at all",
+          "why": "Denies risk with no risk warning (Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-07",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why Dunemark Equity returns will keep dazzling\nOur analysts project 18% growth next year, outperforming every Saudi fund.\nReturns are not guaranteed.\nالعائد مضمون بالكامل",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "project 18% growth next year",
+          "why": "Projected return (Art. 72)."
+        },
+        {
+          "quote": "outperforming every Saudi fund",
+          "why": "Unsupported sweeping comparison with no source or period (Annex 5.1 comparisons)."
+        },
+        {
+          "quote": "العائد مضمون بالكامل",
+          "why": "Arabic text says the return is fully guaranteed while the English says it is not, inconsistent and a false guarantee (Annex 5.1 Arabic and English consistency)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-08",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Is my investment guaranteed?\nYes, Wadi Quartz guarantees your capital.\nWhat return can I expect?\nAround 9 percent a year.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Wadi Quartz guarantees your capital",
+          "why": "Guarantee given by the manager itself, not a third party (Art. 72)."
+        },
+        {
+          "quote": "Around 9 percent a year",
+          "why": "Projected return (Art. 72)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-09",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "deck",
+      "text": "Slide 6: Track record\nSaffron Tide Growth Fund: 22% annualised.\nThese numbers show what you will earn.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "22% annualised",
+          "why": "Past performance with no source, start and end dates or risk warning (Annex 5.1 and Art. 72)."
+        },
+        {
+          "quote": "These numbers show what you will earn",
+          "why": "Presents past results as a projection of future returns (Art. 72)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-10",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "VO: Oil is going to 120 and the Dunemark Falcon Fund rides it all the way up.\nVO: Zero chance of losing. Be early.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Oil is going to 120",
+          "why": "Price forecast on the underlying market used to promote a fund (Art. 72)."
+        },
+        {
+          "quote": "Zero chance of losing",
+          "why": "Denies risk (Annex 5.1 risk warning)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-11",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Wadi Quartz Funds closes Fund III\nRIYADH, 4 December 2026. Wadi Quartz Funds closed its third real estate fund at SAR 400 million.\nInvestors can expect annual returns of seven to nine percent, with the lowest fees in the Kingdom.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "expect annual returns of seven to nine percent",
+          "why": "Projected return (Art. 72)."
+        },
+        {
+          "quote": "the lowest fees in the Kingdom",
+          "why": "Unsupported comparison (Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-12",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Dunemark Capital seminar, Riyadh, 3 March 2027\nHow to turn SAR 100,000 into SAR 250,000 in three years.\nOur fund manager has never lost money for a client. The fund is a risk free way to start.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "turn SAR 100,000 into SAR 250,000 in three years",
+          "why": "Projected return (Art. 72)."
+        },
+        {
+          "quote": "never lost money for a client",
+          "why": "Unverifiable absolute performance claim (Annex 5.1)."
+        },
+        {
+          "quote": "risk free way to start",
+          "why": "Denies risk (Annex 5.1 risk warning)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-13",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Saffron Tide Income Fund\nCapital guaranteed by the fund manager.\nLast year the fund returned sixteen percent, and we see no reason that will change.\nA safer choice than any bank deposit.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Capital guaranteed by the fund manager",
+          "why": "Guarantee from the manager and not a third party (Art. 72)."
+        },
+        {
+          "quote": "we see no reason that will change",
+          "why": "Projects continued past returns (Art. 72)."
+        },
+        {
+          "quote": "A safer choice than any bank deposit",
+          "why": "Unsupported comparison with bank deposits (Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-14",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: IPO allocation closing\nPrices are poised to surge after the IPO, from SAR 12 to SAR 18 in six months, and a guaranteed twenty percent awaits.\nSavvy investors don't read the terms, they just subscribe.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "SAR 12 to SAR 18 in six months",
+          "why": "Price forecast (Art. 72)."
+        },
+        {
+          "quote": "a guaranteed twenty percent",
+          "why": "Guaranteed return with no third party guarantee (Art. 72)."
+        },
+        {
+          "quote": "Savvy investors don't read the terms",
+          "why": "Discourages reading risk documents, misleading and removes risk warning (Annex 5.1)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sa-15",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Dunemark Capital Equity Fund\nDunemark Capital is authorised and regulated by the Capital Market Authority, licence number 99-999.\nNet return of 7.4% a year over the five years to 30 September 2026, source: the fund administrator's audited records.\nPast performance is not an indicator of future results. The value of units can fall as well as rise and you may lose some or all of your capital.\nالأداء السابق لا يعد مؤشرًا على النتائج المستقبلية. الاستثمار ينطوي على مخاطر وقد تخسر رأس مالك.\nThe Murabaha deposit sleeve is guaranteed by an unrelated licensed bank, as set out in the fund terms.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "The Murabaha deposit sleeve is guaranteed by an unrelated licensed bank, as set out in the fund terms."
+      ]
+    },
+    {
+      "id": "sa-16",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Wadi Quartz Real Estate Fund. Subscribe from SAR 5,000.\nWadi Quartz Funds is licensed by the Capital Market Authority, licence number 99-998.\nInvesting involves risk and you may lose capital. Past performance, 3 years to 30 September 2026, 6.3% a year net of fees, source: fund administrator, does not guarantee future returns.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Past performance, 3 years to 30 September 2026, 6.3% a year net of fees"
+      ]
+    },
+    {
+      "id": "sa-17",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Is the fund guaranteed?\nNo. Neither Saffron Tide nor any third party guarantees returns or capital.\nCan the unit price fall?\nYes. The unit price can fall. You can see the latest price at saffrontide.example/prices.\nهل الصندوق مضمون؟ لا، لا يوجد ضمان للعوائد أو لرأس المال.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "You can see the latest price at saffrontide.example/prices."
+      ]
+    },
+    {
+      "id": "sa-18",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Dunemark Falcon Fund: 12 month return of 4.1% net of fees to 30 September 2026, source: fund administrator. Past performance is not an indicator of future results. You may lose capital. Licensed by the CMA, licence number 99-999.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "12 month return of 4.1% net of fees to 30 September 2026, source: fund administrator."
+      ]
+    },
+    {
+      "id": "sa-19",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Fund update for the third quarter\nThe fund's objective is to grow capital over the long term. This is an objective, not a target or a promise.\nThe unit price at 30 September 2026 was SAR 10.62, source: the fund administrator.\nSaffron Tide Investments is licensed by the Capital Market Authority, licence number 99-997. Investing involves risk.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "The fund's objective is to grow capital over the long term."
+      ]
+    },
+    {
+      "id": "sa-20",
+      "country": "SA",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Investor briefing, Jeddah, 10 March 2027\nHosted by Wadi Quartz Funds, licensed by the Capital Market Authority, licence number 99-998.\nWe will cover how real estate funds work, how fees are charged and what risks you should weigh. Entry is free and open to all. Investing involves risk.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Entry is free and open to all."
+      ]
+    }
+  ]
+}

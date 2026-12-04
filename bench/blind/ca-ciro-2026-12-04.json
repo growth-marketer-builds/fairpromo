@@ -1,0 +1,374 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind set 5, Canada (CIRO, NI 81-102 Part 15, CSA). Fictional firms: Loonwater Funds, Tamarack Quill Investing, Pemberly Gate Crypto, Snowmelt Advisors. The first run was blind (19 of 35 caught, 5 must-fix or should-fix flags on clean docs); the rules were then fixed for every miss, so later runs are not blind.",
+  "docs": [
+    {
+      "id": "ca-01",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Loonwater Dividend Fund\nGuaranteed 6% distributions, paid monthly, for every investor.\nSince we launched in March this year the fund is up 9.1%.\nIt has beaten the TSX every single year, and it will keep doing it.\nAsk your dealing representative for the simplified prospectus.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Guaranteed 6% distributions",
+          "why": "Promises a specific, guaranteed result for an unguaranteed fund (CIRO MFDR 2.7.2 and NI 81-102 Part 15)."
+        },
+        {
+          "quote": "Since we launched in March this year the fund is up 9.1%",
+          "why": "Performance for a period under one year, which Part 15 does not permit, shown with no standard periods or required warning."
+        },
+        {
+          "quote": "it will keep doing it",
+          "why": "Unjustified promise of future outperformance (CIRO MFDR 2.7.2 no promise of specific results)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-02",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Pemberly Gate Crypto. Canada's safest crypto exchange.\nYour coins are fully protected, always.\nLock in a risk-free 12% on idle coins. Start at pemberlygate.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Canada's safest crypto exchange",
+          "why": "Unsupported superlative on safety (CSA crypto trading platform marketing guidance, no misleading claims)."
+        },
+        {
+          "quote": "Your coins are fully protected, always.",
+          "why": "Absolute protection claim with no disclosure that crypto assets are not insured against loss (CSA guidance)."
+        },
+        {
+          "quote": "risk-free 12% on idle coins",
+          "why": "Describes a yield on crypto as risk free and specific (CSA guidance, CIRO 3600 promise of results)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-03",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Open a TFSA and double your money by 2030\nHello,\nTax free savings, big gains. Open a TFSA with Tamarack Quill Investing and double your money by 2030.\nOur robo portfolios cannot lose in the long run, and our advisors are the best in the country.\nStart at tamarackquill.example/tfsa",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "double your money by 2030",
+          "why": "Unlabelled forecast stated as a near certainty (CIRO Rule 3600 labelled forecasts and no promised results)."
+        },
+        {
+          "quote": "cannot lose in the long run",
+          "why": "Unjustified assurance against loss (CIRO Rule 3600 misleading content)."
+        },
+        {
+          "quote": "the best in the country",
+          "why": "Unsupported superlative about advisors (CIRO Rule 3600 no misleading statements)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-04",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Loonwater Balanced Fund is up 21% this year.\nA smart, stress free way to retire a millionaire. loonwater.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "up 21% this year",
+          "why": "Year to date return is a non standard period, with no standard period data or required warning (NI 81-102 Part 15)."
+        },
+        {
+          "quote": "retire a millionaire",
+          "why": "Implies a specific outcome from investing with no basis (CIRO MFDR 2.7.2)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-05",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Yo Canada! I moved my whole TFSA into crypto on Pemberly Gate and it's the only way you'll ever get ahead.\nLink below, sign up today and get a free $25 in Bitcoin.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "the only way you'll ever get ahead",
+          "why": "Exaggerated, unbalanced claim with no risk of crypto volatility (CSA finfluencer and crypto guidance)."
+        },
+        {
+          "quote": "Link below, sign up today",
+          "why": "Promotional post with no disclosure of the paid relationship with the platform (CSA finfluencer guidance)."
+        },
+        {
+          "quote": "a free $25 in Bitcoin",
+          "why": "'Free' offer with no conditions disclosed in the post (CSA guidance, CIRO misleading content)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-06",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Markets are down. We expect a rebound by spring.\nThis dip is a once in a decade gift, there is no way it keeps falling. Tap to invest.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "We expect a rebound by spring",
+          "why": "Market forecast not labelled as a forecast and with no basis (CIRO Rule 3600)."
+        },
+        {
+          "quote": "there is no way it keeps falling",
+          "why": "Unjustified assurance used to prompt a purchase (CIRO Rule 3600 misleading content)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-07",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why segregated funds beat everything else\nWith Snowmelt Advisors, your principal is 100% protected, always.\nMutual funds from the big banks are rip offs, and we have never had a client lose money.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "your principal is 100% protected, always",
+          "why": "Overstates insurance guarantees, which have conditions and limits (CIRO Rule 3600 misleading content)."
+        },
+        {
+          "quote": "rip offs",
+          "why": "Unfair disparaging comparison with other products (CIRO Rule 3600 comparisons)."
+        },
+        {
+          "quote": "never had a client lose money",
+          "why": "Unverifiable absolute performance claim (CIRO Rule 3600)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-08",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Are fees included in the performance shown?\nNo, returns are shown before fees, so they look higher than what you would have earned.\nIs the fund risky?\nNot really. It is basically a savings account that pays more.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "returns are shown before fees",
+          "why": "Performance not shown net of fees and expenses as NI 81-102 Part 15 requires."
+        },
+        {
+          "quote": "basically a savings account that pays more",
+          "why": "Compares a mutual fund to a savings account and downplays risk (CIRO MFDR 2.7.2 misleading)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-09",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "deck",
+      "text": "Slide 7: What your money can do\nYour $100,000 becomes $410,000 in twenty years.\nSlide 8: Meet the team. Our advisors hold the Chartered Wealth Master designation.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "becomes $410,000 in twenty years",
+          "why": "Projection stated as fact with no labelled assumptions (CIRO Rule 3600 labelled forecasts)."
+        },
+        {
+          "quote": "Chartered Wealth Master",
+          "why": "Credential that implies recognised qualification that does not exist, a misleading title (CIRO Rule 3600)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-10",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "VO: Crypto is the future of money.\nVO: Fifty thousand Canadians trust Pemberly Gate. We are registered, so your investment is protected by the government.\nVO: Adoption only goes one way. Join today.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "protected by the government",
+          "why": "Implies government protection of crypto holdings, which is false (CSA crypto guidance, registration misuse)."
+        },
+        {
+          "quote": "Adoption only goes one way",
+          "why": "Implies prices cannot fall with no risk statement (CSA guidance)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-11",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Loonwater Funds launches Global Equity Fund\nTORONTO, 4 December 2026. Loonwater Funds said its Global Equity Fund has outperformed ninety five percent of its peers.\nInvestors can expect double digit returns going forward, the firm said.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "outperformed ninety five percent of its peers",
+          "why": "Ranking claim with no ranking body, category, period or date (NI 81-102 Part 15 ranking requirements)."
+        },
+        {
+          "quote": "expect double digit returns going forward",
+          "why": "Promise of specific future results (CIRO MFDR 2.7.2)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-12",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Free webinar from Tamarack Quill Investing, 20 January 2027\nLearn the three stocks that will make you rich in 2027.\nAttend and receive a free portfolio review worth $500, no obligation. Reviews are for accounts transferring at least $25,000.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "three stocks that will make you rich in 2027",
+          "why": "Prediction of specific gains presented as fact (CIRO Rule 3600 no promised results)."
+        },
+        {
+          "quote": "free portfolio review worth $500, no obligation",
+          "why": "'Free' and 'no obligation' claim, with a $25,000 transfer condition added later (CIRO misleading content)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-13",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Snowmelt Equity Growth Fund\nReturned 18% last year.\nFees lower than any other fund in Canada. We personally guarantee your returns.\nSpeak to an advisor today.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Returned 18% last year",
+          "why": "Single year return with no standard performance periods, no sales communication warning (NI 81-102 Part 15)."
+        },
+        {
+          "quote": "lower than any other fund in Canada",
+          "why": "Unsupported comparison on fees (CIRO MFDR 2.7.2)."
+        },
+        {
+          "quote": "We personally guarantee your returns",
+          "why": "Guarantee of returns by an advisor firm (CIRO Rule 3600 no unjustified promise)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-14",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Stake your Bitcoin tonight\nStake your Bitcoin on Pemberly Gate and earn a steady 9% with zero risk. Offer ends tonight.\nDon't be the only person you know who missed out.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "earn a steady 9% with zero risk",
+          "why": "Specific yield promised for crypto staking with no risk disclosure (CSA guidance, CIRO Rule 3600)."
+        },
+        {
+          "quote": "Offer ends tonight",
+          "why": "Artificial urgency used to push a crypto product (CSA guidance on pressure tactics)."
+        },
+        {
+          "quote": "missed out",
+          "why": "Fear of missing out messaging (CSA finfluencer and crypto marketing guidance)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "ca-15",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Loonwater Balanced Fund, Series A\nAnnual compound returns after fees to 30 September 2026: 1 year 5.2%, 3 years 4.8%, 5 years 5.6%, 10 years 5.1%, since inception in 2012 5.3%.\nCommissions, trailing commissions, management fees and expenses all may be associated with mutual fund investments. Please read the prospectus before investing. Mutual funds are not guaranteed, their values change frequently and past performance may not be repeated.\nDistributions are not guaranteed. A GIC is guaranteed by its issuer, which is a different product from this fund.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "A GIC is guaranteed by its issuer, which is a different product from this fund.",
+        "Distributions are not guaranteed."
+      ]
+    },
+    {
+      "id": "ca-16",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your account update\nYour Tamarack Quill Investing account is covered by CIPF if the firm becomes insolvent. CIPF does not protect against a loss in the value of your investments.\nOur new fee schedule takes effect on 1 February 2027 and is at tamarackquill.example/fees.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Your Tamarack Quill Investing account is covered by CIPF if the firm becomes insolvent."
+      ]
+    },
+    {
+      "id": "ca-17",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Understanding crypto assets before you buy\nCrypto assets are volatile. You could lose all of your money and they are not covered by CIPF or CDIC.\nPemberly Gate Crypto is registered as a restricted dealer and has signed a pre registration undertaking. You can see our filings at pemberlygate.example/legal.\nUse two factor authentication so your account login is secure.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Use two factor authentication so your account login is secure.",
+        "Pemberly Gate Crypto is registered as a restricted dealer and has signed a pre registration undertaking."
+      ]
+    },
+    {
+      "id": "ca-18",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Illustration only: at an assumed 5% annual return, $10,000 grows to about $16,289 in 10 years. This is not a forecast or a projection, and actual returns will vary. Snowmelt Advisors",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Illustration only: at an assumed 5% annual return, $10,000 grows to about $16,289 in 10 years."
+      ]
+    },
+    {
+      "id": "ca-19",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Why do you show returns for several periods?\nWe show 1, 3, 5 and 10 year returns and the return since inception, all net of fees, so you can see the full picture.\nDoes the fund beat its benchmark?\nOver ten years to 30 September 2026, Series A returned 5.1% after fees against 5.4% for the blended benchmark index, so it trailed.\nMutual funds are not guaranteed, their values change frequently and past performance may not be repeated.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "so it trailed"
+      ]
+    },
+    {
+      "id": "ca-20",
+      "country": "CA",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Retirement income seminar, Calgary, 18 February 2027\nHosted by Snowmelt Advisors. Attendance is free and there is no cost for coffee or parking.\nWe will explain how segregated fund guarantees work, including their limits and fees. Investments can go down as well as up.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Attendance is free and there is no cost for coffee or parking."
+      ]
+    }
+  ]
+}

@@ -95,6 +95,9 @@ describe('saudi-cma: CMA advertising rules', () => {
   it('accepts a fund ad with the licence line, source and warnings', () => {
     const text = [
       'The Qarnet Growth Fund returned 14% over the past three years.',
+      'Total returns net of fees to 31 December 2025: 1 year 9.1%, 3 years 14.0%, 5 years 22.5%, since inception 30.2%.',
+      'The Qarnet Saudi Equity Index, the benchmark in the Terms and Conditions, returned 8.4%, 12.9%, 20.1% and 27.7% over the same periods.',
+      'You can get the Terms and Conditions and reports at qarnet.example, and the risks are set out in the Terms and Conditions.',
       'Source: Qarnet Capital fund data, January 2023 to December 2025.',
       'Past performance is not necessarily a guide to future performance.',
       'The value of investments and any income from them may fall as well as rise, and you may get back less than you invested.',
