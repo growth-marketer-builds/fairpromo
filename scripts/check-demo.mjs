@@ -60,7 +60,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     // The page is paper for everyone, even on a device set to dark; the dark page is opt-in.
     const bg = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     if (bg !== 'rgb(246, 243, 236)') problems.push(`${where}: the page did not open on paper (${bg})`);
-    if (colorScheme === 'dark') await page.click('#theme');
+    if (colorScheme === 'dark') await page.evaluate(() => document.getElementById('theme').click());
     if (await wide(page)) problems.push(`${where}: step 1 scrolls sideways`);
 
     // The rotating showcase: every tab shows marked copy with notes, and pause stops the rotation.
@@ -72,8 +72,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       if (!marks || !notes) problems.push(`${where}: showcase tab ${i + 1} shows no marked problems`);
       if (await wide(page)) problems.push(`${where}: showcase tab ${i + 1} scrolls sideways`);
     }
+    // The examples never move on their own; the button starts and stops them.
+    if ((await page.getAttribute('#show-pause', 'aria-pressed')) !== 'true') problems.push(`${where}: the examples started moving on their own`);
     await page.click('#show-pause');
-    if ((await page.getAttribute('#show-pause', 'aria-pressed')) !== 'true') problems.push(`${where}: the pause button did not pause the examples`);
+    if ((await page.getAttribute('#show-pause', 'aria-pressed')) !== 'false') problems.push(`${where}: the play button did not start the examples`);
     await page.click('#show-pause');
 
     // Every example goes straight to its results.
@@ -183,7 +185,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.goto(url);
     await axePage.waitForSelector('.example');
     if (colorScheme === 'dark') {
-      await axePage.click('#theme');
+      await axePage.evaluate(() => document.getElementById('theme').click());
       await axePage.waitForTimeout(300); // let the colour change finish before measuring contrast
     }
     await axePage.addScriptTag({ path: axePath });
@@ -201,7 +203,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     await axePage.waitForTimeout(500);
     await runAxe('step 1');
     await axePage.click(`.example[data-id="${ids[0]}"]`);
-    await axePage.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+    await axePage.evaluate(() => document.querySelectorAll('details:not(#reading)').forEach((d) => (d.open = true)));
     await runAxe('step 3');
     if (await axePage.isVisible('#stepper li:first-child button')) await axePage.click('#stepper li:first-child button');
     await axePage.click('.example[data-id="lena-post"]');
@@ -213,13 +215,22 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     if (await axePage.isVisible('details.item[open] button:has-text("Not an issue?")')) problems.push(`${where}: other buttons still show while a rewrite is open`);
     await runAxe('step 3 after fixes');
     await axePage.click('[data-go="2"]');
-    await axePage.evaluate(() => document.querySelectorAll('details').forEach((d) => (d.open = true)));
+    await axePage.evaluate(() => document.querySelectorAll('details:not(#reading)').forEach((d) => (d.open = true)));
     await runAxe('step 2');
     await axePage.click('#to-3');
     await axePage.click('#to-4');
     await runAxe('step 4');
     await axePage.click('#comfort');
     await runAxe('step 4 larger text');
+    // Reading settings open from their button, and calm colours with the easy-reading font still pass.
+    await axePage.evaluate(() => (document.getElementById('reading').open = false));
+    await axePage.click('#reading > summary');
+    await axePage.check('#calm');
+    await axePage.check('#dys-font');
+    if (await wide(axePage)) problems.push(`${where}: calm colours and the reading font scroll sideways`);
+    await runAxe('step 4 calm colours and reading font');
+    await axePage.keyboard.press('Escape');
+    if (await axePage.evaluate(() => document.getElementById('reading').open)) problems.push(`${where}: Escape did not close the reading settings`);
     await axeCtx.close();
     console.log(`Checked ${where}.`);
   }
