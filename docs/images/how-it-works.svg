@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 22 960 320" role="img" aria-labelledby="t d">
-  <title id="t">How PromoProof works</title>
-  <desc id="d">Your copy goes in, you answer three questions, PromoProof runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to an audit record.</desc>
+  <title id="t">How FairPromo works</title>
+  <desc id="d">Your copy goes in, you answer three questions, FairPromo runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to an audit record.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0 0 10 5 0 10z" fill="#4A1D4F"/>

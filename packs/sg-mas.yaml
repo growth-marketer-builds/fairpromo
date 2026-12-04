@@ -249,7 +249,7 @@ rules:
     explanation: >-
       An advertisement for a capital markets product, such as a fund, shares or bonds, must carry a
       set statement that it has not been reviewed by the Monetary Authority of Singapore. This is
-      marked low because PromoProof cannot tell whether a piece counts as a product advertisement or
+      marked low because FairPromo cannot tell whether a piece counts as a product advertisement or
       falls under an exemption, and it skips statements and updates sent to existing clients.
     source:
       citation: Securities and Futures (Licensing and Conduct of Business) Regulations, regulation 46(2)(f)
@@ -556,7 +556,7 @@ rules:
     fix: >-
       Make sure "{match}" is given in full with no condition, such as opening an account or
       trading, and say so. If a condition applies, remove "free" and state the condition.
-    alsoCheck: PromoProof cannot see the offer terms. Check that nothing has to be bought, opened or signed to get it.
+    alsoCheck: FairPromo cannot see the offer terms. Check that nothing has to be bought, opened or signed to get it.
 
   # Digital advertising (MAS FSG-03, effective 25 March 2026)
 

@@ -35,7 +35,7 @@ describe('Word export', () => {
 
   it('adds missing risk warnings as tracked insertions', async () => {
     const { doc } = await parts('Buy bitcoin today.');
-    expect(doc).toMatch(/<w:ins [^>]*w:author="PromoProof"/);
+    expect(doc).toMatch(/<w:ins [^>]*w:author="FairPromo"/);
     expect(doc).toContain('prepared to lose all the money you invest');
   });
 
@@ -56,7 +56,7 @@ describe('Word export', () => {
 });
 
 describe('Word export after fixes', () => {
-  it('marks fixed findings, puts the crypto warning first and names PromoProof as last editor', async () => {
+  it('marks fixed findings, puts the crypto warning first and names FairPromo as last editor', async () => {
     const text = 'Line one about our app.\nBuy bitcoin today. It is risk-free.';
     const report = check(text, PACKS, settings);
     const risk = report.findings.find((f) => f.ruleId === 'uk-fca/risk-free-language')!;
@@ -71,7 +71,7 @@ describe('Word export after fixes', () => {
     expect(comments).not.toContain('Must fix: Claim that an investment has no risk');
     // The prescribed crypto warning is inserted before the first line of the copy.
     expect(doc.indexOf('prepared to lose all the money')).toBeLessThan(doc.indexOf('Line one about our app'));
-    expect(core).toContain('<cp:lastModifiedBy>PromoProof</cp:lastModifiedBy>');
+    expect(core).toContain('<cp:lastModifiedBy>FairPromo</cp:lastModifiedBy>');
   });
 });
 

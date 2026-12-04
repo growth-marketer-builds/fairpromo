@@ -3,7 +3,7 @@
 // the AI company they picked, which reads the copy for meaning and names any rule the wording broke that
 // the patterns missed. Nothing else is sent, and the key is never stored.
 //
-// The AI can only point at rules PromoProof already has, and only at words that are really in the copy.
+// The AI can only point at rules FairPromo already has, and only at words that are really in the copy.
 // Anything else it says is dropped, so it cannot invent a rule or quote text that is not there.
 import { finding, ruleApplies, splitLines } from './engine.js';
 import type { Finding, Report, Rule, RulePack } from './types.js';

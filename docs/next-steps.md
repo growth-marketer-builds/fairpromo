@@ -9,7 +9,7 @@ were written by the same person who wrote the rules. The next step is to test wi
 for:
 
 1. **Five sessions each** with financial content marketers and compliance reviewers, using their own
-   anonymised copy. Measure how many of their reviewer's real comments PromoProof flagged first.
+   anonymised copy. Measure how many of their reviewer's real comments FairPromo flagged first.
 2. **An independent benchmark:** published enforcement notices and regulator case studies turned into
    test documents by someone who has not seen the rules, scored the same way as today.
 3. **One question after each check:** "Did this save you a round with compliance?" Kept on the
@@ -43,7 +43,7 @@ A rule that real reviewers find noisy gets tuned or cut, and the results get pub
    next check, kept on the team's own machine.
 5. **More formats:** app store listings and event slides, each with its own example and benchmark
    documents.
-6. **Plug-ins:** an MCP server so AI assistants can call PromoProof, and a small local service for
+6. **Plug-ins:** an MCP server so AI assistants can call FairPromo, and a small local service for
    internal tools. The GitHub Action already exists.
 
 ## Cut, and why

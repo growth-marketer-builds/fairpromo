@@ -1,10 +1,10 @@
-# PromoProof
+# FairPromo
 
 See what compliance would likely flag in your financial marketing copy, before you send it.
 
-**[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
+**[Try the live demo](https://growth-marketer-builds.github.io/fairpromo/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
-![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
+![The FairPromo front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
 **Rules it checks:** FCA (UK) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
@@ -14,7 +14,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, copy one numbered list of every change for the writer, export a Word file with tracked changes for legal, and keep a record of who signed off.
 - **Tested on copy it never saw:** 256 ads, posts, emails and scripts written by reviewers who never saw the rules, a fresh set for every market, with 462 problems planted in them. It catches all 462, with no must-fix or should-fix flags on the 76 clean ads, and every set now runs on each change. [How it was tested](docs/results.md).
 
-It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
+It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
 rules out selling a competing product.
 
@@ -24,7 +24,7 @@ things. For credit it checks UK loans, cards, car finance, buy now pay later and
 loan ads. For loans secured on a home it only checks that the copy says so. It does not yet check the
 other mortgage rules, US credit card ads or US state lending laws, and the page says so when copy
 looks like one of those. If it misses something it should catch, or flags something it shouldn't, please
-[say so in Discussions](https://github.com/growth-marketer-builds/promoproof/discussions) with the wording.
+[say so in Discussions](https://github.com/growth-marketer-builds/fairpromo/discussions) with the wording.
 
 ## The problem
 
@@ -52,7 +52,7 @@ they see them first, which leaves compliance free for the hard calls.
 
 It takes about two minutes, on a phone or a laptop. There is **nothing to install and no account**.
 
-1. **Open the [live demo](https://growth-marketer-builds.github.io/promoproof/).** Paste your copy, or
+1. **Open the [live demo](https://growth-marketer-builds.github.io/fairpromo/).** Paste your copy, or
    pick one of the examples to see a finished check first.
 2. **Answer three quick questions:** what it is (an email, a social post, a web page), who will read it,
    and **which countries** it will run in.
@@ -95,13 +95,13 @@ The page uses Lexend, a typeface designed and tested to make reading easier, wit
 Each problem leads with what to do in everyday words, then the exact words flagged; the formal rule and its source sit one click away.
 It works with a keyboard, has labels and live updates for screen readers, and is checked with axe on desktop and phone, on the paper page and the optional dark page. It has not yet been tested by screen reader users.
 
-![PromoProof on a crypto LinkedIn post: four things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
+![FairPromo on a crypto LinkedIn post: four things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
 ## What it checks
 
 It reads any marketing copy you can paste: social and influencer posts, emails and newsletters, text
 and app messages, ads, web pages, blog posts, press releases, video and podcast scripts, webinar and
-event invites, decks and factsheets, and FAQs. You tell PromoProof what it is, the audience (retail,
+event invites, decks and factsheets, and FAQs. You tell FairPromo what it is, the audience (retail,
 professional or institutional), where it will run, where it must not reach and the channels. It runs
 the rule packs for those places.
 
@@ -139,14 +139,14 @@ a guide, not a rule.
 
 ## How it works
 
-![How PromoProof works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to a sign-off record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
+![How FairPromo works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to a sign-off record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
 
 The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
 and gives the same answer every time, which is what a reviewer needs to trust it.
 
 Pattern rules can miss new wording, so there is an **optional AI second read**. It is off unless you
 run it, and it uses your own key for Anthropic (Claude), OpenAI or Google (Gemini). The AI reads the
-copy for meaning and may only point at rules PromoProof already has, quoting words that are really in
+copy for meaning and may only point at rules FairPromo already has, quoting words that are really in
 the copy. Anything else it says is dropped. Its findings are marked "AI read" and tell you to check
 them, because an AI can be wrong. Your copy goes from your browser to that company and nowhere else,
 and your key is not saved.
@@ -159,7 +159,7 @@ optional first and last dates of use. Each entry stores a SHA-256 fingerprint of
 reviewed and of the entry before it, so an edit after approval shows up straight away. The exported
 PDF prints the fingerprint of the approved text, so anyone can check a copy against it later.
 
-![An exported sign-off record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, then what PromoProof flagged and how each one was resolved, then the approved text](docs/images/approval-log.png)
+![An exported sign-off record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, then what FairPromo flagged and how each one was resolved, then the approved text](docs/images/approval-log.png)
 
 Limits, plainly: the record lives in the browser it was made in, and each reviewer's name is typed
 in, not a verified login. It is a working record of who approved what, not a secure audit trail.
@@ -214,7 +214,7 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/promoproof@v0.1.8
+- uses: growth-marketer-builds/fairpromo@v0.2.0
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
@@ -230,15 +230,15 @@ AI second read. The sign-off record is kept in your browser's local storage unti
 
 ## Disclaimer
 
-PromoProof is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A
+FairPromo is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A
 qualified compliance or legal professional must review and approve every communication before it is
-published. “No issues found by PromoProof” does not mean a communication is compliant. The software is
+published. “No issues found by FairPromo” does not mean a communication is compliant. The software is
 provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 
 ## Licence
 
 Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
-for free, including at work, for anything except building a product that competes with PromoProof.
+for free, including at work, for anything except building a product that competes with FairPromo.
 
 Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/growth-marketer-builds)
 
@@ -255,6 +255,8 @@ The full list, and what was cut, is in [next steps](docs/next-steps.md).
 
 ## More about the project
 
+FairPromo was called PromoProof until December 2026. It was renamed so it is not confused with an unrelated product of that name, and old links still work.
+
 - [Design decisions](docs/design-decisions.md): why it works the way it does
 - [Personas](docs/personas.md): who it is for and what they need
 - [Results](docs/results.md): every benchmark run, including the misses
@@ -263,7 +265,7 @@ The full list, and what was cut, is in [next steps](docs/next-steps.md).
 
 ## Built with Claude Code
 
-PromoProof was built with [Claude Code](https://claude.com/claude-code). The maintainer chose the
+FairPromo was built with [Claude Code](https://claude.com/claude-code). The maintainer chose the
 problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
 
