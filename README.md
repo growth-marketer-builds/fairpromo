@@ -43,8 +43,17 @@ they see them first, which leaves compliance free for the hard calls.
 
 ## Try it
 
-Open the [live demo](https://growth-marketer-builds.github.io/promoproof/) and pick an example, or paste
-your own copy. Everything runs in your browser. Nothing you paste or upload leaves the page.
+It takes about two minutes, on a phone or a laptop. There is **nothing to install and no account**.
+
+1. **Open the [live demo](https://growth-marketer-builds.github.io/promoproof/).** Paste your copy, or
+   pick one of the examples to see a finished check first.
+2. **Answer three quick questions:** what it is (an email, a social post, a web page), who will read it,
+   and **which countries** it will run in.
+3. **Press Check my copy.** Each problem is marked in your text, worst first, with why it matters and a
+   link to the rule. Most have a **one-click fix**. When you are done, press **Download edits for Word**
+   to send your compliance team a file with tracked changes.
+
+Everything runs in your browser. **Nothing you paste or upload leaves the page.**
 
 To run it on your own machine:
 
