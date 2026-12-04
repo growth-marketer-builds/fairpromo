@@ -23,6 +23,7 @@ export function formatText(report: Report, text: string, color: boolean): string
       const src = lines[f.line] ?? '';
       out.push(`    ${src.slice(0, f.start)}${c(4, src.slice(f.start, f.end))}${src.slice(f.end)}`.trimEnd());
     }
+    if (f.ai) out.push(`    Found by the AI second read (${f.ai.provider}): ${f.ai.why} An AI can be wrong, so check it.`);
     out.push(`    Why: ${f.explanation}`);
     out.push(`    Fix: ${f.suggestion}`);
     if (f.insert) out.push(`    Add: ${f.insert}`);

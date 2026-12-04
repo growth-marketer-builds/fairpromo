@@ -5,6 +5,7 @@ import { CONTENT_TYPES, PRODUCTS } from '../core/types.js';
 import type { Audience, Channel, CheckSettings, ContentType, Product, Report, Severity } from '../core/types.js';
 import { formatText } from './format.js';
 import { docxBuffer } from '../export/docx.js';
+import { SECOND_READ_PROVIDERS, secondRead } from '../core/second-read.js';
 
 const HELP = `PromoProof: a pre-check for financial and AI marketing copy. Not legal advice.
 
@@ -24,6 +25,10 @@ Options
   --format <f>         text, json, docx or github (default text). github prints each finding as a
                        GitHub Actions annotation, so it shows on the line in a pull request
   --out <file>         Where to write the Word file for --format docx (default <name>.promoproof.docx)
+  --ai <company>       Optional AI second read after the rules: anthropic, openai or google. Uses
+                       your own key from ANTHROPIC_API_KEY, OPENAI_API_KEY or GEMINI_API_KEY, and
+                       sends the copy to that company only. Its findings are marked as from the AI
+  --ai-model <id>      The model for --ai (defaults: ${SECOND_READ_PROVIDERS.map((p) => p.model).join(', ')})
   --fail-on <level>    Exit with code 1 if anything at this level or above is found: high, medium,
                        low or none (default high). A country with no rules for this copy
                        also exits with code 1, so a gap never passes as a clean result
@@ -112,7 +117,20 @@ export async function main(args: string[]): Promise<number> {
   };
 
   const text = await readInput(file);
-  const report = check(text, PACKS, settings);
+  let report = check(text, PACKS, settings);
+  const aiId = arg(args, 'ai');
+  if (aiId) {
+    const p = SECOND_READ_PROVIDERS.find((x) => x.id === aiId);
+    if (!p) throw new Error(`--ai must be ${SECOND_READ_PROVIDERS.map((x) => x.id).join(', ')}, not "${aiId}"`);
+    const envName = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY', google: 'GEMINI_API_KEY' }[p.id];
+    const key = process.env[envName];
+    if (!key) throw new Error(`--ai ${p.id} needs your key in ${envName}`);
+    const extra = await secondRead(p.id, key, arg(args, 'ai-model') ?? p.model, text, report, PACKS);
+    const findings = [...report.findings, ...extra];
+    const counts = { high: 0, medium: 0, low: 0 };
+    for (const f of findings) counts[f.severity]++;
+    report = { ...report, findings, counts };
+  }
   const format = arg(args, 'format') ?? 'text';
   if (format === 'json') process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   else if (format === 'text') process.stdout.write(formatText(report, text, process.stdout.isTTY ?? false));
