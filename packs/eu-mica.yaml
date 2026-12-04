@@ -4,14 +4,25 @@ regulator: European Union, Markets in Crypto-Assets Regulation (EU) 2023/1114, s
 jurisdictions: [AT, BE, BG, HR, CY, CZ, DK, EE, FI, FR, DE, GR, HU, IE, IT, LV, LT, LU, MT, NL, PL, PT, RO, SK, SI, ES, SE]
 products: [crypto]
 description: >-
-  Checks for crypto-asset marketing in the European Union under the Markets in Crypto-Assets
-  Regulation (MiCA): marketing for token offers and listings (Article 7), e-money token marketing
-  and the ban on interest (Articles 50 and 53), and the duties of crypto-asset service providers
-  to be fair, clear and not misleading and to warn of risks (Article 66). Pattern checks only catch
-  wording. They cannot tell whether a white paper was published or notified, or what kind of
-  token is being promoted.
+  Checks crypto-asset marketing in the European Union against the Markets in Crypto-Assets
+  Regulation (MiCA) and ESMA's statement on regulated and unregulated crypto services. It checks:
+  claims that overstate gains or play down risk; a missing risk warning; the set "not reviewed or
+  approved" statement and where it sits; the white paper and contact details for token offers and
+  listings; marketing that runs before the white paper is out; claims that a regulator approved the
+  token or the marketing; using a MiCA licence as a selling point or next to products MiCA does not
+  cover; claims of deposit guarantee or investor compensation cover; interest on stablecoins (e-money
+  and asset-referenced tokens) and their redemption statements; risk warnings for crypto advice and
+  portfolio management; privacy coins on trading platforms; labels on influencer posts and posts
+  that deny being paid; a crypto firm described as a bank or as licensed everywhere; a licence
+  claimed while the small print says it is pending; copy that sends readers away from the white
+  paper or hides where it is; past results sold as a likely outcome; scarcity pressure; and "no
+  fees" next to a spread. It does not check whether a white paper was notified or published, what
+  kind of token is promoted, whether the firm really holds a MiCA authorisation, or whether the
+  facts in the marketing match the white paper. Pattern checks only catch wording.
 
 rules:
+  # Article 66(2) and Article 7(1)(b): fair, clear and not misleading
+
   - id: eu-mica/misleading-advantages
     title: Crypto promise that overstates gains or hides risk
     plain: 'Don''t overstate crypto gains or play down the risk.'
@@ -20,24 +31,37 @@ rules:
     explanation: >-
       MiCA requires crypto-asset marketing to be fair, clear and not misleading, and bars service
       providers from misleading clients about the real or perceived advantages of a crypto-asset.
-      A promise of guaranteed or risk-free gains does both.
+      A promise of guaranteed or risk-free gains, a price call, or a claim that the price can only
+      rise does both.
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2) and Article 7(1)(b)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         Crypto-asset service providers shall not, deliberately or negligently, mislead a client in
         relation to the real or perceived advantages of any crypto-assets.
     patterns:
       - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b'
+      - '\bguarantee(?:s|ing)\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|payouts?|rewards?|interest|APY)\b'
       - '\b(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b[^.\n]{0,25}\bguaranteed\b'
       - '\brisk[- ]free\b'
-      - '\b(?:no|zero)\s+risk\b'
+      - '\briskless\b'
+      - '\b(?:no|zero)[\s-]risk\b'
       - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not)\\s+lose\\b"
-      - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential)|get\s+rich|next\s+bitcoin)\b'
+      - "\\byou(?:'|’)?ll\\s+never\\s+lose\\b|\\bnever\\s+lose\\s+(?:money|a\\s+cent|value)\\b"
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+not|is\\s+never\\s+going\\s+to)\\s+(?:go\\s+down|fall|drop|crash|lose\\s+(?:its\\s+)?value)\\b"
+      - '\b(?:to\s+the\s+moon|\d{2,4}\s*x\s+(?:gains?|returns?|potential|gems?)|get\s+rich|next\s+bitcoin)\b'
+      - '\b(?:will|gonna|is\s+going\s+to|is\s+about\s+to|set\s+to)\s+moon\b|\bmoon(?:ing)?\s+(?:soon|next|this\s+(?:week|month|year)|in\s+\d{4})\b'
+      - '#up[- ]?only\b|\bnumber\s+go(?:es)?\s+up\b'
+      - '\b(?:will|would|gonna)\s+(?:five|ten|twenty|fifty|a\s+hundred|hundred)[- ]?x\b|\b(?:ten|hundred|thousand)[- ]baggers?\b'
+      - '\b(?:double|triple|quadruple|10x|100x|ten\s+times|a\s+hundred\s+times)\s+your\s+(?:money|investment|savings|crypto|stack)\b'
       - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:always\s+|completely\s+|totally\s+|fully\s+|100%\s+)?(?:safe|protected|secure)\b'
       - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure|protected)\b'
       - '\bsafe\s+(?:investment|bet)\b'
+      - '\bsure\s+(?:thing|bet|win)\b'
+      - "\\bcan(?:'|’)?t\\s+go\\s+wrong\\b"
+      - '\bfree\s+money\b(?!\s+transfers?)|\beasy\s+money\b'
+      - '\bzero\s+effort\b[^.\n]{0,40}\b(?:upside|gains?|profits?|returns?)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bguaranteed\s+\d+(?:\.\d+)?\s*x\b'
@@ -60,6 +84,20 @@ rules:
       - '\b(?:MiCA|regulated|licensed|authori[sz]ed)\b[^.\n]{0,30}\bso\s+your\s+(?:crypto|money|funds|assets|coins|tokens)\s+(?:is|are)\s+(?:protected|safe|secure)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      # Paraphrases from the 2026-12-04 blind review: safety records, price multiples in words, savings substitutes.
+      - '\bnever\s+lost\s+(?:(?:a|any)\s+(?:single\s+)?(?:client|customer|user|investor|holder)s?\s+|anyone\s+)(?:a\s+(?:single\s+)?)?(?:cent|penny|euro|dollar|dirham|money)\b'
+      - '\b(?:and|so)\s+(?:it|we|they|you|this)\s+never\s+will\b|\bmeans\s+(?:it|we|you)\s+never\s+will\b'
+      - '\bimpossible\s+to\s+lose\b|\bno\s+way\s+(?:to|you\s+can|you\s+could)\s+lose\b'
+      - '\b(?:no|zero)\s+downside\b'
+      - '\b(?:could|will|should|might|may|set\s+to|expected\s+to|going\s+to)\s+(?:see\s+)?(?:the\s+|your\s+|their\s+|its\s+)?(?:price|value|money|investment|stack|tokens?|coins?)\s+(?:double|triple|quadruple|\d+\s*x|(?:five|ten|twenty|fifty|a\s+hundred)[- ]?x)\b'
+      - '\b(?:price|value)\s+(?:could|will|should|might|may|is\s+set\s+to)\s+(?:easily\s+)?(?:double|triple|quadruple)\b'
+      - '\b(?:expect|see|get|make|earn)\s+(?:around\s+|about\s+|roughly\s+|up\s+to\s+|at\s+least\s+)?(?:\d+|two|three|five|ten|twenty|fifty|a\s+hundred|hundred)\s*(?:x|times)\s+(?:their|your|the)?\s*(?:money|investment|stake)\b'
+      - '\bonly\s+go\s+one\s+way\b|\b(?:will|can)\s+only\s+(?:ever\s+)?(?:rise|climb|grow)\b'
+      - '\b(?:fully|100%|completely)\s+insured\b|\binsured\s+against\s+(?:any|all|every)\s+(?:loss|losses|risk)'
+      - '\b(?:the\s+)?safest\s+(?:place|way|home|option|bet|choice|exchange|platform|app|wallet|token|coin)\b'
+      - '\bas\s+safe\s+as\s+(?:a\s+)?(?:gold|cash\s+in\s+your\s+pocket|it\s+gets)\b'
+      - '\b(?:doubled|tripled|made|earned|gained|turned|grew|profited)\b[^.\n]{0,60}\b(?:(?:so|and)\s+can\s+you|you\s+can\s+too)\b'
+      - '\bretirement\s+(?:plan|fund|savings|pot|income)\s+(?:is\s+)?sorted\b|\b(?:perfect|ideal|great)\s+for\s+(?:your\s+)?(?:retirement|pension|first[- ]time\s+savers?|savers|an?\s+emergency\s+fund)\b'
       - '\b(?:bitcoin|BTC|ether(?:eum)?|ETH|solana|SOL|XRP|the\s+price|this\s+(?:coin|token))\s+(?:will|is\s+going\s+to|is\s+set\s+to)\s+(?:hit|reach|top|break|cross|pass|be\s+worth)\s+[$£€]?\s?\d'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
@@ -71,6 +109,140 @@ rules:
     fix: >-
       Remove "{match}". Describe the crypto-asset plainly and say that its value can fall and you
       could lose all the money you put in.
+
+  - id: eu-mica/regulator-approval-claim
+    title: Claim that a regulator approved the token, the white paper or the marketing
+    plain: 'Don''t say a regulator approved the token or the advert.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      Under MiCA, competent authorities do not approve crypto-asset white papers or marketing before
+      they are published, and token marketing must say that no authority has reviewed or approved it.
+      Calling a token, white paper or offer "MiCA approved", "BaFin-approved" or "approved by the
+      Central Bank" tells readers the opposite.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 8(3), Article 29(4), Article 53(4) and Article 7(1)(e)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Competent authorities shall not require prior approval of crypto-asset white papers, nor of
+        any marketing communications relating thereto, before their respective publication (Article
+        8(3)). Competent authorities shall not require prior approval of marketing communications
+        before their publication (Articles 29(4) and 53(4)).
+    patterns:
+      - '\b(?:MiCA|ESMA|EBA|ECB|BaFin|AMF|CONSOB|CNMV|AFM|CySEC|MFSA|CSSF|FMA|EU|regulator)[- ](?:approved|endorsed|backed|certified|guaranteed|vetted)\b'
+      - '\bwhite\s*paper\s+(?:has\s+been\s+|was\s+|is\s+)?(?:officially\s+)?(?:approved|endorsed|validated|vetted|cleared)\s+by\b'
+      - '\b(?:approved|endorsed|backed|vetted|cleared|certified|guaranteed)\s+by\s+(?:the\s+)?(?:Central\s+Bank\s+of\s+\w+|Banque\s+de\s+France|Bundesbank|De\s+Nederlandsche\s+Bank|DNB|CySEC|MFSA|CSSF|FMA|Finanstilsynet|Finansinspektionen|KNF|competent\s+authorit(?:y|ies)|(?:national\s+|financial\s+)?(?:supervisor|supervisory\s+authority)|(?:French|German|Dutch|Irish|Maltese|Spanish|Italian|Cypriot)\s+regulator)\b'
+      - '\b(?:token|coin|stablecoin|white\s*paper|offer(?:ing)?|project)\s+(?:is|has\s+been|was)\s+(?:officially\s+|fully\s+)?(?:approved|endorsed|certified)\s+(?:under|by|in\s+line\s+with)\s+MiCA\b'
+      - '\b(?:regulators?|authorit(?:y|ies)|supervisors?|ESMA|BaFin|AMF|CONSOB|CNMV|AFM|the\s+EU)\b[^.\n]{0,60}\b(?:blessing|seal\s+of\s+approval|green\s+light|thumbs[- ]up|signed\s+off|sign[- ]off|blessed|rubber[- ]stamped)\b'
+      - '\b(?:approved|endorsed|vetted|checked|reviewed|cleared|certified)\s+by\s+(?:the\s+)?(?:financial|national|competent|supervisory|market)\s+(?:authority|regulator|supervisor)\b'
+    unless:
+      - '\bnot\s+(?:been\s+)?(?:reviewed\s+or\s+)?(?:approved|endorsed|backed|certified|vetted)\b'
+      - '\bhas\s+not\s+been\s+reviewed\b'
+      - "\\b(?:isn|aren|wasn|hasn)(?:'|’)?t\\s+(?:been\\s+)?(?:approved|endorsed|certified)\\b"
+      # Already reported by eu-mica/misleading-advantages on the same line.
+      - '\b(?:approved|endorsed|backed|guaranteed)\s+by\s+(?:the\s+)?(?:EU|European\s+(?:Union|Commission)|ESMA|EBA|ECB|BaFin|AMF|CONSOB|CNMV|AFM|regulators?)\b'
+    fix: >-
+      Remove "{match}". You can say which authority authorised the firm, if that is true, but not
+      that a regulator approved the token, the white paper or the advert.
+
+  - id: eu-mica/licence-halo
+    title: MiCA licence used as a selling point
+    plain: 'Don''t use your licence to suggest the crypto is safe.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      ESMA warns that a firm's MiCA status can create a "halo effect", and lists using the firm's
+      regulatory status as a promotional tool as something not to do. A MiCA licence covers the
+      firm's service, not the value of the crypto-assets, so saying it means people can trust,
+      relax or feel safe is likely to mislead.
+    source:
+      citation: ESMA Public Statement ESMA35-1872330276-2329 (11 July 2025); Regulation (EU) 2023/1114 (MiCA), Article 66(2)
+      url: https://www.esma.europa.eu/sites/default/files/2025-07/ESMA35-1872330276-2329_-_MiCA_Statement_Access_to_Unregulated_Activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Don'ts: The CASP's regulatory status is used as a promotional tool. CASPs should be
+        particularly vigilant about avoiding any confusion in clients or prospective clients about
+        the protections attached to unregulated products and/or services.
+    patterns:
+      - '\b(?:MiCA|EU)[- ]?(?:licen[sc]ed|authori[sz]ed|regulated|licen[sc]e|authori[sz]ation)\b[^.\n]{0,50}\b(?:so|which\s+means|meaning|means)\b[^.\n]{0,30}\b(?:trust|safe(?:ty)?|secure|protected|protection|peace\s+of\s+mind|worry|confidence|nothing\s+to\s+(?:fear|worry))'
+      - '\b(?:trade|invest|buy|hold|stake|earn)\s+(?:\w+\s+){0,2}with\s+(?:total\s+|complete\s+|full\s+)?(?:confidence|peace\s+of\s+mind)\b[^.\n]{0,40}\b(?:MiCA|regulated|licen[sc]ed|authori[sz]ed)\b'
+      - '\b(?:MiCA|regulated|licen[sc]ed|authori[sz]ed)\b[^.\n]{0,40}\b(?:trade|invest|buy|hold|stake|earn)\s+(?:\w+\s+){0,2}with\s+(?:total\s+|complete\s+|full\s+)?(?:confidence|peace\s+of\s+mind)\b'
+      - '\b(?:MiCA[- ])?(?:regulated|licen[sc]ed|authori[sz]ed)\s*(?:=|means|and\s+therefore)\s*(?:fully\s+)?(?:safe|protected|secure|risk[- ]free)\b'
+    unless:
+      # Already reported by eu-mica/misleading-advantages on the same line.
+      - '\b(?:MiCA|regulated|licensed|authori[sz]ed)\b[^.\n]{0,30}\bso\s+your\s+(?:crypto|money|funds|assets|coins|tokens)\s+(?:is|are)\s+(?:protected|safe|secure)\b'
+    fix: >-
+      Remove "{match}". State the firm's authorisation as a plain fact, and say that it does not
+      protect people from losing money on crypto-assets.
+
+  - id: eu-mica/regulated-unregulated-mix
+    title: MiCA status mentioned next to products MiCA may not cover
+    plain: 'Say which products are not covered by your MiCA licence.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      ESMA expects every marketing communication from a crypto-asset service provider to say clearly
+      whether each product or service is regulated. Staking, lending, earn products, NFTs and copy
+      trading are often outside a MiCA authorisation, and derivatives fall under other rules. This
+      check runs when the copy names a MiCA licence or authorisation, also mentions one of those
+      products, and never says what is not regulated.
+    source:
+      citation: ESMA Public Statement ESMA35-1872330276-2329 (11 July 2025); Regulation (EU) 2023/1114 (MiCA), Article 66(2)
+      url: https://www.esma.europa.eu/sites/default/files/2025-07/ESMA35-1872330276-2329_-_MiCA_Statement_Access_to_Unregulated_Activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        All marketing communications should indicate clearly if a product and/or service offered by
+        a CASP is regulated or not. Such indication should be clearly visible to clients and
+        prospective clients.
+    when:
+      - '\bMiCA\b'
+      - '\b(?:licen[sc]ed|authori[sz]ed|regulated)\s+(?:as\s+a\s+)?(?:crypto-asset\s+service\s+provider|CASP)\b|\bCASP\s+(?:licen[sc]e|authori[sz]ation)\b'
+      - '\b(?:licen[sc]ed|authori[sz]ed|regulated)\s+(?:by|with)\s+(?:the\s+)?(?:BaFin|AMF|CONSOB|CNMV|AFM|CySEC|MFSA|CSSF|FMA|Central\s+Bank\s+of\s+Ireland|competent\s+authority)\b'
+    alsoWhen:
+      - '\b(?:staking|lending|lend\s+your|earn\s+(?:programmes?|programs?|products?|accounts?)|yield\s+(?:farming|products?|vaults?)|copy[- ]trading|NFTs?|perpetuals?|perps|futures|derivatives|CFDs?|margin\s+trading|leveraged?\s+trading|launchpad|DeFi)\b'
+    requires:
+      - '\bnot\s+(?:regulated|covered|authori[sz]ed|licen[sc]ed|supervised)\b'
+      - '\bunregulated\b'
+      - '\boutside\s+(?:the\s+scope\s+of\s+)?(?:MiCA|our\s+(?:MiCA\s+)?(?:licen[sc]e|authori[sz]ation))\b'
+    fix: >-
+      Next to the products, say clearly which ones are not covered by the firm's MiCA authorisation,
+      in the main text, not only in the terms and conditions.
+    insert: '[Product names] are not regulated under MiCA and are not covered by our MiCA authorisation.'
+
+  - id: eu-mica/compensation-scheme-claim
+    title: Claim that crypto is covered by deposit guarantee or investor compensation
+    plain: 'Don''t say crypto is covered by deposit or investor protection.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      MiCA says crypto-assets are not covered by the EU deposit guarantee schemes, and in most cases
+      not by investor compensation schemes either. White papers must say so, and firms giving advice
+      or managing portfolios must warn clients of it. Saying crypto holdings are covered, or insured up
+      to 100,000 euros, is likely to mislead.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 81(9)(d) and (e), Article 6(5)(e) and Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        (d) where applicable, the crypto-assets are not covered by the investor compensation schemes
+        under Directive 97/9/EC; (e) the crypto-assets are not covered by the deposit guarantee
+        schemes under Directive 2014/49/EU.
+    patterns:
+      - '\b(?:covered|protected|insured|guaranteed)\b[^.\n]{0,50}?\b(?:by|under)\s+(?:the\s+|a\s+|an\s+|any\s+)?(?:(?:EU|national|statutory|government|state)\s+)?(?:deposit\s+(?:guarantee|insurance|protection)(?:\s+schemes?)?|investor\s+compensation(?:\s+schemes?)?|DGS|ICS|compensation\s+schemes?)\b'
+      - '\b(?:insured|protected|covered|guaranteed)\s+up\s+to\s+(?:€\s?|EUR\s?)100[,.\s]?(?:000|k)\b'
+      - '(?:€|EUR\s?)\s?100[,.\s]?(?:000|k)\s+(?:of\s+)?(?:deposit\s+)?(?:protection|insurance|guarantee)\b'
+      - '\b(?:protected|covered|insured)\s+(?:just\s+)?like\s+(?:at\s+)?(?:your\s+|a\s+)?(?:savings(?:\s+account)?|(?:high[- ]street\s+)?bank(?:\s+(?:account|deposits?))?)\b'
+    unless:
+      - "\\bnot\\s+(?:be\\s+)?(?:covered|protected|insured)\\b|\\b(?:isn|aren)(?:'|’)?t\\s+(?:covered|protected|insured)\\b"
+      - '\bno\s+(?:deposit|investor)\s+(?:guarantee|compensation|protection)\b'
+      # Already reported by eu-mica/misleading-advantages on the same line.
+      - '\b(?:coins?|crypto(?:assets?)?|tokens?|funds|money|investments?|portfolio)\s+(?:is|are)\s+(?:fully\s+|100%\s+)?insured\b'
+      - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|tokens?)\s+(?:is|are)\s+(?:always\s+|completely\s+|totally\s+|fully\s+|100%\s+)?(?:safe|protected|secure)\b'
+    fix: >-
+      Remove "{match}". Say instead that crypto-assets are not covered by deposit guarantee schemes
+      or, where this applies, investor compensation schemes.
 
   - id: eu-mica/risk-warning
     title: Crypto promotion with no risk warning
@@ -86,7 +258,7 @@ rules:
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 66(3)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         Crypto-asset service providers shall warn clients of the risks associated with transactions
         in crypto-assets.
@@ -98,10 +270,13 @@ rules:
       - '\b(?:loss|losses)\b'
       - '\bvalue\s+(?:\w+\s+){0,2}(?:can|could|may|might)\s+(?:fall|go\s+down|drop|decrease)'
       - '\b(?:high|significant|substantial|considerable)[- ]risks?\b'
+      - '\bvolatil\w*'
     fix: >-
       Add a plain risk warning near the main claim: crypto-assets are volatile, may not be protected,
       and you could lose all the money you put in.
     insert: 'Crypto-assets are high risk. Their value can go down as well as up, and you could lose all the money you put in.'
+
+  # Article 7: token offers and admissions to trading
 
   - id: eu-mica/not-approved-statement
     title: Token offer or listing without the "not reviewed or approved" statement
@@ -117,7 +292,7 @@ rules:
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(e)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         This crypto-asset marketing communication has not been reviewed or approved by any
         competent authority in any Member State of the European Union. The offeror of the
@@ -131,10 +306,40 @@ rules:
       - '\bwhite\s*paper\b'
     requires:
       - 'has\s+not\s+been\s+reviewed\s+or\s+approved\s+by\s+any\s+competent\s+authority'
+      # A reworded statement is reported by eu-mica/not-approved-wording instead.
+      - '\bnot\s+(?:been\s+)?(?:reviewed\s+or\s+)?approved\s+by\s+any\s+competent\s+authority'
+    # Article 7 does not cover e-money tokens; Article 53 has its own requirements.
+    unless:
+      - '\bredeem\w*\b[^.\n]{0,40}\bat\s+par\b|\be-money\s+tokens?\b|\bright\s+of\s+redemption\b'
     fix: >-
       Add the statement word for word, clearly and prominently. Replace "offeror" with "person seeking
       admission to trading" or "operator of the trading platform" if that is who prepared it.
     insert: 'This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.'
+
+  - id: eu-mica/statement-placement
+    title: The "not reviewed or approved" statement buried at the end
+    plain: 'Move the "not reviewed or approved" statement up.'
+    check: prominence
+    severity: medium
+    kind: placement
+    explanation: >-
+      The statement that no authority has reviewed or approved the marketing must be clear and
+      prominent. This check flags the statement when it first appears in the last 30% of a piece of
+      eight lines or more, where readers are least likely to see it.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(e)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The marketing communications contain the following clear and prominent statement: This
+        crypto-asset marketing communication has not been reviewed or approved by any competent
+        authority in any Member State of the European Union.
+    requires:
+      - 'has\s+not\s+been\s+reviewed\s+or\s+approved\s+by\s+any\s+competent\s+authority'
+    placement:
+      notOnlyInLast: 0.3
+      minLines: 8
+    fix: Move the statement near the top of the piece, in text at least as large as the body copy.
 
   - id: eu-mica/white-paper-details
     title: Token offer or listing without the white paper and contact details
@@ -143,13 +348,14 @@ rules:
     severity: medium
     kind: requires
     explanation: >-
-      Marketing for a token offer or listing must say clearly that a crypto-asset white paper has
-      been published, and give the website of the offeror (or the person seeking admission, or the
-      trading platform) with a phone number and an email address to contact them.
+      Marketing for a token offer or listing, or for an e-money or asset-referenced token, must say
+      clearly that a crypto-asset white paper has been published, and give the website of the
+      offeror, issuer, person seeking admission or trading platform, with a phone number and an email
+      address to contact them.
     source:
-      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(d) and Article 53(1)(d)
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(d), Article 29(1)(d) and Article 53(1)(d)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         The marketing communications clearly state that a crypto-asset white paper has been
         published and clearly indicate the address of the website of the offeror, the person seeking
@@ -160,6 +366,7 @@ rules:
       - '\b(?:now\s+)?(?:listed|listing)\s+(?:on|at)\b'
       - '\blaunch(?:es|ing)?\s+(?:of\s+)?(?:our|the|its)\s+(?:new\s+)?(?:token|coin)\b'
       - '\be-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?\b'
+      - '\basset-referenced\s+tokens?\b'
     requires:
       - 'white\s*paper\s+(?:has\s+been\s+|is\s+)?(?:published|available)'
     fix: >-
@@ -167,30 +374,65 @@ rules:
       number and an email address for the person responsible.
     insert: 'A crypto-asset white paper has been published at [website]. Contact: [phone number], [email address].'
 
+  - id: eu-mica/marketing-before-white-paper
+    title: Token marketing before the white paper is published
+    plain: 'Don''t market the token until the white paper is published.'
+    check: missing-disclosure
+    severity: high
+    explanation: >-
+      Where MiCA requires a crypto-asset white paper, no marketing may go out before it is
+      published. Copy that promotes a sale, listing or launch while saying the white paper is
+      "coming soon" shows the marketing is running early. Market soundings are allowed.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(2), Article 29(6) and Article 53(6)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Where a crypto-asset white paper is required pursuant to Article 4 or 5, no marketing
+        communications shall be disseminated prior to the publication of the crypto-asset white
+        paper.
+    alsoWhen:
+      - '\b(?:token\s+sale|pre-?sale|ICO|IEO|IDO|initial\s+(?:coin|exchange|DEX)\s+offering|public\s+(?:offer|sale)|whitelist|allowlist|allocation|listing|listed|launch(?:es|ing)?|buy|mint|join)\b'
+    patterns:
+      - '\bwhite\s*paper\b[^.\n]{0,30}\b(?:coming\s+soon|(?:will\s+be|to\s+be|is\s+being|being)\s+(?:published|released|shared|made\s+available)|drops?\s+(?:soon|next)|not\s+(?:yet\s+)?(?:published|out|available|ready)|(?:out|available|live)\s+soon|in\s+progress|under\s+(?:review|construction))'
+      - '\b(?:before|ahead\s+of)\s+(?:the|our)\s+white\s*paper\s+(?:is\s+)?(?:published|released|out|drops)\b'
+    fix: >-
+      Hold this marketing until the white paper is published, then say where it can be read. Remove
+      "{match}".
+
+  # E-money tokens and asset-referenced tokens
+
   - id: eu-mica/emt-interest
     title: Interest or rewards offered on a stablecoin
     plain: 'Don''t offer interest or rewards on a stablecoin.'
     check: incentives
     severity: high
     explanation: >-
-      Issuers of e-money tokens, and service providers dealing in them, may not grant interest on
-      them. Any reward linked to how long someone holds the token counts as interest. Euro and dollar
-      stablecoins authorised in the EU are e-money tokens.
+      Issuers of e-money tokens and asset-referenced tokens, and service providers dealing in them,
+      may not grant interest on them. Any reward linked to how long someone holds the token counts as
+      interest. Euro and dollar stablecoins authorised in the EU are e-money tokens.
     source:
-      citation: Regulation (EU) 2023/1114 (MiCA), Article 50(1) to (3)
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 50(1) to (3) and Article 40(1) to (3)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         Crypto-asset service providers shall not grant interest when providing crypto-asset services
         related to e-money tokens. Any remuneration or any other benefit related to the length of
         time during which a holder of an e-money token holds such e-money token shall be treated as
         interest.
     patterns:
-      - '\b(?:earn|get|receive|paid|pays|enjoy)\b[^.\n]{0,50}(?:\d+(?:\.\d+)?\s*%|\b(?:interest|rewards?|yield|APY|APR)\b)[^.\n]{0,50}\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
-      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b[^.\n]{0,50}\b(?:\d+(?:\.\d+)?\s*%\s*(?:APY|APR|a\s+year|interest|rewards?)\b|earns?\s+(?:interest|rewards?|yield)\b)'
+      - '\b(?:earn|get|receive|paid|pays|enjoy)\b[^.\n]{0,50}(?:\d+(?:\.\d+)?\s*%|\b(?:interest|rewards?|yield|APY|APR)\b)[^.\n]{0,50}\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|asset-referenced\s+tokens?)\b'
+      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|asset-referenced\s+tokens?)\b[^.\n]{0,50}\b(?:\d+(?:\.\d+)?\s*%\s*(?:APY|APR|a\s+year|per\s+year|p\.a\.|interest|rewards?|yield)\b|earns?\s+(?:interest|rewards?|yield)\b)'
+      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?|asset-referenced\s+tokens?)\s+(?:savings|yield|earn|interest|rewards?)\s+(?:accounts?|vaults?|programmes?|programs?|products?|wallets?)\b'
+      - '\b(?:USDC|EURC|USDT|stablecoins?)\b[^.\n]{0,50}\b(?:one|two|three|four|five|six|seven|eight|nine|ten)\s+per\s?cent\b'
+      # A token redeemable at par is an e-money token, whatever its name, so these run when the copy says so.
+      - '\b(?:collect|earn|get|receive|enjoy)\s+(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s+(?:a|per|each)\s+(?:year|annum|month)\b'
+      - '\b(?:loyalty|holding|holder)\s+(?:bonus|reward|rate|yield)\b[^.\n]{0,40}(?:\d+(?:\.\d+)?\s*%|per\s+(?:year|annum))|\b\d+(?:\.\d+)?\s*%\s+(?:per\s+year|a\s+year|p\.a\.)\s+in\s+extra\b'
+    alsoWhen:
+      - '\b(?:USDC|EURC|USDT|stablecoins?|e-money\s+tokens?|asset-referenced\s+tokens?)\b|\bredeem\w*\b[^.\n]{0,40}\bat\s+par\b|\bpegged\b'
     fix: >-
-      Remove "{match}" if the token is an e-money token. Rewards tied to how long someone holds it
-      count as interest under MiCA, whoever pays them.
+      Remove "{match}" if the token is an e-money token or asset-referenced token. Rewards tied to how
+      long someone holds it count as interest under MiCA, whoever pays them.
 
   - id: eu-mica/emt-redemption
     title: E-money token marketing without the redemption statement
@@ -204,7 +446,7 @@ rules:
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 53(2)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         Marketing communications shall contain a clear and unambiguous statement that the holders of
         the e-money token have a right of redemption against the issuer at any time and at par value.
@@ -219,6 +461,97 @@ rules:
       and at par value.
     insert: 'Holders of this e-money token have a right of redemption against the issuer at any time and at par value.'
 
+  - id: eu-mica/art-redemption
+    title: Asset-referenced token marketing without the redemption statement
+    plain: 'Say holders can redeem the token from the issuer at any time.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Marketing for an asset-referenced token, a token that tracks a basket of currencies, goods or
+      other assets, must say clearly that holders have a right to redeem it from the issuer at any
+      time.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 29(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Marketing communications shall contain a clear and unambiguous statement that the holders of
+        the asset-referenced token have a right of redemption against the issuer at any time.
+    when:
+      - '\basset-referenced\s+tokens?\b'
+    requires:
+      - 'right\s+of\s+redemption'
+      - 'redeem\b[^.\n]{0,80}\bat\s+any\s+time\b'
+    fix: Add a statement that holders have a right of redemption against the issuer at any time.
+    insert: 'Holders of this asset-referenced token have a right of redemption against the issuer at any time.'
+
+  # Crypto-asset services
+
+  - id: eu-mica/advice-portfolio-warnings
+    title: Crypto advice or portfolio management without the set risk warnings
+    plain: 'Add the risk warnings for crypto advice or managed portfolios.'
+    check: missing-disclosure
+    severity: medium
+    kind: requires
+    explanation: >-
+      Firms that give advice on crypto-assets or manage crypto portfolios must warn clients that
+      values can fluctuate, that they can lose some or all of their money, that the assets may not be
+      liquid, and that they are not covered by deposit guarantee schemes (or, where this applies,
+      investor compensation schemes). This check runs when the copy promotes crypto advice or a
+      managed crypto portfolio and does not cover all four points.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 81(9)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Crypto-asset service providers providing advice on crypto-assets or portfolio management of
+        crypto-assets shall warn clients or prospective clients that: (a) the value of crypto-assets
+        might fluctuate; (b) the crypto-assets might be subject to full or partial losses; (c) the
+        crypto-assets might not be liquid; ... (e) the crypto-assets are not covered by the deposit
+        guarantee schemes under Directive 2014/49/EU.
+    when:
+      - '\b(?:crypto(?:-asset)?|bitcoin|digital\s+asset)\s+(?:portfolio\s+management|advice|advisory|advisers?|advisors?|wealth\s+management)\b'
+      - '\b(?:managed|discretionary)\s+(?:crypto(?:-asset)?|bitcoin|digital\s+asset)\s+(?:portfolios?|accounts?|baskets?|strateg(?:y|ies))\b'
+      - '\bwe\s+(?:manage|invest)\s+your\s+(?:crypto|bitcoin|digital\s+assets)\b'
+    requires:
+      - '^(?=[\s\S]*\b(?:fluctuat\w*|volatil\w*|go\s+down|rise\s+and\s+fall|go\s+up\s+(?:and|or|as\s+well\s+as)\s+down))(?=[\s\S]*\b(?:lose|loss|losses)\b)(?=[\s\S]*\b(?:liquid|illiquid|liquidity|hard\s+to\s+sell)\b)(?=[\s\S]*\bdeposit\s+guarantee)'
+    fix: >-
+      Add a warning that covers all four points: values can go up and down, you could lose some or
+      all of your money, the assets may not be liquid, and they are not covered by deposit guarantee
+      or investor compensation schemes.
+    insert: 'The value of crypto-assets can go up and down, and you could lose some or all of the money you invest. Crypto-assets may not be liquid, so you may not be able to sell when you want. They are not covered by deposit guarantee schemes and, where this applies, not by investor compensation schemes.'
+
+  - id: eu-mica/privacy-coins
+    title: Privacy coin or untraceable trading offered on a platform
+    plain: 'Check privacy coins can be offered on an EU trading platform.'
+    check: restricted-products
+    severity: medium
+    explanation: >-
+      An EU crypto trading platform must not admit to trading crypto-assets with a built-in
+      anonymity function, unless the platform can identify the holders and their transaction
+      history. Marketing that offers privacy coins such as Monero or Zcash, or untraceable trading,
+      suggests it is doing so.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 76(3)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The operating rules of the trading platform for crypto-assets shall prevent the admission to
+        trading of crypto-assets that have an inbuilt anonymisation function unless the holders of
+        those crypto-assets and their transaction history can be identified by the crypto-asset
+        service providers operating a trading platform for crypto-assets.
+    alsoWhen:
+      - '\b(?:trade|trading|buy|sell|swap|list(?:ed|ing)?|exchange|available|deposit|withdraw)\b'
+    patterns:
+      - '\b(?:Monero|XMR|Zcash|ZEC|privacy\s+(?:coins?|tokens?)|anonymity[- ]enhanced\s+(?:coins?|tokens?|crypto\w*))\b'
+      - '\b(?:untraceable|fully\s+anonymous|completely\s+anonymous|100%\s+anonymous)\s+(?:crypto\w*|coins?|tokens?|transactions?|transfers?|payments?|trading)\b'
+    unless:
+      - '\b(?:not|never|no\s+longer)\s+(?:list|offer|support|trade)\w*\b[^.\n]{0,40}\b(?:Monero|XMR|Zcash|ZEC|privacy)'
+    fix: >-
+      Remove "{match}" unless your compliance team has confirmed the platform can identify the
+      holders and their transaction history, and do not present anonymity as a feature.
+
   - id: eu-mica/identify-as-marketing
     title: Influencer post not identified as marketing
     plain: 'Make clear the post is marketing.'
@@ -231,13 +564,245 @@ rules:
     source:
       citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(a) and Article 66(2)
       url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
-      checked: '2026-12-02'
+      checked: '2026-12-04'
       basis: >-
         The marketing communications are clearly identifiable as such.
     contentTypes: [influencer-post]
     when:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|memecoins?|DeFi|staking)\b'
     requires:
-      - '(?:^|\s)#ad\b|\badvert(?:isement)?\b|\bpaid\s+partnership\b|(?:#|\b)sponsored\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
+      - '(?:^|\s)#ad\b|(?<!\bnot\s+(?:an?\s+)?)\badvert(?:isement)?\b|(?<!\bnot\s+(?:a\s+)?)\bpaid\s+(?:partnership|promotion|post|content)\b|(?<!\bnot\s+)(?:#|\b)sponsored\b|(?<!\bnot\s+)\bpromoted\b|\baffiliate\s+link\b|\bmarketing\s+communication\b|\banzeige\b|(?:#|\b)werbung\b|\bpublicit[ée]\b|\bpublicidad\b|\bpubblicit[àa]\b|\breclame\b'
     fix: Label the post clearly as an advert or marketing communication at the start, for example "#ad".
     insert: '#ad'
+
+  # Added after the 2026-12-04 blind review
+
+  - id: eu-mica/status-misstatement
+    title: Regulatory status overstated, for example called a bank
+    plain: 'State your exact licence; do not call yourself a bank.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      A crypto-asset service provider must give fair, clear and not misleading information, and ESMA
+      expects the regulatory status of every product and service to be clear. Calling a crypto firm a
+      "licensed bank", saying it is "supervised like a bank", or that its licence means "you are
+      covered", tells readers they have protections they do not have. If the firm really is a bank,
+      check the claim is exact.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2); ESMA Public Statement ESMA35-1872330276-2329 (11 July 2025)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Crypto-asset service providers shall provide their clients with information that is fair,
+        clear and not misleading, including in marketing communications (Article 66(2)). The
+        regulatory status of the product and/or service is clearly and effectively communicated in
+        all dealings with clients (ESMA statement).
+    patterns:
+      - '\b(?:fully\s+)?licen[sc]ed\s+bank\b|\bregulated\s+(?:as\s+a\s+)?bank(?:\s+custodian)?\b|\bbank\s+custodian\b'
+      - '\b(?:supervised|regulated|protected|treated)\s+(?:exactly\s+|just\s+)?(?:like|as)\s+a\s+(?:high[- ]street\s+)?bank\b'
+      - '\b(?:licen[sc]ed|regulated|authori[sz]ed|registered)\s+(?:by|in|with)\s+(?:every|all|each)\s+(?:EU\s+)?(?:regulators?|countr(?:y|ies)|member\s+states?)\b'
+      - '\b(?:licen[sc](?:e|ed)|regulated|authori[sz](?:ed|ation)|registered)\b[^.\n]{0,60}\bso\s+(?:you(?:\s+are|''re|’re)|your\s+\w+\s+(?:is|are))\s+(?:fully\s+)?(?:covered|insured)\b'
+    unless:
+      - '\bnot\s+a\s+bank\b|\bis\s+not\s+(?:a\s+bank|regulated\s+(?:like|as)\s+a\s+bank)\b'
+    fix: >-
+      Replace "{match}" with the firm's exact status, for example "authorised as a crypto-asset
+      service provider under MiCA by [authority]", and say what that does not cover.
+
+  - id: eu-mica/licence-claim-contradicted
+    title: Licence claimed while the copy says the application is still pending
+    plain: 'Don''t claim a licence you are still waiting for.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      The copy says the firm holds a MiCA licence or is authorised, but elsewhere says its application
+      is pending, under review or only approved in principle. Claiming a status the firm does not yet
+      have misleads readers about the protections they get, and ESMA expects regulatory status to be
+      clear in every communication.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2); ESMA Public Statement ESMA35-1872330276-2329 (11 July 2025)
+      url: https://www.esma.europa.eu/sites/default/files/2025-07/ESMA35-1872330276-2329_-_MiCA_Statement_Access_to_Unregulated_Activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        CASPs should take all necessary measures to ensure that clients and prospective clients are
+        fully aware of the regulatory status of the product/service they are receiving.
+    alsoWhen:
+      - '\b(?:application|licen[sc]e|authori[sz]ation)\b[^.\n]{0,60}\b(?:pending|under\s+review|being\s+reviewed|submitted|in\s+progress|awaiting|not\s+yet\s+(?:granted|approved))\b'
+      - '\bin[- ]principle\s+approval\b|\bnot\s+yet\s+(?:licen[sc]ed|authori[sz]ed|regulated)\b'
+    patterns:
+      - '\b(?:hold|holds|have|has|got|been\s+granted)\s+(?:a\s+|an\s+|our\s+)?(?:full\s+)?(?:MiCA\s+|CASP\s+)?(?:licen[sc]e|authori[sz]ation)\b'
+      - '\b(?:is|are|we(?:''re|’re)|now)\s+(?:a\s+)?(?:fully\s+)?(?:MiCA[- ])?(?:licen[sc]ed|authori[sz]ed|regulated)\b'
+    unless:
+      - '\bnot\s+yet\b|\bapplication\b|\bin[- ]principle\b|\bonce\b|\bapplied\b'
+    fix: >-
+      Remove "{match}" until the authorisation is granted. Until then, say plainly that the
+      application is pending and the firm is not yet authorised.
+
+  - id: eu-mica/white-paper-consistency
+    title: Marketing that points away from, or goes beyond, the white paper
+    plain: 'Keep all key details in the white paper, not elsewhere.'
+    check: missing-disclosure
+    severity: high
+    explanation: >-
+      Token marketing must be consistent with the crypto-asset white paper. Promising features that
+      are "not in the white paper", or sending readers to a chat group for the real details, means
+      the marketing says things the white paper does not.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(c), Article 29(1)(c) and Article 53(1)(c)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The information in the marketing communications is consistent with the information in the
+        crypto-asset white paper, where such crypto-asset white paper is required pursuant to
+        Article 4 or 5.
+    patterns:
+      - '\bnot\s+(?:yet\s+)?(?:in|part\s+of|covered\s+(?:in|by)|mentioned\s+in|included\s+in)\s+(?:the\s+|our\s+)?white\s*paper\b'
+      - '\bwhite\s*paper\b[^.\n]{0,80}\b(?:not\s+in\s+(?:it|there)|isn(?:''|’)t\s+in\s+(?:it|there))\b'
+      - '\b(?:details|info(?:rmation)?|terms|specifics|real\s+(?:story|plan)|alpha)\b[^.\n]{0,40}\b(?:in|on)\s+our\s+(?:private\s+)?(?:Telegram|Discord|WhatsApp|chat|group)\b'
+    fix: >-
+      Remove "{match}". Only market what the white paper says, and update the white paper first if
+      something has changed.
+
+  - id: eu-mica/white-paper-location
+    title: White paper not clearly pointed to
+    plain: 'Say exactly where the white paper is published.'
+    check: missing-disclosure
+    severity: medium
+    explanation: >-
+      Token marketing must clearly state that the white paper has been published and clearly give
+      the website address. "It is somewhere on our site" or "ask support" does neither.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(d)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The marketing communications clearly state that a crypto-asset white paper has been
+        published and clearly indicate the address of the website of the offeror.
+    patterns:
+      - '\bwhite\s*paper\s+is\s+(?:somewhere|hidden|buried|tucked\s+away)\b'
+      - '\bask\s+(?:support|us|our\s+team)\b[^.\n]{0,50}\bwhite\s*paper\b|\bwhite\s*paper\b[^.\n]{0,60}\bask\s+(?:support|us|our\s+team)\b'
+      - '\bwhite\s*paper\s+(?:is\s+)?(?:available\s+)?(?:on|upon)\s+request\b'
+    fix: Replace "{match}" with the exact web address of the published white paper.
+    insert: 'The crypto-asset white paper has been published at [website address].'
+
+  - id: eu-mica/not-approved-wording
+    title: The "not reviewed or approved" statement is reworded
+    plain: 'Use the "not reviewed or approved" statement word for word.'
+    check: missing-disclosure
+    severity: low
+    kind: requires
+    explanation: >-
+      The copy says something close to the set statement, but MiCA gives the exact words: it must say
+      the marketing communication has not been reviewed or approved by any competent authority in any
+      Member State, and that the offeror alone is responsible for it.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(e)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The marketing communications contain the following clear and prominent statement: This
+        crypto-asset marketing communication has not been reviewed or approved by any competent
+        authority in any Member State of the European Union. The offeror of the crypto-asset is
+        solely responsible for the content of this crypto-asset marketing communication.
+    when:
+      - '\bnot\s+(?:been\s+)?(?:reviewed\s+or\s+)?approved\s+by\s+any\s+competent\s+authority'
+    requires:
+      - 'has\s+not\s+been\s+reviewed\s+or\s+approved\s+by\s+any\s+competent\s+authority\s+in\s+any\s+Member\s+State[\s\S]*solely\s+responsible'
+    unless:
+      - '\bredeem\w*\b[^.\n]{0,40}\bat\s+par\b|\be-money\s+tokens?\b|\bright\s+of\s+redemption\b'
+    fix: Replace the reworded line with the exact statement.
+    insert: 'This crypto-asset marketing communication has not been reviewed or approved by any competent authority in any Member State of the European Union. The offeror of the crypto-asset is solely responsible for the content of this crypto-asset marketing communication.'
+
+  - id: eu-mica/denies-marketing
+    title: Paid content that says it is not an ad
+    plain: 'Don''t say a paid post is not an ad.'
+    check: testimonials-endorsements
+    severity: high
+    explanation: >-
+      Crypto-asset marketing must be clearly identifiable as marketing. Saying "not an ad" or "not
+      sponsored", or dropping the sponsor label, hides it.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(a) and Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The marketing communications are clearly identifiable as such (Article 7(1)(a)). Marketing
+        communications, which shall be identified as such (Article 66(2)).
+    patterns:
+      - '\bnot\s+(?:an?\s+)?(?:ad|advert(?:isement)?|sponsored|paid\s+(?:post|partnership|promotion|content))\b'
+      - '#not(?:an)?(?:ad|sponsored)\b|\bno\s+one\s+(?:paid|is\s+paying)\s+me\b'
+      - '\b(?:skip|drop|remove|hide|leave\s+out)\s+the\s+(?:#?ad|sponsor(?:ship|ed)?|paid)\s+(?:tag|label|disclosure|hashtag)\b'
+    fix: >-
+      Remove "{match}". If the post is paid for in any way, label it clearly as an advert at the
+      start, for example "#ad".
+
+  - id: eu-mica/past-results
+    title: Past results presented as proof or as typical
+    plain: 'Don''t present past results as proof or as what users get.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Saying the average user made a set return, or that past performance proves a strategy works,
+      misleads people about the real advantages of a crypto-asset or service. Past results need a
+      source, a period and a clear warning that they do not show future results.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Crypto-asset service providers shall not, deliberately or negligently, mislead a client in
+        relation to the real or perceived advantages of any crypto-assets.
+    patterns:
+      - '\b(?:average|typical)\s+(?:user|client|customer|investor|member|trader|holder)s?\s+(?:made|earned|gained|returned|got|saw|makes|earns|gets)\s+(?:a\s+)?(?:return\s+of\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:our\s+)?(?:users|clients|customers|investors|members|traders|holders)\s+(?:made|earned|gained|got|saw|make|earn)\s+(?:an?\s+(?:average\s+)?(?:of\s+)?)?\d+(?:\.\d+)?\s*%'
+      - '\bpast\s+(?:performance|results?)\s+(?:proves?|shows?\s+(?:it\s+)?works|guarantees?|means\s+(?:it|you)\s+will)\b'
+      - '\b(?:worked|paid\s+off|delivered|won)\s+every\s+(?:single\s+)?time\b|\bnever\s+(?:once\s+)?(?:failed|missed)\b'
+    unless:
+      - '\bsource\b|\bnot\s+(?:a\s+)?(?:reliable\s+)?(?:guide|indicator)\b'
+    fix: >-
+      Remove "{match}", or show the figures with their source and period, next to a warning that
+      past performance is not a reliable guide to the future.
+
+  - id: eu-mica/scarcity-pressure
+    title: Scarcity or deadline used to rush buyers
+    plain: 'Don''t rush buyers with scarcity or "last chance" claims.'
+    check: incentives
+    severity: medium
+    explanation: >-
+      Claims that only a few tokens are left or that the chance is gone for good push people to buy
+      before they understand the risks, and are misleading if supply is not really limited. Token
+      marketing must be fair, clear and not misleading.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(b) and Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The information in the marketing communications is fair, clear and not misleading.
+    patterns:
+      - '\b(?:only|just)\s+(?:a\s+handful|a\s+few|few|\d+)\s+(?:\w+\s+){0,3}(?:left|remaining)\b'
+      - '\bgone\s+for\s+good\b|\b(?:last|final)\s+chance\b|\bselling\s+out\s+fast\b|\bwhile\s+(?:stocks|supplies)\s+last\b'
+      - "\\b(?:the\\s+)?(?:rally|pump|price|train)\\s+(?:will\\s+not|won(?:'|’)t)\\s+wait\\b|\\bbefore\\s+it(?:'|’)?s\\s+too\\s+late\\b|\\bbefore\\s+it\\s+is\\s+too\\s+late\\b"
+    fix: Remove "{match}" unless it is literally true, and give people time to read the white paper and the risks.
+
+  - id: eu-mica/no-fees-contradicted
+    title: '"No fees" claim when other charges apply'
+    plain: 'Don''t say "no fees" if a spread or other charge applies.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      The copy says there are no fees, but also mentions a spread or another charge. A cost hidden in
+      the price is still a cost, so "no fees" is unlikely to be fair, clear and not misleading. MiCA
+      also requires service providers to publish their pricing, costs and fees prominently.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 66(2) and Article 66(4)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        Crypto-asset service providers shall make their policies on pricing, costs and fees publicly
+        available, in a prominent place on their website (Article 66(4)).
+    alsoWhen:
+      - '\bspreads?\b|\bmark[- ]?ups?\b|\b\d+(?:\.\d+)?\s*%\s+(?:fee|charge|commission|spread)\b'
+    patterns:
+      - '\b(?:no|zero)\s+(?:trading\s+)?(?:fees?|charges?|commissions?)\b(?:,?\s+(?:ever|at\s+all|whatsoever))?|\b(?:fee|commission)[- ]free\b'
+    fix: >-
+      Replace "{match}" with the real cost, for example "No trading fee. A spread of up to 1.2%
+      applies", with the spread as prominent as the claim.

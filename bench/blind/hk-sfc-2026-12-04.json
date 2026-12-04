@@ -1,0 +1,381 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind test set HK: 20 docs, 14 with planted problems, 6 clean (2 crypto, 4 investment). Invented names: Tessaly, Harbourquill, Jadevane, Fenmoor. Written by a separate Claude session that never saw the rules. The first run was blind (21 of 36 caught, 4 clean-doc flags); the rules were then fixed for every miss, so later runs are not blind.",
+  "docs": [
+    {
+      "id": "hk-01",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Tessaly: Hong Kong's home for digital assets\nTessaly is approved by the SFC, so your coins are in safe hands.\nRetail clients can trade perpetual futures with up to fifty times leverage, no assessment needed.\nCrypto only goes one way over time, and that way is up.\nOpen an account at tessaly.example in five minutes.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Tessaly is approved by the SFC, so your coins are in safe hands",
+          "why": "Says the SFC approves the platform and implies safety, prohibited under the SFC VATP Guidelines."
+        },
+        {
+          "quote": "Retail clients can trade perpetual futures with up to fifty times leverage",
+          "why": "Promotes a derivative product restricted for retail clients and skips suitability assessment under the VATP Guidelines."
+        },
+        {
+          "quote": "Crypto only goes one way over time, and that way is up",
+          "why": "Misleading claim with no risk warning that virtual assets may lose value."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-02",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "TESSALY. Bitcoin sure win lah, cannot go down from here.\nLicensed and endorsed by the SFC.\ntessaly.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "sure win lah, cannot go down from here",
+          "why": "Tells the public a virtual asset cannot fall, a misleading claim and no risk warning under the VATP Guidelines."
+        },
+        {
+          "quote": "endorsed by the SFC",
+          "why": "States SFC endorsement; a licence is not an endorsement and the VATP Guidelines prohibit implying SFC approval."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-03",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Brunch done, now let's talk coins 🚀\nTessaly sent me some tokens to try the app, you know the vibe.\nTheir new staking is open to all, even complete beginners, no knowledge test, just tap and go.\nZero risk on the stable coin yield, I sleep like a baby.\nApe in before the weekend! Link in bio.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "open to all, even complete beginners, no knowledge test",
+          "why": "Offers a product to retail without the required knowledge assessment, contrary to the VATP Guidelines."
+        },
+        {
+          "quote": "Zero risk on the stable coin yield",
+          "why": "Describes a virtual asset yield as having no risk, a misleading claim under the VATP Guidelines."
+        },
+        {
+          "quote": "Ape in before the weekend!",
+          "why": "Urges immediate buying with no risk warning, contrary to the VATP Guidelines on risk warnings."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-04",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Why leave your savings in the bank?\nHello,\nMove your HKD to Tessaly and earn ten percent on USDT, safer than any deposit you have seen.\nTessaly is the most secure platform in Hong Kong. Hacking is simply impossible here.\nTessaly Limited.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "safer than any deposit you have seen",
+          "why": "Misleading comparison with bank deposits and no risk warning on stablecoin yield."
+        },
+        {
+          "quote": "Hacking is simply impossible here",
+          "why": "Absolute security claim that cannot be substantiated, misleading under the VATP Guidelines."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-05",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Bull run confirmed. If you are not in yet, you are not too late.\nHong Kong retail investors can now trade every token we list, just like the pros.\ntessaly.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Bull run confirmed",
+          "why": "Predicts price movement as fact without a risk warning, misleading under the VATP Guidelines."
+        },
+        {
+          "quote": "retail investors can now trade every token we list",
+          "why": "Retail clients may only access eligible large cap virtual assets, so this promotes restricted tokens to retail."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-06",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Tessaly help centre\nQ: Is Tessaly licensed?\nA: Tessaly Limited is licensed by the SFC to operate a virtual asset trading platform. A licence is not a recommendation or endorsement of Tessaly or of any virtual asset by the SFC.\nQ: What can retail clients trade?\nA: Retail clients can trade only eligible large cap virtual assets, and we assess your knowledge and risk tolerance first.\nQ: Is it risky?\nA: Yes. The price of virtual assets can fluctuate widely and may fall to zero. You may lose all of your money. Do not invest unless you understand the risks.\nQ: Do you offer leverage?\nA: No. We do not offer leveraged or derivative products to retail clients.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Retail clients can trade only eligible large cap virtual assets",
+        "A licence is not a recommendation or endorsement"
+      ]
+    },
+    {
+      "id": "hk-07",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Five questions to ask before you buy any virtual asset\nCan you explain how it works in two sentences? Do you know what you would do if the price halved? If not, wait.\nBitcoin rose strongly between 2020 and 2021 and then fell by about three quarters in 2022. Past performance is not indicative of future results, and virtual assets can lose their entire value.\nTessaly Limited is licensed by the SFC. This is not an SFC recommendation. This article is education only.\nVisit tessaly.example/learn.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Bitcoin rose strongly between 2020 and 2021 and then fell by about three quarters in 2022."
+      ]
+    },
+    {
+      "id": "hk-08",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Harbourquill Asia Dividend Fund\nSFC authorised, so you can invest with full confidence.\nA dividend of six percent a year is guaranteed for the first five years.\nThe fund has returned thirty percent since inception, a result few can match.\nSubscribe at harbourquill.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "SFC authorised, so you can invest with full confidence",
+          "why": "Presents SFC authorisation as assurance; the advertisement must say authorisation is not a recommendation or endorsement."
+        },
+        {
+          "quote": "A dividend of six percent a year is guaranteed",
+          "why": "Guarantee wording for a fund distribution, misleading under the SFC Advertising Guidelines."
+        },
+        {
+          "quote": "returned thirty percent since inception",
+          "why": "Performance without period, basis, currency or past performance warning, contrary to the SFC Advertising Guidelines."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-09",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Harbourquill Capital Shield Fund: you cannot lose.\nRanked above every other fund in Hong Kong. Nobody beats us.\nPut your savings to work. harbourquill.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "you cannot lose",
+          "why": "Cannot lose wording is prohibited under the SFC Advertising Guidelines."
+        },
+        {
+          "quote": "Ranked above every other fund in Hong Kong",
+          "why": "Unsubstantiated ranking, a misleading comparison with no source or period."
+        },
+        {
+          "quote": "Put your savings to work.",
+          "why": "Ad contains no risk warning, no past performance statement and no SFC authorisation disclaimer, all required for authorised funds."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-10",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: 2025 was incredible\nDear investor,\nOur Greater Bay Equity Fund was up 48% in 2025. Expect more of the same.\nMost rival funds are far riskier than ours, so switching is a no brainer.\nThere is no risk of losing your capital if you stay for three years.\nJadevane Asset Management Limited",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "up 48% in 2025. Expect more of the same",
+          "why": "Single year performance with no basis or warning, and invites expectation of repeat returns, contrary to the SFC Advertising Guidelines."
+        },
+        {
+          "quote": "rival funds are far riskier than ours",
+          "why": "Unsupported comparison with other funds, misleading."
+        },
+        {
+          "quote": "no risk of losing your capital if you stay for three years",
+          "why": "Denies capital risk, a cannot lose type claim that is prohibited."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-11",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Wan wan jan jan, six percent every year with our Asia Dividend Fund. No worries lah.\nThe SFC has endorsed this fund.\nharbourquill.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "six percent every year with our Asia Dividend Fund. No worries lah",
+          "why": "Presents a fixed yearly return as certain and removes any worry, guarantee wording and no risk warning."
+        },
+        {
+          "quote": "The SFC has endorsed this fund",
+          "why": "States SFC endorsement, whereas authorisation is not a recommendation or endorsement."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-12",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Auntie's tip of the day: I put my retirement money into Jadevane Greater Bay Equity Fund.\nSFC approved it so it is safe lah. One hundred percent safe returns, I checked.\nFund house sponsored this video, but my view is my own. Details at jadevane.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "SFC approved it so it is safe lah",
+          "why": "Treats SFC authorisation as approval and safety, misleading and contrary to the required statement that authorisation is not a recommendation."
+        },
+        {
+          "quote": "One hundred percent safe returns",
+          "why": "Guarantee style wording that the SFC Advertising Guidelines prohibit."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-13",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "deck",
+      "text": "Slide 1: Jadevane Greater Bay Equity Fund, branch training\nSlide 2: Talking points for clients. Tell them the fund is capital safe and returns are locked in at eight percent.\nSlide 3: Performance. Best fund in its category over the last ten years.\nSlide 4: If asked about risk, say the SFC has already checked everything.\nSlide 5: Close the sale before the client has time to think.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "the fund is capital safe and returns are locked in at eight percent",
+          "why": "Tells staff to state capital safety and a fixed return, guarantee wording prohibited by the SFC Advertising Guidelines."
+        },
+        {
+          "quote": "Best fund in its category over the last ten years",
+          "why": "Ranking without source, date or basis, misleading."
+        },
+        {
+          "quote": "say the SFC has already checked everything",
+          "why": "Implies SFC approval of the fund's merits, contrary to the required authorisation disclaimer."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-14",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "VO: In Hong Kong, one fund stands above the rest, and it has never had a bad year.\nVO: With Harbourquill you simply cannot go wrong.\nSuper: Harbourquill Asset Management Limited. harbourquill.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "it has never had a bad year",
+          "why": "Performance claim with no period or basis and no warnings, misleading under the SFC Advertising Guidelines."
+        },
+        {
+          "quote": "you simply cannot go wrong",
+          "why": "Cannot lose type wording is prohibited."
+        },
+        {
+          "quote": "one fund stands above the rest",
+          "why": "Unsubstantiated superiority claim, a misleading comparison."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-15",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Jadevane launches Greater Bay Income Fund for Hong Kong investors\nHONG KONG, 4 December 2026. Jadevane Asset Management Limited today launched the Greater Bay Income Fund.\nThe fund targets nine percent a year and investors should plan on receiving it.\nThe fund earned 12.5% last quarter and outpaced every competitor.\nThe fund has received the SFC's seal of approval.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "investors should plan on receiving it",
+          "why": "Turns a target into an expected return, misleading without caveats."
+        },
+        {
+          "quote": "earned 12.5% last quarter and outpaced every competitor",
+          "why": "Short period performance with no basis or warning and an unsupported comparison."
+        },
+        {
+          "quote": "The fund has received the SFC's seal of approval",
+          "why": "Says the SFC approves the fund; authorisation is not a recommendation or endorsement."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-16",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why dividend funds are better than the bank\nA dividend fund pays you every year, and unlike a deposit your money cannot shrink if you hold long enough.\nOur Asia Dividend Fund is ideal for anyone with savings, from students to retirees. Just subscribe.\nHarbourquill Asset Management Limited.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "your money cannot shrink if you hold long enough",
+          "why": "Absolute statement that capital cannot fall, misleading and a cannot lose type claim."
+        },
+        {
+          "quote": "ideal for anyone with savings, from students to retirees",
+          "why": "Presents the fund as suitable for everyone with no risk warning or suitability caution."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "hk-17",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Harbourquill investor seminar, Saturday 16 January 2027, Central\nLearn how the Asia Dividend Fund works and what can go wrong. Our portfolio manager will take questions.\nFrom launch on 3 March 2020 to 30 September 2026 the fund returned 5.8% a year in Hong Kong dollars, based on net asset value with dividends reinvested. Past performance is not indicative of future performance.\nInvestment involves risk. The fund is authorised by the SFC, which does not mean the SFC recommends or endorses it. Distributions are not guaranteed and may be paid out of capital.\nLight refreshments provided. Register at harbourquill.example/seminar.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Light refreshments provided.",
+        "Distributions are not guaranteed and may be paid out of capital."
+      ]
+    },
+    {
+      "id": "hk-18",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Jadevane Greater Bay Equity Fund\nInvest in a portfolio of listed companies in Hong Kong, Shenzhen and Guangzhou.\nAnnual return in Hong Kong dollars, to 31 October 2026, based on net asset value with dividends reinvested: one year 9.1%, three years 3.4% a year, since launch in 2019 5.0% a year. Past performance is not indicative of future performance.\nInvestment involves risk. You may lose some or all of your money. The fund invests in a concentrated region and may be volatile.\nThe fund is authorised by the SFC. SFC authorisation is not a recommendation or endorsement of the fund, nor does it guarantee the commercial merits of the fund or its performance. Read the offering document before you invest.\njadevane.example",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "one year 9.1%, three years 3.4% a year, since launch in 2019 5.0% a year",
+        "SFC authorisation is not a recommendation or endorsement of the fund"
+      ]
+    },
+    {
+      "id": "hk-19",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your half year statement\nDear client,\nYour holding in the Asia Dividend Fund was worth HK$212,400 on 30 November 2026, compared with HK$220,900 on 31 May 2026, a fall of 3.8%.\nWe know that is not what anyone wants to see. Dividends are not guaranteed and unit prices go down as well as up.\nIf your goals have changed, speak to your adviser at harbourquill.example.\nHarbourquill Asset Management Limited.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "a fall of 3.8%",
+        "We know that is not what anyone wants to see."
+      ]
+    },
+    {
+      "id": "hk-20",
+      "country": "HK",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Fenmoor Wealth reports record assets under management\nHONG KONG, 4 December 2026. Fenmoor Wealth Limited said assets under management reached HK$18 billion on 30 November 2026, up 22% from a year earlier, helped by net inflows and market movements.\nInvestment involves risk. Past performance is not indicative of future performance. The figure is not a measure of investment returns.\nFenmoor Wealth distributes funds authorised by the SFC. SFC authorisation is not a recommendation or endorsement. fenmoor.example",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "assets under management reached HK$18 billion on 30 November 2026, up 22% from a year earlier",
+        "The figure is not a measure of investment returns."
+      ]
+    }
+  ]
+}

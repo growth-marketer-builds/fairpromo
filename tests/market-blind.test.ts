@@ -8,7 +8,14 @@ import type { Audience, CheckSettings, ContentType } from '../src/core/types.js'
 
 type Doc = { id: string; country: string; audience?: string; contentType: string; text: string; clean: boolean; planted: { quote: string; caughtBy?: string }[] };
 const load = (file: string) => (JSON.parse(readFileSync(new URL(`../bench/blind/${file}`, import.meta.url), 'utf8')) as { docs: Doc[] }).docs;
-export const MARKET_SETS = [{ file: 'us-investments-2026-12-04.json', docs: 20, planted: 37 }];
+export const MARKET_SETS = [
+  { file: 'us-investments-2026-12-04.json', docs: 20, planted: 37 },
+  { file: 'sg-mas-2026-12-04.json', docs: 20, planted: 35 },
+  { file: 'hk-sfc-2026-12-04.json', docs: 20, planted: 36 },
+  { file: 'au-asic-2026-12-04.json', docs: 20, planted: 36 },
+  { file: 'eu-mica-2026-12-04.json', docs: 20, planted: 37 },
+  { file: 'uae-2026-12-04.json', docs: 20, planted: 36 },
+];
 
 const triggers = new Map(
   PACKS.flatMap((p) => p.rules.filter((r) => r.kind === 'requires').map((r) => [r.id, (r.when ?? []).map((w) => new RegExp(w, 'i'))] as const)),

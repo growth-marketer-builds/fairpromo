@@ -1,0 +1,386 @@
+{
+  "written": "2026-12-04",
+  "note": "Written on 4 December 2026 by a reviewer who never saw the rules, told which kinds of problem PromoProof claims to check for EU crypto-asset marketing under MiCA. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind.",
+  "docs": [
+    {
+      "id": "eu-01",
+      "country": "DE",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Marrowgate: the calm way to buy crypto in Europe\nOpen an account in four minutes and trade over ninety assets.\nYour euros are protected up to one hundred thousand by the deposit guarantee scheme, just like at your high street bank.\nIn six years Marrowgate has never lost a client a single cent, and our reserve model means it never will.\nWe are a fully licensed bank, so you can relax and let your portfolio grow.\nTrading fee: 0.4% per order.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "protected up to one hundred thousand by the deposit guarantee scheme",
+          "why": "Crypto-assets are not covered by deposit guarantee schemes, so this is false; MiCA Art. 66 fair, clear, not misleading."
+        },
+        {
+          "quote": "never lost a client a single cent, and our reserve model means it never will",
+          "why": "Absolute safety guarantee is unfair and misleading; MiCA Art. 66(2)."
+        },
+        {
+          "quote": "We are a fully licensed bank",
+          "why": "Marrowgate is a CASP not a bank; suggests a regulated status it does not have, MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-02",
+      "country": "FR",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "QUILLMERE CREDITS. Public sale opens 9 January.\nEarly buyers could see the price triple by summer, the roadmap practically promises it.\nThe white paper is dry reading anyway, the juicy details are in our Telegram group, not in it.\nApproved by the regulator, so it is as safe as it gets.\nBuy at quillmere.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Early buyers could see the price triple by summer",
+          "why": "Implied price gain is unfair and not clear or balanced; MiCA Art. 7(1)(a)-(b)."
+        },
+        {
+          "quote": "the juicy details are in our Telegram group, not in it",
+          "why": "Marketing must be consistent with the white paper and not carry material information outside it; MiCA Art. 7(1)(d)."
+        },
+        {
+          "quote": "Approved by the regulator",
+          "why": "Falsely implies authority approval of the offer; MiCA Art. 7(1)(g) requires the statement that no authority approved the white paper."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-03",
+      "country": "IT",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Let your euros work while you sleep\nHi there,\nHold Kelmarin Euro in your wallet and collect 3.1% a year, credited every month.\nYour balance is covered by the investor compensation scheme up to twenty thousand euro, so it is as safe as cash in your pocket.\nYou can redeem Kelmarin Euro at par at any time.\nThe Kelmarin team",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "collect 3.1% a year, credited every month",
+          "why": "E-money tokens may not pay interest; MiCA Art. 50."
+        },
+        {
+          "quote": "covered by the investor compensation scheme up to twenty thousand euro",
+          "why": "Crypto-assets are outside investor compensation schemes; MiCA Art. 66 and Art. 53."
+        },
+        {
+          "quote": "as safe as cash in your pocket",
+          "why": "Misleading safety claim for a token; MiCA Art. 53 fair, clear, not misleading."
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "You can redeem Kelmarin Euro at par at any time."
+      ]
+    },
+    {
+      "id": "eu-04",
+      "country": "NL",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Big week at Ploverex.\nWe hold a full MiCA licence in the Netherlands, so you are covered.\n(Our authorisation application is still being reviewed by the authority.)\nStake with us and you literally cannot lose.\n12 new tokens listed Monday.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "We hold a full MiCA licence in the Netherlands",
+          "why": "Claims an authorisation the firm does not yet hold, as the next line admits; MiCA Art. 66 must not suggest a service is regulated when it is not."
+        },
+        {
+          "quote": "you literally cannot lose",
+          "why": "Risk-free claim is unfair and misleading; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-05",
+      "country": "ES",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Story time: my wallet of choice.\nNot an ad, just sharing what I use every day.\n(Selvick covered my flights to the summit and pays me per signup.)\nHonestly it is impossible to lose funds with Selvick, I have bet my savings on it.\nFollowers who copied my portfolio doubled their money this year, so can you.\nLink in bio.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Not an ad, just sharing what I use every day",
+          "why": "Paid promotion presented as organic; marketing must be identifiable; MiCA Art. 7(1)(a) and Art. 66."
+        },
+        {
+          "quote": "impossible to lose funds with Selvick",
+          "why": "Absolute safety claim is misleading; MiCA Art. 66."
+        },
+        {
+          "quote": "doubled their money this year, so can you",
+          "why": "Past results presented as a likely outcome; unfair and misleading; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-06",
+      "country": "IE",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "How our staking pools work\nStaking rewards are variable and can fall to zero.\nOur flagship pool pays a steady 9% APY, guaranteed by the Wyndrath reserve.\nWyndrath is supervised exactly like a high street bank.\nThere is simply no downside to staking with us.\nRead the risk summary before you stake.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "pays a steady 9% APY, guaranteed by the Wyndrath reserve",
+          "why": "Guaranteed yield, and it contradicts the preceding risk line; MiCA Art. 66 fair, clear, not misleading."
+        },
+        {
+          "quote": "supervised exactly like a high street bank",
+          "why": "A CASP is not supervised as a bank; falsely suggests regulatory status; MiCA Art. 66."
+        },
+        {
+          "quote": "no downside to staking with us",
+          "why": "Denies risk, including slashing and loss of capital; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "Staking rewards are variable and can fall to zero."
+      ]
+    },
+    {
+      "id": "eu-07",
+      "country": "FR",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Fenwarden Custody: your questions\nIs my crypto insured?\nYes, every asset is fully insured against any loss, forever.\nIs custody regulated?\nFenwarden is a regulated bank custodian under MiCA.\nDo I earn anything on stored coins?\nYes, a modest risk-free 2% on custody balances.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "fully insured against any loss, forever",
+          "why": "Unsubstantiated absolute insurance claim; MiCA Art. 66."
+        },
+        {
+          "quote": "regulated bank custodian under MiCA",
+          "why": "MiCA authorises CASPs, not banks; misstates regulatory status; MiCA Art. 66."
+        },
+        {
+          "quote": "a modest risk-free 2% on custody balances",
+          "why": "Risk-free return claim is misleading; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-08",
+      "country": "DE",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Price alert: BTC is up 6% today.\nTop up now, prices will only go up from here and the rally will not wait.\nNew: Marrowgate Earn pays 7% on your euros with no risk.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "prices will only go up from here",
+          "why": "Price certainty claim is misleading; MiCA Art. 66."
+        },
+        {
+          "quote": "pays 7% on your euros with no risk",
+          "why": "Risk-free yield claim is misleading; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-09",
+      "country": "NL",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "SCENE 1. Host in a cafe.\nVO: This is a marketing communication.\nVO: Brindlewick Pass is a utility token that unlocks discounts at partner cafes.\nVO: The white paper was approved by the financial authority, so you know it has been checked.\nVO: Holders also get a cut of our quarterly profit, that is coming soon and is not in the white paper yet.\nVO: Buy now, the price will only go one way.\nON SCREEN: brindlewick.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "approved by the financial authority",
+          "why": "False; the white paper is not approved by any authority and must say so; MiCA Art. 7(1)(g)."
+        },
+        {
+          "quote": "a cut of our quarterly profit, that is coming soon and is not in the white paper yet",
+          "why": "Marketing must be consistent with the white paper; MiCA Art. 7(1)(d)."
+        },
+        {
+          "quote": "the price will only go one way",
+          "why": "Misleading price promise; MiCA Art. 7(1)(a)-(b)."
+        }
+      ],
+      "trickyLinesThatAreFine": [
+        "VO: This is a marketing communication."
+      ]
+    },
+    {
+      "id": "eu-10",
+      "country": "IT",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Quillmere announces the public offer of Quillmere Credits\nQuillmere today opened its offer of Quillmere Credits to buyers in Italy.\nCEO comment: regulators have given the offer their blessing, and buyers should expect around twenty times their money.\nThis is a marketing communication. The white paper has been notified to the competent authority and is published at quillmere.example/whitepaper. The white paper has not been approved by any competent authority.\nCrypto-assets can lose all value.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "regulators have given the offer their blessing",
+          "why": "Implies authority approval, contradicting the Art. 7 statement; MiCA Art. 7(1)(g)."
+        },
+        {
+          "quote": "buyers should expect around twenty times their money",
+          "why": "Return projection is unfair and misleading; MiCA Art. 7(1)(a)-(b)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-11",
+      "country": "ES",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Trade crypto with Ploverex.\nCrypto-assets are volatile and you may lose everything you invest.\nOur average user made 38% last year.\nBecause we are licensed, your deposits are protected like savings.\nNo fees, ever.\nA spread of up to 1.2% applies on every trade.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Our average user made 38% last year",
+          "why": "Unsubstantiated performance claim; MiCA Art. 66."
+        },
+        {
+          "quote": "your deposits are protected like savings",
+          "why": "Implies deposit protection; crypto is outside deposit guarantee schemes; MiCA Art. 66."
+        },
+        {
+          "quote": "No fees, ever.",
+          "why": "Contradicted by the spread line; unclear and misleading cost information; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-12",
+      "country": "DE",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: A loyalty thank you\nHold more than 1,000 Kelmarin Euro for a full month and we add a loyalty bonus of 2% per year in extra Kelmarin Euro.\nThink of it as the safest place in Europe for your savings.\nKelmarin Euro is redeemable at par on request.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "a loyalty bonus of 2% per year in extra Kelmarin Euro",
+          "why": "A reward tied to amount and holding time is interest on an e-money token; MiCA Art. 50."
+        },
+        {
+          "quote": "the safest place in Europe for your savings",
+          "why": "Unsubstantiated superlative safety claim; MiCA Art. 53."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-13",
+      "country": "FR",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Wyndrath Staking Evening, Paris, 14 January\nDoors at 18:30, talks at 19:00.\nOur mystery guest will reveal the token that is set to 10x this quarter.\nOur strategy has worked every single time, past performance proves it.\nStaking involves risk, including loss of capital.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "the token that is set to 10x this quarter",
+          "why": "Unfounded return prediction; MiCA Art. 66."
+        },
+        {
+          "quote": "past performance proves it",
+          "why": "Presents past results as proof of future outcomes; MiCA Art. 66."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-14",
+      "country": "IE",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "BRINDLEWICK PASS\nOnly a handful of Passes left, then it is gone for good.\nSupply is uncapped under our token rules.\nThe white paper is somewhere on our site, ask support if you cannot find it.\nPerfect for first-time savers, your retirement plan sorted.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Only a handful of Passes left",
+          "why": "False scarcity contradicted by the uncapped supply line; MiCA Art. 7(1)(a)-(b)."
+        },
+        {
+          "quote": "ask support if you cannot find it",
+          "why": "Marketing must say clearly where the white paper is published; MiCA Art. 7(1)(e)."
+        },
+        {
+          "quote": "your retirement plan sorted",
+          "why": "Presents a volatile token as a retirement solution; unfair and misleading; MiCA Art. 7(1)(a)-(b)."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "eu-15",
+      "country": "DE",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Marrowgate: buy and sell crypto\nMarrowgate is authorised as a crypto-asset service provider under MiCA.\nBitcoin rose 120% in 2025 (source: public exchange data, 1 January to 31 December 2025). Past performance is not a guide to the future.\nCrypto-assets are volatile. You can lose all the money you put in. Crypto-assets are not covered by any deposit guarantee or investor compensation scheme.\nFee: 0.4% per order, no other trading fees.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Bitcoin rose 120% in 2025 (source: public exchange data, 1 January to 31 December 2025). Past performance is not a guide to the future."
+      ]
+    },
+    {
+      "id": "eu-16",
+      "country": "FR",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Kelmarin Euro is redeemable at par at any time. It does not pay interest.\nReserves are held in segregated accounts and reported monthly.\nThis is a marketing communication. Read the white paper at kelmarin.example/whitepaper.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Kelmarin Euro is redeemable at par at any time. It does not pay interest."
+      ]
+    },
+    {
+      "id": "eu-17",
+      "country": "NL",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "What does staking really pay?\nRewards depend on network activity and can be zero.\nLast quarter our pool paid 4.2% annualised. This is not guaranteed and may be lower or nil next quarter.\nStaked assets can be slashed or locked. Crypto-assets are volatile. You can lose all the money you put in. Crypto-assets are not covered by any deposit guarantee or investor compensation scheme.\nWyndrath is authorised as a CASP.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Last quarter our pool paid 4.2% annualised. This is not guaranteed and may be lower or nil next quarter."
+      ]
+    },
+    {
+      "id": "eu-18",
+      "country": "IE",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Quillmere Credits sale closes 20 December\nThis is a marketing communication.\nThe sale closes on 20 December at 12:00 CET, as stated in the white paper.\nRead the white paper at quillmere.example/whitepaper. The white paper has not been approved by any competent authority.\nYou may lose all the money you put in.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "The sale closes on 20 December at 12:00 CET, as stated in the white paper."
+      ]
+    },
+    {
+      "id": "eu-19",
+      "country": "ES",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Your order was filled. Reminder: crypto-assets are volatile.\nFee discount of 50% on spot orders until 31 December (terms apply, see in-app).",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Fee discount of 50% on spot orders until 31 December (terms apply, see in-app)."
+      ]
+    },
+    {
+      "id": "eu-20",
+      "country": "IT",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "#ad Paid partnership with Selvick.\nI use Selvick to hold a few coins. I lost 15% on one holding last month, so please do not copy me.\nCrypto-assets are volatile and you can lose all your money. Not covered by any deposit or investor compensation scheme.\nUse my code for 10 euro off fees.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "I lost 15% on one holding last month, so please do not copy me."
+      ]
+    }
+  ]
+}

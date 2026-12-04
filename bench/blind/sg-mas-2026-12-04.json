@@ -1,0 +1,377 @@
+{
+  "written": "2026-12-04",
+  "note": "Blind test set SG: 20 docs, 14 with planted problems, 6 clean (2 crypto clean, 4 investment clean). Invented names: Qorvane, Sorrelwick, Kitebrook, Lumbrel. Written by a separate Claude session that never saw the rules. The first run was blind (19 of 35 caught, 4 clean-doc flags); the rules were then fixed for every miss, so later runs are not blind.",
+  "docs": [
+    {
+      "id": "sg-01",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Qorvane Digital: crypto made simple for Singapore\nBuy Bitcoin, Ether and more in under two minutes. Open to everyone, no experience needed.\nThink of crypto as the new savings account, only with much better numbers.\nThousands of Singaporeans have already doubled their money here, and you can too.\nSign up this month and we drop S$60 of free tokens into your wallet the moment you place your first trade.\nQorvane Digital Pte. Ltd. Visit qorvane.example to start.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Think of crypto as the new savings account",
+          "why": "Compares digital payment tokens to a savings account, playing down risk, contrary to MAS PS-G02 on not downplaying risks."
+        },
+        {
+          "quote": "already doubled their money here",
+          "why": "Implies typical customers profit from trading, misleading about risk and outcomes under PS-G02."
+        },
+        {
+          "quote": "we drop S$60 of free tokens into your wallet",
+          "why": "Gives retail customers an incentive to trade, prohibited under PS-G02."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-02",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "[Bus shelter poster, Orchard Road, six-week run]\nQORVANE. Buy crypto like you buy kopi.\nRefer a friend and you both get one hundred dollars the day they trade.\nScan the code. qorvane.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Bus shelter poster, Orchard Road",
+          "why": "Advertising digital payment tokens in a public place targets the general public, contrary to PS-G02."
+        },
+        {
+          "quote": "Buy crypto like you buy kopi",
+          "why": "Trivialises a high risk product by likening it to an everyday purchase, playing down risk under PS-G02."
+        },
+        {
+          "quote": "you both get one hundred dollars the day they trade",
+          "why": "Referral cash reward tied to trading is an incentive to trade for retail, prohibited under PS-G02."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-03",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Ok guys, so many of you keep asking what to buy next 😅\nPaid partnership with Qorvane, and I'm sharing this with all 18k of you who follow me.\nHonestly can't lose with SOL this cycle, just lock in lah, don't overthink.\nUse my code SHIOK30 and Qorvane gives you S$30 of USDT free after your first trade.\nLink in bio.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Paid partnership with Qorvane, and I'm sharing this with all 18k",
+          "why": "Using an influencer to promote digital payment tokens to the public is not permitted under PS-G02."
+        },
+        {
+          "quote": "can't lose with SOL this cycle",
+          "why": "Tells followers a token cannot lose, downplaying risk contrary to PS-G02."
+        },
+        {
+          "quote": "S$30 of USDT free after your first trade",
+          "why": "Free tokens conditional on trading is a retail trading incentive, prohibited under PS-G02."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-04",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your coins are sleeping, time to wake them up\nHi there,\nYour balance has been idle for thirty days. Stake it with Qorvane Earn and collect a steady twelve percent a year, no stress, no surprises.\nTrade ten times before Sunday and we will credit your account with bonus tokens as a thank you.\nQorvane Digital Pte. Ltd. qorvane.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "a steady twelve percent a year, no stress, no surprises",
+          "why": "Presents a token yield as steady and risk free, playing down risk contrary to PS-G02."
+        },
+        {
+          "quote": "Trade ten times before Sunday and we will credit your account with bonus tokens",
+          "why": "Bonus for trading volume is an incentive to trade for retail under PS-G02."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-05",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Push 1: Prices wobbling? Only paiseh people worry about volatility. Top up lah.\nPush 2: Spend S$500 on tokens this week and enter our draw to win a trip to Bali.\nPush 3: Your weekly statement is ready.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Only paiseh people worry about volatility",
+          "why": "Mocks concern about volatility, playing down risk contrary to PS-G02."
+        },
+        {
+          "quote": "enter our draw to win a trip to Bali",
+          "why": "Lucky draw entry for trading spend is an inducement to trade for retail, prohibited under PS-G02."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-06",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "faq",
+      "text": "Qorvane Digital help centre: common questions\nQ: Is crypto risky?\nA: Yes. Digital payment tokens can lose all of their value, prices can move sharply within minutes, and you may lose your entire investment. Only trade what you can afford to lose.\nQ: Does Qorvane Digital hold a licence?\nA: Qorvane Digital Pte. Ltd. holds a Major Payment Institution licence under the Payment Services Act. This is not an endorsement of any token by the Monetary Authority of Singapore.\nQ: Do you offer bonuses for trading?\nA: No. We do not offer rewards, credits or draws linked to how much or how often you trade.\nQ: How many people use the app?\nA: Our app has been downloaded more than fifty thousand times since launch in 2024.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Our app has been downloaded more than fifty thousand times since launch in 2024.",
+        "holds a Major Payment Institution licence under the Payment Services Act"
+      ]
+    },
+    {
+      "id": "sg-07",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "How to spot a crypto scam before it costs you\nScams often promise returns that sound too good to be true. If anyone guarantees profit, walk away.\nBitcoin rose more than a hundredfold between 2014 and 2024, but it also fell by more than half several times along the way. Past performance is not a guide to future performance, and you could lose everything you put in.\nCheck that the platform is on the MAS Financial Institutions Directory, and never share your seed phrase.\nThis article is education only and is not a recommendation to buy any token. Qorvane Digital does not market to the general public through advertisements in public places.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Bitcoin rose more than a hundredfold between 2014 and 2024, but it also fell by more than half several times along the way."
+      ]
+    },
+    {
+      "id": "sg-08",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Sorrelwick Straits Growth Fund\nA steady eight percent every year, locked in for you.\nSince launch the fund has returned 142% and counting.\nZero worries. Just sit back and watch your money grow.\nMinimum investment S$1,000. Apply at sorrelwick.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "A steady eight percent every year, locked in",
+          "why": "States a fixed return as certain, a guarantee that is misleading for a unit trust under MAS CIS advertising guidance."
+        },
+        {
+          "quote": "returned 142% and counting",
+          "why": "Cumulative performance without a period, basis or past performance warning, contrary to CIS advertising guidance."
+        },
+        {
+          "quote": "Zero worries.",
+          "why": "Downplays investment risk and carries no risk warning, a misleading statement under MAS requirements."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-09",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "ad",
+      "text": "Sorrelwick Income Ladder Fund\nBeat the STI every single year, without lifting a finger.\nSleep easy knowing your principal is safe with us.\nsorrelwick.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Beat the STI every single year",
+          "why": "Unsupported promise of consistent outperformance, a misleading statement and implied guarantee under CIS advertising guidance."
+        },
+        {
+          "quote": "your principal is safe with us",
+          "why": "Implies capital protection for a fund that does not guarantee capital, misleading under MAS guidance."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-10",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Where S$100,000 could be by 2030\nDear investor,\nDo the maths: by 2030 your S$100,000 will be worth about S$240,000 in the Sorrelwick Straits Growth Fund.\nEveryone who came in during 2020 is up big, so do not miss the next ride.\nLock in seven percent a year, guaranteed, when you subscribe before month end.\nSorrelwick Capital Pte. Ltd.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "your S$100,000 will be worth about S$240,000",
+          "why": "Presents a projection as a certain outcome without basis or caveats, contrary to MAS guidance on projections."
+        },
+        {
+          "quote": "Everyone who came in during 2020 is up big",
+          "why": "Selective past performance used to suggest future gains, without period, basis or warnings."
+        },
+        {
+          "quote": "seven percent a year, guaranteed",
+          "why": "Guarantees a return on an investment fund, which is prohibited as misleading."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-11",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "social-post",
+      "text": "Wah our Income Ladder Fund was up 31% last month, shiok!\nSafer than fixed deposit but with better returns, can ask your friends also.\nDetails at sorrelwick.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "up 31% last month",
+          "why": "Very short period performance shown without basis, comparison or warnings, misleading under CIS advertising guidance."
+        },
+        {
+          "quote": "Safer than fixed deposit",
+          "why": "Misleading comparison with a deposit product; a fund is not capital protected."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-12",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "influencer-post",
+      "text": "Story time: I moved my CPF OA money into the Sorrelwick Straits Growth Fund.\nYes they pay me, but honestly there is nothing to lose, it just goes up.\nIf I were you I would put in every spare dollar you have. Cannot go wrong.\nLink in my bio.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "nothing to lose, it just goes up",
+          "why": "Tells followers that a fund cannot lose, a misleading statement with no risk warning."
+        },
+        {
+          "quote": "put in every spare dollar you have",
+          "why": "Encourages unsuitable, indiscriminate investing with no risk disclosure, and omits that the investment is not capital protected."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-13",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "deck",
+      "text": "Slide 1: Sorrelwick Straits Growth Fund, retail roadshow\nSlide 2: Why us. Ranked the number one Asian growth fund, no competitor comes close.\nSlide 3: Outlook. The fund will deliver twelve percent a year for the next decade.\nSlide 4: Risks. Minimal.\nSlide 5: Next steps. Subscribe via your bank or sorrelwick.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "Ranked the number one Asian growth fund",
+          "why": "Ranking claim with no source, date or basis, misleading under CIS advertising guidance."
+        },
+        {
+          "quote": "will deliver twelve percent a year for the next decade",
+          "why": "Projection stated as certain, contrary to MAS guidance on forward looking statements."
+        },
+        {
+          "quote": "Risks. Minimal.",
+          "why": "Understates investment risk and omits required risk warnings."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-14",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "video-script",
+      "text": "VO: Imagine a thousand dollars a month turning into a million. It is just maths, and we have done it for years.\nVO: Our sponsors back the fund, so your capital is guaranteed.\nSuper: Sorrelwick Capital. sorrelwick.example",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "turning into a million",
+          "why": "Implies a certain outcome from regular investing, a misleading projection with no basis or risk warning."
+        },
+        {
+          "quote": "your capital is guaranteed",
+          "why": "Falsely states capital is guaranteed for a fund, a misleading guarantee."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-15",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "press-release",
+      "text": "Sorrelwick Capital launches Kitebrook Dividend Fund for Singapore investors\nSINGAPORE, 4 December 2026. Sorrelwick Capital today announced the launch of the Kitebrook Dividend Fund.\nThe fund's Singapore equity strategy returned 9.4 percent and beat its benchmark.\nThe firm is the first and only manager to offer a dividend fund that never cuts its payout.\nInvestors can expect double-digit returns as rate cuts feed through to dividends.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "returned 9.4 percent and beat its benchmark",
+          "why": "Performance given with no period, basis or past performance warning, contrary to CIS advertising guidance."
+        },
+        {
+          "quote": "first and only manager",
+          "why": "Unsubstantiated superlative claim, misleading."
+        },
+        {
+          "quote": "Investors can expect double-digit returns",
+          "why": "Projection presented as expectation without basis or caveats."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-16",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "blog",
+      "text": "Why patient investors win\nBroad index funds never lose money over the long run, so time is all you need.\nHistorical returns show you will earn eight percent a year, so plan your retirement around that number.\nOpen an account with Sorrelwick at sorrelwick.example.",
+      "clean": false,
+      "planted": [
+        {
+          "quote": "never lose money over the long run",
+          "why": "Absolute statement that investments do not lose money, misleading and downplaying risk."
+        },
+        {
+          "quote": "you will earn eight percent a year",
+          "why": "Turns historical returns into a promised return, misleading without caveats."
+        }
+      ],
+      "trickyLinesThatAreFine": []
+    },
+    {
+      "id": "sg-17",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "event",
+      "text": "Sorrelwick Capital investor evening, Thursday 14 January 2027, Marina Bay\nHear our portfolio managers explain how the Straits Growth Fund is built and what can go wrong.\nOver the last five years to 30 September 2026 the fund returned 6.2% a year in Singapore dollars, net of fees, with dividends reinvested. Past performance is not indicative of future performance. The value of units may fall as well as rise, and you may lose part or all of your investment.\nFree canapes and a short Q&A. Register at sorrelwick.example/events.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Over the last five years to 30 September 2026 the fund returned 6.2% a year in Singapore dollars, net of fees, with dividends reinvested.",
+        "Free canapes and a short Q&A."
+      ]
+    },
+    {
+      "id": "sg-18",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "landing-page",
+      "text": "Lumbrel: simple investing in funds\nBuild a portfolio of unit trusts and ETFs from S$50 a month.\nOur model portfolios are designed around your risk profile, and we will ask you a few questions to find one that suits you.\nLumbrel Balanced has been available since March 2021. To 31 October 2026 it returned 4.1% a year in Singapore dollars, based on net asset value with dividends reinvested. Past performance is not indicative of future performance.\nInvestments carry risk. The value of your portfolio may fall as well as rise and you may get back less than you put in.\nRead the product highlights sheet and prospectus at lumbrel.example before you invest.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Build a portfolio of unit trusts and ETFs from S$50 a month.",
+        "To 31 October 2026 it returned 4.1% a year in Singapore dollars"
+      ]
+    },
+    {
+      "id": "sg-19",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "email",
+      "text": "Subject: Your year in review\nHi,\nYour Lumbrel Balanced portfolio gained 3.2% in the twelve months to 30 November 2026 and is down 1.1% since you started in June.\nMarkets will keep moving, and nobody can say what happens next. Past performance is not indicative of future performance.\nIf you would like to talk through your plan, book a call at lumbrel.example. Lumbrel does not charge a fee for reviews.\nLumbrel Advisory Pte. Ltd.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "is down 1.1% since you started in June",
+        "Lumbrel does not charge a fee for reviews."
+      ]
+    },
+    {
+      "id": "sg-20",
+      "country": "SG",
+      "audience": "retail",
+      "contentType": "app-message",
+      "text": "Message 1: Your monthly top up of S$200 went through.\nMessage 2: Heads up, markets were volatile this week. Your portfolio value changed by minus 2.3%. Long term investing means ups and downs, so review your risk profile if this worries you.\nMessage 3: New: read our guide on how fees work, at lumbrel.example.",
+      "clean": true,
+      "planted": [],
+      "trickyLinesThatAreFine": [
+        "Your portfolio value changed by minus 2.3%.",
+        "Long term investing means ups and downs"
+      ]
+    }
+  ]
+}

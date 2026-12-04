@@ -4,13 +4,18 @@ regulator: Singapore, Monetary Authority of Singapore (MAS)
 jurisdictions: [SG]
 products: [investments]
 description: >-
-  Checks for marketing in Singapore. For crypto (digital payment tokens), MAS guidelines PS-G02
-  bar marketing to the general public through public ads and influencers, bar playing down the
-  risks, and MAS has barred incentives to trade for retail customers. For capital markets
-  products such as funds and shares, the Securities and Futures (Licensing and Conduct of Business)
-  Regulations set a statement every product advertisement must carry, and ban ads that suggest
-  profit without risk, an unbacked guarantee or past performance without a warning. Pattern checks
-  only catch wording. They cannot tell whether a firm is licensed or which product rules apply.
+  Checks marketing copy for Singapore against what MAS has written down. For funds, shares, bonds
+  and other capital markets products: the statement that MAS has not reviewed the advertisement,
+  the past performance statement, no profit without risk, no deposit comparisons, no guarantee
+  without a named guarantor, the warning when principal back at maturity is not guaranteed, no
+  "capital protected" fund names, no claims that MAS approved the firm, no charts or tools sold as
+  telling you when to buy or sell, and no "free" reports with strings attached. For digital
+  advertising (from 25 March 2026): each post must stand on its own, and paid creators must say
+  they are paid and whether they are licensed. For crypto (digital payment tokens): no public ads
+  or paid creators, no playing down the risks, no incentives, leverage or credit card funding for
+  retail customers, no public crypto ATMs and no selling crypto derivatives as safer than the
+  tokens. Pattern checks only catch wording. They cannot tell whether a firm is licensed, whether
+  an advertisement was approved before it went out, or check font sizes, legibility and jargon.
 
 rules:
   # Digital payment tokens (crypto)
@@ -23,26 +28,58 @@ rules:
     products: [crypto]
     kind: reminder
     explanation: >-
-      MAS expects crypto (digital payment token) service providers not to market their services to
-      the general public in Singapore, for example on public transport, public websites, social
-      media, broadcast and print media, and not through third parties such as social media
-      influencers. They may promote their services on their own website, app and official social
-      media accounts, without playing down the risks.
+      MAS expects crypto (digital payment token) service providers not to promote their services to
+      the general public in Singapore, for example on public transport, third party websites, social
+      media platforms, broadcast and print media, and not through third parties such as social
+      media influencers. They may promote their services on their own website, app and official
+      social media accounts, without playing down the risks.
     source:
       citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraphs 2.1 to 2.3
       url: https://www.mas.gov.sg/regulation/guidelines/ps-g02-guidelines-on-provision-of-digital-payment-token-services-to-the-public
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        DPT service providers should not engage in marketing or advertising of DPT services in
-        public areas in Singapore, such as through advertisements on public transport, public
-        websites, social media platforms, broadcast and print media, and should not engage third
-        parties, such as social media influencers or third-party websites, to promote their services.
+        DPT service providers should not ... promote their DPT services in public areas in Singapore
+        or through any other media directed at the general public in Singapore (2.1). DPT service
+        providers should also not engage third parties, such as social media influencers or
+        third-party websites, to promote their DPT services to the general public in Singapore (2.3).
     contentTypes: [influencer-post, ad]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|stak(?:e|ing)|coins?|USDT|USDC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
     fix: >-
       Keep crypto marketing for Singapore on your own website, app and official social media
       accounts. Do not run it as a public ad or through a paid creator.
+
+  - id: sg-mas/dpt-third-party-promotion
+    title: Crypto service promoted through a creator, affiliate or joint campaign
+    plain: 'Don''t pay creators or partners to promote crypto services.'
+    check: testimonials-endorsements
+    severity: high
+    products: [crypto]
+    explanation: >-
+      MAS expects crypto service providers not to use third parties, such as social media
+      influencers or other websites, to promote their services to the public in Singapore. This
+      includes joint promotional campaigns to sign up new customers. Ad labels, creator codes and
+      "in partnership with" lines show the copy is that kind of promotion.
+    source:
+      citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraph 2.3
+      url: https://www.mas.gov.sg/regulation/guidelines/ps-g02-guidelines-on-provision-of-digital-payment-token-services-to-the-public
+      checked: '2026-12-04'
+      basis: >-
+        DPT service providers should also not engage third parties, such as social media influencers
+        or third-party websites, to promote their DPT services to the general public in Singapore.
+        This includes joint promotional campaigns to solicit new customers.
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|stak(?:e|ing)|coins?|USDT|USDC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
+    patterns:
+      - '(?:^|\s)#(?:ad|sponsored|paidpartnership|partner)\b'
+      - '\bpaid\s+partnership\b'
+      - "\\buse\\s+(?:my|our)\\s+(?:referral\\s+|promo\\s+|creator\\s+|affiliate\\s+)?(?:code|link)\\b"
+      - '\b(?:my|our)\s+(?:referral|affiliate|creator)\s+(?:code|link)\b'
+      - '\b(?:joint|co-?branded|partner)\s+(?:promotion|campaign|giveaway|offer)s?\b'
+      - '\bin\s+(?:partnership|collaboration)\s+with\b'
+    fix: >-
+      Remove "{match}" and do not run this through a creator, affiliate or partner. A crypto firm
+      may promote itself only on its own website, app and official social media accounts.
 
   - id: sg-mas/dpt-trivialise-risk
     title: Crypto marketing that plays down the risks
@@ -54,28 +91,40 @@ rules:
       Even on their own channels, crypto service providers must not trivialise the risks of trading
       crypto in a way that contradicts the risk warnings they are required to give.
     source:
-      citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraph 2.2
+      citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraphs 2.1 and 2.2
       url: https://www.mas.gov.sg/regulation/guidelines/ps-g02-guidelines-on-provision-of-digital-payment-token-services-to-the-public
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        DPT service providers may promote their services on their own corporate website, mobile
-        applications, or official social media accounts, but must not trivialise the risks of
-        trading in DPTs in a manner that is inconsistent with or contradicts the risk disclosures
-        under the PS Act.
+        DPT service providers should not portray the trading of DPTs in a manner that trivialises the
+        high risks of trading in DPTs (2.1). DPT service providers may promote their services on their
+        own corporate website, mobile applications, or official social media accounts, but must not
+        trivialise the risks of trading in DPTs in a manner that is inconsistent with or contradicts
+        the risk disclosures under the PS Act (2.2).
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|stak(?:e|ing)|coins?|USDT|USDC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
     patterns:
       - '\brisk[- ]free\b'
-      - '\b(?:no|zero|low)[- ]risk\b'
-      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
-      - '\b(?:only|always)\s+(?:ever\s+)?(?:goes?|go|went)\s+up\b'
+      - '\b(?:no|zero|low|minimal|little)[- ]risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+never|can\\s+never|never)\\s+lose\\b"
+      - '\b(?:only|always)\s+(?:ever\s+)?(?:goes?|go|went)\s+up\b|\b(?:can|will)\s+only\s+go\s+up\b|\bnever\s+(?:goes?|go)\s+down\b|\bnumber\s+go\s+up\b'
       - '\bas\s+safe\s+as\s+(?:a\s+)?(?:bank|cash|savings|deposits?)\b'
-      - '\b(?:100%|completely|totally|fully)\s+(?:safe|secure)\b'
-      - '\b(?:get\s+rich|easy\s+money|no[- ]brainer)\b'
-      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|profits?|gains?|yield|APY|rewards?)\b'
-      - '\b(?:returns?|income|profits?|gains?|yield|APY|rewards?|payouts?|dividends?)\b[^.\n]{0,25}\bguaranteed\b'
+      - '\b(?:100%|completely|totally|fully|perfectly)\s+(?:safe|secure)\b'
+      - '\b(?:get(?:ting)?\s+rich(?:\s+quick)?|eas(?:y|iest)\s+money|free\s+money|no[- ]brainer|sure\s+thing|safe\s+bet|can(?:''|’)?t\s+go\s+wrong)\b'
+      - '\bto\s+the\s+moon\b'
+      - '\b(?:crypto|bitcoin|BTC|tokens?|coins?|DPTs?)\b[^.\n]{0,30}\b(?:the\s+new|like\s+a|as\s+good\s+as\s+a|better\s+than\s+a)\s+(?:bank\s+|savings\s+|fixed\s+)?(?:savings\s+account|bank\s+account|deposit|fixed\s+deposit)\b'
+      - '\b(?:buy|trade|buying|trading)\s+(?:crypto|bitcoin|BTC|tokens?|coins?)\s+(?:is\s+)?(?:as\s+(?:easy|simple)\s+as|like\s+(?:you\s+)?(?:buy(?:ing)?|order(?:ing)?|get(?:ting)?))\b'
+      - '\b(?:doubled|tripled|quadrupled|10x(?:ed)?)\s+(?:their|your|my|our)\s+(?:money|investments?|savings|stack|portfolio)\b'
+      - '\b(?:everyone|everybody|all\s+(?:our\s+)?(?:users|investors|customers|clients))\s+who\s+(?:came\s+in|bought|invested|joined|got\s+in)\b[^.\n]{0,40}\b(?:is|are|has|have)\s+(?:up|made|profited|doubled|in\s+profit)\b'
+      - '\b(?:steady|stable|reliable|consistent|fixed)\s+(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '\bno\s+(?:stress|surprises|worries)\b|\bzero\s+(?:stress|worries)\b|\bworry[- ]free\b|\bsleep\s+(?:easy|like\s+a\s+baby|soundly)\b'
+      - '\bonly\s+(?:[\w-]+\s+){0,2}(?:people|investors|traders|ones|noobs|newbies)\s+(?:worry|care|panic|stress|fuss)\b'
+      - "\\bdon(?:'|’)?t\\s+(?:worry|stress|sweat|panic)\\s+(?:about\\s+)?(?:the\\s+)?(?:volatility|dips?|risks?|crash(?:es)?|price\\s+swings|the\\s+price)\\b"
+      - '\b(?:sure\s+(?:win|thing|bet)|cannot\s+go\s+wrong|nothing\s+to\s+lose|no\s+downside)\b'
+      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|profits?|gains?|yields?|APY|APR|rewards?)\b'
+      - '\b(?:returns?|income|profits?|gains?|yields?|APY|rewards?|payouts?|dividends?)\b[^.\n]{0,25}\bguaranteed\b'
     unless:
-      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|safe|low[- ]risk)\\b"
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|safe|low[- ]risk|guaranteed)\\b"
+      - '\b(?:no|nothing)\s+(?:is\s+)?guarantee'
     fix: Remove "{match}". Crypto prices can fall sharply, and the copy must not suggest otherwise.
 
   - id: sg-mas/dpt-incentives
@@ -85,27 +134,109 @@ rules:
     severity: high
     products: [crypto]
     explanation: >-
-      MAS has barred crypto service providers from offering retail customers incentives, in money or
-      otherwise, that are meant to entice them to trade, such as sign-up, referral and trading
-      rewards.
+      MAS requires crypto service providers to discourage speculation by retail customers, including
+      by not offering any incentives to trade, such as sign-up, referral and trading rewards.
     source:
-      citation: MAS Response to Feedback on Proposed Regulatory Measures for DPT Services (Part 2), November 2023, paragraph 2.24; MAS Guidelines on Consumer Protection Measures by DPT Service Providers (PS-G03)
+      citation: MAS media release "MAS Strengthens Regulatory Measures for Digital Payment Token Services", 23 November 2023
       url: https://www.mas.gov.sg/news/media-releases/2023/mas-strengthens-regulatory-measures-for-digital-payment-token-services
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        DPTSPs should not offer incentives, monetary or otherwise, to prospective and existing retail
-        customers. This restriction will broadly apply to sign-up incentives, referral incentives
-        and trading incentives that have an intent to entice consumers to trade in DPTs.
+        DPT service providers should discourage cryptocurrency speculation by retail customers by:
+        ... Not offering any incentives to trade in cryptocurrencies;
     audiences: [retail]
     when:
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|staking)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|stak(?:e|ing)|coins?|USDT|USDC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
     patterns:
-      - '\b(?:sign[- ]up|welcome|joining|deposit|trading|referral|first[- ]trade)\s+(?:bonus|reward|gift|credit|cashback)s?\b'
-      - '\b(?:get|earn|receive|claim|win)\s+(?:S?\$|USD\s?|SGD\s?)?\d[\d,.]*\s*(?:SGD|USD|USDT|USDC)?\s+(?:in\s+)?(?:free\s+)?(?:BTC|bitcoin|ETH|crypto|USDT|USDC|bonus)\b'
-      - '\bfree\s+(?:crypto|bitcoin|BTC|ETH|coins?|tokens?|trades?)\b'
-      - '\b(?:refer\s+a\s+friend|learn\s+and\s+earn|deposit\s+match(?:ing)?|cashback\s+on\s+(?:your\s+)?(?:first\s+)?trade)\b'
-      - '\bzero[- ]fee\s+(?:trading\s+)?(?:bonus|offer)\b'
+      - '\b(?:sign[- ]?up|welcome|joining|new[- ]user|deposit|trading|referral|first[- ]trade)\s+(?:bonus(?:es)?|rewards?|gifts?|credits?|cash\s?back|vouchers?|perks?)\b'
+      - '\b(?:get|earn|receive|claim|win|bag|score)\s+(?:up\s+to\s+)?(?:S?\$|US\$|USD\s?|SGD\s?)?(?:\d[\d,.]*|five|ten|twenty|fifty|a\s+hundred|one\s+hundred)\s*(?:dollars?|SGD|USD|USDT|USDC)?\s+(?:worth\s+of\s+|in\s+)?(?:free\s+)?(?:BTC|bitcoin|ETH|ether|crypto|USDT|USDC|tokens?|coins?|bonus)\b'
+      - '\bfree\s+(?:crypto|bitcoin|BTC|ETH|coins?|tokens?|trades?|USDT|USDC)\b'
+      - '\b(?:refer[- ]a[- ]friend|learn[- ](?:and|&|to)[- ]earn|deposit\s+match(?:ing)?|cash\s?back\s+on\s+(?:your\s+)?(?:first\s+)?trades?|trading\s+competition|airdrops?\s+for\s+new\s+users)\b'
+      - '\b(?:zero|no)[- ]fee\s+(?:trading\s+)?(?:bonus|offer|promo(?:tion)?)\b'
+      - '\b(?:lucky\s+draw|giveaway)\b'
+      - '\bbonus\s+(?:tokens?|coins?|crypto|USDT|USDC|BTC|bitcoin|ETH|credits?)\b'
+      - '\b(?:enter|entry\s+(?:in|into)|chance\s+to\s+win|go\s+into)\b[^.\n]{0,30}\b(?:draws?|giveaways?|contests?|competitions?|sweepstakes?|raffles?)\b'
+      - '\bwin\s+(?:an?\s+)?(?:\w+\s+){0,2}(?:trip|iPhone|car|holiday|prizes?|cash|vouchers?|watch|laptop)\b'
+      - '\byou\s+both\s+(?:get|earn|receive)\b'
+      - '\b(?:of|worth\s+of)\s+(?:USDT|USDC|BTC|bitcoin|ETH|crypto|tokens?|coins?)\s+(?:for\s+)?free\b'
+      - "\\b(?:trade|spend|deposit|top\\s+up|buy)\\s+(?:\\w+\\s+){0,4}(?:and|to)\\s+(?:we(?:'|’)ll|we\\s+will)\\s+(?:credit|give|send|drop|reward)\\b"
+    unless:
+      - "\\b(?:do|does|will)\\s+not\\s+offer\\b|\\bwe\\s+don(?:'|’)?t\\s+offer\\b"
     fix: Remove "{match}". Crypto firms in Singapore may not offer retail customers rewards to sign up, refer or trade.
+
+  - id: sg-mas/dpt-leverage-credit
+    title: Crypto leverage, margin, financing or credit card funding offered to retail customers
+    plain: 'Don''t offer retail customers crypto leverage or credit card funding.'
+    check: restricted-products
+    severity: high
+    products: [crypto]
+    explanation: >-
+      MAS requires crypto service providers not to give retail customers financing, margin or
+      leverage, and not to accept payment by locally issued credit cards.
+    source:
+      citation: MAS media release "MAS Strengthens Regulatory Measures for Digital Payment Token Services", 23 November 2023
+      url: https://www.mas.gov.sg/news/media-releases/2023/mas-strengthens-regulatory-measures-for-digital-payment-token-services
+      checked: '2026-12-04'
+      basis: >-
+        DPT service providers should discourage cryptocurrency speculation by retail customers by:
+        ... Not providing financing, margin or leverage transactions; Not accepting locally issued
+        credit card payments;
+    audiences: [retail]
+    when:
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|digital\s+payment\s+tokens?|DPTs?|bitcoin|BTC|ethereum|ETH|solana|SOL|altcoins?|stablecoins?|memecoins?|DeFi|stak(?:e|ing)|coins?|USDT|USDC|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\b'
+    patterns:
+      - '\b(?:up\s+to\s+)?\d{1,3}\s?x\s+leverage\b|\bleverage\s+(?:of\s+)?(?:up\s+to\s+)?\d{1,3}\s?x\b'
+      - '\b(?:leveraged|margin)\s+(?:trading|trades|positions?|accounts?)\b|\btrade\s+on\s+margin\b'
+      - '\b(?:buy|pay|fund|top\s+up|deposit)\b[^.\n]{0,40}\b(?:with|by|using)\s+(?:your\s+|a\s+)?credit\s+cards?\b'
+      - '\b(?:crypto|bitcoin|BTC)[- ]backed\s+loans?\b|\bborrow\s+to\s+(?:buy|trade)\b'
+    unless:
+      - '\bnot\s+(?:available|offered)\s+to\s+retail\b|\bno\s+(?:leverage|margin)\b'
+    fix: Remove "{match}". Retail customers in Singapore cannot be offered crypto leverage, margin, financing or credit card funding.
+
+  - id: sg-mas/dpt-atm
+    title: Crypto ATM in a public place
+    plain: 'Don''t promote crypto ATMs in public places.'
+    check: restricted-products
+    severity: high
+    products: [crypto]
+    explanation: >-
+      MAS treats crypto ATMs in public areas as a form of promotion to the public, because easy
+      access can lead people to trade on impulse without thinking about the risks.
+    source:
+      citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraph 3.1
+      url: https://www.mas.gov.sg/regulation/guidelines/ps-g02-guidelines-on-provision-of-digital-payment-token-services-to-the-public
+      checked: '2026-12-04'
+      basis: >-
+        Providing in-person access to DPT services in public areas through the use of automated
+        teller machines ("ATMs") is a form of promotion of DPT services to the public. DPT service
+        providers should not provide physical ATMs in public areas in Singapore to facilitate public
+        access to their DPT services.
+    patterns:
+      - '\b(?:crypto(?:currency)?|bitcoin|BTC|DPT|digital\s+payment\s+token|coin)\s+(?:ATMs?|kiosks?|vending\s+machines?|teller\s+machines?)\b'
+      - '\bATMs?\b[^.\n]{0,40}\b(?:buy|sell|cash\s+out)\s+(?:crypto|bitcoin|BTC|ETH)\b'
+    fix: Remove "{match}". Crypto firms should not offer or promote physical ATMs in public areas in Singapore.
+
+  - id: sg-mas/dpt-derivatives-less-risky
+    title: Crypto derivatives sold as safer than, or an easy alternative to, crypto
+    plain: 'Don''t say crypto derivatives are safer than crypto.'
+    check: promissory-language
+    severity: high
+    products: [crypto]
+    explanation: >-
+      MAS expects firms not to promote crypto derivatives to the public as a convenient unregulated
+      alternative to trading crypto, and not to suggest they are less risky than the tokens.
+    source:
+      citation: MAS Guidelines on Provision of Digital Payment Token Services to the Public (PS-G02), paragraph 4.2
+      url: https://www.mas.gov.sg/regulation/guidelines/ps-g02-guidelines-on-provision-of-digital-payment-token-services-to-the-public
+      checked: '2026-12-04'
+      basis: >-
+        DPT service providers should not promote PTDs to the public as a convenient unregulated
+        alternative to trading in DPTs. DPT service providers should not mislead the public that
+        PTDs are less risky than DPTs.
+    patterns:
+      - '\b(?:futures|perps|perpetuals?|derivatives|CFDs?|options|swaps)\b[^.\n]{0,50}\b(?:less\s+risky|safer|lower[- ]risk|less\s+risk|without\s+the\s+risk)\b'
+      - '\b(?:less\s+risky|safer|lower[- ]risk)\s+(?:than\s+(?:buying|holding|owning)\s+)?(?:\w+\s+){0,3}(?:futures|perps|perpetuals?|derivatives|CFDs?)\b'
+      - '\b(?:without|no\s+need\s+to)\s+(?:owning|own|holding|hold)\s+(?:the\s+)?(?:coins?|crypto|bitcoin|tokens?)\b[^.\n]{0,40}\b(?:easier|simpler|safer|hassle)\b'
+    fix: Remove "{match}". Crypto derivatives carry at least the risks of the tokens they track, and often more.
 
   # Capital markets products
 
@@ -113,63 +244,235 @@ rules:
     title: Product advertisement without the MAS "not reviewed" statement
     plain: 'Add the statement that MAS has not reviewed this advertisement.'
     check: missing-disclosure
-    severity: medium
+    severity: low
     kind: requires
     explanation: >-
       An advertisement for a capital markets product, such as a fund, shares or bonds, must carry a
-      set statement that it has not been reviewed by the Monetary Authority of Singapore.
+      set statement that it has not been reviewed by the Monetary Authority of Singapore. This is
+      marked low because PromoProof cannot tell whether a piece counts as a product advertisement or
+      falls under an exemption, and it skips statements and updates sent to existing clients.
     source:
       citation: Securities and Futures (Licensing and Conduct of Business) Regulations, regulation 46(2)(f)
-      url: https://sso.agc.gov.sg/SL/SFA2001-RG10
-      checked: '2026-12-03'
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=pr46-
+      checked: '2026-12-04'
       basis: >-
         The product advertisement contains the following statement: "This advertisement has not
         been reviewed by the Monetary Authority of Singapore."
     audiences: [retail]
     when:
-      - '\b(?:unit\s+trusts?|funds?|ETFs?|shares|stocks|bonds?|REITs?|structured\s+(?:notes?|products?)|portfolios?)\b'
+      - '\b(?:unit\s+trusts?|funds?|ETFs?|shares|stocks|bonds?|REITs?|structured\s+(?:notes?|products?|deposits?))\b'
+    unlessAnywhere:
+      - '\byour\s+(?:\w+\s+){0,2}(?:portfolio|holding|account)\s+(?:value\s+)?(?:gained|grew|fell|rose|changed|was\s+worth|is\s+(?:down|up))\b|\byour\s+(?:monthly\s+|half[- ]year(?:ly)?\s+|annual\s+)?(?:statement|year\s+in\s+review)\b'
     requires:
       - 'has\s+not\s+been\s+reviewed\s+by\s+the\s+Monetary\s+Authority\s+of\s+Singapore'
     fix: Add the statement word for word.
     insert: 'This advertisement has not been reviewed by the Monetary Authority of Singapore.'
     alsoCheck: The statement is required for advertisements of capital markets products. If this piece only promotes a crypto service or a bank deposit, it may not apply.
 
+  - id: sg-mas/mas-approval-claim
+    title: Claim that MAS approved or endorsed the firm or product
+    plain: 'Don''t say MAS approved or endorsed you.'
+    check: promissory-language
+    severity: high
+    products: [investments, crypto]
+    explanation: >-
+      A capital markets services licence holder must not say or imply that MAS has approved its
+      abilities or qualifications. Saying that the firm holds a licence is allowed. MAS also requires
+      product advertisements to say MAS has not reviewed them, so "MAS approved" contradicts that.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, regulation 46A(1) and (2)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=pr46A-
+      checked: '2026-12-04'
+      basis: >-
+        The holder of a capital markets services licence shall not represent or imply or knowingly
+        permit to be represented or implied in any manner to any person that the holder's abilities
+        or qualifications have in any respect been approved by the Authority. Paragraph (1) does not
+        apply to a statement that a person is holding a capital markets services licence.
+    patterns:
+      - '\bMAS[- ](?:approved|endorsed|certified|backed|accredited|recommended|vetted)\b'
+      - '\b(?:approved|endorsed|certified|backed|vetted|recommended|guaranteed)\s+by\s+(?:the\s+)?(?:MAS|Monetary\s+Authority\s+of\s+Singapore)\b'
+      - '\b(?:the\s+)?(?:MAS|Monetary\s+Authority\s+of\s+Singapore)\s+(?:has\s+)?(?:approved|endorsed|certified|vetted|recommends?)\s+(?:us|our|this|the\s+(?:fund|product|app|platform))\b'
+      - '\b(?:MAS|Monetary\s+Authority\s+of\s+Singapore)(?:(?:''|’)s)?\s+(?:seal\s+of\s+)?(?:approval|endorsement|stamp\s+of\s+approval)\b'
+    unless:
+      - '\b(?:not|never)\s+(?:been\s+)?(?:approved|endorsed|reviewed|recommended)\b'
+      - '\bhas\s+not\s+been\s+reviewed\b'
+    fix: >-
+      Remove "{match}". You may say that the firm holds a capital markets services licence from
+      MAS, but not that MAS approved the firm, its people or its products.
+
   - id: sg-mas/no-risk-guarantee
-    title: Profit without risk, or a guarantee with no guarantor named
+    title: Profit without risk, a deposit comparison, or a guarantee with no guarantor named
     plain: 'Don''t suggest profit without risk or a guarantee with no guarantor.'
     check: promissory-language
     severity: high
     products: [investments, crypto]
     explanation: >-
       A product advertisement does not give a fair and balanced view if it gives the impression that
-      investors can profit without risk, compares the product to a deposit, or says the principal or the return is guaranteed without
-      naming the guarantor and saying there is no assurance the guarantor can pay.
+      investors can profit without risk, suggests the product is like a deposit, suggests the risk
+      of losing the principal is low or nil when it is not guaranteed, or says the principal or the
+      return is guaranteed without naming the guarantor and saying there is no assurance the
+      guarantor can pay.
     source:
       citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 2(c), (e), (f) and (g)
       url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
-        A product advertisement that gives the impression that an investor can profit from investing
-        in the capital markets products without any risk; or that represents the principal or the
-        rate of return as guaranteed but does not state the name of the guarantor or that there is
-        no assurance the guarantor will be able to fulfil its obligations.
+        (e) a product advertisement that gives the impression that an investor can profit from
+        investing in the capital markets products without any risk; (f) a product advertisement that
+        suggests that the nature of the capital markets products is, or is comparable to, a deposit;
+        (g) ... suggests that any of the following risks is low or nil: (i) the risk of the holder of
+        the capital markets products losing the holder's principal sum invested.
     patterns:
       - '\brisk[- ]free\b'
-      - '\b(?:no|zero)\s+risk\b'
-      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t)\\s+lose\\b"
-      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yield|payouts?|capital|principal)\b'
-      - '\b(?:returns?|income|profits?|gains?|yield|APY|rewards?|payouts?|dividends?)\b[^.\n]{0,25}\bguaranteed\b'
-      - '\b(?:capital|principal|returns?|income)\s+(?:is\s+|are\s+)?(?:fully\s+|100%\s+)?(?:guaranteed|protected|safe)\b'
-      - '\b(?:as\s+safe\s+as|just\s+like|works\s+like|no\s+different\s+from)\s+(?:a\s+)?(?:bank\s+|fixed\s+)?(?:deposits?|savings\s+accounts?)\b'
+      - '\b(?:no|zero|nil)\s+risk\b'
+      - "\\b(?:can(?:'|’)?t|cannot|won(?:'|’)?t|will\\s+never|can\\s+never)\\s+lose\\b"
+      - '\b(?:no|zero|nil|little|minimal|almost\s+no|virtually\s+no)\s+(?:risk|chance)\s+of\s+(?:losing|loss|any\s+loss)\b'
+      - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yields?|payouts?|capital|principal)\b'
+      - '\b(?:returns?|income|profits?|gains?|yields?|APY|rewards?|payouts?|dividends?)\b[^.\n]{0,25}\bguaranteed\b'
+      - '\b(?:capital|principal|returns?|income)\s+(?:is\s+|are\s+)?(?:fully\s+|100%\s+)?guaranteed\b'
+      - '\b(?:capital|principal|money|savings)\s+(?:is|are|stays|remains)\s+(?:always\s+|fully\s+|100%\s+)?(?:protected|safe|secure)\b'
+      - '\b(?:as\s+safe\s+as|just\s+like|works\s+like|no\s+different\s+from|similar\s+to|the\s+same\s+as)\s+(?:a\s+|your\s+)?(?:bank\s+|fixed\s+|time\s+)?(?:deposits?|savings\s+accounts?)\b'
+      - '\b(?:fixed[- ]deposit|deposit)[- ]like\b|\b(?:FD|fixed[- ]deposit)\s+alternative\b'
+      - '\b(?:safer|more\s+secure|better)\s+than\s+(?:a\s+|any\s+|your\s+)?(?:bank\s+|fixed\s+|time\s+)?(?:deposits?|savings\s+accounts?)\b'
+      - '\bnothing\s+to\s+lose\b|\bno\s+downside\b|\bcan(?:not|(?:''|’)?t)\s+go\s+wrong\b|\bsure\s+(?:win|thing|bet)\b'
+      - '\bnever\s+(?:lose|loses|lost)\s+(?:money|value)\b|\bnever\s+(?:goes?|go|went)\s+down\b|\b(?:it|prices?|units?|the\s+fund)\s+(?:just|only)\s+(?:goes?|keeps?\s+going)\s+up\b'
+      - '\b(?:zero|no)\s+(?:worries|stress)\b|\bworry[- ]free\b|\bsleep\s+easy\b'
+      - '\brisks?\W{1,3}(?:are\s+|is\s+)?(?:minimal|negligible|nil|none|non-?existent|tiny)\b|\b(?:minimal|negligible)\s+risks?\b'
     unless:
       - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)[A-Z]'
       - '\bguarantor\b'
       - '\b(?:not|never|no)\s+(?:a\s+|any\s+)?guarantee'
-      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?risk[- ]free\\b"
+      - "\\b(?:not|never|isn(?:'|’)?t|aren(?:'|’)?t)\\s+(?:a\\s+|an\\s+)?(?:risk[- ]free|guaranteed|(?:like\\s+)?a\\s+(?:bank\\s+|fixed\\s+)?deposit)\\b"
     skipIfFound: [sg-mas/dpt-trivialise-risk]
     fix: >-
       Remove "{match}", or name the guarantor and add that there is no assurance it will be able to
       meet its obligations under the guarantee.
+
+  - id: sg-mas/promised-outcome
+    title: Return or outcome presented as steady, locked in or certain
+    plain: 'Don''t present a return or outcome as certain.'
+    check: performance-claims
+    severity: high
+    explanation: >-
+      Where returns are not guaranteed, a product advertisement must not suggest the risk of missing
+      the stated, targeted or expected return is low or nil. A "steady" yearly figure, a return
+      "locked in", a projection stated as what will happen, or past gains held up as what you will
+      get all do that, and none can be justified by the facts.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraphs 1(c) and 2(g)(ii)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        (1)(c) a product advertisement that contains information that cannot be justified based on the
+        facts known to the person who disseminated or published the product advertisement; (2)(g) an
+        advertisement ... of which the return of the principal sum invested ... or the rate of return
+        ... is not guaranteed, but suggests that any of the following risks is low or nil: (ii) the
+        risk of the holder of the capital markets products not achieving the stated, targeted or
+        expected rate of return.
+    patterns:
+      - '\b(?:steady|stable|reliable|consistent|fixed|assured)\s+(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)\s+(?:a|per|each|every)\s+(?:single\s+)?(?:year|annum|month)\s*,?\s*(?:guaranteed|assured|locked\s+in|no\s+matter\s+what|for\s+sure)\b'
+      - '(?<![-\d.])(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)\s+(?:every|each)\s+(?:single\s+)?(?:year|month)\b'
+      - '\block(?:ed|s)?\s+in\s+(?:at\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)|\breturns?\s+(?:are\s+|is\s+)?locked\s+in\b|\blocked\s+in\s+for\s+you\b'
+      - '\bwill\s+(?:deliver|earn|return|pay|make|give)\s+(?:you\s+)?(?:about\s+|around\s+|at\s+least\s+|over\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '\byou\s+will\s+(?:earn|make|get|receive)\s+(?:about\s+|around\s+|at\s+least\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?\s+per\s?cent|double[- ]digit)'
+      - '\b(?:can|should|will)\s+expect\s+(?:[\w-]+\s+){0,3}(?:returns?|gains?|growth|income)\b'
+      - '\b(?:expect|bank\s+on|count\s+on)\s+more\s+of\s+the\s+same\b|\blook\s+forward\s+to\s+similar\s+(?:results|returns)\b|\bplan\s+(?:on|around)\s+(?:receiving|that\s+(?:number|return))\b'
+      - '\bwill\s+be\s+worth\s+(?:about\s+|around\s+|at\s+least\s+|over\s+)?(?:S?\$|US\$)\s?\d'
+      - '\b(?:turn(?:s|ed|ing)?|grow(?:s|ing)?)\s+(?:it\s+|that\s+)?into\s+(?:a\s+|half\s+a\s+)?(?:million|fortune)\b'
+      - '\bwatch\s+(?:your|the)\s+(?:money|balance|savings|investment|wealth)\s+grow\b'
+      - '\b(?:doubled|tripled)\s+(?:their|your|my|our)\s+(?:money|investments?|savings)\b'
+      - '\b(?:everyone|everybody|all\s+(?:our\s+)?(?:investors|clients|customers))\s+who\s+(?:came\s+in|bought|invested|joined|got\s+in)\b[^.\n]{0,40}\b(?:is|are|has|have)\s+(?:up|made|profited|doubled|in\s+profit)\b'
+    unless:
+      - '\b(?:not|never)\s+(?:guaranteed|assured|certain)\b|\bmay\s+not\s+(?:be\s+)?(?:achieved|met|reached|happen)\b'
+    fix: >-
+      Remove "{match}". Show actual past performance with the required statement, and say plainly
+      that returns can vary and are not guaranteed.
+
+  - id: sg-mas/unjustified-claims
+    title: Ranking, superlative or "always beats" claim that cannot be backed up
+    plain: 'Only make ranking or "best" claims you can back up.'
+    check: comparisons-rankings
+    severity: medium
+    explanation: >-
+      A product advertisement is false or misleading if it contains information that cannot be
+      justified on the facts. "Beats the index every year", "first and only", "number one" and
+      "never cuts its payout" need evidence, a source and a date, and absolute claims about the
+      future usually cannot be justified at all.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 1(c) and (e)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        (c) a product advertisement that contains information that cannot be justified based on the
+        facts known to the person who disseminated or published the product advertisement; (e) a
+        product advertisement that contains any exaggerated statement which is calculated to exploit
+        an individual's lack of experience and knowledge.
+    patterns:
+      - '\b(?:beat|beats|outperform(?:s)?)\s+(?:the\s+)?(?:\w+\s+){0,2}(?:STI|index|market|benchmark|banks?)\s+(?:every|each)\s+(?:single\s+)?(?:year|month|time)\b'
+      - '\balways\s+(?:beats?|outperforms?)\b'
+      - '\bnever\s+(?:had\s+a\s+)?(?:bad|losing|down|negative)\s+(?:month|quarter|year|decade)\b|\bnever\s+cuts?\s+(?:its\s+|the\s+)?(?:payout|dividend|distribution)s?\b'
+      - '\b(?:the\s+)?first\s+and\s+only\b|\bno\s+(?:competitor|rival|one|other\s+fund)\s+comes\s+close\b|\bnobody\s+beats\s+us\b'
+      - '\b(?:ranked|rated|voted)\s+(?:as\s+)?(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|top|best)\b'
+      - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,3}(?:fund|manager|platform|app)\b'
+    unless:
+      - '^(?=.*\b(?:19|20)\d{2}\b)(?=.*\b(?:source|according\s+to|by|from)\b)'
+    fix: >-
+      Remove "{match}", or back it with a named source and date. Do not make absolute claims about
+      future performance or payouts.
+
+  - id: sg-mas/principal-back-not-guaranteed
+    title: Product aims to return the principal at maturity without saying this is not guaranteed
+    plain: 'Say plainly that getting your money back is not guaranteed.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      If a product is built to return the full principal at maturity but that return is not
+      unconditionally guaranteed, the advertisement must say so clearly.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 2(b)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        Where the return of the full principal sum invested at maturity is not unconditionally
+        guaranteed, and the product advertisement does not contain a statement which clearly
+        highlights the fact that the return of the full principal sum invested at maturity is not
+        unconditionally guaranteed.
+    when:
+      - '\b(?:return|returns|repay|repays|get\s+back|receive)\s+(?:of\s+)?(?:your\s+|the\s+)?(?:full\s+|entire\s+|100%\s+(?:of\s+(?:your\s+)?)?)?(?:principal|capital|initial\s+investment|amount\s+invested)\b[^.\n]{0,30}\bat\s+maturity\b'
+      - '\b(?:100%|full)\s+(?:principal|capital)\s+(?:back|return(?:ed)?|repayment)\b[^.\n]{0,30}\bmaturity\b'
+    requires:
+      - '\bnot\s+(?:unconditionally\s+)?guaranteed\b'
+    unless:
+      - '\bguarantor\b'
+    fix: Add a clear statement next to the claim.
+    insert: 'The return of your full principal at maturity is not unconditionally guaranteed.'
+    alsoCheck: If the return of principal really is guaranteed, name the guarantor instead and say there is no assurance it can meet the guarantee.
+
+  - id: sg-mas/capital-protected-name
+    title: Fund called "capital protected" or "principal protected"
+    plain: 'Don''t call a fund capital or principal protected.'
+    check: promissory-language
+    severity: high
+    explanation: >-
+      MAS bars the terms "capital protected" and "principal protected", and any form of them, from
+      the name and description of a collective investment scheme.
+    source:
+      citation: MAS Code on Collective Investment Schemes, Chapter 4, paragraph 4.1(d)
+      url: https://www.mas.gov.sg/regulation/codes/code-on-collective-investment-schemes
+      checked: '2026-12-04'
+      basis: >-
+        The use of the following terms, or any other derivative or form of such terms, in a scheme's
+        name and description is prohibited: i) "capital protected"; and ii) "principal protected".
+    when:
+      - '\b(?:funds?|unit\s+trusts?|schemes?|ETFs?|sub-?funds?)\b'
+    patterns:
+      - '\b(?:capital|principal)[- ](?:protected|protection|preserv(?:ed|ation)|secured)\b'
+    unless:
+      - '\bnot\s+(?:a\s+)?(?:capital|principal)[- ](?:protected|protection)\b'
+      - '\bno\s+(?:capital|principal)[- ]protection\b'
+    fix: Remove "{match}" from the fund's name and description.
 
   - id: sg-mas/past-performance
     title: Past performance without saying it is historical and not indicative
@@ -183,17 +486,156 @@ rules:
     source:
       citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 2(d)
       url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
-      checked: '2026-12-03'
+      checked: '2026-12-04'
       basis: >-
         A product advertisement that contains historical information on the capital markets
         products but does not contain a statement that the information presented is historical
         information and that the past performance is not indicative of its future performance.
     when:
-      - '\b(?:returned|grew|grown|gained|rose|up|outperformed|delivered|achieved|earned|yielded)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual\s+)?(?:return\s+of\s+)?)?\d+(?:\.\d+)?\s*%'
-      - '\b\d+(?:\.\d+)?\s*%\s+(?:return|growth|gain|rise)\s+(?:in|over|since|last)\b'
-      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*%'
+      - '\b(?:returned|grew|grown|gained|rose|risen|up|outperformed|delivered|achieved|earned|yielded|generated|posted|clocked)\s+(?:by\s+|over\s+|an?\s+(?:average\s+)?(?:annual(?:i[sz]ed)?\s+)?(?:return\s+of\s+)?)?(?:(?:more\s+than|over|nearly|almost|around|about)\s+)?(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent)|(?:five|six|seven|eight|nine|ten|eleven|twelve|fifteen|twenty|thirty|fifty)\s+per\s?cent)'
+      - '\b\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:return|growth|gain|rise)s?\s+(?:in|over|since|last|year[- ]to[- ]date)\b'
+      - '\b(?:last|past|previous)\s+(?:\d+|five|three|ten|one|two)\s+years?\b.{0,40}\d+(?:\.\d+)?\s*(?:%|per\s?cent)'
+      - '\b(?:up|down)\s+\d+(?:\.\d+)?\s*%\s+(?:year[- ]to[- ]date|YTD|since\s+launch|since\s+inception)\b'
+      - '\b(?:has|have|had)\s+(?:more\s+than\s+)?(?:doubled|tripled)\s+(?:in\s+value\s+)?(?:since|over|in)\b'
       - '\btrack\s+record\b'
     requires:
       - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?(?:indicative|an?\s+(?:reliable\s+)?(?:indicator|guide))'
     fix: Add the statement next to the figures.
     insert: 'The information shown is historical. Past performance is not indicative of future performance.'
+
+  - id: sg-mas/chart-tool-limits
+    title: Chart, signal or tool sold as telling you what or when to buy or sell
+    plain: 'Show the limits of any tool that says when to buy or sell.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      A product advertisement that says a graph, chart, formula or other device can show which
+      products to buy or sell, or when, is false or misleading unless it prominently discloses the
+      limits and difficulties of using it.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 1(g)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        A product advertisement that contains or refers to any graph, chart, formula or other device
+        and represents directly or indirectly, that the graph, chart, formula or device can, in and
+        of itself, be used to determine which capital markets products to buy or sell, or when to
+        buy or sell, but does not prominently disclose the limitations.
+    patterns:
+      - '\b(?:signals?|indicators?|charts?|formulas?|algorithms?|algos?|tools?|models?|screeners?|bots?|system)\b[^.\n]{0,40}\b(?:tells?|shows?|tell|show|lets?\s+you\s+know|knows?|predicts?|spots?)\s+(?:you\s+)?(?:exactly\s+)?(?:when|what|which\s+(?:\w+\s+)?)\s*to\s+(?:buy|sell|trade|get\s+in|get\s+out)\b'
+      - '\b(?:never\s+miss|catch|time)\s+(?:the\s+)?(?:perfect|right|exact|best)\s+(?:entry|exit|time|moment)\b'
+    unless:
+      - '\blimitations?\b|\bcannot\s+predict\b|\bno\s+tool\s+can\b'
+    fix: >-
+      Next to "{match}", say plainly what the tool cannot do and that it cannot by itself tell
+      anyone what or when to buy or sell. Or remove the claim.
+
+  - id: sg-mas/free-report-conditions
+    title: Report, analysis or service called "free" when conditions may apply
+    plain: 'Only call a report or service free if no strings are attached.'
+    check: incentives
+    severity: medium
+    explanation: >-
+      A product advertisement is false or misleading if it says a report, analysis or other service
+      is free when it is not in fact given in full without any condition or obligation, such as
+      opening an account or making a trade.
+    source:
+      citation: Securities and Futures (Licensing and Conduct of Business) Regulations, Fourth Schedule, paragraph 1(h)
+      url: https://sso.agc.gov.sg/SL/SFA2001-RG10?ProvIds=Sc4-
+      checked: '2026-12-04'
+      basis: >-
+        A product advertisement that contains any statement to the effect that any report, analysis
+        or other service will be furnished free or without charge, and such report, analysis or
+        service is not in fact or will not in fact be furnished in its entirety without any condition
+        or obligation.
+    patterns:
+      - '\bfree\s+(?:\w+\s+)?(?:reports?|analysis|research|stock\s+picks|trading\s+signals|signals|portfolio\s+(?:review|health\s+check|analysis)|consultations?|market\s+outlook)\b'
+      - '\b(?:reports?|analysis|research|stock\s+picks|signals|portfolio\s+reviews?)\s+(?:for\s+free|free\s+of\s+charge|at\s+no\s+(?:cost|charge))\b'
+    unless:
+      - '\bno\s+(?:strings|conditions|obligations?|sign[- ]?up\s+needed|account\s+needed)\b|\bwithout\s+(?:any\s+)?(?:condition|obligation)s?\b'
+    fix: >-
+      Make sure "{match}" is given in full with no condition, such as opening an account or
+      trading, and say so. If a condition applies, remove "free" and state the condition.
+    alsoCheck: PromoProof cannot see the offer terms. Check that nothing has to be bought, opened or signed to get it.
+
+  # Digital advertising (MAS FSG-03, effective 25 March 2026)
+
+  - id: sg-mas/post-relies-elsewhere
+    title: Post leaves risks or conditions to a link, the comments or another post
+    plain: 'Put the key risks in the post itself.'
+    check: prominence
+    severity: medium
+    products: []
+    explanation: >-
+      MAS expects each digital advertisement not to mislead when seen on its own. A post should not
+      rely on a link, the comments or another post to balance it or correct it, and short formats
+      are no reason to drop the key risks.
+    source:
+      citation: MAS Guidelines on Standards of Conduct for Digital Advertising Activities (FSG-03), paragraph 5.4
+      url: https://www.mas.gov.sg/-/media/mas/regulations-and-financial-stability/regulations-guidance-and-licensing/financial-advisers/guidelines/guidelines-on-standards-of-conduct-for-digital-advertising-activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        Financial institutions should ensure that each advertisement is not misleading when viewed on
+        its own. Each post on digital media should not rely on information presented elsewhere to
+        clarify misleading aspects or provide balance to its content.
+    patterns:
+      - '\b(?:terms|T&Cs|T\s*&\s*Cs|conditions|risks?|risk\s+warnings?|fees|disclaimers?|details\s+on\s+(?:the\s+)?risks?)\s+(?:and\s+\w+\s+)?(?:are\s+)?(?:in|at|on)\s+(?:the\s+|my\s+|our\s+)?(?:link\s+in\s+(?:my\s+|our\s+)?bio|bio|comments|first\s+comment|next\s+(?:post|slide|story)|pinned\s+(?:comment|post))\b'
+      - '\b(?:see|check|read)\s+(?:the\s+|my\s+|our\s+)?(?:link\s+in\s+(?:my\s+|our\s+)?bio|bio|comments|pinned\s+comment|next\s+(?:post|slide|story))\s+for\s+(?:the\s+)?(?:full\s+)?(?:terms|T&Cs|risks?|risk\s+warnings?|fees|conditions|disclaimers?)\b'
+      - '\bswipe\s+(?:up|right|to\s+the\s+end)\s+for\s+(?:the\s+)?(?:risks?|terms|T&Cs|disclaimers?)\b'
+    fix: >-
+      Put the key risks and conditions in the post itself, next to the claim, and use "{match}"
+      only for extra detail.
+
+  - id: sg-mas/influencer-paid-disclosure
+    title: Creator post without a clear sponsorship or payment disclosure
+    plain: 'Say clearly that the creator is paid by the firm.'
+    check: testimonials-endorsements
+    severity: high
+    products: []
+    kind: requires
+    explanation: >-
+      When a creator or other external marketer posts an advertisement for a financial institution,
+      MAS expects clear and conspicuous disclosure of the sponsorship, payment or commercial
+      relationship and any conflict of interest.
+    source:
+      citation: MAS Guidelines on Standards of Conduct for Digital Advertising Activities (FSG-03), Example 2.1(e)
+      url: https://www.mas.gov.sg/-/media/mas/regulations-and-financial-stability/regulations-guidance-and-licensing/financial-advisers/guidelines/guidelines-on-standards-of-conduct-for-digital-advertising-activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        For advertisements disseminated by external digital marketers, there are clear and
+        conspicuous disclosures of sponsorship, remuneration or commercial arrangements or
+        relationships with the external marketers and any conflicts of interests arising from these
+        arrangements or relationships.
+    contentTypes: [influencer-post]
+    requires:
+      - '(?:^|\s)#(?:ad|sponsored|paidpartnership)\b|\b(?:advert(?:isement)?|paid\s+partnership|sponsored\s+(?:by|post|content)|paid\s+(?:by|promotion)|in\s+(?:paid\s+)?partnership\s+with|affiliate\s+link|I\s+(?:am|get|was)\s+paid)\b'
+    fix: Add a clear line at the start saying the post is sponsored and by whom.
+    insert: '#ad Sponsored by [firm name]. I am paid for this post.'
+    insertFirst: true
+
+  - id: sg-mas/influencer-licence-status
+    title: Creator post that does not say whether the creator is licensed
+    plain: 'Say whether the creator is licensed to give financial advice.'
+    check: testimonials-endorsements
+    severity: medium
+    products: []
+    kind: requires
+    explanation: >-
+      When an individual creator promotes a financial institution's products, MAS expects a clear
+      and prominent statement of whether the creator is licensed to provide regulated financial
+      services, for example whether they are an appointed representative.
+    source:
+      citation: MAS Guidelines on Standards of Conduct for Digital Advertising Activities (FSG-03), Example 2.1(f)
+      url: https://www.mas.gov.sg/-/media/mas/regulations-and-financial-stability/regulations-guidance-and-licensing/financial-advisers/guidelines/guidelines-on-standards-of-conduct-for-digital-advertising-activities.pdf
+      checked: '2026-12-04'
+      basis: >-
+        For advertisements disseminated by external digital marketers who are individuals (such as
+        influencers/finfluencers) who promote financial institutions' products and services, there
+        are clear and prominent disclosures on whether the individuals are licensed to provide
+        regulated financial services.
+    contentTypes: [influencer-post]
+    requires:
+      - '\b(?:not\s+(?:a\s+)?)?licensed\s+(?:to|by|financial|as)\b|\bunlicensed\b|\bappointed\s+representative\b|\bnot\s+a\s+(?:licensed\s+|registered\s+)?(?:financial\s+)?(?:adviser|advisor|representative)\b'
+    fix: Add a line saying whether you are licensed to give financial advice.
+    insert: 'I am not licensed to provide financial advice and this is not a recommendation.'
+    alsoCheck: If the creator is an appointed representative, say so and name the firm instead.
