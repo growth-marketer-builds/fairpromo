@@ -1,7 +1,7 @@
 {
-  "date": "2026-12-03",
+  "date": "2026-12-04",
   "engine": "rules only",
-  "documents": 51,
+  "documents": 56,
   "packs": {
     "ai-and-advertising-claims": {
       "planted": 5,
@@ -71,6 +71,14 @@
       "planted": 51,
       "caught": 51,
       "findings": 51,
+      "falseAlarms": 0,
+      "cleanDocs": 6,
+      "cleanWithHigh": 0
+    },
+    "uk-fca-credit": {
+      "planted": 8,
+      "caught": 8,
+      "findings": 8,
       "falseAlarms": 0,
       "cleanDocs": 6,
       "cleanWithHigh": 0

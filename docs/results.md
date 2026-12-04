@@ -51,6 +51,22 @@ The test set numbers above did not change. The first try at product detection mi
 problems in the test set, because "stacking SOL", "$KORA" and "virtual asset" were not read as
 crypto. Tickers and those words are now read, and all four are caught again.
 
+## Run 15, 4 December 2026: UK and US credit rules
+
+Two new packs: 18 UK rules from the FCA's consumer credit sourcebook (CONC 3), with one from its
+mortgage rules (MCOB 3A), and 6 US rules from Regulation Z (12 CFR 1026.24), each read against the
+official text on 4 December. They cover credit
+"regardless of status", the representative example and APR, the high-cost short-term credit warning,
+lower monthly repayments, buy now pay later risks, US trigger terms and rates stated as an annual
+percentage rate. Mortgages, US credit card ads and US state lending laws are not covered yet, and the
+page says so.
+
+The rules were tuned on two sets of credit ads, 16 and then 20, each written by a reviewer who never
+saw the rules ([first set](../bench/blind/credit-2026-12-04.json),
+[second set](../bench/blind/credit-2026-12-04-b.json)). Every miss was fixed, and both sets now run
+as regression tests on every change, so they are not blind any more. A fresh blind set the rules
+have never seen is the real measure, and its result will be published here.
+
 ## Run 14, 4 December 2026: fresh copy from three new marketers
 
 Three pieces were written the way a marketer would, without looking at the rules first: a UK crypto
@@ -62,8 +78,8 @@ was not read as past performance in the UK, and "beating the market" was not rea
 in the US. All five are now caught, with tests, and "our lower-risk portfolio holds more bonds"
 still passes. The test set numbers above did not change.
 
-The buy now, pay later post came back clean because PromoProof does not check credit promotions.
-That is now said on the page when copy looks like credit, and credit rules are on the roadmap.
+The buy now, pay later post came back clean because PromoProof did not check credit promotions then.
+Credit rules were added the same day: see run 15.
 
 ## Run 13, 3 December 2026: the Canadian mutual fund warning and more formats
 

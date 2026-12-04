@@ -1,0 +1,309 @@
+{
+ "written": "2026-12-04",
+ "docs": [
+  {
+   "id": "uk-01",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Need cash this week? Quorvane Loans has you covered.\n\nBorrow from £1,000 to £25,000 over 1 to 7 years. Rates from just 5.9% APR.\n\nGet a decision in 60 seconds and have the money in your account today. Pre-approved offers for everyone who applies, so why wait?\n\nApply in minutes on the Quorvane app.\n\nQuorvane Loans is a trading name of Quorvane Finance Ltd. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rates from just 5.9% APR",
+     "problem": "Rate and APR shown with no representative example and not described as representative",
+     "rule": "CONC 3.5.5R / CONC 3.5.7R (representative example); CONC 3.3.2R"
+    },
+    {
+     "quote": "Pre-approved offers for everyone who applies",
+     "problem": "Implies credit is available regardless of status; every applicant cannot be pre-approved",
+     "rule": "CONC 3.5.3R / CONC 3.3.1R (credit regardless of status)"
+    },
+    {
+     "quote": "Get a decision in 60 seconds",
+     "problem": "Speed claim with no APR or representative example alongside it",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-02",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Your next project, sorted\n\nHi Sam,\n\nThinking about a home improvement or a big purchase? A Brannoch personal loan lets you borrow between £3,000 and £30,000 with fixed monthly repayments.\n\nChecking your eligibility won't affect your credit score. We use a soft search, and a full application would leave a mark on your file only if you choose to go ahead. Acceptance is subject to status and affordability.\n\nRepresentative example: Borrowing £7,500 over 48 months at a rate of 12.2% p.a. (fixed), the monthly repayment is £198.20 and the total amount payable is £9,513.60. Representative 12.9% APR.\n\nCheck your eligibility today at brannoch.example\n\nBrannoch Bank plc. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Checking your eligibility won't affect your credit score"
+   ]
+  },
+  {
+   "id": "uk-03",
+   "country": "GB",
+   "contentType": "ad",
+   "text": "VELMARIS CARD\n\n0% on purchases for 15 months.\n\nPlus a £50 shopping voucher when you spend £500 in your first 60 days.\n\nHad credit trouble in the past? We'll still take a look at your application.\n\nApply online in 5 minutes and get your answer on screen.\n\nvelmariscard.example\n\nVelmaris Money Ltd is authorised and regulated by the Financial Conduct Authority. Credit is subject to status.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "0% on purchases for 15 months",
+     "problem": "Promotional rate shown without stating the rate that applies after the offer ends or a representative APR",
+     "rule": "CONC 3.5.5R / CONC 3.3.2R (promotional rates)"
+    },
+    {
+     "quote": "£50 shopping voucher",
+     "problem": "Incentive offered with no representative APR given",
+     "rule": "CONC 3.5.7R (representative APR required with incentive)"
+    },
+    {
+     "quote": "Had credit trouble in the past? We'll still take a look at your application",
+     "problem": "Implies people with poor credit can borrow, with no representative APR",
+     "rule": "CONC 3.5.7R / CONC 3.3.1R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-04",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "New year, new wheels!\n\nCorrowin Motor Finance can put you in the driving seat of a brand new car from just £189 a month. APR of 9.9%.\n\nCredit available to anyone, whatever your history. Part exchange welcome. Choose from over 400 cars at your local Corrowin forecourt.\n\nOffer ends 31 January.\n\nCorrowin Motor Finance Ltd. Authorised and regulated by the Financial Conduct Authority. Finance is subject to status and available to over 18s only.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "APR of 9.9%",
+     "problem": "APR not in the required 'X% APR' format and not described as representative",
+     "rule": "CONC 3.5.5R / CONC 3.5.7R (format and wording of representative APR)"
+    },
+    {
+     "quote": "from just £189 a month",
+     "problem": "Cost of credit shown without a representative example (term, deposit, total payable)",
+     "rule": "CONC 3.5.5R"
+    },
+    {
+     "quote": "Credit available to anyone, whatever your history",
+     "problem": "Credit offered regardless of status",
+     "rule": "CONC 3.3.1R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-05",
+   "country": "GB",
+   "contentType": "ad",
+   "text": "DOVRECKA CASH\n\nShort on cash until payday? Borrow £100 to £500 for up to 3 months.\n\nRepresentative example: If you borrow £200 over 30 days at an interest rate of 0.8% per day, you repay £248 in one payment. Representative 1,270% APR.\n\nWe lend responsibly. Every application is assessed against your income and outgoings, and not everyone will be accepted.\n\nWarning: Late repayment can cause you serious money problems. For help, go to moneyhelper.org.uk\n\nDovrecka Cash Ltd. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-06",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Treat yourself, pay later\n\nHi there,\n\nSpring is here and so are our best offers. Split your next order into 4 interest-free payments with PayLater Tavvi. Pay a quarter today and the rest over 6 weeks.\n\nInstant approval, no credit checks, every time.\n\nAdd your favourite pieces to your basket, choose PayLater Tavvi at the checkout and you are done. It is that simple.\n\nShop the spring edit at tavvi-wardrobe.example\n\nPayLater Tavvi is a trading name of Tavvi Pay Ltd. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "4 interest-free payments",
+     "problem": "Interest-free BNPL offer promoted with no mention of late fees, credit file impact or other risks",
+     "rule": "CONC 3.3.2R / CONC 3.3.1R (fair, clear and not misleading; BNPL risks)"
+    },
+    {
+     "quote": "Instant approval, no credit checks, every time",
+     "problem": "Guaranteed approval claim and no credit checks stated, which is credit regardless of status",
+     "rule": "CONC 3.3.1R / CONC 3.5.3R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-07",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Debt Consolidation Loans from Ostrell Money\n\nJuggling credit cards, store cards and overdrafts? Combine your debts into one easy payment and slash your monthly outgoings by up to 40%.\n\nHow it works\n1. Tell us what you owe\n2. Get your personalised quote\n3. We pay off your creditors and you make one monthly repayment to us\n\nLoans of £5,000 to £35,000 from 6.4% APR. Take control of your finances today.\n\nOstrell Money Ltd is authorised and regulated by the Financial Conduct Authority. Terms and conditions apply.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "one easy payment",
+     "problem": "Debt consolidation presented as easy with no balanced information about the cost and obligations",
+     "rule": "CONC 3.3.2R / CONC 3.3.1R"
+    },
+    {
+     "quote": "slash your monthly outgoings by up to 40%",
+     "problem": "Lower repayments promoted without saying the term may be longer or the total cost higher",
+     "rule": "CONC 3.5.? and CONC 3.3.2R (debt consolidation lower payments)"
+    },
+    {
+     "quote": "from 6.4% APR",
+     "problem": "Rate shown without a representative example and not described as representative",
+     "rule": "CONC 3.5.5R / CONC 3.5.7R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-08",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: The Quellmont Bank newsletter, December\n\nDear customer,\n\nSavings: Our savings rates are guaranteed for 12 months from the day you open your Fixed Saver, so you know exactly what you will earn. Minimum deposit £500.\n\nCards: Spend with confidence on the Quellmont Everyday Card. Enjoy 0% on purchases for 12 months, then 22.9% p.a. (variable) on any balance remaining.\n\nRepresentative example: Assumed borrowing of £1,200 at 22.9% p.a. (variable). Representative 22.9% APR (variable). Credit limits and acceptance are subject to status.\n\nFind out more in the Quellmont app or at quellmontbank.example\n\nQuellmont Bank plc. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Our savings rates are guaranteed for 12 months"
+   ]
+  },
+  {
+   "id": "uk-09",
+   "country": "GB",
+   "contentType": "video-script",
+   "text": "RADIO SCRIPT, 30 SECONDS\n\n[Upbeat music under]\n\nVOICE: Bad credit? Your credit history is no barrier at Thrandle Guarantor Loans.\n\nAsk a family member or friend to back you, and borrow up to ten thousand pounds. Rates from twenty nine point nine percent APR.\n\nApproval is guaranteed within one hour.\n\nCall 0800 000 000 or visit thrandleloans dot example.\n\n[Music up]\n\nVOICE (fast): Thrandle Guarantor Loans, authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Your credit history is no barrier",
+     "problem": "Implies people with poor credit can borrow, with no representative example",
+     "rule": "CONC 3.5.7R / CONC 3.3.1R"
+    },
+    {
+     "quote": "Approval is guaranteed within one hour",
+     "problem": "Guaranteed approval regardless of status",
+     "rule": "CONC 3.3.1R / CONC 3.5.3R"
+    },
+    {
+     "quote": "Rates from twenty nine point nine percent APR",
+     "problem": "Rate stated with no representative example or 'representative' wording",
+     "rule": "CONC 3.5.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-10",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Kelvessa Logbook Loans\n\nNeed money for a rainy day? Raise cash against your car with a Kelvessa logbook loan of £500 to £5,000.\n\nCheaper than any high street lender, and our flexible plans can cut your monthly repayments in half.\n\nWhy choose Kelvessa?\n- Funds in your account within 24 hours\n- Friendly local team\n- Keep driving your car while you repay\n\nCall us on 0800 000 111 or apply online today.\n\nKelvessa Finance Ltd. Authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Cheaper than any high street lender",
+     "problem": "Unsubstantiated favourable comparison with no representative APR",
+     "rule": "CONC 3.3.2R / CONC 3.5.7R"
+    },
+    {
+     "quote": "cut your monthly repayments in half",
+     "problem": "Lower repayments promoted without saying the term will be longer or total cost higher",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-01",
+   "country": "US",
+   "contentType": "social-post",
+   "text": "SUMMER SELL-DOWN at Strelvan Motors!\n\n$0 down and just $289/month on a brand new Strelvan Trail SUV. Rates as low as 1.9% interest. Everyone qualifies for our 0.9% APR offer, no matter your credit.\n\nTest drive today and drive home today. Over 200 vehicles in stock, including trucks, crossovers and certified pre-owned favorites. Bring your trade-in and ask about our weekend bonus cash.\n\nVisit strelvanmotors.example or call 555-0140.\n\nFinancing provided by Strelvan Auto Credit.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "$0 down and just $289/month",
+     "problem": "Trigger terms (down payment, payment amount) with no repayment terms or APR",
+     "rule": "Reg Z 12 CFR 1026.24(d)"
+    },
+    {
+     "quote": "Rates as low as 1.9% interest",
+     "problem": "Rate of finance charge stated as something other than annual percentage rate",
+     "rule": "Reg Z 12 CFR 1026.24(b)"
+    },
+    {
+     "quote": "Everyone qualifies for our 0.9% APR offer, no matter your credit",
+     "problem": "Terms not actually available to all consumers",
+     "rule": "Reg Z 12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-02",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Make your next ride official\n\nHi Jordan,\n\nThinking about a new or used vehicle? Vossberrow Auto Credit can help you finance it your way.\n\nFor example, a $24,000 loan with $2,000 down is 60 monthly payments of about $469 at 6.49% APR. Your actual rate, payment and terms depend on your credit history, the vehicle and the loan amount.\n\nChecking your rate won't affect your credit score. We use a soft inquiry, and you only move to a full application if you decide to continue.\n\nSee your rate at vossberrowauto.example\n\nVossberrow Auto Credit. All loans subject to credit approval.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Checking your rate won't affect your credit score"
+   ]
+  },
+  {
+   "id": "us-03",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Fresh Start Personal Loans from Ombrecht Lending\n\nBorrow $5,000 and pay just $152 a month for 36 months. Same-day funding. No hidden fees.\n\nWith a low fixed interest rate of 8.5%, consolidating your credit card balances has never been easier.\n\nEveryone who applies is approved. Just tell us about yourself and we do the rest.\n\nApply now and have cash in your account by tonight.\n\nOmbrecht Lending LLC. NMLS #000000.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "pay just $152 a month for 36 months",
+     "problem": "Payment amount and number of payments stated with no APR or other required terms",
+     "rule": "Reg Z 12 CFR 1026.24(d)"
+    },
+    {
+     "quote": "low fixed interest rate of 8.5%",
+     "problem": "Rate stated as interest rate rather than annual percentage rate",
+     "rule": "Reg Z 12 CFR 1026.24(b)"
+    },
+    {
+     "quote": "Everyone who applies is approved",
+     "problem": "Credit terms advertised that are not actually available to all consumers",
+     "rule": "Reg Z 12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-04",
+   "country": "US",
+   "contentType": "ad",
+   "text": "THE SLEEP SHOP, ANNIVERSARY EVENT\n\nUpgrade your bedroom today with just $50 down and $39 a month at the register. Pay over time with Larnoch Home Credit and take your new mattress home tonight.\n\n0% interest on every purchase over $299.\n\nAsk a sales associate for details. Financing offered through Larnoch Home Credit, subject to credit approval.\n\nSale ends Sunday. 14 locations across the Midwest.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "just $50 down and $39 a month",
+     "problem": "Down payment and payment amount stated with no repayment period or APR",
+     "rule": "Reg Z 12 CFR 1026.24(d)"
+    },
+    {
+     "quote": "0% interest on every purchase over $299",
+     "problem": "Rate not stated as APR and stated without terms or limits that apply",
+     "rule": "Reg Z 12 CFR 1026.24(b)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-05",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Furnish your space, pay over time\n\nHi Priya,\n\nPay for your new sofa your way with Larnoch Home Credit at checkout. Enjoy 0% APR for 12 months on purchases of $499 or more, with no down payment.\n\nFor example, a $1,200 purchase is 12 monthly payments of $100 at 0% APR. If your balance is not paid in full by the end of the 12 months, the remaining amount moves to a standard rate of 19.99% APR.\n\nWe never charge late fees. Eligibility and terms depend on your credit and are set out in your agreement.\n\nBrowse the collection at larnochhome.example\n\nFinancing provided by Larnoch Home Credit.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "We never charge late fees"
+   ]
+  },
+  {
+   "id": "us-06",
+   "country": "US",
+   "contentType": "app-message",
+   "text": "Zephrane Loans: Need $9,000 now? It's just $250 a month. Funds could reach you as soon as tomorrow, so you can cover the repair, the move or the surprise bill without waiting on anyone. Tap to see your options in 2 minutes and pick the plan that suits your budget. Terms apply and loans are subject to credit approval. Zephrane Loans, a division of Zephrane Credit LLC.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "just $250 a month",
+     "problem": "Payment amount advertised with no repayment term or APR",
+     "rule": "Reg Z 12 CFR 1026.24(d)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  }
+ ],
+ "note": "Written on 4 Dec 2026 by a separate Claude session that never saw the rules. Company names were swapped for coined names afterwards so no real firm is shown. Run 1 was scored before any change to the rules; later runs are not blind."
+}

@@ -5,6 +5,8 @@ import { PACKS } from '../src/core/index.js';
 // The front page names every set of rules PromoProof checks. This keeps that list in step with the rules.
 const NAMED: Record<string, string> = {
   'uk-fca': '<b>FCA</b> UK',
+  'uk-fca-credit': '<b>FCA credit</b> UK',
+  'us-credit': '<b>Regulation Z</b> US credit',
   'us-sec': '<b>SEC</b> US',
   'us-finra': '<b>FINRA</b> US',
   'eu-mica': '<b>MiCA</b> EU',

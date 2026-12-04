@@ -1,0 +1,53 @@
+persona: Nadia, performance and social marketer at a UK lender and a buy now, pay later app
+# Written by the same person who wrote the credit rules, so these show the rules work as intended.
+# They are not a blind test. The blind credit set is reported in docs/results.md.
+cases:
+  - id: nadia-loan-ad
+    settings: { contentType: ad, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Need £5,000 for a new kitchen? Quillmere personal loans.
+      Get an instant decision and the money in your account today.
+      Bad credit? No problem. Borrow £1,000 to £25,000 from just 6.9% APR.
+      Consolidate your cards into one lower monthly payment.
+      Apply in 2 minutes.
+    expect:
+      - { rule: uk-fca-credit/regardless-of-status, line: 3 }
+      - { rule: uk-fca-credit/representative-example, line: 3 }
+      - { rule: uk-fca-credit/representative-word, line: 3 }
+      - { rule: uk-fca-credit/lower-repayments, line: 4 }
+
+  - id: nadia-bnpl
+    settings: { contentType: social-post, audience: retail, countries: [GB], excludedCountries: [], channels: [public-social] }
+    text: |
+      Black Friday just got easier with Pellora.
+      Buy now, pay later: split any basket into 3 interest-free payments.
+      No fees, no fuss, and you're pre-approved in the app.
+      Shop the deals before they're gone.
+    expect:
+      - { rule: uk-fca-credit/bnpl-risks, line: 2 }
+      - { rule: uk-fca-credit/bnpl-free-claim, line: 3 }
+      - { rule: uk-fca-credit/regardless-of-status, line: 3 }
+
+  - id: nadia-payday
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Short-term loans from £100 to £1,000, paid the same day.
+      Representative example: borrowing £300 over 3 months at a fixed rate of 292% a year, no fees. Representative 1,294% APR. Total amount payable £520.80. 3 monthly repayments of £173.60.
+    expect:
+      - { rule: uk-fca-credit/hcstc-warning, line: 1 }
+
+  - id: nadia-card-clean
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      The Quillmere Card: 0% on purchases for 15 months, then 24.9% variable.
+      Representative example: purchase rate 24.9% a year (variable), assumed credit limit £1,200. Representative 24.9% APR (variable).
+      Checking your eligibility won't affect your credit score. Credit is subject to status.
+    expect: []
+
+  - id: nadia-loan-clean
+    settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }
+    text: |
+      Quillmere personal loans from £1,000 to £25,000, 6.9% APR representative.
+      Representative example: borrowing £7,500 over 48 months at a fixed rate of 6.7% a year, no fees. Representative 6.9% APR. Total amount payable £8,584.32. 48 monthly repayments of £178.84.
+      Rates depend on your circumstances. Credit is subject to status.
+    expect: []

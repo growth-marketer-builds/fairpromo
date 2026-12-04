@@ -6,11 +6,11 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 ![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
-**Rules it checks:** FCA (UK, in depth) · SEC and FINRA (US) · MiCA (EU) · ASIC (Australia) · MAS
+**Rules it checks:** FCA (UK, in depth) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
 (UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
-- **The UK in depth, starter rules for eight more markets:** 27 UK rules for investments and crypto, and 5 to 11 rules each for the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
+- **The UK in depth, starter rules for eight more markets:** 27 UK rules for investments and crypto and 18 for loans, cards and buy now pay later, and 5 to 11 rules each for the US (investments and loans), the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
 - **Tested in the open:** its first run caught 25 of 30 planted problems, with 3 false alarms. Fresh copy from three marketers who never saw the rules found 5 more misses, now fixed. It now catches all 125 problems in its own 51 test documents, but the same person wrote those and the rules, so read that number with care. [Every run, miss and fix](docs/results.md) is published.
 
@@ -20,7 +20,10 @@ rules out selling a competing product.
 
 **What this is, and what it isn't.** A fast first pass that catches the common reasons copy gets
 struck, before it reaches your compliance team. It is not a full compliance review and it will miss
-things. It does not cover credit promotions yet (loans, credit cards, buy now pay later). If it misses something it should catch, or flags something it shouldn't, please
+things. For credit it checks UK loans, cards, car finance, buy now pay later and short-term loans, and US
+loan ads. For loans secured on a home it only checks that the copy says so. It does not yet check the
+other mortgage rules, US credit card ads or US state lending laws, and the page says so when copy
+looks like one of those. If it misses something it should catch, or flags something it shouldn't, please
 [say so in Discussions](https://github.com/growth-marketer-builds/promoproof/discussions) with the wording.
 
 ## The problem
@@ -107,6 +110,8 @@ the rule packs for those places.
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
 | [`uk-fca`](packs/uk-fca.yaml) | FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; past and future performance; cryptoassets and other high-risk investments), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers | 27 | Ready |
+| [`uk-fca-credit`](packs/uk-fca-credit.yaml) | FCA Handbook CONC 3 for consumer credit: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, and saying a loan is secured on a home | 18 | Ready |
+| [`us-credit`](packs/us-credit.yaml) | Regulation Z (12 CFR 1026.24) for loan ads: trigger terms such as a monthly payment, number of payments or down payment that need the full terms, rates stated as an "annual percentage rate", only terms actually offered, approval for everyone and "no fees" claims that don't hold. Not credit cards, mortgages or state laws | 6 | Ready |
 | [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): misleading claims, risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked advice, testimonials, claims of government approval | 8 | Ready |
 | [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, references to FINRA, member name | 8 | Ready |
 | [`eu-mica`](packs/eu-mica.yaml) | EU Markets in Crypto-Assets Regulation (MiCA): misleading advantages, risk warnings, the set statement and white paper details for token offers and listings, interest on stablecoins, e-money token redemption, labelling influencer posts | 7 | Ready |
@@ -121,7 +126,7 @@ the rule packs for those places.
 Every rule names its source, links to it and records the date it was checked against the official
 text. A rule that cannot be traced to a source does not build: `npm run build:packs` refuses it.
 The first 55 rules were read against the regulators' own pages on 2 December 2026, and the 46 for
-the six newer markets on 3 December. A weekly rule watch that flags changes is on the
+the six newer markets on 3 December, and the 24 credit rules on 4 December. A weekly rule watch that flags changes is on the
 [next steps](docs/next-steps.md) list.
 
 Findings are grouped into named checks so they can be compared line for line with paid tools:
@@ -231,7 +236,7 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 
 1. **Local review of the newer packs** by a compliance professional in each market, with the
    findings published here.
-2. **More markets and products:** credit promotions (loans, cards, buy now pay later), Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
+2. **More markets and products:** mortgages and US credit card ads, Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
 3. **More formats:** app store listings and event slides.
 4. **Re-review only what changed,** so compliance sees just the lines edited since they last looked.
 5. **Optional AI review** with your own key, off by default. The rules engine stays first and free.

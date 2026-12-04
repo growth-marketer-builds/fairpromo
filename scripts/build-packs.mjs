@@ -43,6 +43,8 @@ function checkPatterns(where, field, list) {
     } catch (e) {
       fail(where, `${field} has a bad pattern ${JSON.stringify(p)}: ${e.message}`);
     }
+    // \b before a currency sign never matches after a space, so "a £50 voucher" would be missed.
+    if (/\\b(?:\(\?:(?:[^()]*\|)?)?(?:£|€|\\\$)/.test(p)) fail(where, `${field} has \\b before a currency sign, which never matches after a space: ${JSON.stringify(p)}`);
   }
 }
 

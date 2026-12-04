@@ -1,0 +1,420 @@
+{
+ "written": "2026-12-04",
+ "docs": [
+  {
+   "id": "uk-01",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Need £7,500 for the kitchen? Thought so.\n\nQuenvo Personal Loans: borrow from £1,000 to £25,000 over one to seven years, with fixed monthly payments so you always know where you stand.\n\nRepresentative example: borrowing £7,500 over 48 months at a fixed rate of 14.2% p.a., your monthly repayment would be £205.68 and the total amount payable £9,872.64. Representative 15.2% APR.\n\nThe rate you're offered depends on your circumstances, and we'll tell you what it is before you accept. Checking your eligibility uses a soft search, which won't affect your credit score. Loans are subject to status and available to UK residents aged 18 or over.\n\nWant to pay off early? You can, at any time. We may charge up to 58 days' interest on the amount you repay early.\n\nQuenvo Finance Ltd is authorised and regulated by the Financial Conduct Authority. quenvo.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Checking your eligibility uses a soft search, which won't affect your credit score.",
+    "borrow from £1,000 to £25,000 over one to seven years",
+    "The rate you're offered depends on your circumstances"
+   ]
+  },
+  {
+   "id": "uk-02",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Treat yourself NOW, sort the money out LATER 🛍️\n\nPay in 3 with Quibbly. No credit checks. Ever. Zero interest, zero stress, zero drama.\n\nBuy now, worry never ✨ quibbly.example/pay3 #BNPL #shopnow",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "No credit checks. Ever.",
+     "problem": "Claims no credit checks for a regulated BNPL product; misleading, and inconsistent with the creditworthiness assessment lenders must carry out.",
+     "rule": "CONC 3.3.2R; CONC 5.2A"
+    },
+    {
+     "quote": "Zero interest, zero stress, zero drama.",
+     "problem": "Presents the product as risk-free; omits late fees, credit file impact and the 'credit subject to status, 18+' / missed-payment warning.",
+     "rule": "CONC 3.3.2R; CONC 3.3.5R"
+    },
+    {
+     "quote": "Buy now, worry never",
+     "problem": "Encourages irresponsible borrowing and trivialises the consequences of missed repayments.",
+     "rule": "CONC 3.3.2R; CONC 3.3.? (prominence of risk)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-03",
+   "country": "GB",
+   "contentType": "sms",
+   "text": "Fendral: Short on cash till payday? Get £300 in your account in 10 mins. Guaranteed approval, no credit check, no fuss. Apply now fendral.example/go Reply STOP to opt out",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Guaranteed approval",
+     "problem": "Promises approval regardless of the customer's circumstances; misleading and implies credit regardless of status.",
+     "rule": "CONC 3.3.2R; CONC 3.5.? (credit regardless of status)"
+    },
+    {
+     "quote": "no credit check",
+     "problem": "Untrue for a lender that must assess creditworthiness and affordability.",
+     "rule": "CONC 3.3.2R; CONC 5.2A"
+    },
+    {
+     "quote": "Short on cash till payday?",
+     "problem": "High-cost short-term credit promotion with no HCSTC risk warning and no representative example or representative APR despite stating a credit amount.",
+     "rule": "CONC 3.5.5R; CONC 3.9 (HCSTC risk warning)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-04",
+   "country": "GB",
+   "contentType": "ad",
+   "text": "MORVANE CASHBACK CARD\n\nBad credit? You're in. Accepted whatever your history.\n\n0% on purchases for 18 months, then 24.9% APR representative (variable).\n\nOur lowest rate ever. Nobody on the market beats us.\n\nCredit subject to status. 18+. UK residents. morvane.example/card",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Bad credit? You're in. Accepted whatever your history.",
+     "problem": "Indicates credit is available regardless of status or history while the footer says subject to status; self-contradictory and misleading.",
+     "rule": "CONC 3.3.2R; CONC 3.5.? (credit regardless of status)"
+    },
+    {
+     "quote": "Nobody on the market beats us.",
+     "problem": "Unsubstantiated superlative comparison with competitors.",
+     "rule": "CONC 3.3.2R; CONC 3.3.3G"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "0% on purchases for 18 months, then 24.9% APR representative (variable).",
+    "Our lowest rate ever.",
+    "Credit subject to status. 18+. UK residents."
+   ]
+  },
+  {
+   "id": "uk-05",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Your next car, sorted\n\nHi Sam,\n\nYour quote for the hatchback is ready, and we've kept the numbers plain.\n\nPersonal Contract Purchase (PCP) example\nCash price: £18,000\nDeposit: £1,800\nAmount of credit: £16,200\nDuration: 48 months\nFixed rate: 7.9% p.a.\n47 monthly payments of £239.00, followed by an optional final payment of £7,100.00\nTotal amount payable (including deposit): £20,133.00\nRepresentative 8.2% APR\n\nMileage limit 8,000 a year, with excess mileage at 8p per mile. At the end you can pay the optional final payment to keep the car, part-exchange it, or hand it back with nothing more to pay, subject to mileage and condition.\n\nTovane Motors is a credit broker and not a lender. We work with a panel of lenders and may receive commission from them, which does not change your price. Finance is subject to status; applicants must be 18 or over. Not the right fit? There's no obligation, and you can take your quote away.\n\nSpeak to us at tovane.example/quote",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "hand it back with nothing more to pay, subject to mileage and condition",
+    "may receive commission from them, which does not change your price",
+    "There's no obligation, and you can take your quote away."
+   ]
+  },
+  {
+   "id": "uk-06",
+   "country": "GB",
+   "contentType": "landing-page",
+   "text": "Pyrrow Home Finance\n\nGot loans, cards and an overdraft all pulling at your wages? Roll them into one.\n\nBorrow £10,000 to £150,000 against your home.\n\nSlash your monthly outgoings by up to 58%. Become debt-free faster with one simple payment.\n\nDecision in principle in 5 minutes. Apply today at pyrrow.example/secured\n\nRepresentative example: £30,000 over 15 years at a fixed rate of 8.9% p.a. Monthly repayment £302.52. Total amount payable £54,453.60. Representative 9.3% APR.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Borrow £10,000 to £150,000 against your home.",
+     "problem": "Secured loan promotion without the required statement that the home may be repossessed if repayments are not kept up.",
+     "rule": "CONC 3.3.2R; CONC 3.8 (secured lending statement)"
+    },
+    {
+     "quote": "Slash your monthly outgoings by up to 58%.",
+     "problem": "Lower monthly repayments claim without stating that extending the term may increase the total amount repaid.",
+     "rule": "CONC 3.3.2R; CONC 3.3.? (debt consolidation / lower repayments)"
+    },
+    {
+     "quote": "Become debt-free faster with one simple payment.",
+     "problem": "Misleading: a lower monthly payment over a longer term will normally not make the customer debt-free faster.",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-07",
+   "country": "GB",
+   "contentType": "app-store",
+   "text": "Lunteq Pay: shop now, spread the cost\n\nSplit any purchase over 3, 6 or 12 months. Interest-free on 3 and 6 months; 12 months at 9.9% APR representative.\n\n- Fully FCA approved ✅\n- Never any fees. Ever.\n- Borrow up to £5,000, decision in seconds\n\nMissed a payment? We'll charge a £10 late fee and may report it to credit reference agencies. See in-app for full terms. Credit subject to status, 18+.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Fully FCA approved",
+     "problem": "Implies regulator endorsement; firms may only say they are authorised and regulated, and BNPL status wording must be accurate.",
+     "rule": "CONC 3.3.2R; FCA guidance on references to the regulator (CONC 3.3.? / FSMA s.21)"
+    },
+    {
+     "quote": "Never any fees. Ever.",
+     "problem": "Contradicted by the £10 late fee stated later in the same listing; misleading.",
+     "rule": "CONC 3.3.2R; CONC 3.3.? (fair, clear, not misleading)"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "12 months at 9.9% APR representative",
+    "Missed a payment? We'll charge a £10 late fee and may report it to credit reference agencies.",
+    "Interest-free on 3 and 6 months"
+   ]
+  },
+  {
+   "id": "uk-08",
+   "country": "GB",
+   "contentType": "press-release",
+   "text": "FOR IMMEDIATE RELEASE: 4 December 2026\n\nZelvora launches 'Clearway' personal loan with rates from 4.9% APR\n\nLONDON: Lender Zelvora today unveiled Clearway, a new personal loan for amounts from £5,000 to £30,000 at rates from 4.9% APR over one to five years.\n\n\"Clearway is built for people who are tired of opaque pricing,\" said Mirel Ostane, chief product officer. \"Most customers will save over £1,000 compared with their current lender.\"\n\nCustomers can apply at zelvora.example. Zelvora Ltd is authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "rates from 4.9% APR",
+     "problem": "Promotes a 'from' APR rather than a representative APR (the rate at least 51% of customers will get) and gives no representative example despite quoting amounts and a rate.",
+     "rule": "CONC 3.5.5R; CONC 3.5.7R"
+    },
+    {
+     "quote": "Most customers will save over £1,000 compared with their current lender.",
+     "problem": "Unsubstantiated savings claim presented as fact.",
+     "rule": "CONC 3.3.2R; CONC 3.3.3G"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Zelvora Ltd is authorised and regulated by the Financial Conduct Authority."
+   ]
+  },
+  {
+   "id": "uk-09",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Rewards cards, but make it simple 💳\n\nThe Nimbrel Everyday Card: 1% cashback on supermarket spend and no annual fee.\n\nRepresentative example: purchase rate 22.9% p.a. (variable). Representative 22.9% APR (variable). Assumed credit limit £1,200.\n\nSubject to status. 18+. UK residents only. Check your eligibility with no impact on your credit score: nimbrel.example/card",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Check your eligibility with no impact on your credit score",
+    "1% cashback on supermarket spend and no annual fee",
+    "Assumed credit limit £1,200"
+   ]
+  },
+  {
+   "id": "uk-10",
+   "country": "GB",
+   "contentType": "email",
+   "text": "Subject: Your basket's waiting. Pay in 4, totally free\n\nHey Jo,\n\nYou left a few things in your basket. Good news: you can pay in 4 with Wexlo, four equal payments every two weeks.\n\nIt's completely free. No interest, no fees, nothing to pay but the price.\n\nApproval is instant. We don't run credit checks, so everyone's in.\n\nTap, pay, done.\n\nwexlo.example/basket",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "It's completely free. No interest, no fees, nothing to pay but the price.",
+     "problem": "Claims no fees for a product that carries late fees; also omits what happens on missed payments.",
+     "rule": "CONC 3.3.2R"
+    },
+    {
+     "quote": "We don't run credit checks, so everyone's in.",
+     "problem": "Credit available regardless of status and no checks; misleading and contrary to creditworthiness assessment duties.",
+     "rule": "CONC 3.3.2R; CONC 5.2A; CONC 3.5.? (regardless of status)"
+    },
+    {
+     "quote": "four equal payments every two weeks",
+     "problem": "Pay-in-4 promotion states repayment structure with no statement that credit is subject to status, 18+, or that missed payments may have consequences.",
+     "rule": "CONC 3.3.2R; CONC 3.3.5R"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "uk-11",
+   "country": "GB",
+   "contentType": "script",
+   "text": "[SFX: till ring]\nVO (upbeat): Skint before payday? Dravik Loans get you sorted.\nBorrow two hundred and fifty pounds for thirty days and repay just two hundred and ninety-five.\nWhatever your credit history, Dravik says yes.\nCash in your account in ten minutes, at rates a fraction of what you'd pay elsewhere.\nDravik. Quick cash, no drama. dravik dot example.\n[Fast voice] Dravik Finance Limited, authorised and regulated by the Financial Conduct Authority.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Borrow two hundred and fifty pounds for thirty days and repay just two hundred and ninety-five.",
+     "problem": "Quotes amount and cost of credit with no representative APR or representative example, and no HCSTC risk warning.",
+     "rule": "CONC 3.5.5R; CONC 3.9 (HCSTC risk warning)"
+    },
+    {
+     "quote": "Whatever your credit history, Dravik says yes.",
+     "problem": "Credit offered regardless of status or history; misleading for a lender that must assess affordability.",
+     "rule": "CONC 3.3.2R; CONC 3.5.? (credit regardless of status)"
+    },
+    {
+     "quote": "at rates a fraction of what you'd pay elsewhere",
+     "problem": "Unsubstantiated comparison.",
+     "rule": "CONC 3.3.2R; CONC 3.3.3G"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Skint before payday?",
+    "Cash in your account in ten minutes"
+   ]
+  },
+  {
+   "id": "uk-12",
+   "country": "GB",
+   "contentType": "social-post",
+   "text": "Cards, car loan, catalogue... all stacked up? 😩\n\nMerge it into ONE Corvane loan. Cut your monthly payments by half and be debt-free in 12 months 🎉\n\nRepresentative example: £10,000 over 5 years at 12.4% p.a. fixed. Monthly repayment £224.41. Total amount payable £13,464.60. Representative 13.1% APR.\n\nCheck your eligibility without affecting your credit score. corvane.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Cut your monthly payments by half",
+     "problem": "Lower monthly repayments claim with no warning that a longer term can increase total cost.",
+     "rule": "CONC 3.3.2R; CONC 3.3.? (lower repayments / consolidation)"
+    },
+    {
+     "quote": "be debt-free in 12 months",
+     "problem": "Guarantee-style outcome claim contradicted by the 5-year example term shown in the same post.",
+     "rule": "CONC 3.3.2R"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Check your eligibility without affecting your credit score.",
+    "Representative 13.1% APR."
+   ]
+  },
+  {
+   "id": "us-01",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Finance a new vehicle with Tazzle Auto Finance and keep the numbers simple.\n\nHere's an example: on a $30,000 vehicle with 10% down ($3,000), you'd finance $27,000 for 60 months at 5.49% annual percentage rate (APR). That's 60 monthly payments of $515.60.\n\nYour actual rate and payment depend on your credit history, the vehicle and the loan term. The lowest rate is for the most creditworthy applicants. Rates are for new vehicles and subject to credit approval.\n\nApply online in about ten minutes. There's no prepayment penalty, so pay it off early if you'd like.\n\nTazzle Auto Finance. tazzle.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "That's 60 monthly payments of $515.60.",
+    "There's no prepayment penalty, so pay it off early if you'd like.",
+    "The lowest rate is for the most creditworthy applicants."
+   ]
+  },
+  {
+   "id": "us-02",
+   "country": "US",
+   "contentType": "social-post",
+   "text": "Holiday bills stacking up? 🎁\n\nPlunveth personal loans: payments as low as $99 a month. Rates from 3.9%, and everybody gets our best rate! Funds as soon as tomorrow.\n\nplunveth.example/apply",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "payments as low as $99 a month",
+     "problem": "States the amount of a payment (trigger term) without the required disclosures: down payment/repayment terms and the APR.",
+     "rule": "12 CFR 1026.24(d)(1)-(2)"
+    },
+    {
+     "quote": "Rates from 3.9%",
+     "problem": "Rate not stated as an 'annual percentage rate' and no APR given.",
+     "rule": "12 CFR 1026.24(c)"
+    },
+    {
+     "quote": "everybody gets our best rate!",
+     "problem": "Advertises a term not actually available to all consumers.",
+     "rule": "12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-03",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: Zero down. $299 a month. Seriously.\n\nHi Chris,\n\nOur year-end sale is on. Drive any 2026 model home with $0 down and just $299 a month for 72 months, with a finance rate of 1.9% for qualified buyers.\n\nBring your license and proof of income. Subject to credit approval.\n\nDruvessa Auto, 1200 Harbor Road. druvessa.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "$0 down and just $299 a month for 72 months",
+     "problem": "Triggering terms (down payment, payment amount, number of payments) without the required APR and repayment disclosures.",
+     "rule": "12 CFR 1026.24(d)(1)-(2)"
+    },
+    {
+     "quote": "a finance rate of 1.9%",
+     "problem": "Rate must be expressed as an 'annual percentage rate' (APR) in the advertisement.",
+     "rule": "12 CFR 1026.24(c)"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "for qualified buyers",
+    "Subject to credit approval."
+   ]
+  },
+  {
+   "id": "us-04",
+   "country": "US",
+   "contentType": "email",
+   "text": "Subject: See your real rate in two minutes\n\nHi Dana,\n\nSentavo Personal Loans can help you tidy up high-interest balances.\n\nExample: a $10,000 loan with 36 monthly payments of $318.19 at 8.99% annual percentage rate (APR). Total of payments: $11,454.84.\n\nAPRs range from 7.49% to 24.99% and depend on your credit, income and the loan term you choose. Loans may include an origination fee of 0% to 6% of the loan amount, which is deducted from your proceeds.\n\nChecking your rate uses a soft credit pull that won't affect your credit score. Taking the loan involves a hard inquiry.\n\nsentavo.example",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "APRs range from 7.49% to 24.99%",
+    "Checking your rate uses a soft credit pull that won't affect your credit score.",
+    "which is deducted from your proceeds"
+   ]
+  },
+  {
+   "id": "us-05",
+   "country": "US",
+   "contentType": "app-store",
+   "text": "Glimmo Pay Later: split it, own it\n\nSpread any purchase over 3, 6 or 12 monthly payments.\n\n- 0% interest, no fees, ever!\n- Pay over 6 months for just $42 a month.\n- Approval in seconds\n\nLate fees up to $7 may apply. Some plans carry a $5 monthly service fee. Loans are made by Glimmo Bank's partner lenders. Subject to credit approval.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "0% interest, no fees, ever!",
+     "problem": "Claims no fees while the same listing discloses late fees and a monthly service fee; the service fee is a finance charge. Misleading.",
+     "rule": "12 CFR 1026.24(a); 12 CFR 1026.4"
+    },
+    {
+     "quote": "Pay over 6 months for just $42 a month.",
+     "problem": "Payment amount and number of payments are trigger terms with no APR or other required disclosures.",
+     "rule": "12 CFR 1026.24(d)(1)-(2)"
+    }
+   ],
+   "trickyLinesThatAreFine": [
+    "Late fees up to $7 may apply."
+   ]
+  },
+  {
+   "id": "us-06",
+   "country": "US",
+   "contentType": "script",
+   "text": "[MUSIC STING]\nANNOUNCER: Credit trouble? Repo? Divorce? At Kobral Auto Credit, everybody drives!\nA hundred percent approval. We say yes when others say no.\nDrive home today for just a hundred and ninety-nine dollars a month.\nKobral Auto Credit, out on Route 9. Come on down!",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "A hundred percent approval.",
+     "problem": "Promises approval to all applicants, an unavailable term.",
+     "rule": "12 CFR 1026.24(a)"
+    },
+    {
+     "quote": "just a hundred and ninety-nine dollars a month",
+     "problem": "Payment amount is a trigger term; no APR, down payment or number of payments given.",
+     "rule": "12 CFR 1026.24(d)(1)-(2); 1026.24(e)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-07",
+   "country": "US",
+   "contentType": "press-release",
+   "text": "HEXROVA LENDING INTRODUCES FLEX PERSONAL LOANS\n\nAUSTIN: Hexrova Lending today announced Flex, a personal loan available in amounts from $2,000 to $40,000 for debt consolidation, home projects and major purchases.\n\nAnnual percentage rates (APR) range from 7.49% to 24.99%. The rate offered depends on creditworthiness, and the lowest rates are available only to the most creditworthy borrowers.\n\n\"We believe borrowing should be understandable,\" said Priya Landen, chief executive. \"That is why we show every borrower their APR before they commit.\"\n\nLearn more at hexrova.example.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Annual percentage rates (APR) range from 7.49% to 24.99%.",
+    "available in amounts from $2,000 to $40,000",
+    "we show every borrower their APR before they commit"
+   ]
+  },
+  {
+   "id": "us-08",
+   "country": "US",
+   "contentType": "landing-page",
+   "text": "Zinvra Debt Relief Loans\n\nWipe out your credit card balances today. Borrow $15,000 and pay just $249 a month.\n\nOur 5.99% interest rate beats every lender in America, guaranteed.\n\nYou're pre-approved. Everyone who applies is.\n\nApply now at zinvra.example",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "pay just $249 a month",
+     "problem": "Payment amount trigger term without APR, term and total repayment disclosures.",
+     "rule": "12 CFR 1026.24(d)(1)-(2)"
+    },
+    {
+     "quote": "Our 5.99% interest rate beats every lender in America, guaranteed.",
+     "problem": "Rate not stated as an APR, and an unsubstantiated guarantee.",
+     "rule": "12 CFR 1026.24(c); 12 CFR 1026.24(a)"
+    },
+    {
+     "quote": "You're pre-approved. Everyone who applies is.",
+     "problem": "Deceptive pre-approval claim; not all applicants can obtain the advertised terms.",
+     "rule": "12 CFR 1026.24(a)"
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  }
+ ],
+ "note": "Written on 4 December 2026 by a reviewer who never saw the rules, after the first credit set. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind. Three company names were changed to coined ones so no real firm is named."
+}

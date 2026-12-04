@@ -269,7 +269,6 @@ function tidy(r: Report): Report {
   return { ...r, findings: kept, counts };
 }
 // Credit promotions follow their own rules, which PromoProof does not cover yet.
-const CREDIT_WORDS = /\b(?:pay\s+(?:later|in\s+(?:3|4|three|four))|buy\s+now,?\s+pay\s+later|BNPL|interest[- ]free\s+(?:payments|instalments|installments|credit)|credit\s+(?:card|check|limit|score)|personal\s+loans?|APR|representative\s+example|overdraft)\b/i;
 let report: Report = runCheck(state.text);
 
 // The writer's fixes (rewrites and added warnings) applied to the copy, and the copy checked again,
@@ -526,6 +525,8 @@ function scriptLine(text: string, first: boolean): (string | HTMLElement)[] {
 
 const SHORT_PACK: Record<string, string> = {
   'uk-fca': 'UK FCA',
+  'uk-fca-credit': 'UK FCA credit',
+  'us-credit': 'US Regulation Z',
   'us-sec': 'US SEC',
   'us-finra': 'US FINRA',
   'eu-mica': 'EU MiCA',
@@ -1367,9 +1368,6 @@ function renderChecklist() {
           {},
           h('p', {}, h('strong', {}, report.notCovered.length ? 'Nothing found in the rules that ran. Read the note above on what was not checked.' : 'No issues found by PromoProof in the rule packs that ran.')),
           h('p', {}, 'PromoProof looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
-          ...(CREDIT_WORDS.test(state.text)
-            ? [h('p', {}, h('strong', {}, 'This looks like a credit promotion. '), 'PromoProof does not check the rules for loans, credit cards or buy now, pay later yet, so a clean result here tells you less.')]
-            : []),
         ),
       ),
     );
