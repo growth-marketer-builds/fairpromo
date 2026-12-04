@@ -34,6 +34,9 @@ rules:
         information that would reasonably be likely to cause an untrue or misleading implication or
         inference ... Otherwise be materially misleading.
     patterns:
+      - '\b(?:no|zero)\s+way\s+(?:to|you\s+(?:can|could|will))\s+lose\b'
+      - '\bonly\s+(?:ever\s+)?(?:pick|picks|back|backs|buy|buys|choose|chooses)\s+winners\b|\bnever\s+(?:pick|back|buy)\s+(?:a\s+)?losers?\b'
+      - '\b(?:money|coins?|crypto\w*|funds?|assets?|savings|investments?|deposits?|tokens?|portfolio)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?protected\s+(?:from|against)\s+(?:anything|everything|any\s+loss|all\s+loss(?:es)?|losses|whatever)\b'
       - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b'
       - '\b(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b[^.\n]{0,25}\bguaranteed\b'
       - '\brisk[- ]free\b'
@@ -181,6 +184,8 @@ rules:
       - '\b(?:target(?:ed)?|projected|expected)\s+(?:annual\s+)?(?:returns?|yield|IRR)\b'
       - '\bhypothetical\s+(?:returns?|performance|growth)\b'
       - '\bwould\s+have\s+(?:returned|grown|gained|made|earned)\b'
+    unlessAnywhere:
+      - '^(?=[\s\S]*\bassumptions?\b)(?=[\s\S]*\b(?:does\s+not|doesn(?:''|’)t|did\s+not|do\s+not)\s+reflect\s+actual\s+trading\b)'
     fix: >-
       Remove "{match}" from mass-market advertising. If it stays, show it only to an audience it is
       relevant to, and explain how it was worked out, every key assumption, and its risks and
@@ -266,6 +271,7 @@ rules:
         recommended, or approved, or that his abilities or qualifications have in any respect been
         passed upon by the United States or any agency or any officer thereof.
     patterns:
+      - '\b(?:signed\s+off|cleared|okayed|ok(?:''|’)d|blessed|green[- ]?lit|rubber[- ]stamped)\s+(?:on\s+)?by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission|U\.?S\.?\s+government|federal\s+government|government)\b'
       - '\bSEC[- ](?:approved|endorsed|certified|backed|vetted|sanctioned)\b'
       - '\b(?:approved|endorsed|certified|backed|vetted|recommended|sponsored)\s+by\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission|U\.?S\.?\s+government|federal\s+government|government)\b'
       - '\bgovernment[- ](?:approved|endorsed|certified)\b'
@@ -346,6 +352,8 @@ rules:
         extracted performance, unless the advertisement provides, or offers to provide promptly, the
         performance results of the total portfolio from which the performance was extracted.
     patterns:
+      - '\b(?:our|the|my)\s+(?:\w+\s+){0,2}(?:biggest|best|top|strongest|largest)\s+(?:\w+\s+){0,2}(?:trades?|picks?|positions?|holdings?|calls?|ideas?|winners?|bets?)\b[^.\n]{0,40}\b(?:added|returned|gained|delivered|contributed|made|rose|was\s+up|were\s+up|up\s+\d)\b'
+      - '\b(?:our|the|my)\s+(?:best|top|strongest|star)[- ]?(?:performing\s+)?(?:client\s+)?(?:account|portfolio)s?\b[^.\n]{0,20}\bup\s+\d'
       - '\b(?:our|the|my)\s+(?:best|top|strongest|star)[- ]?(?:performing\s+)?(?:client\s+)?(?:account|portfolio|strategy|model|sleeve|fund|pick|holding|position)s?\b[^.\n]{0,40}\b(?:returned|gained|grew|made|delivered|was\s+up|rose|did)\b'
       - '\b(?:our|the)\s+(?:\w+\s+){0,2}(?:sleeve|holdings?|positions?|allocation|segment|picks?)\s+(?:alone\s+)?(?:returned|gained|grew|delivered|was\s+up|rose)\s+\d'
     unlessAnywhere:
@@ -372,7 +380,7 @@ rules:
         the advertisement clearly and prominently includes all relevant disclosures, including that the
         performance results were from accounts managed at another entity.
     when:
-      - '\b(?:at|with)\s+(?:my|our|his|her|their)\s+(?:previous|former|prior|old|last)\s+(?:firm|employer|fund|shop|bank|company)\b[^.\n]{0,80}\b(?:returned|returns?|gained|grew|delivered|track\s+record|outperform\w*|beat)\b'
+      - '\b(?:at|with)\s+(?:a|an|the|my|our|his|her|their)\s+(?:previous|former|prior|old|last|different|past)\s+(?:firm|employer|fund|shop|bank|company|adviser|advisor|house)\b[^.\n]{0,80}\b(?:returned|returns?|gained|grew|delivered|compounded|averaged|made|track\s+record|outperform\w*|beat)\b'
       - '\b(?:returned|returns?|gained|grew|delivered|track\s+record|outperform\w*|beat)\b[^.\n]{0,80}\b(?:at|with)\s+(?:my|our|his|her|their)\s+(?:previous|former|prior|old|last)\s+(?:firm|employer|fund|shop|bank|company)\b'
       - '\b(?:before|prior\s+to)\s+(?:founding|launching|starting|joining)\b[^.\n]{0,80}\b(?:returned|returns?|gained|track\s+record|outperform\w*)\b'
     requires:

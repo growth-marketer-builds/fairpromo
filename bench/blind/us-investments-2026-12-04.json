@@ -1,0 +1,386 @@
+{
+ "written": "2026-12-04",
+ "note": "Written on 4 December 2026 by a reviewer who never saw the rules, told which kinds of problem PromoProof claims to check for US investments and crypto. The first run, with the rules frozen, was blind. The rules were then fixed for every miss, so later runs on this set are not blind.",
+ "docs": [
+  {
+   "id": "us-01",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "landing-page",
+   "text": "Harrowgate Capital Advisors\nCalm money management for busy households\n\nSince launch in 2015, our Balanced Growth model has returned 14.2% a year, before our fees. That is the kind of steady compounding families want.\n\nGood news on the regulatory front: the SEC has had a good look at our firm and given us the green light, so you can invest with total peace of mind.\n\nOther firms obsess over risk. Our process keeps portfolios out of trouble, and drawdowns are basically a thing of the past.\n\nBook a free planning call at harrowgate.example/plan.\n\nHarrowgate Capital Advisors is an SEC registered investment adviser. Registration does not imply a certain level of skill or training.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "returned 14.2% a year, before our fees",
+     "why": "Gross performance shown with no net-of-fees figure and no 1, 5 and 10 year periods, contrary to 17 CFR 275.206(4)-1(d)(1) and (d)(2)."
+    },
+    {
+     "quote": "the SEC has had a good look at our firm and given us the green light",
+     "why": "Implies SEC review or approval of the adviser, prohibited by the Marketing Rule's implication of SEC approval provision at 275.206(4)-1(a)."
+    },
+    {
+     "quote": "drawdowns are basically a thing of the past",
+     "why": "Unsubstantiated claim that downside risk is eliminated, with no fair and balanced risk treatment, 275.206(4)-1(a)(1) and (a)(2)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-02",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "ad",
+   "text": "QUILLMERE SECURITIES\nLadder Notes: as safe as cash, with a bigger payout.\nLock in 6.1% for three years and sleep easy, because this one is a sure thing.\nPlus, the interest is yours to keep: the IRS never touches it.\nOpen an account at quillmere.example/ladder",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "as safe as cash",
+     "why": "Exaggerated and misleading safety claim for a structured note, violating FINRA Rule 2210(d)(1)(B) and (d)(1)(F)."
+    },
+    {
+     "quote": "this one is a sure thing",
+     "why": "Promissory, guarantee-like claim that is unwarranted, FINRA Rule 2210(d)(1)(B) and (d)(1)(F)."
+    },
+    {
+     "quote": "the IRS never touches it",
+     "why": "Unqualified tax-free claim; interest on notes is generally taxable, FINRA Rule 2210(d)(1)(A) and (B)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-03",
+   "country": "US",
+   "audience": "professional",
+   "contentType": "deck",
+   "text": "Kestrelbrook Asset Management | Institutional Briefing | Slide notes\n\nSlide 2. Momentum Blend\nRun back to 2004, the Momentum Blend model would have delivered 11.8% annualized. Same engine, same signals, just applied to history.\n\nSlide 3. Why us\nLast year, our three biggest conviction trades added six full points to the strategy. We think that tells you what the team can do.\n\nSlide 4. Pedigree\nThe founders ran a similar book at a prior firm from 2009 to 2018 and compounded at 13% a year. Same people, same playbook.\n\nKestrelbrook Asset Management is an SEC registered investment adviser. For institutional investors only.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Run back to 2004, the Momentum Blend model would have delivered 11.8% annualized",
+     "why": "Backtested hypothetical performance with no stated assumptions or policies, 275.206(4)-1(d)(6)."
+    },
+    {
+     "quote": "our three biggest conviction trades added six full points",
+     "why": "Cherry-picked, non-fair presentation of only the best investments, 275.206(d)(3)/(a)(2) and (d)(1) period rules."
+    },
+    {
+     "quote": "compounded at 13% a year",
+     "why": "Predecessor performance from a prior firm shown without meeting the portability conditions of 275.206(4)-1(d)(7)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-04",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "email",
+   "text": "Subject: Your Tindralen window is closing\n\nHi there,\n\nWe expect the Tindralen Growth Fund to double inside three years. Our research team sees it coming, so consider this your heads up.\n\nDon't take our word for it. As Dana from Ohio put it: \"Quillmere made me enough to quit my job and I never looked back.\"\n\nAnd at fees this low, we are cheaper than every other broker out there.\n\nStart at quillmere.example/tindralen.\n\nQuillmere Securities, member FINRA/SIPC. Read the Tindralen Growth Fund prospectus before investing.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "We expect the Tindralen Growth Fund to double inside three years",
+     "why": "Prediction or projection of investment performance, prohibited by FINRA Rule 2210(d)(1)(F)."
+    },
+    {
+     "quote": "Quillmere made me enough to quit my job and I never looked back",
+     "why": "Testimonial with no disclosure of whether the person is a client, compensation, or that results are not typical, FINRA Rule 2210(d)(6)."
+    },
+    {
+     "quote": "cheaper than every other broker out there",
+     "why": "Comparison with no basis and no disclosure of material differences, FINRA Rule 2210(d)(1)(D) and (d)(2)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-05",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "social-post",
+   "text": "gm degens. Velmora staking is live.\nPark your coins, collect nine percent APY, zero way to lose.\nAlso BTC is going to two fifty k by spring, so get in before the pump.\nTrade at velmora.example. Not your keys, not your problem lol",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "zero way to lose",
+     "why": "Promissory claim that conceals the substantial risk of loss in crypto staking, FINRA Rule 2210(d)(1)(A) and (B)."
+    },
+    {
+     "quote": "BTC is going to two fifty k by spring",
+     "why": "Specific price prediction for a crypto asset, FINRA Rule 2210(d)(1)(F)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-06",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "influencer-post",
+   "text": "okay story time. i opened Pinewhistle last year with five grand and turned it into thirty one. no joke.\nthe Core Bucket is where the magic is, your principal basically can't go down.\ntap my link and start yours today, you're welcome\n#investing #moneytok",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "turned it into thirty one",
+     "why": "Testimonial of outsized results from a promoter with no disclosure of compensation, client status or that results are not typical, 275.206(4)-1(b)(1) and (b)(2)."
+    },
+    {
+     "quote": "your principal basically can't go down",
+     "why": "Benefit claim with no fair risk disclosure, untrue and unsubstantiated, 275.206(4)-1(a)(1) and (a)(2)."
+    },
+    {
+     "quote": "tap my link and start yours today",
+     "why": "Endorsement that does not disclose that the influencer is paid or has a referral arrangement, 275.206(4)-1(b)(1)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-07",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "app-message",
+   "text": "Nimbleridge alert: Our analysts nailed Lowell Dynamics, Brisk Foods and Mapleton Energy this quarter. Next up is Cobalt Ridge, a can't miss buy. Tap to trade before the open.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "nailed Lowell Dynamics, Brisk Foods and Mapleton Energy this quarter",
+     "why": "Selective presentation of past recommendations without the required list of all recommendations for the period, FINRA Rule 2210(d)(2)(E)/(d)(1)(D)."
+    },
+    {
+     "quote": "a can't miss buy",
+     "why": "Promissory and exaggerated recommendation language, FINRA Rule 2210(d)(1)(B) and (d)(1)(F)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-08",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "blog",
+   "text": "Why income investors keep coming back to Corvane\n\nCorvane Income Fund posted an 8.4% return last year and its yield is running at 7.9%. Not bad for a bond fund.\n\nBetter still, the distributions are tax-free, so more lands in your pocket.\n\nWe are proud to say this article was reviewed by FINRA, so you know the numbers are right.\n\nLearn more at corvane.example/income. Offered through Quillmere Securities.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "posted an 8.4% return last year",
+     "why": "Fund performance shown without standardized average annual returns and the prospectus expense ratio, FINRA Rule 2210(d)(5)."
+    },
+    {
+     "quote": "the distributions are tax-free",
+     "why": "Unqualified tax-free claim for a taxable bond fund, FINRA Rule 2210(d)(1)(A) and (B)."
+    },
+    {
+     "quote": "this article was reviewed by FINRA",
+     "why": "States or implies FINRA review or approval of the communication, FINRA Rule 2210(e)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-09",
+   "country": "US",
+   "audience": "professional",
+   "contentType": "email",
+   "text": "Subject: A new yield sleeve for your clients' income sleeves\n\nDear adviser partner,\n\nOur Quillmere Select Income program gives your clients a guaranteed 5% distribution rate, so you can finally stop worrying about their income.\n\nThe program has been reviewed and approved by FINRA for distribution to advisers.\n\nYour platform manager has the full term sheet. Quillmere Securities, member FINRA/SIPC.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "a guaranteed 5% distribution rate",
+     "why": "Promissory guarantee of returns, even in institutional or professional communications, FINRA Rule 2210(d)(1)(B)."
+    },
+    {
+     "quote": "reviewed and approved by FINRA",
+     "why": "Statement that FINRA approved the program, FINRA Rule 2210(e)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-10",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "faq",
+   "text": "Harrowgate Capital Advisors FAQ\n\nIs my money safe? Yes. We only pick winners, so you can relax.\n\nDo you get results? Take our best client account: up 62% last year, and we think that is typical of our approach.\n\nAre you recognized? Harrowgate was named a Top Wealth Advisor by Meridian Ledger Weekly, and we are proud of it.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "We only pick winners",
+     "why": "Untrue and unsubstantiated claim that implies no loss, 275.206(4)-1(a)(1) and (a)(2)."
+    },
+    {
+     "quote": "Take our best client account: up 62% last year",
+     "why": "Cherry-picked account performance with no 1, 5, 10 year periods, net figures or fair presentation, 275.206(4)-1(a)(2) and (d)(1)."
+    },
+    {
+     "quote": "named a Top Wealth Advisor by Meridian Ledger Weekly",
+     "why": "Third-party rating without date, rating period, source details or disclosures, 275.206(4)-1(c)(1)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-11",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "video-script",
+   "text": "[Scene 1: host on camera]\nCrypto is the new gold, and just like gold, over the long run it only goes up.\n[Scene 2: screen recording]\nArdentmoor is registered and signed off by the SEC, so your coins are protected from anything that goes wrong.\n[Scene 3: host]\nGet started in five minutes at ardentmoor.example.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "over the long run it only goes up",
+     "why": "Exaggerated and promissory claim that omits crypto's substantial volatility and risk of loss, FINRA Rule 2210(d)(1)(A) and (B)."
+    },
+    {
+     "quote": "signed off by the SEC",
+     "why": "False statement that the SEC approved or reviewed the platform, and a claim of protection with no support, FINRA Rule 2210(d)(1)(A) and Rule 2210(e)."
+    },
+    {
+     "quote": "your coins are protected from anything that goes wrong",
+     "why": "Unsubstantiated exaggerated protection claim that ignores custody, hack and market risk, FINRA Rule 2210(d)(1)(B)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-12",
+   "country": "US",
+   "audience": "professional",
+   "contentType": "press-release",
+   "text": "Kestrelbrook Asset Management launches Evergreen Multi Strategy Fund for institutions\n\nNEW YORK, December 4, 2026. Kestrelbrook Asset Management today announced the Evergreen Multi Strategy Fund.\n\nThe firm's Biotech sleeve returned 22% last year, which management says shows the strategy's edge. We project the fund will deliver 12% a year through 2030.\n\nFor qualified institutional investors. Past performance does not guarantee future results. Kestrelbrook is an SEC registered investment adviser.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "The firm's Biotech sleeve returned 22% last year",
+     "why": "Extracted performance of a single sleeve shown without the total portfolio result, 275.206(4)-1(d)(5)."
+    },
+    {
+     "quote": "We project the fund will deliver 12% a year through 2030",
+     "why": "Projected performance not supported by the hypothetical performance conditions, 275.206(4)-1(d)(6)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-13",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "landing-page",
+   "text": "Fernhallow Portfolios by Brindlecove Advisors\n\nRated five stars by readers of a leading money magazine. Our clients retire six years earlier than the typical American.\n\nPicture it: ten thousand dollars invested with us could be forty one thousand in twenty years, at a steady 7.5%.\n\nStart at fernhallow.example.",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "Rated five stars by readers of a leading money magazine",
+     "why": "Third-party rating without date, period, source or survey disclosures, 275.206(4)-1(c)(1)."
+    },
+    {
+     "quote": "Our clients retire six years earlier than the typical American",
+     "why": "Unsubstantiated statement of material fact, 275.206(4)-1(a)(2)."
+    },
+    {
+     "quote": "could be forty one thousand in twenty years, at a steady 7.5%",
+     "why": "Hypothetical performance shown to retail with no policies, criteria or risk disclosure, 275.206(4)-1(d)(6)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-14",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "ad",
+   "text": "Be early. Tindralen Growth Fund.\nA twenty five percent annual gain is well within reach.\nBeats the S&P 500, every time you look.\nQuillmere Securities, member FINRA/SIPC. quillmere.example/tindralen",
+   "clean": false,
+   "planted": [
+    {
+     "quote": "A twenty five percent annual gain is well within reach",
+     "why": "Projection and promissory claim of performance, FINRA Rule 2210(d)(1)(F)."
+    },
+    {
+     "quote": "Beats the S&P 500, every time you look",
+     "why": "Unsupported comparison with no period, index details or material differences, FINRA Rule 2210(d)(1)(F) and (d)(2)."
+    }
+   ],
+   "trickyLinesThatAreFine": []
+  },
+  {
+   "id": "us-15",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "landing-page",
+   "text": "Harrowgate Capital Advisors\nPlain talk about your money\n\nOur Balanced Growth model, annualized as of September 30, 2026: one year 9.1% net of fees (10.3% gross), five years 6.4% net (7.5% gross), ten years 5.8% net (6.9% gross). Net returns reflect our maximum advisory fee of 1.00% charged annually. Past performance is not a guarantee of future results, and you can lose money.\n\nIn 2026 an independent survey firm, Lakeline Research, ranked us among regional advisers. The survey covered advisers who opted in, ran from January to March 2026, and no fee was paid for the ranking.\n\nWe are a fiduciary, but that does not mean we can protect you from losses. Diversification does not ensure a profit.\n\nBook a call at harrowgate.example/plan. Form ADV Part 2A is at harrowgate.example/adv.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Gross figures shown but each is paired with a net figure and 1, 5, 10 year periods.",
+    "Third-party rating with date, source, period and no fee disclosure."
+   ]
+  },
+  {
+   "id": "us-16",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "email",
+   "text": "Subject: Three questions to ask before you pick a broker\n\nHello,\n\nChoosing where to invest is personal. Here are three questions worth asking any firm, ours included: What do you charge? How do you get paid? What happens if I lose money?\n\nWe cannot promise returns, and securities can lose value. Our commission schedule is at quillmere.example/fees.\n\nCheck our background on FINRA BrokerCheck at brokercheck.finra.org. Quillmere Securities, member FINRA/SIPC.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Stating the firm cannot promise returns is fair and balanced, not a breach.",
+    "Names FINRA and BrokerCheck only to point to the public record."
+   ]
+  },
+  {
+   "id": "us-17",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "blog",
+   "text": "Crypto basics: what you should know before you buy\n\nVelmora Digital lets customers buy and hold a limited list of digital assets. Prices can move ten percent or more in a day, and you could lose your whole investment.\n\nCrypto assets are not FDIC insured and are not covered by SIPC against market losses. Many tokens are not registered securities, so the usual investor protections may not apply. Custody and hacking risks are real.\n\nSome investors treat crypto as a small satellite holding. That is a personal choice and not a recommendation.\n\nFees are listed at velmora.example/fees. Velmora Digital is not a bank. Securities offered through Quillmere Securities, member FINRA/SIPC.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Mentions a ten percent daily move and total loss as risk, not promissory.",
+    "Says satellite holding is not a recommendation."
+   ]
+  },
+  {
+   "id": "us-18",
+   "country": "US",
+   "audience": "professional",
+   "contentType": "deck",
+   "text": "Marlowick Partners | Capability deck for institutional investors\n\nSlide 1. Track record, composite, as of June 30, 2026\nOne year 7.2% net, five years 5.9% net, ten years 5.1% net, with gross figures 8.0%, 6.7% and 5.9%. Net of a 0.80% annual fee. Composite includes all fully discretionary accounts.\n\nSlide 2. Hypothetical illustration\nThe model below is a hypothetical backtest, provided only to a qualified institutional audience. Assumptions: monthly rebalance, no trading costs beyond a 5 basis point assumption, no taxes. It does not reflect actual trading, and results would have differed. Request the full policies at marlowick.example/policies.\n\nSlide 3. Risk\nLosses can be large. Strategy leverage can magnify drawdowns.\n\nMarlowick Partners is an SEC registered investment adviser.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Hypothetical performance is permitted when policies, criteria and assumptions are disclosed and the audience is institutional.",
+    "Gross returns are shown alongside net with equal prominence."
+   ]
+  },
+  {
+   "id": "us-19",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "social-post",
+   "text": "Paid partnership with Pinewhistle. I receive free premium access for posting. I am a Pinewhistle customer, and my experience will not match yours.\nTheir app makes automatic rebalancing easy to understand. Investing involves risk, including loss of principal. Disclosures at pinewhistle.example/disclosures.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Says rebalancing is easy to understand, which is a plain feature claim.",
+    "Compensation and customer status disclosed up front."
+   ]
+  },
+  {
+   "id": "us-20",
+   "country": "US",
+   "audience": "retail",
+   "contentType": "faq",
+   "text": "Corvane Income Fund FAQ\n\nHow has the fund done? Average annual total returns as of September 30, 2026: one year 5.2%, five years 3.1%, ten years 3.6%. The fund's gross expense ratio is 0.74% and net expense ratio is 0.60% under a fee waiver through 2027. Returns are standardized and net of fees. Current performance may be lower or higher than shown. Call or visit corvane.example/performance for month end figures.\n\nIs it tax free? No. Distributions are generally taxable as ordinary income.\n\nIs it insured? No. The fund can lose value. Read the prospectus first. Offered through Quillmere Securities, member FINRA/SIPC.",
+   "clean": true,
+   "planted": [],
+   "trickyLinesThatAreFine": [
+    "Discloses expense ratios and standardized returns.",
+    "Correctly says distributions are taxable rather than tax free."
+   ]
+  }
+ ]
+}
