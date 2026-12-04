@@ -6,9 +6,9 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 ![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing](docs/images/showcase.gif)
 
-- **101 rules across nine markets:** the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked.
+- **The UK in depth, starter rules for eight more markets:** 27 UK rules for investments and crypto, and 5 to 11 rules each for the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.
-- **Tested in the open:** on its own test set of 51 documents written for four marketer personas, 125 of 125 planted problems caught with no false alarms. [Every run, miss and fix](docs/results.md) is published, along with why that number is not the whole story.
+- **Tested in the open:** its first run caught 25 of 30 planted problems, with 3 false alarms. Fresh copy from three marketers who never saw the rules found 5 more misses, now fixed. It now catches all 125 problems in its own 51 test documents, but the same person wrote those and the rules, so read that number with care. [Every run, miss and fix](docs/results.md) is published.
 
 It never says copy is "compliant". It says "no issues found by PromoProof", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only
@@ -131,13 +131,13 @@ a guide, not a rule.
 
 ## How it works
 
-![How PromoProof works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to an audit record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
+![How PromoProof works: 1, your copy goes in as pasted text or a Word, PDF, Markdown, text or HTML file. 2, three questions set the type of copy, audience, countries and channels. 3, only the rules for those countries run. 4, each finding shows the rule, its source, why it matters and how to fix it. From there you download edits for Word with tracked changes, or take it through sign-off by marketing, compliance and legal to a sign-off record as a PDF or spreadsheet.](docs/images/how-it-works.svg)
 
 The rules engine is plain pattern matching against YAML rule packs. It is fast, free, works offline
 and gives the same answer every time, which is what a reviewer needs to trust it. An optional AI
 review for context and tone is planned, off by default, and will only ever use your own key.
 
-## Sign-off and approval record
+## Sign-off record
 
 Three stages: marketing, then compliance, then legal. Each decision records the reviewer, role,
 decision, time, comments, the audience and distribution settings, the findings at the time, and
@@ -145,7 +145,7 @@ optional first and last dates of use. Each entry stores a SHA-256 fingerprint of
 reviewed and of the entry before it, so an edit after approval shows up straight away. The exported
 PDF prints the fingerprint of the approved text, so anyone can check a copy against it later.
 
-![An exported approval record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, then what PromoProof flagged and how each one was resolved, then the approved text](docs/images/approval-log.png)
+![An exported sign-off record PDF with marketing, compliance and legal approvals across one day, each with its fingerprint, then what PromoProof flagged and how each one was resolved, then the approved text](docs/images/approval-log.png)
 
 Limits, plainly: the record lives in the browser it was made in, and each reviewer's name is typed
 in, not a verified login. It is a working record of who approved what, not a secure audit trail.
@@ -207,7 +207,7 @@ annotation on the exact line, with the rule and its source.
 
 The demo and the command line run entirely on your machine. There is no server, no account, no
 analytics and no tracking. The page's content security policy stops it loading anything from
-anywhere else. The approval record is kept in your browser's local storage until you delete it.
+anywhere else. The sign-off record is kept in your browser's local storage until you delete it.
 
 ## Disclaimer
 

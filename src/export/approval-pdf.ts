@@ -44,7 +44,7 @@ export function approvalLogPdf(
     y += gap;
   };
 
-  write('PromoProof approval record', 18, 'bold', 6);
+  write('PromoProof sign-off record', 18, 'bold', 6);
   write(`Document: ${title}`, 11);
   write(`Exported: ${formatWhen(new Date().toISOString())}`, 9);
   write(

@@ -83,3 +83,16 @@ describe('uk-fca: a guaranteed fixed savings rate', () => {
     expect(ids('Your money is guaranteed and your rate is guaranteed.', ['savings', 'investments'])).toContain('uk-fca/guaranteed-protected-secure');
   });
 });
+
+describe('products: crypto words marketers really use', () => {
+  it('reads tickers and virtual assets as crypto', () => {
+    expect(detectProducts('Been stacking SOL all month.')).toContain('crypto');
+    expect(detectProducts('Newly listed: $KORA. Trade it today.')).toContain('crypto');
+    expect(detectProducts('A licensed virtual asset trading platform.')).toContain('crypto');
+    expect(detectProducts('Earn rewards by staking.')).toContain('crypto');
+  });
+
+  it('does not read everyday words as crypto', () => {
+    expect(detectProducts('Pay with your digital wallet. A price of $30 is at stake. Link your card.')).not.toContain('crypto');
+  });
+});
