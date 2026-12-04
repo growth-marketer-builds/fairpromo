@@ -28,6 +28,9 @@ rules:
         No member may make any false, exaggerated, unwarranted, promissory or misleading statement
         or claim in any communication.
     patterns:
+      - '\b(?:no|zero)\s+way\s+(?:to|you\s+(?:can|could|will))\s+lose\b'
+      - '\bonly\s+(?:ever\s+)?(?:pick|picks|back|backs|buy|buys|choose|chooses)\s+winners\b|\bnever\s+(?:pick|back|buy)\s+(?:a\s+)?losers?\b'
+      - '\b(?:money|coins?|crypto\w*|funds?|assets?|savings|investments?|deposits?|tokens?|portfolio)\s+(?:is|are)\s+(?:fully\s+|completely\s+|totally\s+|100%\s+)?protected\s+(?:from|against)\s+(?:anything|everything|any\s+loss|all\s+loss(?:es)?|losses|whatever)\b'
       - '\bguaranteed?\s+(?:[\w%.$£€-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b'
       - '\b(?:returns?|income|profits?|gains?|growth|results?|yield|performance|payouts?|rewards?|interest|APY)\b[^.\n]{0,25}\bguaranteed\b'
       - '\brisk[- ]free\b'
@@ -53,8 +56,8 @@ rules:
       - '\b(?:money|capital|savings|investments?|funds?|deposits?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:completely\s+|totally\s+|100%\s+)?safe\b'
       - '\bsafe\s+(?:investment|bet)\b'
       - '\bwill\s+(?:\d+(?:\.\d+)?\s*x|double|triple|quadruple)\b'
-      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?)\b[^.\n]{0,40}\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b'
-      - '\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b[^.\n]{0,40}\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?)\b'
+      - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?)\b[^.\n]{0,40}(?<!\b(?:not|never|n''t|n’t)\s)\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b'
+      - '(?<!\b(?:not|never|n''t|n’t)\s)\b(?:FDIC|SIPC)[- ](?:insured|protected|covered)\b[^.\n]{0,40}\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ETH|USDC|USDT|stablecoins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|coins?)\b'
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
@@ -92,6 +95,7 @@ rules:
         Communications may not predict or project performance, imply that past performance will
         recur or make any exaggerated or unwarranted claim, opinion or forecast.
     patterns:
+      - '\b(?:bitcoin|BTC|ETH|ether|token|coin|stock|shares?|price)s?\s+(?:is|are|''s|’s)\s+(?:going|headed|set|about)\s+(?:to|for)\s+(?:hit\s+|reach\s+|touch\s+)?(?:\$\s?\d|\d|one|two|three|four|five|six|seven|eight|nine|ten|twenty|thirty|forty|fifty|a\s+hundred|the\s+moon)'
       # "We will make investing simple" and "we will return your money in 14 days" are not predictions.
       - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:return|earn|make|grow|gain|rise)\s+(?:you\s+)?(?:an?\s+)?(?:average\s+(?:of\s+)?)?(?:\d+(?:\.\d+)?\s*%|[$£€]\s?\d)'
       - '\b(?:will|set\s+to|going\s+to|expected\s+to|projected\s+to|on\s+track\s+to)\s+(?:double|triple|soar|beat\s+the\s+market|outperform)\b'
@@ -167,6 +171,8 @@ rules:
       - '\b(?:federal|state|local)\b[^.\n]{0,40}\btax'
       - '\btax(?:es)?\b[^.\n]{0,40}\b(?:federal|state|local)\b'
       - '\bfree\s+(?:from|of)\s+all\s+(?:applicable\s+)?taxes\b'
+    unlessAnywhere:
+      - '\btax[- ](?:free|exempt)\?\s+no\b|\b(?:is|are)\s+not\s+tax[- ](?:free|exempt)\b|\bnot\s+free\s+(?:of|from)\s+tax'
     fix: >-
       Say exactly which taxes the income is free of (for example federal income tax) and which still
       apply. If tax is only postponed until withdrawal, call it tax-deferred, not tax-free.
@@ -249,6 +255,7 @@ rules:
         member's business practices, selling methods, the class or type of securities offered, or
         any specific security.
     patterns:
+      - '\b(?:signed\s+off|okayed|ok(?:''|’)d|blessed|green[- ]?lit|rubber[- ]stamped)\s+(?:on\s+)?by\s+(?:the\s+)?(?:SEC|Securities\s+and\s+Exchange\s+Commission|regulators?)\b'
       - '\b(?:FINRA|SEC|regulator)[- ](?:approved|endorsed|backed|certified|guaranteed|insured)\b'
       - '\b(?:approved|endorsed|backed|certified|guaranteed|vetted)\s+by\s+(?:the\s+)?(?:FINRA|SEC|Securities\s+and\s+Exchange\s+Commission|regulators?)\b'
     fix: >-
