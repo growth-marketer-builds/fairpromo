@@ -28,6 +28,29 @@ numbers say the rules work on the cases written for them, not much more.
 Each run below is kept as it was, newest first, so the numbers in older runs are what the engine
 scored at the time.
 
+## Run 15, 4 December 2026: five buyers and a final reviewer tried it cold
+
+Five reviewers played real buyers: a social lead at a crypto exchange, a content marketer at an asset
+manager, a compliance reviewer at a bank, a marketing director at a US fintech and a first-time
+visitor with ADHD. They found four problems worth fixing before anything else.
+
+1. **The wrong rules ran.** A fund ad for Germany was checked against the EU crypto rules (MiCA),
+   and a UK payments app picked for the US was checked against SEC rules. PromoProof now works out
+   what the copy promotes (investments, crypto, savings, payments or credit), asks on the questions
+   page with its guess filled in, and runs only the rules written for that.
+2. **A silent all-clear.** Copy for a country with no rules, such as Japan, came back with "no
+   issues found". The page, the Word file and the command line now say plainly what was not checked,
+   and the command line exits with code 1 for a country with no rules.
+3. **A correct savings ad got a must-fix.** "Your rate is guaranteed for the full term" on a
+   fixed-rate saver is a fair description, so it no longer counts as a guarantee claim.
+4. **The Word file did not match the signed text.** It added warnings the writer never chose. It
+   now adds only what the writer added, and a test checks that accepting every tracked change gives
+   exactly the text that was signed off.
+
+The test set numbers above did not change. The first try at product detection missed four crypto
+problems in the test set, because "stacking SOL", "$KORA" and "virtual asset" were not read as
+crypto. Tickers and those words are now read, and all four are caught again.
+
 ## Run 14, 4 December 2026: fresh copy from three new marketers
 
 Three pieces were written the way a marketer would, without looking at the rules first: a UK crypto
