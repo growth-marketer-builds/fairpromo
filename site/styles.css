@@ -720,11 +720,12 @@ section.panel[aria-labelledby='log-h'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   /* The words sit centred beside the showcase; on phones the showcase follows the intro. */
-  grid-template-rows: 1fr auto auto auto auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto auto auto auto 1fr;
   grid-template-areas:
     '. show'
     'title show'
     'lede show'
+    'covers show'
     'cta show'
     'proof show'
     'for show'
@@ -744,6 +745,80 @@ section.panel[aria-labelledby='log-h'] {
 .hero .showcase {
   grid-area: show;
   align-self: center;
+}
+
+/* The regulators and markets it has rules for, named in plain text so nobody has to guess. */
+.hero .covers {
+  grid-area: covers;
+  margin-top: 22px;
+  max-width: 40rem;
+}
+
+.covers-h {
+  margin: 0 0 10px;
+  font-family: var(--font);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: var(--ink-2);
+}
+
+.covers-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.covers-list li {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  padding: 5px 11px;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.875rem;
+  line-height: 1.35;
+  color: var(--ink-2);
+}
+
+.covers-list b {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.covers-list .deep {
+  border-color: var(--go);
+  background: var(--go-bg);
+}
+
+.covers-list .deep b {
+  color: var(--go);
+}
+
+.covers-list li {
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+/* The rules the example beside it was checked against. */
+.covers-list li.on {
+  border-color: var(--ink);
+  box-shadow: inset 0 0 0 1px var(--ink);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .covers-list li {
+    transition: none;
+  }
+}
+
+.covers-note {
+  margin: 10px 0 0;
+  font-size: 0.875rem;
+  color: var(--ink-2);
 }
 
 .hero .proof {
@@ -1342,7 +1417,7 @@ section.panel[aria-labelledby='log-h'] {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'title' 'lede' 'cta' 'show' 'proof' 'for';
+    grid-template-areas: 'title' 'lede' 'covers' 'cta' 'show' 'proof' 'for';
     padding-bottom: 36px;
   }
   .hero .showcase {

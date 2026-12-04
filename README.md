@@ -4,7 +4,11 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 **[Try the live demo](https://growth-marketer-builds.github.io/promoproof/)**. No sign-up, and nothing you paste leaves your browser.
 
-![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing](docs/images/showcase.gif)
+![The PromoProof front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
+
+**Rules it checks:** FCA (UK, in depth) · SEC and FINRA (US) · MiCA (EU) · ASIC (Australia) · MAS
+(Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
+(UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
 - **The UK in depth, starter rules for eight more markets:** 27 UK rules for investments and crypto, and 5 to 11 rules each for the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, then export a Word file with tracked changes for legal and keep a record of who signed off.

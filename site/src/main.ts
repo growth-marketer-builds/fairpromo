@@ -457,13 +457,12 @@ function exampleTile(id: string) {
 }
 
 // The first screen cycles through the kinds of copy PromoProof checks, each one already marked up.
-type Show = { tab: string; sample: string; open: string; rules: string; head: () => HTMLElement[]; lines: number[] };
+type Show = { tab: string; sample: string; open: string; audience?: string; head: () => HTMLElement[]; lines: number[] };
 const SHOWS: Show[] = [
   {
     tab: 'Social post',
     sample: 'lena-post',
     open: 'Open this post in the checker',
-    rules: 'Rules applied: UK FCA',
     head: () => [h('span', { class: 'avatar', 'aria-hidden': 'true' }, 'K'), h('p', {}, h('b', {}, 'Kestrova'), h('span', {}, 'Crypto exchange · Post on LinkedIn'))],
     lines: [0, 1, 2, 3, 4],
   },
@@ -471,7 +470,6 @@ const SHOWS: Show[] = [
     tab: 'Newsletter',
     sample: 'newsletter',
     open: 'Open this newsletter in the checker',
-    rules: 'Rules applied: UK FCA',
     head: () => [h('p', {}, h('span', { class: 'email-key' }, 'From'), 'Brindlemark Wealth'), h('p', {}, h('span', { class: 'email-key' }, 'Subject'), h('b', {}, 'Your December update'))],
     lines: [4, 5],
   },
@@ -479,7 +477,6 @@ const SHOWS: Show[] = [
     tab: 'Script',
     sample: 'video-script',
     open: 'Open this script in the checker',
-    rules: 'Rules applied: UK FCA',
     head: () => [h('p', { class: 'show-kicker' }, 'Video ad script · 30 seconds'), h('p', { class: 'show-title' }, 'Moorvane Growth Pot')],
     lines: [2, 3, 4, 5, 6],
   },
@@ -487,7 +484,7 @@ const SHOWS: Show[] = [
     tab: 'Blog',
     sample: 'institutional-blog',
     open: 'Open this blog post in the checker',
-    rules: 'Rules applied: UK FCA, for professional clients',
+    audience: 'for professional clients',
     head: () => [h('p', { class: 'show-kicker' }, 'Halvexa blog · For funds and banks'), h('p', { class: 'show-title' }, 'Halvexa Prime: portfolio management and execution in one platform')],
     lines: [2, 4, 5],
   },
@@ -495,7 +492,6 @@ const SHOWS: Show[] = [
     tab: 'Press release',
     sample: 'token-release',
     open: 'Open this press release in the checker',
-    rules: 'Rules applied: EU MiCA',
     head: () => [h('p', { class: 'show-kicker' }, 'Press release · Berlin'), h('p', { class: 'show-title' }, 'Veltrano Labs launches the VTN token across the EU')],
     lines: [2, 3, 4],
   },
@@ -503,7 +499,6 @@ const SHOWS: Show[] = [
     tab: 'Web page',
     sample: 'marcus-ad',
     open: 'Open this web page in the checker',
-    rules: 'Rules applied: UK FCA',
     head: () => [h('p', { class: 'show-url' }, 'hollowmerebank.co.uk/isa'), h('p', { class: 'show-title' }, 'The Hollowmere Bank Stocks and Shares ISA')],
     lines: [2, 3, 4],
   },
@@ -528,6 +523,20 @@ function scriptLine(text: string, first: boolean): (string | HTMLElement)[] {
   const cue = /^([A-Z][A-Z /]{1,20}:)(\s*)/.exec(text);
   return cue ? [h('span', { class: 'cue' }, cue[1] ?? ''), cue[2] ?? '', ...keepHyphens(text.slice(cue[0].length))] : keepHyphens(text);
 }
+
+const SHORT_PACK: Record<string, string> = {
+  'uk-fca': 'UK FCA',
+  'us-sec': 'US SEC',
+  'us-finra': 'US FINRA',
+  'eu-mica': 'EU MiCA',
+  'au-asic': 'Australia ASIC',
+  'sg-mas': 'Singapore MAS',
+  'hk-sfc': 'Hong Kong SFC',
+  'ca-ciro': 'Canada CIRO and CSA',
+  'saudi-cma': 'Saudi Arabia CMA',
+  uae: 'UAE VARA, DFSA and FSRA',
+  'ai-and-advertising-claims': 'AI claims',
+};
 
 function renderShow(i: number, focusTab = false) {
   showAt = (i + SHOWS.length) % SHOWS.length;
@@ -638,7 +647,11 @@ function renderShow(i: number, focusTab = false) {
       ),
     ),
   );
-  $('show-rules').textContent = show.rules;
+  // The rules behind this example are named under it and light up in the list beside it, so the two always agree.
+  const used = new Set(all_.map((f) => f.pack));
+  const names = PACKS.filter((p) => used.has(p.id)).map((p) => SHORT_PACK[p.id] ?? p.name);
+  $('show-rules').textContent = `Rules applied: ${names.join(', ')}${show.audience ? `, ${show.audience}` : ''}`;
+  for (const li of document.querySelectorAll<HTMLElement>('#covers-list [data-pack]')) li.classList.toggle('on', used.has(li.dataset.pack ?? ''));
   $('show-open').replaceChildren(show.open, icon(['M9 6l6 6-6 6'], 'icon chevron'));
   const panel = $('show-panel');
   panel.classList.remove('swap');
@@ -762,6 +775,11 @@ function setupStatic() {
   $('log-limits').textContent = LOG_LIMITS;
 
   $('rule-total').textContent = String(total);
+  $('covers-total').textContent = String(total);
+  // "See all rules" opens the list it points to, rather than landing on a closed box.
+  $('covers-all').addEventListener('click', () => {
+    $<HTMLDetailsElement>('all-rules').open = true;
+  });
   setupShow();
   $('examples').replaceChildren(...MAIN_EXAMPLES.map(exampleTile).filter((x): x is HTMLLIElement => !!x));
   $('more-examples').replaceChildren(

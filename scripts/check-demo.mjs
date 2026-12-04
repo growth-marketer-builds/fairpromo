@@ -71,7 +71,15 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       const notes = await page.$$eval('#show-notes li', (n) => n.length);
       if (!marks || !notes) problems.push(`${where}: showcase tab ${i + 1} shows no marked problems`);
       if (await wide(page)) problems.push(`${where}: showcase tab ${i + 1} scrolls sideways`);
+      // The rules named under the example are the ones lit up in the list of rules it checks.
+      const lit = await page.$$eval('#covers-list li.on b', (b) => b.map((x) => x.textContent));
+      const line = (await page.textContent('#show-rules')) ?? '';
+      if (!lit.length || lit.some((name) => !line.includes(name.split(',')[0]))) problems.push(`${where}: showcase tab ${i + 1} lights up ${lit.join(', ')} but names "${line}"`);
     }
+    // "See all rules" opens the full list.
+    await page.click('#covers-all');
+    if (!(await page.evaluate(() => document.getElementById('all-rules').open))) problems.push(`${where}: See all rules did not open the list`);
+    await page.evaluate(() => { document.getElementById('all-rules').open = false; window.scrollTo(0, 0); });
     // The examples never move on their own; the button starts and stops them.
     if ((await page.getAttribute('#show-pause', 'aria-pressed')) !== 'true') problems.push(`${where}: the examples started moving on their own`);
     await page.click('#show-pause');
