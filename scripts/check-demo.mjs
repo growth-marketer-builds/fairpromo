@@ -185,6 +185,39 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       await page.click(`#stepper li:nth-child(${n}) button`);
       if (await wide(page)) problems.push(`${where}: step ${n} scrolls sideways with larger text`);
     }
+
+    // The optional AI second read, with the AI company's reply faked: the request goes only to that
+    // company, and what comes back shows up as a card marked AI read.
+    if (name === 'desktop' && colorScheme === 'light') {
+      const sent = [];
+      await page.route('https://api.anthropic.com/**', async (route) => {
+        const body = JSON.parse(route.request().postData() ?? '{}');
+        sent.push(route.request().url());
+        const prompt = body.messages?.[0]?.content ?? '';
+        const raised = prompt.split('Already raised by the pattern check:')[1]?.split('The copy, with line numbers:')[0] ?? '';
+        const rules = (prompt.split('Rules that apply:')[1] ?? '').split('\n').map((l) => l.match(/^- ([\w-]+\/[\w-]+):/)?.[1]).filter(Boolean);
+        const ruleId = rules.find((r) => !raised.includes(r));
+        const first = (prompt.split('The copy, with line numbers:\n')[1] ?? '').split('\n')[0].replace(/^1: /, '').split(' ').slice(0, 3).join(' ');
+        const text = JSON.stringify({ problems: [{ ruleId, quote: first, why: 'A test reply.' }] });
+        await route.fulfill({
+          status: 200,
+          contentType: 'application/json',
+          body: JSON.stringify({ id: 'msg_test', type: 'message', role: 'assistant', model: body.model, content: [{ type: 'text', text }], stop_reason: 'end_turn', stop_sequence: null, usage: { input_tokens: 1, output_tokens: 1 } }),
+        });
+      });
+      await page.click('#stepper li:first-child button');
+      await page.click(`.example[data-id="${ids[0]}"]`);
+      const before = await page.$$eval('details.item', (d) => d.length);
+      await page.click('.ai-read > summary');
+      await page.fill('#ai-key', 'sk-ant-test');
+      await page.click('#ai-run');
+      await page.waitForFunction(() => /found|did not run/.test(document.getElementById('ai-status').textContent ?? ''));
+      const status = await page.textContent('#ai-status');
+      const after = await page.$$eval('details.item', (d) => d.length);
+      if (!/found 1 more thing/.test(status ?? '') || after !== before + 1 || !(await page.isVisible('.ai-tag'))) problems.push(`${where}: the AI second read did not add its card (${status})`);
+      if (sent.length !== 1) problems.push(`${where}: the AI second read sent ${sent.length} requests`);
+      await page.unroute('https://api.anthropic.com/**');
+    }
     await ctx.close();
 
     // axe needs to inject a script, which the page's own security policy rightly blocks.

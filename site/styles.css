@@ -2834,3 +2834,54 @@ section.step.dropping {
   flex: 1 1 100%;
   margin-bottom: -2px;
 }
+
+/* Optional AI second read */
+.ai-read {
+  margin: 1rem 0;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.ai-read > summary {
+  cursor: pointer;
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  min-height: 44px;
+}
+.ai-read-body {
+  padding: 0 1rem 1rem;
+  max-width: 68ch;
+}
+.ai-fields {
+  display: grid;
+  gap: 0.35rem;
+  margin: 0.75rem 0;
+}
+.ai-fields label {
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+.ai-fields select,
+.ai-fields input {
+  min-height: 44px;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: var(--radius-sm);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+}
+.ai-tag {
+  display: inline-block;
+  margin-inline-end: 0.4rem;
+  padding: 0 0.45rem;
+  border-radius: var(--radius-sm);
+  background: var(--check-bg);
+  color: var(--check);
+  font-size: 0.85em;
+  font-weight: 600;
+}
+.ai-note {
+  border-inline-start: 3px solid var(--check);
+  padding-inline-start: 0.75rem;
+}

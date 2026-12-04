@@ -197,6 +197,8 @@ export interface Finding {
    * rather than a problem with words that are there. line and match then only show what triggered it.
    */
   missing?: boolean;
+  /** Set when the optional AI second read raised this, not the rules. Says why, in the AI's words. */
+  ai?: { why: string; provider: string };
 }
 
 export interface Report {

@@ -8,7 +8,7 @@
       name="description"
       content="Paste your marketing copy. PromoProof shows what compliance would likely flag, why, and how to fix it, with the official source for every flag. Runs in your browser."
     />
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; worker-src 'self' blob:; connect-src 'self' https://api.anthropic.com https://api.openai.com https://generativelanguage.googleapis.com; object-src 'none'; base-uri 'self'; form-action 'none'" />
     <meta name="referrer" content="no-referrer" />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://growth-marketer-builds.github.io/promoproof/" />
@@ -133,7 +133,7 @@
             <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M4 20l4-1 11-11-3-3L5 16z" /><path d="M14 7l3 3" /></svg><span><b>Required warnings added for you</b>, word for word</span></li>
             <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z" /><path d="M9 12h7M9 16h5" /></svg><span><b>Edits tracked in Word</b>, with the reason for each one</span></li>
             <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 12l2 2 4-4" /><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z" /></svg><span><b>A sign-off record</b>: who approved what, and when</span></li>
-            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>Private and free</b>: nothing you paste leaves your browser</span></li>
+            <li><svg class="icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2" /><path d="M8 11V8a4 4 0 0 1 8 0v3" /></svg><span><b>Private and free</b>: nothing you paste leaves your browser, unless you choose the optional AI second read</span></li>
           </ul>
           <p class="made-for"><b>Made for</b> marketing, content, social and PR teams at hedge funds, asset and wealth managers, banks, brokers and trading apps, crypto exchanges, payments firms and fintechs, and the agencies and compliance teams who work with them.</p>
         </div>
@@ -210,6 +210,27 @@
           This file has images. PromoProof cannot read text inside images, charts or video, so check those by hand.
         </p>
         <p id="changed-note" class="note warn" hidden></p>
+        <details class="ai-read">
+          <summary>Optional: an AI second read, with your own key</summary>
+          <div class="ai-read-body">
+            <p>
+              The rules above run in your browser and are free. An AI can also read your copy for meaning and
+              point at any rule the wording breaks in ways the rules missed. It uses your own key, so you pay your
+              AI company for it. Your copy goes from your browser to that company and nowhere else. Your key is not saved.
+            </p>
+            <div class="ai-fields">
+              <label for="ai-provider">AI company</label>
+              <select id="ai-provider"></select>
+              <label for="ai-model">Model</label>
+              <input id="ai-model" type="text" autocomplete="off" spellcheck="false" />
+              <label for="ai-key">Your key</label>
+              <input id="ai-key" type="password" autocomplete="off" spellcheck="false" aria-describedby="ai-key-hint" />
+              <p id="ai-key-hint" class="hint"></p>
+            </div>
+            <button id="ai-run" type="button" class="button">Run the AI second read</button>
+            <p id="ai-status" class="hint" role="status" aria-live="polite"></p>
+          </div>
+        </details>
 
         <div class="fix-grid">
           <section class="panel" aria-labelledby="list-h">
