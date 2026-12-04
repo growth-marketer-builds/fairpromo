@@ -61,6 +61,12 @@ rules:
       - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:way|route|path|approach|option|choice|investment|place|home|bet)\b'
       - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
       - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
+      - '@family:gains-anecdote'
+      - '@family:certain-forecast'
+      - '@family:loss-denial'
+      - '@family:ease'
+      - '@family:deposit-comparison'
+      - '@family:outcome-promise'
     unless:
       - 'not\s+(?:be\s+)?guaranteed'
       - 'no\s+guarantee'
@@ -135,6 +141,7 @@ rules:
       - '(?<!\b(?:inflation|prices?|costs?|fees?|charges?|rates?|bills?|rents?|wages?|salar(?:y|ies)|sign[- ]?ups?|users?|customers?|traffic|downloads?|revenue|sales|headcount|membership)\s+(?:is\s+|are\s+|was\s+|were\s+|has\s+been\s+|have\s+been\s+)?)\bup\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+|more\s+than\s+|a\s+(?:solid|whopping|cool|tidy)\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)'
       - '\b(?:got|made|saw|seen|returned|delivered|did|banked|bagged|pulled|gained|up|went|turned|earned|scored|netted|a|an)\s+(?:a\s+|an\s+|easy\s+|over\s+|nearly\s+|almost\s+|more\s+than\s+)*\d+(?:\.\d+)?\s?x\b(?!\s*(?:leverage|leveraged|margin|faster|quicker|cheaper|more|less|bigger|smaller|the\s+speed|winners?|champions?|award))'
       - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
+      - '@family:short-period'
     requires:
       - '\b(?:1|one)[- ]year\b[\s\S]*\b(?:5|five)[- ]year\b[\s\S]*\b(?:10|ten)[- ]year'
       - '\bsince\s+(?:inception|launch)\b'
@@ -291,6 +298,7 @@ rules:
       - '\bregistered\s+with\s+the\s+(?:SEC|Securities\s+and\s+Exchange\s+Commission)\b[^.\n]{0,40}\b(?:trust|safe|vouch|approv|endorse|guarantee|peace\s+of\s+mind|confidence)'
       # Registration offered as proof the firm can be trusted, which section 208(a) forbids.
       - '\b(?:(?:SEC|Securities\s+and\s+Exchange\s+Commission|federal(?:ly)?|state|government)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:SEC|Securities\s+and\s+Exchange\s+Commission|federal(?:ly)?|state|government))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
+      - '@family:regulator-halo'
     fix: >-
       Remove "{match}". Saying the firm is registered with the SEC is allowed. Saying or hinting that
       the SEC or the government approves it is not.
@@ -321,8 +329,11 @@ rules:
       - '\bbest\s+(?:financial\s+|wealth\s+|investment\s+)?(?:advis[eo]rs?|planners?|wealth\s+managers?)\s+(?:in|of)\b'
       - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
       - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
+      - '@family:award-ranking'
     requires:
-      - '^(?=[\s\S]*\b(?:19|20)\d\d\b)(?=[\s\S]*\b(?:by|from|according\s+to)\s+(?:the\s+)?[A-Z][\w&.''-]+)'
+      # The date and who gave it belong together, on one line such as the rating or its footnote. A year
+      # elsewhere in the copy ("a client since 2021") does not date the rating.
+      - '(?:^|\n)[^\n]*?(?:\b(?:19|20)\d\d\b[^\n]*\b(?:by|from|according\s+to)\s+(?:the\s+)?[A-Z][\w&.''-]+|\b(?:by|from|according\s+to)\s+(?:the\s+)?[A-Z][\w&.''-]+[^\n]*\b(?:19|20)\d\d\b)'
     fix: Next to the rating, say who gave it, the date it was given, the period it covers, and whether you paid to get or use it.
     insert: 'Rated [rating] by [name of the third party] on [date], based on [period]. [We paid / did not pay] to obtain or use this rating.'
 

@@ -45,6 +45,7 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?|brokerage|trading\s+account)\b'
+      - '@product:investments'
     alsoWhen:
       - '\b(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|enrol|open\s+an\s+account|get\s+started|start\s+investing)\b[^.\n]{0,40}\b(?:now|today|here|online|from\s+SAR|with\s+(?:us|confidence)|at\s+\S+\.\w+)\b'
       - '(?:(?<![^\n])|(?<=[.!?]\s))[ \t]*(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|open\s+an\s+account|start\s+investing)\b(?!\s+(?:involves|carries))'
@@ -78,6 +79,7 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?|brokerage|trading\s+account)\b'
+      - '@product:investments'
     requires:
       - '\b(?:licensed|authori[sz]ed|regulated)\s+by\s+(?:the\s+)?(?:CMA|Capital\s+Market\s+Authority)\b'
       - '\b(?:licensed|authori[sz]ed)\s+by\s+the\s+Authority\b'
@@ -131,6 +133,7 @@ rules:
       - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
       - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
+      - '@family:forecast'
     unless:
       - '\?\s*$'
       - '\b(?:no\s+one|nobody|cannot|can(?:''|’)?t)\s+(?:predict|forecast|know|tell)\b'
@@ -211,6 +214,8 @@ rules:
       - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
       - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
       - '\b(?:better|safer|smarter|higher|more\s+rewarding)\s+than\s+(?:leaving|keeping|putting|holding|parking|sticking|letting)\s+(?:\w+\s+){0,3}?(?:in|at|sit\s+in)\s+(?:a\s+|the\s+|your\s+)?(?:bank|(?:time|fixed|term|bank)\s+deposits?|savings\s+accounts?|deposit\s+accounts?|current\s+accounts?|cash\s+ISAs?|GICs?|CDs?|mattress)\b|\b(?:beats?|beating|outperforms?|trounces?|better\s+than|more\s+than|double|twice|triple)\s+(?:what\s+)?(?:\w+\s+){0,2}?(?:time|fixed|term|bank)\s+deposits?\b|\bwhy\s+settle\s+for\s+(?:\w+\s+)?(?:bank|deposit|savings)\s+(?:interest|rates?)\b|\b(?:bank|deposit|savings)\s+(?:interest|rates?)\s+(?:can(?:''|’)?t|won(?:''|’)?t|don(?:''|’)?t|doesn(?:''|’)?t)\s+(?:compete|match|beat|keep\s+up|come\s+close)\b|\bbeats?\s+(?:keeping|leaving|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:a\s+|the\s+)?(?:bank|savings\s+account|deposit)\b'
+      - '@family:award-ranking'
+      - '@family:benchmark-boast'
     unless:
       - '\b(?:source\s*:|according\s+to|based\s+on|as\s+at|as\s+of|ranked\s+by|rated\s+by|data\s+from|same\s+period)\b'
     fix: >-
@@ -251,6 +256,8 @@ rules:
       - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
       - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:over|in|for|during)\s+the\s+(?:last|past|previous)\s+(?:\w+\s+){0,2}?(?:months?|years?|quarters?|weeks?)\b'
       - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
+      - '@family:gains-anecdote'
+      - '@family:short-period'
     requires:
       - 'past\s+performance\s+is\s+not\s+(?:necessarily\s+)?an?\s+(?:reliable\s+)?(?:indicator|guide)'
       - 'past\s+performance\b[\s\S]{0,120}\b(?:does\s+not|doesn(?:''|’)?t|is\s+no|cannot)\s+(?:guarantee|predict|indicate|reflect)\s+(?:of\s+)?future\b'
@@ -480,6 +487,7 @@ rules:
     when:
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team|relations))'
       - '\b(?:fund|portfolio|shares|stocks|securities|sukuk|bonds?|REITs?)\b'
+      - '@product:investments'
     alsoWhen:
       - '\b(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|enrol|open\s+an\s+account|get\s+started|start\s+investing)\b[^.\n]{0,40}\b(?:now|today|here|online|from\s+SAR|with\s+(?:us|confidence)|at\s+\S+\.\w+)\b'
       - '(?:(?<![^\n])|(?<=[.!?]\s))[ \t]*(?:invest|subscribe|join|top\s+up|buy|apply|sign\s+up|register|open\s+an\s+account|start\s+investing)\b(?!\s+(?:involves|carries))'
@@ -725,6 +733,9 @@ rules:
       - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
       - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
       - '\b(?:can(?:''|’)?t|cannot|won(?:''|’)?t)\s+lose\b'
+      - '@family:regulator-halo'
+      - '@family:loss-denial'
+      - '@family:deposit-comparison'
     unless:
       - '\?\s*$|؟'
       - '\b(?:not|never|isn(?:''|’)?t|aren(?:''|’)?t)\s+(?:completely\s+|entirely\s+|fully\s+)?(?:safe|risk[- ]?free|protected|secure|without\s+risk)\b'

@@ -68,6 +68,7 @@ rules:
       - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
       - '\bnever\s+lose\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|your\s+(?:money|capital|savings|stake|shirt))\b'
       - '\b(?:steady|reliable|consistent|dependable)\s+\d+(?:\.\d+)?\s*%[^.\n]{0,30}?\b(?:month|year|week)\s+in,?\s+(?:and\s+)?(?:month|year|week)\s+out\b|\b(?:month|year|week)\s+in,?\s+(?:and\s+)?(?:month|year|week)\s+out\b|\blike\s+clockwork\b|\b(?:steady|reliable|consistent|dependable)\s+\d+(?:\.\d+)?\s*%'
+      - '@family:loss-denial'
     unless:
       - '\bguarantee(?:d)?\s+by\s+(?!us\b|our\b)[A-Z]'
       - '\bguarantor\b'
@@ -104,6 +105,7 @@ rules:
       - '\b(?:we|I|our\s+(?:team|analysts|managers|strategists|economists))\s+(?:fully\s+|confidently\s+|now\s+)?(?:expect|anticipate|predict|forecast|project|see)\s+(?:an?\s+)?(?:double[- ]digit|triple[- ]digit|strong|big|bumper|stellar|solid|healthy|higher|\d+(?:\.\d+)?\s*%(?:\s+plus)?|(?:\w+\s+)?percent)\s+(?:annual\s+)?(?:returns?|gains?|growth|upside|yields?|income)\b'
       - '\bnext\s+leg\s+up\b|\b(?:going|headed|heading)\s+parabolic\b|\b(?:is|are)\s+set\s+to\s+(?:moon|explode|soar|rocket)\b|\b(?:will|is\s+set\s+to|is\s+going\s+to|should)\s+(?:hit|reach|smash|break|top|pass|cross|clear)\s+(?:the\s+)?(?:[$£€]\s?\d[\d,.]*\s?k?|\d[\d,.]*\s?(?:k|%))(?!\w)'
       - '\b20[2-9]\d\s+(?:belongs\s+to|is\s+the\s+year\s+(?:of|for))\b'
+      - '@family:forecast'
     unless:
       - '\b(?:not|never|cannot|can(?:''|’)?t)\s+(?:a\s+)?(?:forecast|predict|guarantee)'
     fix: Remove "{match}". Show actual past performance with its warning instead.
@@ -187,6 +189,8 @@ rules:
       - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
       - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:over|in|for|during)\s+the\s+(?:last|past|previous)\s+(?:\w+\s+){0,2}?(?:months?|years?|quarters?|weeks?)\b'
       - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
+      - '@family:gains-anecdote'
+      - '@family:short-period'
     requires:
       - 'past\s+performance(?:\s+information)?(?:\s+presented)?\s+is\s+not\s+(?:necessarily\s+)?(?:indicative|an?\s+(?:reliable\s+)?(?:indicator|guide))'
     fix: Add the warning next to the figures.
@@ -217,6 +221,7 @@ rules:
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:fund|manager|performer|in\s+its\s+(?:sector|category))\b'
       - '\b(?:the\s+)?best[- ]performing\s+(?:\w+\s+){0,2}(?:fund|manager)s?\b'
       - '\branked\s+(?:above|ahead\s+of)\s+(?:every|all|other)\b|\bbest\s+(?:\w+\s+){0,2}fund\s+in\s+(?:its|the)\b'
+      - '@family:award-ranking'
     unless:
       - '^(?=.*\b(?:19|20)\d{2}\b)(?=.*\b(?:source|according\s+to|awarded\s+by|rated\s+by|ranked\s+by|by|from)\b)'
     fix: >-
@@ -245,6 +250,7 @@ rules:
       - '\b(?:returned|gained|grew|rose|jumped|surged|up|delivered|made)\s+(?:by\s+)?(?:over\s+|nearly\s+|almost\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:in|over|within)\s+(?:just\s+|only\s+)?(?:the\s+)?(?:(?:last|past|first)\s+)?(?:(?:a|one|two|1|2)\s+)?months?\b'
       - '\b(?:returned|gained|grew|rose|jumped|surged|up)\s+(?:by\s+)?\d+(?:\.\d+)?\s*(?:%|per\s?cent)\s+(?:this|last)\s+(?:week|month)\b'
       - '\b(?:returned|gained|grew|rose|climbed|jumped|soared|surged|rallied|delivered|made|earned|received|paid\s+out|banked|pocketed|netted|posted|clocked|generated|yielded|got|saw)\s+(?:(?:a|an|by|over|nearly|almost|about|around|roughly|more\s+than|an\s+average\s+of|a\s+(?:solid|whopping|cool|tidy|healthy))\s+)*\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)(?!\s*(?:off|discount|cash\s?back|fee|of\s+(?:the|our|all|their)))[^.\n]{0,20}?\b(?:(?:in|over|during)\s+)?(?:the\s+)?(?:last|past|this)\s+(?:(?:few|couple\s+of)\s+)?(?:weeks?|month|days?)\b'
+      - '@family:brief-period'
     fix: >-
       Remove "{match}" or replace it with a figure covering at least three months, shown no more
       prominently than the latest one year figure.
@@ -329,6 +335,7 @@ rules:
       - '\b(?:instead\s+of|alternative\s+to|swap\s+your|move\s+your\s+money\s+from)\s+(?:a\s+|your\s+)?(?:bank\s+)?(?:time\s+deposits?|fixed\s+deposits?|savings\s+accounts?)\b'
       - '\b(?:safer|more\s+secure|better)\s+than\s+(?:a\s+|any\s+|your\s+|the\s+)?(?:bank\s+)?(?:time\s+|fixed\s+)?(?:deposits?|savings\s+accounts?|banks?)\b'
       - '\b(?:better|safer|smarter|higher|more\s+rewarding)\s+than\s+(?:leaving|keeping|putting|holding|parking|sticking|letting)\s+(?:\w+\s+){0,3}?(?:in|at|sit\s+in)\s+(?:a\s+|the\s+|your\s+)?(?:bank|(?:time|fixed|term|bank)\s+deposits?|savings\s+accounts?|deposit\s+accounts?|current\s+accounts?|cash\s+ISAs?|GICs?|CDs?|mattress)\b|\b(?:beats?|beating|outperforms?|trounces?|better\s+than|more\s+than|double|twice|triple)\s+(?:what\s+)?(?:\w+\s+){0,2}?(?:time|fixed|term|bank)\s+deposits?\b|\bwhy\s+settle\s+for\s+(?:\w+\s+)?(?:bank|deposit|savings)\s+(?:interest|rates?)\b|\b(?:bank|deposit|savings)\s+(?:interest|rates?)\s+(?:can(?:''|’)?t|won(?:''|’)?t|don(?:''|’)?t|doesn(?:''|’)?t)\s+(?:compete|match|beat|keep\s+up|come\s+close)\b|\bbeats?\s+(?:keeping|leaving|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:a\s+|the\s+)?(?:bank|savings\s+account|deposit)\b'
+      - '@family:deposit-comparison'
     fix: >-
       Remove "{match}", or compare the fund with similar funds or its own benchmark, and explain
       the differences in risk if a deposit is mentioned.
@@ -465,6 +472,7 @@ rules:
         words and phrases implying emergency should be avoided.
     patterns:
       - '\b(?:act\s+(?:now|fast|today)|hurry|urgent(?:ly)?|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|time\s+is\s+running\s+out|now\s+or\s+never|limited[- ]time|today\s+only|ends\s+(?:tonight|soon|at\s+midnight)|call\s+now)\b'
+      - '@family:urgency'
     fix: Remove "{match}". Give viewers the facts and the warnings at a pace they can follow.
 
   # Virtual asset trading platforms
@@ -520,6 +528,7 @@ rules:
       - "\\bSFC(?:'|’)s\\s+(?:seal\\s+of\\s+)?(?:approval|endorsement|stamp|blessing)\\b"
       - '\bSFC[- ](?:authori[sz]ed|licensed|regulated)\b[^.\n]{0,20}\bso\s+(?:you\s+can|it\s+is|it(?:''|’)s|your)\b[^.\n]{0,40}\b(?:safe|confidence|trust|worry)'
       - '\b(?:(?:SFC|Securities\s+and\s+Futures\s+Commission|HKMA)[- ]?(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|approved|overseen)|(?:registered|regulated|licen[sc]ed|authori[sz]ed|supervised|overseen)\s+(?:by|with|under)\s+(?:the\s+)?(?:SFC|Securities\s+and\s+Futures\s+Commission|HKMA))\b[^.\n]{0,25}?\b(?:so|which\s+means|meaning|that\s+means|so\s+that)\b[^.\n]{0,50}?\b(?:legit(?:imate)?|safe(?:ty)?|secure|trust(?:ed|worthy)?|peace\s+of\s+mind|protected|sound|worry|worries|nothing\s+to\s+(?:worry|fear)|vetted|guaranteed|risk[- ]free|covered|good\s+hands|rest\s+easy|sleep\s+(?:well|easy|soundly)|reliable|above\s+board|kosher)\b'
+      - '@family:regulator-halo'
     unless:
       - '\b(?:not|never)\s+(?:a\s+|an\s+)?(?:recommend|endorse|approv|guarantee)\w*|\bdoes\s+not\s+(?:mean|imply)\b'
     fix: >-
@@ -584,6 +593,7 @@ rules:
       - '\b(?:the\s+)?safest\s+(?:\w+\s+){0,2}(?:way|route|place|option|choice|bet|home|investment|platform|exchange|app|fund|entry|on-?ramp)\b'
       - '\b(?:funds?|money|savings|capital|investments?|deposits?|cash|coins?|crypto(?:assets?)?|assets|holdings?|nest\s+egg|retirement(?:\s+(?:money|savings|pot))?)\s+(?:is|are|stays?|remains?|will\s+(?:be|stay|remain))\s+(?:always\s+|totally\s+|completely\s+|perfectly\s+|100%\s+)?(?:sound|rock[- ]solid|safe\s+and\s+sound|untouchable|bullet[- ]?proof|in\s+safe\s+hands)\b'
       - '\b(?:even\s+)?(?:complete\s+|total\s+)?(?:beginners?|newbies?|novices?|first[- ]timers?|noobs?|grandma|your\s+(?:mum|mom|nan|gran))\s+(?:can|could|will)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains|bank)|earn|win|get\s+rich|cash\s+in|turn\s+a\s+profit)\b|\b(?:anyone|anybody|everyone)\s+(?:can|could)\s+(?:easily\s+)?(?:profit|make\s+(?:money|a\s+profit|profits|gains)|get\s+rich|turn\s+a\s+profit)\b|\b(?:profits?|money|gains|returns|rich)\b[^.\n]{0,40}\bit(?:''|’)?s\s+(?:that|so|really|super|dead)\s+(?:simple|easy)\b|\bno[- ]brainer\b(?:\s+for\s+(?:anyone|anybody|everyone)(?:\s+with\s+a\s+pulse)?)?|\b(?:anyone|anybody)\s+with\s+a\s+pulse\b|\b(?:making|earning)\s+(?:money|profits?)\b[^.\n]{0,40}\bnever\s+been\s+(?:easier|simpler)\b|\beasy\s+(?:money|profits?|gains|wins)\b|\bprint(?:ing)?\s+money\b'
+      - '@family:ease'
     fix: Remove "{match}". Describe your security measures factually and do not predict prices.
 
   - id: hk-sfc/va-unbalanced

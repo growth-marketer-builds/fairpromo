@@ -101,6 +101,17 @@ export interface Rule {
   when?: string[];
   /** Patterns that flag a line. Case-insensitive regular expressions. */
   patterns?: string[];
+  /**
+   * Shared wording families (packs/families/families.yaml) a pattern rule reads besides its own
+   * patterns. Their matches always get the negation guard, and each family's unless list only
+   * quiets that family's matches.
+   */
+  families?: { id: string; patterns: string[]; unless: string[] }[];
+  /**
+   * Product gates on when and alsoWhen: the condition also holds when the person chose one of these
+   * products, or when the copy's words say it.
+   */
+  gates?: { when?: Product[]; alsoWhen?: Product[] };
   /** Patterns that, if found on the same line, cancel a pattern match (for example a warning that is already present). */
   unless?: string[];
   /**

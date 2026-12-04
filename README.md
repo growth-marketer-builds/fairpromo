@@ -12,7 +12,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 
 - **Every market tested on fresh ads:** 263 rules across the UK, the US, the EU, Canada, Singapore, Hong Kong, Australia, the UAE and Saudi Arabia, plus AI claims in every market. Each flag links to the official text and the date it was checked, and the page says plainly what it could not check.
 - **Fixes, not just flags:** add a missing warning or swap in the right wording with one click, copy one numbered list of every change for the writer, export a Word file with tracked changes for legal, and keep a record of who signed off.
-- **Tested on ads written without sight of the rules:** 256 ads, posts, emails and scripts, a fresh set for every market, written by AI reviewers who never saw the rules, with 462 problems planted in them. Each gap they found was fixed at its root, and today all 462 are caught with no must-fix or should-fix flags on the 76 clean ads. The sets now run on every change. [How it was tested](docs/results.md).
+- **Tested on ads written without sight of the rules:** 256 ads, posts, emails and scripts, a fresh set for every market, written by AI reviewers who never saw the rules, with 462 problems planted in them. Each gap they found was fixed at its root, and the sets now run on every change as regression tests, alongside 76 clean ads that must stay free of must-fix and should-fix flags. [How it was tested](docs/results.md).
 
 It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
 always a human's. It is free to use at work under the [PolyForm Shield licence](LICENSE), which only

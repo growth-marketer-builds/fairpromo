@@ -84,6 +84,19 @@ const PRODUCT_WORDS: Record<Product, string> = {
 // Tickers are only read in capitals, so "sol" or "link" in a sentence is not a coin. "$KORA" is a ticker, "$30" is not.
 const TICKERS = /\b(?:BTC|ETH|SOL|XRP|ADA|DOGE|BNB|DOT|AVAX|MATIC|LTC|TRX|SHIB|LINK|TON|PEPE)\b|\$[A-Z]{2,6}\b/;
 
+/**
+ * Cues that open a product gate in every pack, besides the pack's own cues. Narrower than the words
+ * that pick the product on the page: these must mean the product on their own. Tickers are read in
+ * capitals only, so "sol" or "link" in a sentence is not a coin.
+ */
+const GATE_CUES: Partial<Record<Product, RegExp>> = {
+  crypto: new RegExp(
+    String.raw`\b(?:BTC|ETH|SOL|XRP|ADA|DOGE|BNB|AVAX|MATIC|LTC|TRX|SHIB|TON|PEPE|USDT|USDC)\b|\$[A-Z]{2,6}\b|` +
+      String.raw`\b(?:[Cc]rypto\w*|[Bb]itcoin|[Ee]thereum|[Ss]olana|[Dd]ogecoin|[Aa]ltcoins?|[Mm]emecoins?|[Ss]tablecoins?|[Oo]n-?chain|[Aa]irdrop(?:s|ped)?|[Ss]tak(?:e|ed|ing)\s+(?:rewards?|yields?|your|it|them|\w+\s+tokens?)|[Ss]taking|DeFi|[Ww]eb3|NFTs?|HODL|[Hh]odl)\b|` +
+      String.raw`(?<!(?:[Aa]pple|[Gg]oogle|[Ss]amsung|[Mm]obile|[Pp]hone|[Ll]eather|e-|E-)\s?)\b[Ww]allets\b|\b(?:[Cc]rypto|[Dd]igital\s+asset|[Hh]ardware|[Cc]old|[Hh]ot|[Ss]elf-custody|[Nn]on-custodial|[Ww]eb3)\s+wallets?\b|\b[Ww]allet\s+address(?:es)?\b`,
+  ),
+};
+
 // "$0 down" starts with a currency sign, which a word boundary never matches after a space.
 const ZERO_DOWN = /(?:\$|£)0\s+down\b/i;
 
@@ -214,12 +227,18 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
   const lines = splitLines(text);
   const findings: Finding[] = [];
   const products = effectiveProducts(text, settings);
+  // The product gate: a rule that names '@product:crypto' in when or alsoWhen runs when the person
+  // chose crypto, or when the copy names a coin, a ticker or a wallet, as well as on the pack's own cues.
+  const gateOpen = new Set<Product>(settings.products ?? []);
+  for (const p of PRODUCTS) if (GATE_CUES[p]?.test(text)) gateOpen.add(p);
+  const passes = (list: string[] | undefined, gates: Product[] | undefined) =>
+    !list || gates?.some((g) => gateOpen.has(g)) || anyMatch(list, text);
 
   for (const pack of packs) {
     for (const rule of pack.rules) {
       if (!ruleApplies(rule, settings, products)) continue;
-      if (rule.when && !anyMatch(rule.when, text)) continue;
-      if (rule.alsoWhen && !anyMatch(rule.alsoWhen, text)) continue;
+      if (!passes(rule.when, rule.gates?.when)) continue;
+      if (!passes(rule.alsoWhen, rule.gates?.alsoWhen)) continue;
       if (rule.unlessAnywhere && anyMatch(rule.unlessAnywhere, text)) continue;
       const kind = rule.kind ?? (rule.requires ? 'requires' : 'pattern');
 
@@ -227,8 +246,10 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
         lines.forEach((lineText, i) => {
           if (rule.headline && !isHeadline(lines, i)) return;
           if (anyMatch(rule.unless, lineText)) return;
-          for (const h of lineMatches(rule.patterns ?? [], lineText)) {
-            if (rule.skipNegated && negated(lineText, h.start, h.match)) continue;
+          // A family's matches are always read with the negation guard, and its own unless list only quiets them.
+          const sets = [{ patterns: rule.patterns ?? [], guard: !!rule.skipNegated }];
+          for (const f of rule.families ?? []) if (!anyMatch(f.unless, lineText)) sets.push({ patterns: f.patterns, guard: true });
+          for (const h of lineMatches(sets, lineText)) {
             findings.push(finding(rule, i, h.start, h.end, h.match));
           }
         });
@@ -257,7 +278,7 @@ export function check(text: string, allPacks: RulePack[], settings: CheckSetting
       } else if (kind === 'consumer-language') {
         if (settings.audience === 'retail') continue;
         lines.forEach((lineText, i) => {
-          for (const h of lineMatches(rule.patterns ?? [], lineText)) {
+          for (const h of lineMatches([{ patterns: rule.patterns ?? [], guard: false }], lineText)) {
             findings.push(finding(rule, i, h.start, h.end, h.match));
           }
         });
@@ -347,20 +368,25 @@ function firstMatch(patterns: string[], lines: string[]): { line: number; start:
 }
 
 /**
- * Every match of a rule's patterns on one line. When two patterns catch overlapping text, only the
- * longer match is kept, so one problem is reported once.
+ * Every match of a rule's patterns on one line. A set marked guard drops a match that the words just
+ * before it deny. When two patterns catch overlapping text, only the longer match is kept, so one
+ * problem is reported once.
  */
-function lineMatches(patterns: string[], lineText: string): { start: number; end: number; match: string }[] {
+function lineMatches(sets: { patterns: string[]; guard: boolean }[], lineText: string): { start: number; end: number; match: string }[] {
   const all: { start: number; end: number; match: string }[] = [];
-  for (const p of patterns) {
-    const g = re(p, true);
-    let m: RegExpExecArray | null;
-    while ((m = g.exec(lineText))) {
-      if (m[0].length === 0) {
-        g.lastIndex++;
-        continue;
+  for (const { patterns, guard } of sets) {
+    for (const p of patterns) {
+      const g = re(p, true);
+      let m: RegExpExecArray | null;
+      while ((m = g.exec(lineText))) {
+        if (m[0].length === 0) {
+          g.lastIndex++;
+          continue;
+        }
+        // A denied match is dropped before overlaps are settled, so it never hides another rule pattern's match.
+        if (guard && negated(lineText, m.index, m[0])) continue;
+        all.push({ start: m.index, end: m.index + m[0].length, match: m[0] });
       }
-      all.push({ start: m.index, end: m.index + m[0].length, match: m[0] });
     }
   }
   all.sort((a, b) => b.end - b.start - (a.end - a.start) || a.start - b.start);

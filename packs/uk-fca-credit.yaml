@@ -151,6 +151,7 @@ rules:
       - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|overdrafts?|lend\w*)\b'
+      - '@product:credit'
     requires:
       - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
       - '\bAPR\s+(?:of\s+)?\d+(?:\.\d+)?\s?%'
@@ -366,6 +367,7 @@ rules:
       - '\b(?:introductory|intro|promotional|teaser|launch)\s+(?:rate|APR|offer)\b'
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|balance\s+transfers?|purchases|APR)\b'
+      - '@product:credit'
     requires:
       - '\b(?:then|after\s+(?:that|which|this|the\s+(?:offer|promotional\s+period))|afterwards|thereafter|reverts?\s+to|rising\s+to|rises\s+to|going\s+up\s+to)\b'
     fix: Say when the offer ends and the rate or charge that applies after it, next to the offer.
@@ -416,9 +418,11 @@ rules:
         accurate.
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+(?:later|in\s+(?:3|4|three|four))|BNPL|instal?lments?)\b'
+      - '@product:credit'
     patterns:
       - '\b(?:fully\s+)?(?:FCA|Financial\s+Conduct\s+Authority)[- ](?:approved|endorsed|backed|guaranteed|certified)\b'
       - '\b(?:approved|endorsed|backed|guaranteed|certified)\s+by\s+the\s+(?:FCA|Financial\s+Conduct\s+Authority)\b'
+      - '@family:regulator-halo'
     fix: Replace "{match}" with "authorised and regulated by the Financial Conduct Authority", if that is true.
 
   - id: uk-fca-credit/no-fees-contradicted
@@ -494,6 +498,7 @@ rules:
         giving a fair and prominent indication of any relevant risks.
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+later|pay\s+in\s+(?:3|4|three|four)|BNPL|instal?lments?)\b'
+      - '@product:credit'
     patterns:
       - '\bworry\s+(?:never|later)\b'
       - '\b(?:a\s+)?piece\s+of\s+cake\b|\beasy\s+peasy\b|\bno[- ]brainer\b|(?<!\bnot\s)(?<!\bnot\sjust\s)\bfree\s+money\b'
@@ -524,6 +529,7 @@ rules:
         payable will be higher.
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|consolidat\w*)\b'
+      - '@product:credit'
     patterns:
       - '\b(?:become\s+|be\s+|get\s+)?debt[- ]free\s+(?:faster|sooner|quicker|in\s+(?:just\s+)?(?:\d+|a|one|two|three|six|twelve|eighteen)\s+(?:months?|years?|weeks?)|by\s+(?:20\d\d|next\s+(?:year|summer|christmas)|christmas|the\s+end\s+of\s+(?:the\s+year|20\d\d|\w+)))\b'
       - '\b(?:clear|pay\s+off)\s+(?:your\s+|all\s+your\s+)?debts?\s+(?:faster|sooner|quicker)\b'
@@ -548,6 +554,7 @@ rules:
         accurate.
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|APR|cards?)\b'
+      - '@product:credit'
     patterns:
       - '\bnobody\s+(?:on\s+the\s+market\s+|else\s+)?(?:beats|can\s+beat)\s+(?:us|our|that|this|it)\b'
       - '\bbeats?\s+(?:every|any|all)\s+(?:other\s+)?(?:\w+\s+)?(?:lenders?|banks?|providers?|cards?|loans?|deals?|dealers?|dealerships?|brokers?|quotes?|offers?)\b'
