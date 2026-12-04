@@ -32,6 +32,7 @@ cases:
       - { rule: us-finra/regulator-endorsement, line: 4 }
       - { rule: us-sec/government-approval, line: 4 }
       - { rule: us-finra/member-name, line: 0 }
+      - { rule: us-finra/brokercheck-link, line: 4 }
 
   - id: marcus-us-factsheet
     settings: { contentType: deck, audience: professional, countries: [US], excludedCountries: [], channels: [email] }
@@ -65,6 +66,7 @@ cases:
       Build a diversified portfolio of low-cost ETFs, with fees shown before you buy.
       All investing involves risk, including the possible loss of the money you invest.
       Fernhollow is a brokerage service of Hollowmere Bank Securities LLC, Member FINRA/SIPC.
+      Check the background of our firm on FINRA's BrokerCheck.
     expect:
       - { rule: us-finra/member-name, line: 0 }
 

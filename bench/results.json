@@ -84,9 +84,9 @@
       "cleanWithHigh": 0
     },
     "us-finra": {
-      "planted": 12,
-      "caught": 12,
-      "findings": 12,
+      "planted": 13,
+      "caught": 13,
+      "findings": 13,
       "falseAlarms": 0,
       "cleanDocs": 0,
       "cleanWithHigh": 0
