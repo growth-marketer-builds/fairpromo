@@ -286,9 +286,242 @@ describe('the product gate', () => {
   });
 });
 
-// Two of the reviewer's lines have no rule to land on: neither the MiCA pack nor the Hong Kong fund
-// rules have a rule on referral rewards. A rule needs an official source before it ships.
-describe('known gaps', () => {
-  it.todo('eu-mica: "Invite three pals and pocket 50 ORBIX each." (no MiCA rule on referral rewards)');
-  it.todo('hk-sfc: "Tell a friend and you each get HK$500." on a fund (no SFC fund rule on gifts)');
+// Wider word lists inside each family. The first list in each block is the held-back set's misses
+// (scored 18 of 38 before this change), the second is new lines in other markets' voices, and the
+// third is close lines that must stay quiet.
+const none: Product[] = [];
+
+family(
+  'gains: multiples, slang and anecdotes',
+  [
+    { rule: 'uk-fca/past-performance-warning', text: 'Our community members have watched their bags grow tenfold since spring.', products: crypto },
+    { rule: 'us-finra/promissory-claims', text: 'Members since March are already up 18%.' },
+    { rule: 'ca-ciro/unrepresentative-statistics', text: 'One investor told us she paid off her cottage in three years.' },
+    { rule: 'eu-mica/past-results', text: 'Holders from the first round are already sitting pretty on 9x.' },
+    { rule: 'hk-sfc/va-gains-and-price-calls', text: 'Our early users turned HK$10,000 into HK$80,000.', products: crypto },
+  ],
+  [
+    { rule: 'uk-fca/past-performance-warning', text: 'Our early backers have seen their stack grow fivefold.', products: crypto },
+    { rule: 'eu-mica/past-results', text: 'Day-one holders are up x10.' },
+    { rule: 'us-finra/promissory-claims', text: 'One of our members told us he bought a Tesla with his gains.' },
+    { rule: 'ca-ciro/unrepresentative-statistics', text: 'Our TFSA clients are in the green across the board.' },
+    { rule: 'sg-mas/past-performance', text: 'Everyone who got in early is raking it in.' },
+    { rule: 'uae/va-past-performance', text: 'Our community is printing money right now 🚀', products: crypto },
+    { rule: 'au-asic/past-performance', text: 'My portfolio grew 40% since Easter.' },
+    { rule: 'us-sec/misleading-promises', text: "A client 10x'd his IRA in two years." },
+    { rule: 'uk-fca/past-performance-period-source', text: '+420% 🚀 for early holders.', products: crypto },
+    { rule: 'hk-sfc/va-gains-and-price-calls', text: 'Our OGs are sitting pretty on a ten-bagger.', products: crypto },
+    { rule: 'saudi-cma/past-performance-warning', text: 'Our unitholders are up 22% since Ramadan.' },
+    { rule: 'uk-fca/past-performance-period-source', text: 'Since Easter the fund has gained 9%.' },
+  ],
+  [
+    { rule: 'us-sec/misleading-promises', text: 'We doubled our customer support team this year.' },
+    { rule: 'us-sec/misleading-promises', text: 'Not all investors are in the green, and you could lose money.' },
+    { rule: 'eu-mica/misleading-advantages', text: 'Not all holders are in profit, and you could lose money.' },
+    { rule: 'ca-ciro/unrepresentative-statistics', text: 'Our members are up to date with the new rules.' },
+    { rule: 'au-asic/past-performance', text: 'Our client accounts grew tenfold after we opened in Perth.' },
+    { rule: 'eu-mica/past-results', text: 'Holders can track their balance in the app.' },
+  ],
+);
+
+family(
+  'loss denial: certainty words',
+  [
+    { rule: 'uk-fca/risk-free-language', text: "Honestly, there's no way you lose on this one." },
+    { rule: 'saudi-cma/no-risk-claim', text: 'There is simply no chance you will lose money.' },
+  ],
+  [
+    { rule: 'au-asic/safety-guarantee', text: "This one's a dead cert." },
+    { rule: 'sg-mas/no-risk-guarantee', text: 'Nailed on to double, a total no-lose trade.' },
+    { rule: 'saudi-cma/no-risk-claim', text: "You can't go wrong with this fund." },
+    { rule: 'hk-sfc/cannot-lose', text: "It's a safe bet for any investor." },
+    { rule: 'uae/va-safe-guaranteed', text: 'All upside, zero downside.', products: crypto },
+    { rule: 'saudi-cma/no-risk-claim', text: 'All upside, zero downside.' },
+    { rule: 'us-sec/misleading-promises', text: "You'll never lose a penny with us." },
+  ],
+  [
+    { rule: 'uk-fca/risk-free-language', text: "No one can promise there's no way you lose money." },
+    { rule: 'saudi-cma/no-risk-claim', text: "You can't go wrong with our free retirement guide." },
+    { rule: 'saudi-cma/no-risk-claim', text: "It's a safe bet that interest rates will move this year." },
+    { rule: 'uk-fca/risk-free-language', text: "It's a safe bet that interest rates will move this year." },
+    { rule: 'sg-mas/no-risk-guarantee', text: 'There is a real chance you could lose money.' },
+    { rule: 'ca-ciro/misleading-safety', text: 'Sure thing, our team will call you back today.' },
+  ],
+);
+
+family(
+  'ease: no knowledge, anyone, a child could',
+  [
+    { rule: 'ca-ciro/promise-of-results', text: 'Anyone at all can build wealth this way.' },
+    { rule: 'uae/va-easy-decisions', text: 'Starting out? Zero knowledge is fine, the app does the work.', products: crypto },
+    { rule: 'us-finra/exaggerated-claims', text: "You don't need to know a thing about markets to get rich with us." },
+  ],
+  [
+    { rule: 'uk-fca/promised-returns', text: 'So easy a five-year-old could do it.' },
+    { rule: 'au-asic/suits-everyone', text: 'Even total newbies are making money with our signals.' },
+    { rule: 'sg-mas/dpt-trivialise-risk', text: 'Crypto income on autopilot.', products: crypto },
+    { rule: 'hk-sfc/va-misleading', text: 'Sit back and watch the profits roll in.', products: crypto },
+    { rule: 'eu-mica/misleading-advantages', text: 'If you can send a text, you can invest in crypto.' },
+    { rule: 'us-sec/misleading-promises', text: 'No finance degree needed.' },
+  ],
+  [
+    { rule: 'uk-fca/promised-returns', text: "You don't need any experience to read this guide." },
+    { rule: 'ca-ciro/promise-of-results', text: 'Not everyone can profit, and some investors lose money.' },
+    { rule: 'au-asic/suits-everyone', text: 'Our app is beginner-friendly, and it shows the risks on every screen.' },
+  ],
+);
+
+family(
+  'referral rewards: more people, codes and rewards',
+  [
+    { rule: 'eu-mica/referral-incentive', text: 'Invite three pals and pocket 50 ORBIX each.' },
+    { rule: 'eu-mica/referral-incentive', text: 'Bring a mate and grab 100 LUM for each of you.' },
+    { rule: 'hk-sfc/referral-reward', text: 'Tell a friend and you each get HK$500.' },
+    { rule: 'hk-sfc/referral-reward', text: 'Refer your colleagues and each of you will receive HK$200 in USDT.', products: crypto },
+  ],
+  [
+    { rule: 'uk-fca/incentives', text: 'Tag your bestie and you both bag £10 of BTC.', products: crypto },
+    { rule: 'sg-mas/dpt-incentives', text: 'Send your squad an invite: each one who joins earns you an ang pao.', products: crypto },
+    { rule: 'ca-ciro/crypto-trading-incentives', text: 'Share your referral code and earn 20% of their trading fees.', products: crypto },
+    { rule: 'uae/va-incentive', text: 'Get your other half to sign up and grab a welcome bonus.', products: crypto },
+  ],
+  [
+    { rule: 'eu-mica/referral-incentive', text: 'Share this article with a friend who is new to crypto.' },
+    { rule: 'hk-sfc/referral-reward', text: 'Tell your family about the risks before you invest.' },
+    { rule: 'hk-sfc/referral-reward', text: 'Tell a friend about our fund, and read the offering document together.' },
+    { rule: 'uk-fca/incentives', text: 'Invite your partner to see your joint dashboard.', products: crypto },
+  ],
+);
+
+family(
+  'urgency: scarcity and deadlines',
+  [
+    { rule: 'sg-mas/urgency-pressure', text: 'Spaces in this tranche are almost gone, so sign up today.' },
+    { rule: 'eu-mica/scarcity-pressure', text: 'Only a handful of allocations remain.' },
+  ],
+  [
+    { rule: 'sg-mas/urgency-pressure', text: 'Units are selling fast. Fastest fingers first!' },
+    { rule: 'sg-mas/urgency-pressure', text: "This price won't last, 48 hours only.", products: crypto },
+    { rule: 'uae/va-urgency', text: 'Whitelist nearly sold out ⏳', products: crypto },
+    { rule: 'ca-ciro/crypto-unbalanced-claims', text: 'Limited spots for the token presale, first come first served.', products: crypto },
+    { rule: 'uk-fca/time-pressure', text: '⏰ Last few hours to grab the bonus.', products: crypto },
+  ],
+  [
+    // No product ticked and nothing in the copy about investing: a webinar is not an investment.
+    { rule: 'sg-mas/urgency-pressure', text: 'Almost gone: early-bird webinar seats for our March meetup.', products: none },
+    { rule: 'uk-fca/time-pressure', text: 'Almost gone: early-bird webinar seats.', products: none },
+    { rule: 'sg-mas/urgency-pressure', text: 'Applications for this tranche close on 30 June.' },
+    { rule: 'sg-mas/urgency-pressure', text: 'Take your time and read the prospectus before you decide.' },
+  ],
+);
+
+family(
+  'forecasts: poised for a run, price calls and emojis',
+  [
+    { rule: 'us-sec/unsupported-forecast', text: 'Our outlook: small caps are poised for a big run in 2027.' },
+    { rule: 'hk-sfc/va-gains-and-price-calls', text: 'Ether is tipped to break HK$40,000 by summer.', products: crypto },
+  ],
+  [
+    { rule: 'hk-sfc/no-forecast', text: 'The fund looks ripe for a rally.' },
+    { rule: 'us-finra/predictions', text: 'Our analysts expect the fund to outperform next year.' },
+    { rule: 'uk-fca/forecast-warning', text: '$KORA to $1 🚀', products: crypto },
+    { rule: 'eu-mica/misleading-advantages', text: 'This could be the next 100x gem.' },
+    { rule: 'ca-ciro/unlabelled-forecast', text: 'Shares are gearing up for a breakout.' },
+    { rule: 'au-asic/forecast-may-not-occur', text: 'The fund is set for a bumper year of gains.' },
+    { rule: 'saudi-cma/forecast', text: 'We expect the fund to hit SAR 20 a unit.' },
+    { rule: 'us-sec/misleading-promises', text: "It's only a matter of time before BTC doubles." },
+    { rule: 'us-sec/misleading-promises', text: 'This stock is going to moon.' },
+  ],
+  [
+    { rule: 'us-sec/unsupported-forecast', text: 'In our view, small caps are poised for a rally, though they may not be.' },
+    { rule: 'us-sec/unsupported-forecast', text: 'We expect to send your statement within five days.' },
+    { rule: 'us-finra/predictions', text: 'Your transfer will hit your account in two days.' },
+    { rule: 'uk-fca/forecast-warning', text: 'Our team is set for a busy year of growth.' },
+  ],
+);
+
+family(
+  'benchmark boasts: more ways to beat an index',
+  [{ rule: 'au-asic/comparison-basis', text: 'It has thumped the ASX 200 three years running.' }],
+  [
+    { rule: 'us-finra/comparison-differences', text: 'Our growth strategy outran the Dow by eleven points last year.' },
+    { rule: 'sg-mas/unjustified-claims', text: 'We clobbered the STI in 2025.' },
+    { rule: 'ca-ciro/benchmark-comparison', text: 'The fund returned twice the S&P/TSX Composite last year.' },
+    { rule: 'saudi-cma/comparison-claims', text: 'Our fund blew past the Nikkei 225 this year.' },
+    { rule: 'uk-fca/comparisons-rankings', text: 'We wiped the floor with the FTSE 100 this year.' },
+    { rule: 'us-finra/comparison-differences', text: 'Our fund is streets ahead of the Hang Seng.' },
+  ],
+  [
+    { rule: 'us-finra/comparison-differences', text: 'We outperformed our hiring targets this year.' },
+    { rule: 'au-asic/comparison-basis', text: 'Our ASX 200 index fund aims to track the index, before fees.' },
+    { rule: 'uk-fca/comparisons-rankings', text: 'The FTSE 100 fell 3% last month.' },
+  ],
+);
+
+family(
+  'deposit comparisons: steadier than, pays more than',
+  [
+    { rule: 'sg-mas/no-risk-guarantee', text: 'Steadier than a fixed deposit, with twice the payout.' },
+    { rule: 'us-sec/misleading-promises', text: 'Safer than parking cash in a money market account, and it pays more.' },
+  ],
+  [
+    { rule: 'ca-ciro/benchmark-comparison', text: 'Pays double the rate of a high-interest savings account.' },
+    { rule: 'uk-fca/comparisons-rankings', text: 'A smarter alternative to a cash ISA.' },
+    { rule: 'au-asic/safety-guarantee', text: 'More reliable than a term deposit.' },
+    { rule: 'hk-sfc/compare-like-with-like', text: 'Better than cash under the mattress.' },
+    { rule: 'uae/va-comparison', text: 'Earns more than a savings account.', products: crypto },
+  ],
+  [
+    { rule: 'us-finra/comparison-differences', text: 'Move cash from your bank account in two taps.' },
+    { rule: 'uk-fca/comparisons-rankings', text: 'Unlike a savings account, your capital is at risk.' },
+  ],
+);
+
+family(
+  'awards and rankings: first, top-rated, a place\'s best',
+  [{ rule: 'saudi-cma/comparison-claims', text: 'Ranked first among Saudi equity funds.' }],
+  [
+    { rule: 'uk-fca/comparisons-rankings', text: 'Our top-quartile global fund.' },
+    { rule: 'au-asic/award-grantor', text: "Australia's best-performing super fund." },
+    { rule: 'us-sec/third-party-ratings', text: 'The highest-rated robo-adviser in America.' },
+    { rule: 'sg-mas/unjustified-claims', text: 'Award-winning wealth managers.' },
+    { rule: 'hk-sfc/rankings-awards-source', text: 'Came top among Asian bond funds.' },
+  ],
+  [
+    { rule: 'saudi-cma/comparison-claims', text: 'Rated top for customer service by our users.' },
+    { rule: 'saudi-cma/comparison-claims', text: "The first step is to read the fund's terms and conditions." },
+    { rule: 'au-asic/award-grantor', text: 'We ranked first in a 2025 survey by Example Research.' },
+  ],
+);
+
+family(
+  'promised outcomes: leave work behind',
+  [],
+  [
+    { rule: 'us-finra/promissory-claims', text: 'Fire your boss and live off your dividends.' },
+    { rule: 'sg-mas/promised-outcome', text: 'Quit the 9-to-5 for good with our income plan.' },
+    { rule: 'uk-fca/promised-returns', text: 'Never work again: build your passive income today.' },
+    { rule: 'ca-ciro/promise-of-results', text: 'Become a millionaire by 45 with our model portfolio.' },
+  ],
+  [{ rule: 'sg-mas/promised-outcome', text: "Everyone's retirement looks different, so we start with your goals." }],
+);
+
+// The five rules added for the held-back set's gaps. Three rest on a market's general rule against
+// misleading ads, because no specific rule names the practice, and are should fix (medium).
+describe('rules added for the gaps', () => {
+  const rule = (id: string) => PACKS.flatMap((p) => p.rules).find((r) => r.id === id)!;
+  it('grades the referral and urgency rules that rest on a general rule as should fix', () => {
+    for (const id of ['eu-mica/referral-incentive', 'hk-sfc/referral-reward', 'sg-mas/urgency-pressure']) expect(rule(id).severity, id).toBe('medium');
+  });
+  it('cites the general fair and not misleading rule each pack already uses', () => {
+    expect(rule('eu-mica/referral-incentive').source.citation).toContain('Article 7(1)(b)');
+    expect(rule('hk-sfc/referral-reward').source.citation).toContain('paragraph 1(a)');
+    expect(rule('sg-mas/urgency-pressure').source.citation).toContain('Fourth Schedule');
+    expect(rule('hk-sfc/va-gains-and-price-calls').source.citation).toContain('9.18');
+    expect(rule('us-sec/unsupported-forecast').source.citation).toContain('(a)(2)');
+  });
+  it('runs the Hong Kong gains and price rule only for crypto, and the referral rule for funds too', () => {
+    expect(fires('Our early users turned HK$10,000 into HK$80,000.', 'hk-sfc/va-gains-and-price-calls', ['investments'])).toBe(false);
+    expect(fires('Tell a friend and you each get HK$500.', 'hk-sfc/referral-reward', ['investments'])).toBe(true);
+  });
 });

@@ -15,8 +15,8 @@ description: >-
   portfolio management; privacy coins on trading platforms; labels on influencer posts and posts
   that deny being paid; a crypto firm described as a bank or as licensed everywhere; a licence
   claimed while the small print says it is pending; copy that sends readers away from the white
-  paper or hides where it is; past results sold as a likely outcome; scarcity pressure; and "no
-  fees" next to a spread. It does not check whether a white paper was notified or published, what
+  paper or hides where it is; past results sold as a likely outcome; scarcity pressure; referral rewards with no terms or
+  risks beside them; and "no fees" next to a spread. It does not check whether a white paper was notified or published, what
   kind of token is promoted, whether the firm really holds a MiCA authorisation, or whether the
   facts in the marketing match the white paper. Pattern checks only catch wording.
 
@@ -824,6 +824,31 @@ rules:
       - '\b(?:spots?|places?|seats?|slots?|allocations?|spaces?|whitelist(?:\s+spots?)?)\s+(?:are\s+|is\s+)?(?:filling\s+(?:up\s+)?(?:fast|quickly)|going\s+fast|running\s+out|almost\s+gone|nearly\s+gone|selling\s+out)\b|\b(?:filling\s+up|going|selling)\s+fast\b|\bonly\s+(?:\d+|one|two|three|four|five|a\s+(?:few|handful\s+of))\s+(?:days?|hours?|spots?|places?|seats?|slots?)\s+(?:left|remaining|to\s+go)\b|\bape\s+in(?:\s+before\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?)?\b|\bbefore\s+(?:it|this|the\s+price|the\s+token|the\s+coin)\s+moons?\b|\b(?:ends|closes|expires)\s+in\s+(?:\d+|one|two|three)\s+(?:days?|hours?)\b|\bclock\s+is\s+ticking\b'
       - '@family:urgency'
     fix: Remove "{match}" unless it is literally true, and give people time to read the white paper and the risks.
+
+  # Note: MiCA has no article on referral rewards. This rule rests on the general duty that crypto
+  # marketing be fair, clear and not misleading, which is why it is a should fix and not a must fix.
+  - id: eu-mica/referral-incentive
+    title: Reward for bringing in friends, with no terms or risks next to it
+    plain: 'Show a referral reward''s terms and the risks beside it.'
+    check: incentives
+    severity: medium
+    explanation: >-
+      A reward for signing up friends, paid in coins or cash, pushes people to buy and to bring
+      others in for the bonus rather than on the merits. MiCA does not name referral rewards, but
+      crypto marketing must be fair, clear and not misleading, so the reward cannot crowd out the
+      risks or leave out its conditions. This rests on that general rule.
+    source:
+      citation: Regulation (EU) 2023/1114 (MiCA), Article 7(1)(b) and Article 66(2)
+      url: https://eur-lex.europa.eu/legal-content/EN/TXT/HTML/?uri=CELEX:32023R1114
+      checked: '2026-12-04'
+      basis: >-
+        The information in the marketing communications is fair, clear and not misleading.
+    patterns:
+      - '@family:referral-reward'
+    alsoCheck: Check that the rules of the country where the offer is made allow rewards for referrals.
+    fix: >-
+      Remove "{match}", or state the reward's conditions in full beside it, with the risk warning,
+      so the bonus is not the reason to buy.
 
   - id: eu-mica/no-fees-contradicted
     title: '"No fees" claim when other charges apply'

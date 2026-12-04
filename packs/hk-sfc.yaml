@@ -13,7 +13,8 @@ description: >-
   for periods shorter than three months, no simulated results, the currency warning for returns in
   other currencies, fair comparisons, a warning for higher risk funds, no denigrating competitors
   and no "act now" urgency in broadcast ads. For virtual asset trading platforms: no adverts for a
-  specific virtual asset and no gifts for trading one. Pattern checks only catch wording. They
+  specific virtual asset, no past gains or price calls, and no gifts for trading one. For both:
+  referral rewards with no terms or risks beside them. Pattern checks only catch wording. They
   cannot tell whether a fund is authorised, has a guarantee feature or a six month track record,
   or check font sizes, how long a warning stays on screen or whether a creator is licensed.
 
@@ -645,3 +646,58 @@ rules:
     unless:
       - '\b(?:fee|trading\s+fee|commission)\s+(?:discount|rebate|waiver)s?\b|\bdiscount(?:ed)?\s+(?:on\s+)?(?:trading\s+)?fees\b'
     fix: Remove "{match}". The only reward allowed for trading a specific virtual asset is a discount on fees or charges.
+
+  - id: hk-sfc/va-gains-and-price-calls
+    title: Virtual asset ad that boasts of past gains or calls the price
+    plain: 'Don''t boast of past crypto gains or predict prices.'
+    check: performance-claims
+    severity: high
+    products: [crypto]
+    explanation: >-
+      Material a trading platform posts must be factual, fair and balanced, and its advertisements
+      must not mislead. "Our early users turned HK$10,000 into HK$80,000" picks the best outcome and
+      leaves out the losses, and "tipped to break HK$40,000" states a guess as if it were likely. A
+      platform should not post an advertisement for a specific virtual asset at all.
+    source:
+      citation: SFC Guidelines for Virtual Asset Trading Platform Operators, paragraphs 9.2 and 9.18
+      url: https://www.sfc.hk/-/media/EN/assets/components/codes/files-current/web/guidelines/Guidelines-for-Virtual-Asset-Trading-Platform-Operators/Guidelines-for-Virtual-Asset-Trading-Platform-Operators.pdf
+      checked: '2026-12-04'
+      basis: >-
+        A Platform Operator should ensure that invitations and advertisements in respect of its
+        services do not contain information that is false, disparaging, misleading or deceptive
+        (9.2). Where a Platform Operator posts any product-specific materials ... it should ensure
+        that such materials are factual, fair and balanced. For the avoidance of doubt, the Platform
+        Operator should not post any advertisement in connection with a specific virtual asset (9.18).
+    patterns:
+      - '@family:gains-anecdote'
+      - '@family:brief-period'
+      - '@family:forecast'
+    fix: Remove "{match}". Describe the platform and its safeguards factually, with a plain warning that prices are volatile and you could lose all your money.
+
+  # Note: neither SFC guideline names referral rewards. This rule rests on the general rule that an
+  # advertisement must not be false, biased, misleading or deceptive, so it is a should fix.
+  - id: hk-sfc/referral-reward
+    title: Reward for bringing in friends, with no terms or risks next to it
+    plain: 'Show a referral reward''s terms and the risks beside it.'
+    check: incentives
+    severity: medium
+    products: [investments, crypto]
+    explanation: >-
+      A cash or coin reward for each friend who signs up makes the bonus the reason to invest. Fund
+      advertisements must not be false, biased, misleading or deceptive, and a trading platform's
+      advertisements must not mislead, so the reward cannot crowd out the risks or leave out its
+      conditions. The SFC guidelines do not name referral rewards; this rests on that general rule.
+      A gift for trading a specific virtual asset is barred outright by a separate rule.
+    source:
+      citation: SFC Advertising Guidelines Applicable to Collective Investment Schemes, paragraph 1(a); SFC Guidelines for Virtual Asset Trading Platform Operators, paragraph 9.2
+      url: https://www.sfc.hk/en/Rules-and-standards/Codes-and-guidelines/Guidelines/Advertising-Guidelines-Applicable-to-Collective-Investment-Schemes
+      checked: '2026-12-04'
+      basis: >-
+        Advertisements for a scheme should not be false, biased, misleading or deceptive (1(a)). A
+        Platform Operator should ensure that invitations and advertisements in respect of its
+        services do not contain information that is false, disparaging, misleading or deceptive (9.2).
+    patterns:
+      - '@family:referral-reward'
+    fix: >-
+      Remove "{match}", or state the reward's conditions in full beside it, with the risk warning.
+      For a virtual asset platform, a reward paid in a coin may also count as a gift for trading it.

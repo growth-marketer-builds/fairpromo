@@ -30,11 +30,11 @@ are no longer blind. The next fresh set is the honest test of copy nobody has se
 | --- | --- | --- | --- | --- | --- |
 | UK investments and crypto (FCA) | 36 | 20 | 35 | 35 | 0 of 5 |
 | UK and US credit, four sets | 18 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
-| US investments and crypto (SEC, FINRA) | 24 | 20 | 37 | 37 | 0 of 6 |
-| EU crypto (MiCA) | 25 | 20 | 37 | 37 | 0 of 6 |
+| US investments and crypto (SEC, FINRA) | 25 | 20 | 37 | 37 | 0 of 6 |
+| EU crypto (MiCA) | 26 | 20 | 37 | 37 | 0 of 6 |
 | UAE (VARA, DFSA, FSRA) | 28 | 20 | 36 | 36 | 0 of 6 |
-| Singapore (MAS) | 20 | 20 | 35 | 35 | 0 of 6 |
-| Hong Kong (SFC) | 21 | 20 | 36 | 36 | 0 of 6 |
+| Singapore (MAS) | 21 | 20 | 35 | 35 | 0 of 6 |
+| Hong Kong (SFC) | 23 | 20 | 36 | 36 | 0 of 6 |
 | Australia (ASIC) | 23 | 20 | 36 | 36 | 0 of 6 |
 | Canada (CIRO, CSA) | 32 | 20 | 35 | 35 | 0 of 6 |
 | Saudi Arabia (CMA) | 25 | 20 | 35 | 35 | 0 of 6 |
@@ -56,10 +56,10 @@ licence statement, not findings.
 | saudi-cma | 8 | 8 | 100.0% | 8 | 0 | 0.0% | 0 of 1 |
 | sg-mas | 7 | 7 | 100.0% | 7 | 0 | 0.0% | 0 of 1 |
 | uae | 8 | 8 | 100.0% | 8 | 0 | 0.0% | 0 of 1 |
-| uk-fca | 51 | 51 | 100.0% | 51 | 0 | 0.0% | 0 of 6 |
+| uk-fca | 52 | 52 | 100.0% | 52 | 0 | 0.0% | 0 of 6 |
 | uk-fca-credit | 8 | 8 | 100.0% | 8 | 0 | 0.0% | 0 of 6 |
 | us-finra | 13 | 13 | 100.0% | 13 | 0 | 0.0% | 0 of 0 |
-| us-sec | 10 | 10 | 100.0% | 10 | 0 | 0.0% | 0 of 0 |
+| us-sec | 11 | 11 | 100.0% | 11 | 0 | 0.0% | 0 of 0 |
 
 ## What the fresh sets taught it
 
