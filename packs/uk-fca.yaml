@@ -690,6 +690,8 @@ rules:
       - '@family:rival-comparison'
       - '@family:none-else'
     unless:
+      # "The best defence against card fraud" is safety advice, not a claim about a product.
+      - '\bbest\s+(?:defen[cs]e|protection|way\s+to\s+(?:stay\s+safe|protect\s+yourself))\s+against\s+(?:card\s+|online\s+|phone\s+)?(?:fraud|scams?|scammers|fraudsters|theft|phishing)\b'
       - '@family:award-sourced'
       # "According to our chief executive" is an opinion from inside the firm, not a source.
       - '\b(?:source|according\s+to(?!\s+(?:(?:our|the|its|their|my)\s+(?:own\s+)?(?:chief|CEO|founders?|boss|team|staff|managing|MD|directors?|head|chair\w*|spokes\w+|people|customers|users|members)\b|us\b))|rated\s+by|ranked\s+by|voted\s+by|awarded\s+by|based\s+on)\b'

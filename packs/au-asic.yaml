@@ -221,6 +221,8 @@ rules:
       - '\b(?:all[- ]in(?:clusive)?|single)\s+fee\b[^.\n]{0,30}\b(?:that''s\s+it|nothing\s+else)\b|\bthat(?:''|’)s\s+the\s+only\s+fee\b'
     unless:
       - '\b(?:other|some)\s+(?:fees|costs|charges)(?:\s+and\s+(?:fees|costs|charges))?\s+(?:may\s+|still\s+|will\s+)?apply\b'
+      # "The monthly account fee is 4.50. There are no other charges": the fee is stated with its amount.
+      - '\bfee\s+(?:is|of)\s+(?:[£$€]\s?|A\$\s?|AUD\s?)?\d'
     fix: Remove "{match}" or list the other costs that apply, such as spreads, foreign exchange and fund costs.
 
   - id: au-asic/returns-net-of-fees

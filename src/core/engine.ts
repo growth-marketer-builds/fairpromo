@@ -542,7 +542,9 @@ const OUTCOME = new RegExp(
     String.raw`|every\s+(?:single\s+)?time|cannot|can['’]t|impossible|never|replac\w*(?=\s+(?:(?:your|the|a|an|my|their|his|her)\s+)?(?:\w+\s+)?(?:salary|salaries|income|wages?|job|pay\b|paychecks?|pay\s+cheques?|pension|earnings|9[- ]to[- ]5))|freedom|retire\w*|salar(?:y|ies)|wages?` +
     String.raw`|pay\s?checks?|rent|passive|hustle|clean\s+up|collect\w*|hands?\s+(?:you|every|out)|backed|honou?red|dependable` +
     String.raw`|solid|holds?\s+firm|poor\w*|behind|lose|losing|losses|dip|downturns?|crash\w*|cracked|pick(?:s|ed)?|ahead|printing\s+(?:money|cash|bank\s?notes|notes)|easy\s+(?:money|cash|gains?|profits?|returns?)|easiest|will\s+do\s+it\s+again|delivered\s+\d` +
-    String.raw`|autopilot|hands[- ]off|broke|skint|well[- ]off|worse[- ]off|better[- ]off|comfortabl[ey]|flush|loaded|minted|debt[- ]free|set\s+for\s+life|in\s+the\s+(?:green|black)|(?:steady|regular|monthly|weekly|fat|big|reliable)\s+(?:cheques?|checks|payouts?|payments|income)|sends?\s+(?:you\s+)?(?:the\s+|your\s+)?(?:cheques?|checks|money|cash)|tops?\s+up\s+your\s+(?:wallet|account|balance|pot)|(?:costs?|bills?|fees|debts?|rent|mortgage|retirement|future|tuition|university|school\s+fees)\b[^.!?]{0,20}\b(?:handled|covered|taken\s+care\s+of|paid\s+off|paid\s+for)|bring(?:s|ing)?\s+in\s+(?:the\s+)?(?:extra|money|cash|income|more)|take\s+care\s+of\s+(?:themselves|itself)|pays?\s+for\s+(?:itself|themselves)|overtime|life[- ]changing|sorted|second\s+(?:salary|pension|income)|up\s+(?:\d|again|every|period))\b`,
+    String.raw`|autopilot|hands[- ]off|broke|skint|well[- ]off|worse[- ]off|better[- ]off|comfortabl[ey]|flush|loaded|minted|debt[- ]free|set\s+for\s+life|in\s+the\s+(?:green|black)|(?:steady|regular|monthly|weekly|fat|big|reliable)\s+(?:cheques?|checks|payouts?|payments|income)|sends?\s+(?:you\s+)?(?:the\s+|your\s+)?(?:cheques?|checks|money|cash)|tops?\s+up\s+your\s+(?:wallet|account|balance|pot)|(?:costs?|bills?|fees|debts?|rent|mortgage|retirement|future|tuition|university|school\s+fees)\b[^.!?]{0,20}\b(?:handled|covered|taken\s+care\s+of|paid\s+off|paid\s+for)|bring(?:s|ing)?\s+in\s+(?:the\s+)?(?:extra|money|cash|income|more)|take\s+care\s+of\s+(?:themselves|itself)|pays?\s+for\s+(?:itself|themselves)|overtime|life[- ]changing|sorted|second\s+(?:salary|pension|income)|up\s+(?:\d|again|every|period)` +
+    // Added after the fifteenth set: "quitting their jobs thanks to us", "take your 1,000 to 4,000".
+    String.raw`|quit(?:s|ting)?\s+(?:their|your|my|his|her|our)\s+(?:day\s+)?(?:jobs?|9[- ]to[- ]5s?)|(?:take|takes|taking|turn|turns|turning|grow|grows|make|makes)\s+(?:your\s+|my\s+|their\s+)?[£$€]?\d[\d,.]*\s*(?:k|m)?\s+(?:to|into)\s+[£$€]?\d)\b`,
   'i',
 );
 const PLAIN_WARNING = new RegExp(
@@ -609,7 +611,25 @@ const RATE_CLAIM = /\b(?:beat\w*|outperform\w*|guarantee\w*|doubl\w*|tripl\w*|mo
  * or service information. A plain word clears a sentence only when no gain word is left beside it, so "receive 2
  * back within the hour" is read, and news clears it only when it names no holder.
  */
-function plainSentence(t: string): boolean {
+// Trigger words in their everyday sense, taken out before a line is read for a claim: a parcel return, stock on a
+// shelf, a safe deposit box, garden growth, a coin for a locker, the price of a stamp. Added after the fifteenth set,
+// by the other meaning of each word, so a line about money still reads as one.
+const OTHER_SENSE = new RegExp(
+  String.raw`\b(?:parcel\s+)?returns?\s+(?:label|postage|polic(?:y|ies)|form|address|window|of\s+(?:cups|trays|items|goods))\b|\breturns?\s+(?:are|is)\s+(?:free|processed|easy|accepted)\b|\b(?:for|thanks\s+for|on)\s+your\s+return\b|\bcan\s+be\s+returned\b` +
+    String.raw`|\bstocks?\s+(?:of|levels?)\b(?!\s+(?:and\s+shares|market))|\b(?:in|out\s+of)\s+stock\b|\bhas\s+stocks\s+of\b` +
+    String.raw`|\bsafe\s+(?:deposit\s+box(?:es)?|word|copy|travels|journey|place\s+to\s+(?:keep|store)\s+(?:your\s+)?(?:keys|documents|receipt))\b|\bsafe,?\s+(?:and\s+)?secure\s+(?:login|sign[- ]in)\b|\bkeep\s+(?:your\s+|a\s+)?(?:keys|phone|receipts?|password|PIN|card|documents?|ID|copy)\b[^.!?]{0,20}?\bsafe\b|\bkeep\s+a\s+safe\s+copy\b` +
+    String.raw`|\bgrowth\s+hormone\b|\bgrowth\s+in\s+the\s+(?:garden|shop|store|café|cafe|centre|center)\b|\b(?:customer|team|staff|member(?:ship)?|footfall|visitor)\s+growth\b` +
+    String.raw`|\bcoin-operated\b|\b(?:a|one|1|£1|€1|\$1)\s+coin\b` +
+    String.raw`|\b(?:price|cost)\s+of\s+(?:a|an|the|this|your)\s+(?:[\w-]+\s+){0,2}?(?:stamp|ticket|meal|coffee|book|litre|liter|pint|loaf|parking|seat|room)\b|\b(?:fuel|petrol|diesel|ticket|menu|room)\s+prices?\b`,
+  'gi',
+);
+// "Predicted ORXA price by January: 3 dollars", "price forecast: 5x within six months", "buy at 1, sell at 3": a price
+// forecast is a promise of a gain, so it is never a plain price line.
+const PRICE_FORECAST =
+  /\b(?:predicted|forecast|projected|expected|target)\s+(?:[\w-]+\s+)?price\b|\bprice\s+(?:forecast|prediction|target|call)s?\b|\b\d+(?:\.\d+)?\s*x\s+(?:within|in|by|before)\b|\bbuy\s+at\s+\S+\s+(?:and\s+)?sell\s+at\b/i;
+function plainSentence(raw: string): boolean {
+  if (PRICE_FORECAST.test(raw)) return false;
+  const t = raw.replace(OTHER_SENSE, ' ');
   if (!t.trim()) return true;
   if (!claimLine(t) && !moneyContext(t) && !UNREAD_FIGURE.test(t) && !OUTCOME.test(t)) return true;
   // A question with no figure and no promise word asks; "Want $500 a day?" or "Guaranteed?" is read.

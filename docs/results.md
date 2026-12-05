@@ -416,6 +416,30 @@ and 21 fresh harmless lines written after the fixes, the same held: every promis
 same way in every market, and no harmless line handed back. These are small sets used to check the change, so
 no rate is claimed from them. One of the tenth review's known misses, "replaces your wage", is now caught.
 
+## A frozen set from a session that never saw the rules
+
+On 5 December 2026 a separate session wrote 80 promises and 80 harmless lines without reading any of the rules,
+and the file was locked before the first run. The first run showed two kinds of gap. Two price forecasts ("price
+forecast: 5x within six months", "predicted price by January") read as plain prices and passed in some markets.
+And everyday senses of money words were handed back or flagged: a parcel return, stock on a shelf, a safe deposit
+box, garden growth, a coin for a locker, "from 12 to 20 people" read as an age in the UAE, and fraud advice
+("the best defence against card fraud") read as a product comparison. What changed:
+
+1. **A price forecast is a promise.** A predicted or target price, "5x within", and "buy at 1, sell at 3" are
+   never a plain price line. "Quitting their jobs thanks to" a firm and "take your 1,000 to 4,000" are outcomes.
+2. **The other meaning of a word is read as that meaning.** A returns label, stocks of notebooks, a safe deposit
+   box, a safe copy of a receipt, garden or customer growth, a coin for a locker and the price of a stamp are
+   taken out before the line is read for a claim, so a line about money still reads as one.
+3. **Counts are not ages, advice is not a ranking, a stated fee is not "only one fee".** "From 12 to 20 people"
+   is a headcount, "the best defence against fraud" is safety advice, and "no other charges" next to a fee with
+   its amount (in Australia) is the fee disclosed.
+
+After the changes, no promise in the set passes as plain in any market: each is flagged or handed back. One
+harmless line is still flagged in the UK: a crypto risk warning reworded from the wording the FCA prescribes,
+which the FCA's rules do ask firms to use word for word. Some harmless lines are still handed back, because the
+quick check hands back a line it is not sure of rather than pass it. The lines in the tests are fresh ones written
+after the fixes, so the set stays a fair test.
+
 ## Why it can still miss things
 
 Pattern rules match wording. A new way of saying something can still slip past, and a rule cannot
