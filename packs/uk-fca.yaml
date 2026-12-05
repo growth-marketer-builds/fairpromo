@@ -387,6 +387,8 @@ rules:
       - '@family:short-period'
     # A line that gives a five-year view or the history since launch, and names a source, is fine.
     unless:
+      # The firm's own trading news is not the performance of an investment: "Revenue rose 8% to £41 million".
+      - '\b(?:revenue|turnover|sales|headcount|operating\s+profit|pre-tax\s+profit|customer\s+numbers|staff\s+numbers)\s+(?:rose|grew|increased|climbed|jumped|was\s+up|were\s+up)\b'
       - '\bsource\b[\s\S]*\b(?:five|5|ten|10)[- ]years?\b|\b(?:five|5|ten|10)[- ]years?\b[\s\S]*\bsource\b'
       - '\bsource\b[\s\S]*\b(?:19|20)\d{2}\s*(?:to|-|\u2013)\s*(?:19|20)\d{2}\b|\b(?:19|20)\d{2}\s*(?:to|-|\u2013)\s*(?:19|20)\d{2}\b[\s\S]*\bsource\b'
       - '\bsince\s+(?:launch|inception)\b[\s\S]*\bsource\b'

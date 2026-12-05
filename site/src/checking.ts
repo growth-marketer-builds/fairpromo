@@ -38,11 +38,11 @@ export function gapWords(gaps: CoverageGap[]): string {
 }
 export const reportGaps = () => gapsFor(state.text, report.settings, report.packs, report.products);
 export const notFullyChecked = () => report.notCovered.length > 0;
-// Lines about money that no rule matched. A draft with any of them is never called clean: it is "Not fully read".
+// Lines no rule matched that are not a plain kind of line. A draft with any of them is never called clean: it is "Not fully read".
 export const unreadLines = () => (notEnglish() ? [] : report.unread ?? []);
 export const unreadSentence = () => {
   const n = unreadLines().length;
-  return `No rule matched ${n === 1 ? 'one line' : `${n} lines`} about money, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
+  return `No rule matched ${n === 1 ? 'one line, and it is' : `${n} lines, and they are`} not a plain price, rate, warning, news or service line, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
 };
 /** One plain sentence on what was left out, naming the market and the product. */
 export function gapSentence(): string {

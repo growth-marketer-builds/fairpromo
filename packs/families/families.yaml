@@ -755,6 +755,8 @@ families:
       - '\b(?:average[ds]?|averaging|returned|returns|made|makes|earned|earns|gained|gains|delivered|delivers|grew|grows|got|gets|saw|sees|paid|pays|yielded|yields|compounded)\s+(?:(?:an?|an\s+average\s+of|about|around|roughly|over|nearly|almost|more\s+than|a\s+steady|a\s+solid)\s+)*<<pct>>\s*(?:a|per|each|every)\s+(?:year|annum|month|quarter)\b[^.!?\n]{0,40}?\b(?:so|and|which\s+means)\s+(?:you\s+(?:can|should|could)\s+|just\s+|go\s+ahead\s+and\s+)?(?:plan\s+(?:for|on|around)|count\s+on|bank\s+on|rely\s+on|expect|budget\s+(?:for|on)|bet\s+on|build\s+(?:your\s+\w+\s+)?around)\s+(?:it|that|this|the\s+same|more\s+of\s+the\s+same|similar)\b'
       - '\b(?:past|previous|historic(?:al)?|last\s+year(?:''|’)s|our)\s+(?:returns?|performance|results?|gains?|track\s+record)\s+(?:shows?|show\s+you|proves?|tells?\s+you|is|are)\s+(?:exactly\s+)?what\s+(?:you(?:''|’)ll|you\s+will|you\s+can\s+expect\s+to|to\s+expect)\b'
       - '\b(?:plan|budget|count|bank)\s+(?:for|on)\s+(?:(?:another|the\s+same|a\s+similar)\s+)<<pct>>'
+      # "Delivered 22% last year and will do it again": a past figure said to repeat. Added after the tenth review.
+      - '\b(?:delivered|returned|made|gained|earned|grew|did|posted)\s+(?:(?:an?|about|around|over|nearly|almost)\s+)*<<pct>>[^.!?\n]{0,40}?\b(?:and|so)\s+(?:it\s+|we\s+|they\s+)?(?:will|is\s+going\s+to|are\s+going\s+to|is\s+set\s+to)\s+(?:do\s+(?:it|that|the\s+same)\s+again|repeat\s+(?:it|that|the\s+feat)|happen\s+again)\b'
 
   # A regulator, central bank or government said to approve or vouch for the firm or product:
   # "licensed and approved by the European Central Bank", "endorsed by the central bank",

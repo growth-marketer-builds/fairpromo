@@ -330,7 +330,7 @@ rules:
     title: Past performance presented as a guide to future results
     plain: 'Don''t suggest past returns will carry on.'
     check: forward-looking
-    severity: medium
+    severity: high
     explanation: >-
       The companion policy says a presentation of past performance is misleading if it implies that
       future gains or income can be inferred or predicted from it. "It will keep delivering" or "the

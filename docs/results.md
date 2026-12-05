@@ -232,8 +232,9 @@ person instead. What changed, each now a test in `tests/review-round9.test.ts`:
 
 1. **A line about money that no rule read is "Not fully read".** When a line talks about money, a gain or
    safety (a sum, a rate, savings, a fund, a token, "earn", "never", "safe", "impossible") and no rule
-   matched it, the result says "Not fully read" and lists the line for a person or the AI second read. It
-   never says "No issues found" for that copy. A question, a line that denies a guarantee, a rate given
+   matched it, the result says "Not fully read" and lists the line for a person or the AI second read. The
+   tenth review showed this still let new wording through, because it needed words from two lists, so it
+   was turned round (below). A question, a line that denies a guarantee, a rate given
    with its basis ("4.1% AER"), a fee or a price, and news about the firm's own staff or giving are not
    handed back, and neither is copy that carries its own risk warning. On the reviewer's 40 missed
    promise lines, run in nine markets, none now says "No issues found".
@@ -252,6 +253,38 @@ person instead. What changed, each now a test in `tests/review-round9.test.ts`:
 
 Most of the reviewer's promise lines are now handed back, not caught: a person still has to read them.
 That is the honest result for wording the rules were never written for.
+
+## Tenth review: handed back by kind, not by word list
+
+The tenth reviewer wrote 50 fresh promise lines and 42 harmless ones and ran each in all nine markets.
+The ninth review's hand-back needed a money word from one list and a gain word from a second, and in 229
+of the 450 promise checks (51%) the summary still said "No issues found". What changed, each now a test
+in `tests/review-round10.test.ts`:
+
+1. **The hand-back is turned round.** A line no rule matched is now "Not fully read" unless the engine can
+   show it is one of the plain kinds: a price or fee with its figure, a rate with its basis, a warning or
+   denial, news about the firm, service information, or a line that names no reader, holder, sum, market
+   or outcome. The second word list is gone. On the reviewer's 50 promise lines in nine markets, none now
+   reads "No issues found": 191 checks are flagged on the words and 259 are handed back. On the 42
+   harmless lines, none is flagged and none is handed back; 126 checks say "Not fully checked" because
+   FairPromo has no pack for that product in that market. These are the reviewer's own lines, used to
+   make the change, so they are a tuning set and no rate is claimed from them.
+2. **The number shapes read more.** A question that carries a figure is read ("Want $500 a day?"). A sum
+   that grows no longer needs "you" when the line says the money is collected or comes out ("put in
+   3,000 dirhams and collect 4,500"), and number words, "quid", "dirhams" and a bare later sum are read
+   ("three hundred quid in, nine hundred out"). A year is never read as the later sum.
+3. **Two false alarms fixed by kind.** A warning about what anyone, any website or any app is "promising",
+   "claiming" or "offering" is a warning in every market rule, and firm revenue, sales or turnover that
+   "rose" is not past performance.
+4. **The same promise, the same answer in every market.** "Gets you rich", "as solid as a bank account"
+   and "delivered 22% last year and will do it again" are now must-fix in all nine. In Canada the rule
+   on past performance as a guide to the future is now must-fix, like the other markets' rules.
+5. **Known misses are written down.** 27 of the reviewer's promise lines are handed back in all nine
+   markets but no rule names what is wrong with them, such as "Nobody has ever walked away from Dunmere
+   poorer." They sit in the test file as expected failures, so when a rule starts catching one, the test
+   says so.
+
+Most of the reviewer's promise lines are still handed back, not caught: a person still has to read them.
 
 ## Why it can still miss things
 

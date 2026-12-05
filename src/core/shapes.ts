@@ -17,22 +17,67 @@ export interface ShapeHit {
 }
 
 const CURRENCY = String.raw`(?:[£$€¥]|(?<![\w$])(?:S|HK|A|C|NZ|US)\$|\b(?:AED|SAR|USD|SGD|HKD|CAD|AUD|EUR|GBP)\s?)`;
-const SCALE: Record<string, number> = { k: 1e3, thousand: 1e3, grand: 1e3, m: 1e6, million: 1e6, bn: 1e9, billion: 1e9 };
+const SCALE: Record<string, number> = {
+  k: 1e3,
+  thousand: 1e3,
+  grand: 1e3,
+  hundred: 100,
+  m: 1e6,
+  mm: 1e6,
+  million: 1e6,
+  bn: 1e9,
+  billion: 1e9,
+};
+const CURRENCY_WORD = String.raw`(?:dollars?|bucks|pounds?|quid|euros?|riyals?|dirhams?|yen|francs?)`;
+const UNITS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven'];
+const TEENS = ['twelve', 'thirteen', 'fourteen', 'fifteen', 'sixteen', 'seventeen', 'eighteen', 'nineteen'];
+const TENS = ['twenty', 'thirty', 'forty', 'fifty', 'sixty', 'seventy', 'eighty', 'ninety'];
+const WORD = String.raw`(?:a|an|${[...UNITS.slice(1), ...TEENS, ...TENS].join('|')})(?:[- ](?:${UNITS.slice(1, 10).join('|')}))?`;
 const SUM = new RegExp(
-  String.raw`${CURRENCY}\s?(\d[\d,]*(?:\.\d+)?)\s?(k|m|bn|million|billion|thousand|grand)?\b` +
-    String.raw`|\b(\d[\d,]*(?:\.\d+)?)\s?(k|m|bn|million|billion|thousand)?\s?(?:dollars?|pounds?|euros?|riyals?|dirhams?)\b` +
+  // 1: currency first, "£5,000", "AED 3k". 2: currency word after, "3,000 dirhams". 3: number words, "three
+  // hundred quid", "five grand". 4: a million in words.
+  String.raw`(?<cur>${CURRENCY}\s?(?<n1>\d[\d,]*(?:\.\d+)?)\s?(?<s1>k|mm|m|bn|million|billion|thousand|grand)?\b)` +
+    String.raw`|(?<word>\b(?<n2>\d[\d,]*(?:\.\d+)?)\s?(?<s2>k|m|bn|million|billion|thousand)?\s?${CURRENCY_WORD}\b)` +
+    String.raw`|(?<words>\b(?<w>${WORD})(?:\s+(?<ws1>hundred|thousand|grand|million))?(?:\s+(?<ws2>thousand|million))?\s+${CURRENCY_WORD}\b` +
+    String.raw`|\b(?<wg>${WORD})\s+grand\b)` +
     String.raw`|\b(?:a|your\s+first|one|a\s+cool)\s+million\b|\bmillionaires?\b|\bsix[- ]figures?\b|\bseven[- ]figures?\b`,
   'gi',
 );
+/** A bare number after a sum, "collect 4,500" or "nine hundred out": read only once a sum with a currency came first. */
+const LATER = new RegExp(
+  String.raw`\b(?:(?<n>\d[\d,]*(?:\.\d+)?)(?:\s?(?<s>k|m|bn|million|thousand|grand))?|(?<w>${WORD})\s+(?<ws>hundred|thousand|grand|million))\b(?![,.]?\d)` +
+    String.raw`(?!\s*(?:%|per\s?cent|percent|x\b|times|years?|months?|weeks?|days?|hours?|minutes?|people|customers|members|users|clients|investors|stars?|countries|markets|shares|units|loaves|[a-z]+s\b))`,
+  'gi',
+);
+
+function wordValue(w: string): number {
+  const parts = w.toLowerCase().split(/[- ]/);
+  let n = 0;
+  for (const p of parts) {
+    if (p === 'a' || p === 'an') n += 1;
+    else if (UNITS.includes(p)) n += UNITS.indexOf(p);
+    else if (TEENS.includes(p)) n += 12 + TEENS.indexOf(p);
+    else if (TENS.includes(p)) n += 20 + 10 * TENS.indexOf(p);
+  }
+  return n;
+}
 
 function valueOf(m: RegExpExecArray): number {
   const raw = m[0].toLowerCase();
-  if (/million(?:aire)?s?\b/.test(raw) && !/\d/.test(raw)) return 1e6;
+  const g = m.groups ?? {};
+  if (/million(?:aire)?s?\b/.test(raw) && !/\d/.test(raw) && !g.w && !g.wg) return 1e6;
   if (/six[- ]figure/.test(raw)) return 1e5;
   if (/seven[- ]figure/.test(raw)) return 1e6;
-  const n = Number((m[1] ?? m[3] ?? '0').replace(/,/g, ''));
-  const unit = (m[2] ?? m[4] ?? '').toLowerCase();
-  return n * (SCALE[unit] ?? 1);
+  if (g.wg) return wordValue(g.wg) * 1e3;
+  if (g.w) return wordValue(g.w) * (SCALE[(g.ws1 ?? '').toLowerCase()] ?? 1) * (SCALE[(g.ws2 ?? '').toLowerCase()] ?? 1);
+  const n = Number((g.n1 ?? g.n2 ?? '0').replace(/,/g, ''));
+  return n * (SCALE[(g.s1 ?? g.s2 ?? '').toLowerCase()] ?? 1);
+}
+
+function laterValue(m: RegExpExecArray): number {
+  const g = m.groups ?? {};
+  if (g.w) return wordValue(g.w) * (SCALE[(g.ws ?? '').toLowerCase()] ?? 1);
+  return Number((g.n ?? '0').replace(/,/g, '')) * (SCALE[(g.s ?? '').toLowerCase()] ?? 1);
 }
 
 /** The reader's own money, or a promise made to the reader. */
@@ -52,14 +97,17 @@ const RANGE = new RegExp(
   String.raw`\d[\d,.]*\s?(?:k|m|bn)?\s*(?:-|\u2013)\s*${CURRENCY}?\s?\d|\bfrom\s+${CURRENCY}?\s?\d[\d,.]*\s?(?:k|m|bn)?\s+to\s+${CURRENCY}?\s?\d`,
   'i',
 );
+/** Money in, more money out: "collect 4,500 by Eid", "three hundred in, nine hundred out". */
+const COLLECT =
+  /\b(?:collect\w*|walk(?:s|ed)?\s+(?:away|off)\s+with|cash(?:es|ed)?\s+out|take\s+home|pocket\w*)\b|\bin\b[^.!?\n]*\bout\b/i;
 const GROWS = /\b(?:grows?|grew|grown|turns?|turned|becomes?|became|makes?|made|doubles?|triples?|multipl\w*|into)\b/i;
 
 const PCT_WORDS = String.raw`(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:half\s+a|a\s+quarter\s+of\s+a|a|one|two|three|four|five|ten)\s+(?:per\s?cent|percent)\b)`;
-const PER_DAY = String.raw`(?:(?:a|per|every|each)\s+(?:single\s+)?(?:day|night|week|weekday|fortnight)|daily|nightly|weekly|fortnightly)\b`;
-const RATE_BY_DAY = new RegExp(`${PCT_WORDS}[^.!?;\\n]{0,40}?${PER_DAY}|${PER_DAY}[^.!?;\\n]{0,40}?${PCT_WORDS}`, 'i');
+const PER_DAY = String.raw`(?:(?:a|per|every|each)\s+(?:single\s+)?(?:day|night|week|weekday|fortnight|monday|tuesday|wednesday|thursday|friday|saturday|sunday)|daily|nightly|weekly|fortnightly)\b`;
+const RATE_BY_DAY = new RegExp(`${PCT_WORDS}[^.!?;\\n]{0,40}?${PER_DAY}|${PER_DAY}[^.!?;\\n]{0,40}?${PCT_WORDS}(?!\\s+of\\b)`, 'i');
 const SUM_TO_READER_BY_DAY = new RegExp(
   String.raw`${CURRENCY}\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m)?\b[^.!?\n]{0,40}?\b(?:into|to|in)\s+your\s+(?:account|wallet|pocket|bank)\b[^.!?\n]{0,30}?${PER_DAY}` +
-    String.raw`|\b(?:earn|make|get|collect|receive|pocket|bank)\s+${CURRENCY}\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m)?\b\s*${PER_DAY}`,
+    String.raw`|\b(?:earn|make|get|collect|receive|pocket|bank|want|fancy|imagine|need)\s+${CURRENCY}\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m)?\b\s*${PER_DAY}`,
   'i',
 );
 /**
@@ -67,7 +115,7 @@ const SUM_TO_READER_BY_DAY = new RegExp(
  * is a risk: none is a return.
  */
 const COST_BY_DAY =
-  /\b(?:fees?|charges?|costs?|interest|late|overdraft|APR|borrow\w*|loans?|penalt\w*|fines?|parking|rent\w*|hire|subscription|up\s+to|limits?|margin|exchange\s+rate|transfers?|moves?|moving|swings?|falls?|drops?|volatil\w*)\b/i;
+  /\b(?:fees?|charges?|costs?|interest|late|overdraft|APR|borrow\w*|loans?|penalt\w*|fines?|parking|rent\w*|hire|subscription|up\s+to|limits?|margin|exchange\s+rate|transfers?|moves?|moving|swings?|falls?|drops?|volatil\w*|off|discount\w*|sav(?:e|es|ing)|prices?|priced)\b/i;
 /** A line that already warns: "not guaranteed", "you could get back less", "could lose". */
 const WARNED =
   /\bnot\s+guaranteed\b|\bget\s+back\s+less\b|\b(?:could|may|might|can)\s+(?:also\s+)?(?:lose|fall|go\s+down|drop)\b|\bat\s+risk\b|\bpast\s+performance\b/i;
@@ -75,21 +123,42 @@ const WARNED =
 /** The money shapes on one line, as spans of the line. */
 export function moneyShapes(line: string): ShapeHit[] {
   const out: ShapeHit[] = [];
-  if (line.includes('?') || WARNED.test(line)) return out;
-  if (READER.test(line) && !ORDINARY.test(line) && !(RANGE.test(line) && !GROWS.test(line))) {
-    const sums = [...line.matchAll(SUM)];
-    for (let i = 0; i + 1 < sums.length; i++) {
-      const a = sums[i]!;
-      const b = sums.slice(i + 1).find((x) => valueOf(x) > valueOf(a) && valueOf(a) > 0);
+  const sums = [...line.matchAll(SUM)];
+  // A question with no figure in it ("Want to retire early?") is not a promise of a sum.
+  if ((/\?\s*$/.test(line) && !/\d/.test(line) && !sums.length) || WARNED.test(line)) return out;
+  const collects = COLLECT.test(line);
+  if (
+    (READER.test(line) || collects || GROWS.test(line)) &&
+    !ORDINARY.test(line) &&
+    !(RANGE.test(line) && !GROWS.test(line))
+  ) {
+    const found: { index: number; end: number; value: number }[] = sums.map((m) => ({
+      index: m.index!,
+      end: m.index! + m[0].length,
+      value: valueOf(m),
+    }));
+    // After a sum with a currency, a bare later number is the same money: "put in 3,000 dirhams and collect
+    // 4,500", "three hundred quid in, nine hundred out". A year, a share or a count of things is not.
+    if (found.length && collects) {
+      for (const m of line.matchAll(LATER)) {
+        const i = m.index!;
+        const end = i + m[0].length;
+        if (i < found[0]!.end || found.some((f) => i < f.end && end > f.index)) continue;
+        if (/^(?:19|20)\d\d$/.test(m[0])) continue;
+        found.push({ index: i, end, value: laterValue(m) });
+      }
+      found.sort((x, y) => x.index - y.index);
+    }
+    for (let i = 0; i + 1 < found.length; i++) {
+      const a = found[i]!;
+      const b = found.slice(i + 1).find((x) => x.value > a.value && a.value > 0);
       if (!b) continue;
-      const start = a.index!;
-      const end = b.index! + b[0].length;
-      out.push({ start, end, match: line.slice(start, end), shape: 'sum-grows' });
+      out.push({ start: a.index, end: b.end, match: line.slice(a.index, b.end), shape: 'sum-grows' });
       break;
     }
   }
   if (!COST_BY_DAY.test(line)) {
-    const r = RATE_BY_DAY.exec(line) ?? (READER.test(line) ? SUM_TO_READER_BY_DAY.exec(line) : null);
+    const r = RATE_BY_DAY.exec(line) ?? (READER.test(line) || /\bwant\b/i.test(line) ? SUM_TO_READER_BY_DAY.exec(line) : null);
     if (r) out.push({ start: r.index, end: r.index + r[0].length, match: r[0], shape: 'rate-by-day' });
   }
   return out;
