@@ -384,6 +384,16 @@ const OWN_RISK = new RegExp(
   'i',
 );
 
+/** "Can lose" only warns when money is what goes: "can lose nothing" and "the only thing you can lose is your worries" do not. */
+const LOSE_NOT_MONEY = new RegExp(
+  String.raw`\bonly\s+thing\s+[^.!?]{0,40}?\b(?:may|might|could|can|will)\s+(?:also\s+)?lose\b` +
+    String.raw`|\b(?:may|might|could|can|will)\s+(?:also\s+)?lose\s+(?!(?:money|capital|cash|some|all|part|most|much|more|everything|any|what|value|it|them|out|your\s+(?:money|capital|cash|investment|savings|deposit|stake|funds?|pot|pension|shares)|the\s+(?:money|capital|value|amount|sum|lot|whole)|[\d£$€])\b)[a-z]`,
+  'gi',
+);
+function ownRisk(text: string): boolean {
+  return OWN_RISK.test(text.replace(LOSE_NOT_MONEY, ' ').replace(/\b(?:zero|no|low|without)\s+volatility\b/gi, ' '));
+}
+
 /** Words that name a product other than crypto on their own: a fund, shares, a pension, a deposit. */
 const OTHER_PRODUCT_CUE = new RegExp(
   String.raw`\b(?:fund|unit\s+trusts?|ETFs?|ISAs?|SIPPs?|pensions?|shares|stocks?|bonds?|annuit(?:y|ies)` +
@@ -478,7 +488,7 @@ const moneyContext = (t: string) => MONEY_CONTEXT.test(t) || TICKER_HELD.test(t)
  * promise, so it is not read here.
  */
 const DENIES_GUARANTEE = new RegExp(
-  String.raw`(?:^|[^\w'’])(?:no|not|never|nor|without|nobody|nothing|refuses?\s+to|isn['’]t|aren['’]t|don['’]t|doesn['’]t|won['’]t)` +
+  String.raw`(?:^|[^\w'’])(?<!\b(?:lose|loses|losing|risk|risks|risking)\s)(?:no|not|never|nor|without|nobody|nothing|refuses?\s+to|isn['’]t|aren['’]t|don['’]t|doesn['’]t|won['’]t)` +
     String.raw`\s+(?:[\w'’-]+,?\s+){0,8}?(?:guarantee\w*|promis\w*|risk[- ]free|certain\w*|bonus\w*|rewards?|profits?` +
     String.raw`|returns?|income|gains?|easy\s+money|APY|tell\s+you)\b` +
     String.raw`|\b(?:things?|something)\s+we\s+(?:never|don['’]t|do\s+not|won['’]t)\s+(?:offer|promise|do|say)\b|\bnot\s+here\b`,
@@ -504,7 +514,7 @@ const TOOL_LINE =
   /\b(?:tools?|calculators?|planners?|reports?|events?|webinars?|articles?|guides?|glossary|factsheets?|investor\s+relations)\b/i;
 /** A line that is itself a warning or a basis: "past performance", "capital at risk", "terms apply". */
 const LINE_WARNS =
-  /\b(?:past\s+performance|capital\s+at\s+risk|terms\s+(?:and\s+conditions\s+)?apply|representative|risk\s+warning|lose\s+(?:all|some|the|part)\b|not\s+a\s+reliable|is\s+not\s+(?:a\s+)?guarantee|warning\s+list|can\s+be\s+zero)/i;
+  /\b(?:past\s+performance|capital\s+at\s+risk|terms\s+(?:and\s+conditions\s+)?apply|representative|risk\s+warning|lose\s+(?:all|some|part|the\s+(?:lot|money|capital|value|whole|amount|sum))\b|not\s+a\s+reliable|is\s+not\s+(?:a\s+)?guarantee|warning\s+list|can\s+be\s+zero)/i;
 /**
  * The hand-back, turned round after the tenth review: in English copy, a line that names a reader, a holder, a sum,
  * a market or an outcome is "Not fully read" unless no rule needs to read it, because it is one of the plain kinds
@@ -517,7 +527,7 @@ const CLAIM_LINE = new RegExp(
     String.raw`|rupees|yen|francs|pots?|pensions?|nest\s+eggs?|sums?|gains?|poor\w*|financial\w*|freedom|college|tuition|hustle|pocket` +
     String.raw`|banks?|mining|payouts?|markets?(?!\s+(?:stalls?|towns?|squares?|days?|halls?|gardens?|places?|traders?))|algorithm\w*|bots?|signals?|grow\w*|rich\w*|loss\w*|los(?:e|es|ing)|safe\w*` +
     String.raw`|risk\w*|secur\w*|protect\w*|insulat\w*|backed|worth|value|beat\w*|inflation|outperform\w*|track\s+record` +
-    String.raw`|performance|(?:worst|best|bad|good)\s+years?|depositors?|robots?|landlords?)\b`,
+    String.raw`|performance|(?:worst|best|bad|good)\s+years?|depositors?|robots?|landlords?|(?:not\s+one|no|every|each|any)\s+(?:single\s+)?(?:person|people)|records?\s+(?:says?|shows?|speaks?)|charts?\s+(?:says?|shows?)|(?:one|single)\s+(?:thing|direction|way|gear)\b[^.!?]{0,12}\b(?:up|upwards?|forwards?|higher|north))\b`,
   'i',
 );
 /** A ticker in capitals, "ZKV", that is not a common abbreviation. Read with capitals, so not case-blind. */
@@ -529,7 +539,7 @@ const OUTCOME = new RegExp(
     String.raw`|yield\w*|income|grow\w*|doubl\w*|tripl\w*|multipl\w*|compound\w*|rich\w*|wealth\w*|fortunes?|millionaires?` +
     String.raw`|windfalls?|winnings|winners?|beat\w*|outperform\w*|guarantee\w*|promis\w*|sure\w*|certain\w*|safe\w*|secure\w*` +
     String.raw`|protect\w*|insulat\w*|shield\w*|risk[- ]free|no\s+risk|no\s+matter|whatever\s+happens|always|forever|for\s+life` +
-    String.raw`|every\s+(?:single\s+)?time|cannot|can['’]t|impossible|never|replac\w*|freedom|retire\w*|salar(?:y|ies)|wages?` +
+    String.raw`|every\s+(?:single\s+)?time|cannot|can['’]t|impossible|never|replac\w*(?=\s+(?:(?:your|the|a|an|my|their|his|her)\s+)?(?:\w+\s+)?(?:salary|salaries|income|wages?|job|pay\b|paychecks?|pay\s+cheques?|pension|earnings|9[- ]to[- ]5))|freedom|retire\w*|salar(?:y|ies)|wages?` +
     String.raw`|pay\s?checks?|rent|passive|hustle|clean\s+up|collect\w*|hands?\s+(?:you|every|out)|backed|honou?red|dependable` +
     String.raw`|solid|holds?\s+firm|poor\w*|behind|lose|losing|losses|dip|downturns?|crash\w*|cracked|pick(?:s|ed)?|ahead|printing\s+(?:money|cash|bank\s?notes|notes)|easy\s+(?:money|cash|gains?|profits?|returns?)|easiest|will\s+do\s+it\s+again|delivered\s+\d` +
     String.raw`|autopilot|hands[- ]off|broke|skint|well[- ]off|worse[- ]off|better[- ]off|comfortabl[ey]|flush|loaded|minted|debt[- ]free|set\s+for\s+life|in\s+the\s+(?:green|black)|(?:steady|regular|monthly|weekly|fat|big|reliable)\s+(?:cheques?|checks|payouts?|payments|income)|sends?\s+(?:you\s+)?(?:the\s+|your\s+)?(?:cheques?|checks|money|cash)|tops?\s+up\s+your\s+(?:wallet|account|balance|pot)|(?:costs?|bills?|fees|debts?|rent|mortgage|retirement|future|tuition|university|school\s+fees)\b[^.!?]{0,20}\b(?:handled|covered|taken\s+care\s+of|paid\s+off|paid\s+for)|bring(?:s|ing)?\s+in\s+(?:the\s+)?(?:extra|money|cash|income|more)|take\s+care\s+of\s+(?:themselves|itself)|pays?\s+for\s+(?:itself|themselves)|overtime|life[- ]changing|sorted|second\s+(?:salary|pension|income)|up\s+(?:\d|again|every|period))\b`,
@@ -537,19 +547,19 @@ const OUTCOME = new RegExp(
 );
 const PLAIN_WARNING = new RegExp(
   String.raw`\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+(?:ask|text|email|e-mail|call|phone|message|send\s+you\s+a\s+link)|stop\s+and\s+(?:tell|check|talk|think)|someone\s+you\s+trust|strangers?|tells?\s+(?:you\s+)?(?:little|nothing|not\s+much)\s+about|at\s+risk|(?:may|might|could)\s+not\s+get\s+(?:it\s+|your\s+money\s+)?(?:all\s+)?back|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall)|hang\s+up|walk\s+away` +
-    String.raw`|passwords?|passcodes?|phishing|fake\s+(?:investment\w*|adverts?|ads?|websites?|firms?|apps?)|check\s+(?:that\s+)?the\s+firm\s+is\s+(?:on\s+the\s+register|authori[sz]ed|regulated)|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down)))\b`,
+    String.raw`|never\s+(?:need|want|ask\s+for)\s+your\s+(?:PIN|password|passcode|card\s+details|security\s+(?:code|details)|one[- ]time\s+code)|(?:never|ever)\s+(?:\w+\s+){0,2}ask\s+you\s+to\s+(?:move|transfer|send)\s+(?:your\s+)?(?:money|funds|savings|cash)|red\s+flags?|check\s+the\s+(?:regulator['’]s\s+|FCA\s+|financial\s+services\s+|official\s+)?register|(?:no|not\s+a)\s+(?:reliable\s+)?guide\s+to|(?:lender|bank|they)\s+(?:can|could|may|will)\s+(?:take|repossess)\s+(?:back\s+)?your\s+(?:home|house|property)|passwords?|passcodes?|phishing|fake\s+(?:investment\w*|adverts?|ads?|websites?|firms?|apps?)|check\s+(?:that\s+)?the\s+firm\s+is\s+(?:on\s+the\s+register|authori[sz]ed|regulated)|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down)))\b`,
   'i',
 );
 /** "It is not a scam", "no scam here": a sales line that denies being a scam, not a warning. */
 const NOT_A_SCAM = /\b(?:not|no|isn['’]t|never|nothing)\s+(?:a\s+|of\s+a\s+)?(?:scam|con|fraud)\b/i;
-const warns = (t: string) => PLAIN_WARNING.test(t) && !NOT_A_SCAM.test(t);
+const warns = (t: string) => PLAIN_WARNING.test(t.replace(LOSE_NOT_MONEY, ' ')) && !NOT_A_SCAM.test(t);
 const PLAIN_NEWS =
   /\b(?:appointed|opened|moved|launched|hired|named|announced|published|annual\s+report|(?:half[- ]year|full[- ]year|quarterly)\s+results|revenue|turnover|(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of|headcount|listed\s+on|under\s+the\s+(?:code|ticker|symbol)|won\s+(?:an?\s+)?awards?|ran\s+a|raised\s+(?:[£$€]|money|funds)|sorry|apologi[sz]e\w*|(?:was|were)\s+down\s+for|employs|paid\s+[£$€]?\s?[\d.,]+\s*(?:m|bn|million|billion)?\s+in\s+tax\w*|closed\s+its|sponsor\w*)\b/i;
 /** A firm's own trading figures moving: "Quillhaven's orders rose 9%", "Marrowgate posted a profit of £12 million". */
 const FIRM_FIGURES = new RegExp(
   String.raw`\b(?:[A-Z][\w-]*['’]s|our|its|the\s+(?:firm|company|group|bank|business)['’]s)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|half[- ]year\s+|full[- ]year\s+|quarterly\s+|first[- ]half\s+)?` +
-    String.raw`(?:profits?|losses|revenues?|sales|orders|customer\s+(?:numbers|base)|turnover|earnings|margins?|users|downloads|headcount|market\s+share)\s+` +
-    String.raw`(?:rose|fell|climbed|grew|dropped|passed|reached|hit|slipped|jumped|increased|decreased|doubled|were|was|is|are|came\s+in|topped)\b` +
+    String.raw`(?:profits?|loss|losses|revenues?|sales|orders|customer\s+(?:numbers|base)|turnover|earnings|margins?|users|downloads|headcount|market\s+share)\s+` +
+    String.raw`(?:rose|fell|climbed|grew|dropped|passed|reached|hit|slipped|jumped|increased|decreased|doubled|narrowed|widened|shrank|deepened|were|was|is|are|came\s+in|topped)\b` +
     String.raw`|\b(?:[A-Z][\w-]*|we|it|the\s+(?:firm|company|group|bank|business))\s+(?:posted|reported|made|booked|announced)\s+(?:a|an)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|record\s+|small\s+)?(?:profit|loss)\s+of\b`,
 );
 /** A price, said with a price word, or a sum "a loaf" or "per order" with no reader or holder named. */
@@ -561,25 +571,31 @@ const PLAIN_PRICE = new RegExp(
 const PRICE_UNIT = /(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\b(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty)\s+(?:dollars|pounds|euros|quid))\s+(?:a|an|per|each)\s+(?!(?:day|night|week|weekday|fortnight|year)\b)[a-z]+/i;
 /** A thing and its price, with no reader named: "A monthly bus pass is 62 pounds.", "Bike servicing, 45 euros, pads extra." */
 const PRICE_IS = new RegExp(
-  String.raw`\b(?:is|are|costs?|at)\s+(?:just\s+|only\s+|now\s+)?(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:pounds|euros|dollars|quid))(?:\s+(?:a|an|per|each)\s+\w+)?\s*[.!]?\s*$` +
+  String.raw`\b(?:is|are|costs?|at|starts?\s+at|from)\s+(?:just\s+|only\s+|now\s+)?(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:pounds|euros|dollars|quid))` +
+    String.raw`(?:\s+(?:a|an|per|each)\s+\w+|\s+(?:monthly|yearly|annually|weekly))?` +
+    // A short tail that says when, what or for whom: "before five o'clock", "delivered", "for one adult".
+    String.raw`(?:\s+(?:delivered|collected|each|a\s+head|per\s+head|(?:inc(?:luding|l\.?)|plus)\s+VAT|(?:before|after|until)\s+(?:\w+\s+)?(?:o['’]clock|noon|midday|midnight|[1-9]|1[0-2]|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve)(?:\s?[ap]m)?(?:\s+(?:on\s+weekdays|at\s+weekends|on\s+weekends|daily))?` +
+    String.raw`|for\s+(?:one|two|three|four|a|an|each)\s+(?:adults?|child(?:ren)?|persons?|people|pets?|dogs?|cats?|nights?|rooms?|cars?|seats?)))?\s*[.!]?\s*$` +
     String.raw`|^[^,]{3,40},\s*(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:pounds|euros|dollars|quid))\s*(?:[,.]|$)`,
   'i',
 );
+/** "Cancel any time" beside a price is a term of the price, not a reader being promised something. */
+const CANCEL_ANY = /,?\s*(?:and\s+)?cancel\s+(?:any\s?time|whenever\s+you\s+(?:like|want)|at\s+any\s+time)\b/gi;
 const NAMES_A_HOLDER = /\b(?:you|your|yours|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
 const PLAIN_SERVICE =
-  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added))\b/i;
+  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added)|by\s+appointment|while\s+you\s+wait|(?:keys|items|parcels|goods|cars?|bikes?|books|tools)\s+(?:are\s+)?returned|replacement\s+(?:cards?|PINs?)|working\s+days|how\s+you\s+pay|ways?\s+to\s+pay|pay\s+(?:by|with|using)\s+(?:card|cash|direct\s+debit|bank\s+transfer|cheque|phone|Apple\s+Pay|Google\s+Pay))\b/i;
 /**
  * Account admin: a deadline, a notice, the register, a refund of an error, a survey, the minimum to open, a
  * payment date. Plain only with no gain word, so "a notice: your balance doubles" is still read.
  */
 const PLAIN_ADMIN =
-  /\b(?:is\s+due|deadline|privacy\s+(?:notice|policy)|terms\s+(?:have\s+)?(?:changed|updated)|authori[sz]ed\s+and\s+regulated|(?:public|financial\s+services)\s+register|refund\w*|double[- ]charg\w*|pension\s+age|pay\s+in\s+cheques?|cheque\s?books?|tax\s+(?:returns?|year)|(?:^|[.!?]\s+)thank\s+you\b(?!\s+(?:later|one\s+day|for\s+(?:the|this|that|it|buying|investing)))|thank\s+you\s+for\s+(?:your|being|banking|choosing|using|waiting|contacting|letting|staying|bearing|joining|reading|sticking)|survey|minimum\s+to\s+open|update\s+your\s+(?:postal\s+|home\s+)?(?:address|details|contact\s+details|phone\s+number|email(?:\s+address)?)|\d+\s+days\s+to\s+cancel|cooling[- ]off\s+period|(?:national\s+)?deposit\s+(?:protection|guarantee|insurance)\s+scheme|(?:are|is)\s+paid\s+(?:in|on)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|the\s+\d)|statements?|direct\s+debits?(?:\s+(?:will\s+be|is|are|gets?)\s+(?:collected|taken))?|standing\s+orders?|proof\s+of\s+(?:address|identity|ID)|(?:a\s+)?copy\s+of\s+your\s+(?:ID|passport|driving\s+licen[cs]e|identity\s+document)|keep\s+your\s+account\s+open|tell\s+us\s+(?:if|when)|change\s+(?:your\s+)?(?:name|address)|move\s+house)\b/i;
+  /\b(?:is\s+due|deadline|privacy\s+(?:notice|policy)|terms\s+(?:have\s+)?(?:changed|updated)|authori[sz]ed\s+and\s+regulated|(?:public|financial\s+services)\s+register|refund\w*|double[- ]charg\w*|pension\s+age|pay\s+in\s+cheques?|cheque\s?books?|tax\s+(?:returns?|year)|(?:^|[.!?]\s+)thank\s+you\b(?!\s+(?:later|one\s+day|for\s+(?:the|this|that|it|buying|investing)))|thank\s+you\s+for\s+(?:your|being|banking|choosing|using|waiting|contacting|letting|staying|bearing|joining|reading|sticking)|survey|minimum\s+to\s+open|update\s+your\s+(?:postal\s+|home\s+)?(?:address|details|contact\s+details|phone\s+number|email(?:\s+address)?)|\d+\s+days\s+to\s+cancel|cooling[- ]off\s+period|(?:national\s+)?deposit\s+(?:protection|guarantee|insurance)\s+scheme|(?:are|is)\s+paid\s+(?:in|on)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|the\s+\d)|statements?|direct\s+debits?(?:\s+(?:will\s+be|is|are|gets?)\s+(?:collected|taken))?|standing\s+orders?|proof\s+of\s+(?:address|identity|ID)|(?:a\s+)?copy\s+of\s+your\s+(?:ID|passport|driving\s+licen[cs]e|identity\s+document)|keep\s+your\s+account\s+open|tell\s+us\s+(?:if|when)|change\s+(?:your\s+)?(?:name|address)|move\s+house|(?:confirm|update|change|check|manage|review|verify|reset|turn\s+(?:on|off)|switch\s+(?:on|off))\s+(?:your\s+)?(?:\w+\s+){0,2}?(?:email(?:\s+address)?|e-mail|preferences|settings|password|passcode|PIN|details|notifications?|alerts|phone\s+number|profile|username|language)\b|(?:marketing|contact|notification|privacy|cookie)\s+preferences|in\s+(?:the\s+app(?:['’]s)?\s+)?settings|updated\s+our\s+(?:terms|privacy\s+(?:notice|policy)|polic(?:y|ies)|conditions))\b/i;
 /**
  * Gain and loss words that are not an outcome for the reader: the firm's own profit or loss ("we made a profit of
  * £12 million"), or a lost card ("freeze your card if you lose it").
  */
 const NOT_AN_OUTCOME =
-  /\b(?:[A-Z][\w-]*['’]s|our|its)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|half[- ]year\s+|full[- ]year\s+|quarterly\s+|first[- ]half\s+)?(?:profits?|losses|revenues?|sales|orders|turnover|earnings|margins?)\s+(?:rose|fell|climbed|grew|dropped|slipped|jumped|increased|decreased|doubled)\b|\b(?:[A-Z][\w-]*)\s+(?:posted|reported|booked|announced)\s+(?:a|an)\s+(?:pre-tax\s+|net\s+|record\s+)?(?:profit|loss)\s+of\b|\b(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of\b|\b(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))\b/i;
+  /\b(?:[A-Z][\w-]*['’]s|our|its)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|half[- ]year\s+|full[- ]year\s+|quarterly\s+|first[- ]half\s+)?(?:profits?|loss|losses|revenues?|sales|orders|turnover|earnings|margins?)\s+(?:rose|fell|climbed|grew|dropped|slipped|jumped|increased|decreased|doubled|narrowed|widened|shrank|deepened)\b|\b(?:[A-Z][\w-]*)\s+(?:posted|reported|booked|announced)\s+(?:a|an)\s+(?:pre-tax\s+|net\s+|record\s+)?(?:profit|loss)\s+of\b|\b(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of\b|\b(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))\b/i;
 /** A gain word left once the plain words are taken out: "Interest is paid monthly" has none, "get paid" has one. */
 const without = (t: string, plain: RegExp) => t.replace(new RegExp(plain.source, 'gi'), ' ');
 const gainLeft = (t: string, plain: RegExp) => GAIN_NEAR.test(without(t, plain)) || OUTCOME.test(without(t, plain));
@@ -612,7 +628,8 @@ function plainSentence(t: string): boolean {
   if (FEE_NOT_RETURN.test(t) && !RETURN_WORD.test(t) && !GAIN_NEAR.test(without(t, FEE_NOT_RETURN)) && !CARRY_TRADE.test(t)) return true;
   // A price has a figure, or is free: "fees, sorted" with no figure is not a price.
   const priced = UNREAD_FIGURE.test(t) || /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s+(?:euros|pounds|dollars|quid)\b|\bfree\b|\bhalf\s+price\b|\bno\s+(?:\w+\s+)?fees?\b/i.test(t);
-  return (priced && PLAIN_PRICE.test(t)) || ((PRICE_UNIT.test(t) || PRICE_IS.test(t)) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, PRICE_IS));
+  const p = t.replace(CANCEL_ANY, '');
+  return (priced && PLAIN_PRICE.test(t)) || ((PRICE_UNIT.test(p) || PRICE_IS.test(p)) && !NAMES_A_HOLDER.test(p) && !gainLeft(p, PRICE_IS));
 }
 /**
  * A line is plain when every sentence is, or when it is account admin ("We have updated our privacy notice. Nothing
@@ -633,6 +650,10 @@ const TEACHING =
 /** Words that push the reader to buy or sign up, which a piece of teaching does not. */
 const SELL_PUSH =
   /\b(?:buy|sign\s+up|open\s+(?:an?\s+)?account|invest\s+(?:now|today|with)|start\s+(?:investing|trading)\s+(?:now|today|with)|deposit|download\s+the\s+app|get\s+started)\b/i;
+
+/** A line that states a fee and nothing else: "Wrenfold charges 0.4% a year to manage your portfolio." */
+const feeOnly = (t: string) =>
+  FEE_NOT_RETURN.test(t) && !RETURN_WORD.test(t) && !SELL_PUSH.test(t) && !GAIN_NEAR.test(without(t, FEE_NOT_RETURN)) && !PROMO_CUE.test(t.replace(/\d[\d.,]*\s?%/g, ' ').replace(FEE_NOT_RETURN, ' '));
 
 /** Investing named only as the subject of a course: "our investing course", "a webinar on crypto". */
 const COURSE =
@@ -993,7 +1014,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   // "Our new video explains how to think about risk": a video, podcast, blog post or explainer about investing
   // teaches; it does not sell an investment, unless the copy also pushes the reader to buy or sign up.
   const teaching = named && !settings.products?.length && TEACHING.test(text) && !SELL_PUSH.test(text);
-  const softer = !named ? 'the copy does not say what it promotes' : course ? 'the copy promotes a course about investing, not an investment' : teaching ? 'the copy promotes a video, podcast or article about investing, not an investment' : !PROMO_CUE.test(text) ? 'the copy does not push the reader to buy or act' : OWN_RISK.test(text) ? 'the copy already warns in its own words' : '';
+  const softer = !named ? 'the copy does not say what it promotes' : course ? 'the copy promotes a course about investing, not an investment' : teaching ? 'the copy promotes a video, podcast or article about investing, not an investment' : !PROMO_CUE.test(text) ? 'the copy does not push the reader to buy or act' : feeOnly(text) ? 'the copy states a fee, not a return' : ownRisk(text) ? 'the copy already warns in its own words' : '';
   if (softer) {
     for (const f of findings) {
       if (!f.missing || f.severity !== 'high' || f.line < -1) continue;
@@ -1017,7 +1038,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     const offerLine = (l: string) =>
       UNREAD_FIGURE.test(l) && (GAIN_NEAR.test(l) || (l.match(new RegExp(UNREAD_FIGURE.source, 'gi')) ?? []).length > 1) && OFFER_TO_READER.test(l) && !warns(l) && !REPORTED_WARNING.test(l) && !PRICE_UNIT.test(l) && !/\bfrom\s+[£$€]\s?\d[\d,.]*\s+(?:each|a|an|per)\b/.test(l) && !/\b(?:not|no|never|don['’]?t|doesn['’]?t|won['’]?t|cannot|can['’]?t)\b/i.test(l) &&
       !/\b(?:fees?|charges?|costs?|prices?|priced|repay\w*|borrow\w*|interest|instal?ments?|split|spread|off|discount\w*|save|saving|rates?|APY|AER|APR)\b|\bp\.?a\.?(?![a-z])/i.test(l);
-    const warned = OWN_RISK.test(text) || /\b(?:capital\s+at\s+risk|past\s+performance|terms\s+(?:and\s+conditions\s+)?apply|representative|AER|APY|APR|risk\s+warning|lose\s+(?:all|some|the)\b)/i.test(text);
+    const warned = ownRisk(text) || /\b(?:capital\s+at\s+risk|past\s+performance|terms\s+(?:and\s+conditions\s+)?apply|representative|AER|APY|APR|risk\s+warning|lose\s+(?:all|some|part|the\s+(?:lot|money|capital|value|whole|amount|sum))\b)/i.test(text);
     // A question ("how long does it take to double your money at 5%?") asks; a line another rule already read is covered.
     const at = warned ? -1 : lines.findIndex((l, i) => offerLine(l) && !l.includes('?') && !findings.some((f) => f.line === i && f.severity !== 'low'));
     if (at >= 0) {
@@ -1053,7 +1074,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   const originalLines = splitLines(original);
   // Copy that carries its own risk warning has been written with the risk in mind, and a fund advert with its
   // figures and warnings is not handed back line by line.
-  if (english !== 'none' && !OWN_RISK.test(text.replace(/\b(?:zero|no|low|without)\s+volatility\b/gi, ' ')) && !LINE_WARNS.test(text)) {
+  if (english !== 'none' && !ownRisk(text) && !LINE_WARNS.test(text)) {
     for (let i = 0; i < lines.length && unread.length < 5; i++) {
       const l = lines[i]!;
       if (plainLine(l) || (ABOUT_THE_FIRM.test(l) && !RETURN_WORD.test(l) && !NAMES_A_HOLDER.test(l))) continue;

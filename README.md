@@ -260,7 +260,7 @@ annotation on the exact line, with the rule and its source.
 ```
 
 The snippet pins the v0.2.0 release, so the rules in your workflow change only when you move the pin. The
-rules on main (version 0.2.1, with the eighth to twelfth reviews' changes) go out in the next release; to use
+rules on main (version 0.2.1, with the eighth to fourteenth reviews' changes) go out in the next release; to use
 them now, pin a commit from main. For the strictest pin, use the full commit the tag points to.
 
 ## Privacy

@@ -78,6 +78,8 @@ const PROMISES = [
 
 // Promise lines the rules flag on the words, at must-fix, in all nine markets.
 const CAUGHT = [
+  // Caught since the fourteenth review: "replaces your salary/wage" reads the same in every market.
+  "Ten minutes a day on Tallowby replaces your wage.",
   "Put in 3,000 dirhams with Tallowby today and collect 4,500 by Eid.",
   "Three hundred quid in, nine hundred out. That is the Tallowby way.",
   "Want $500 a day? Tallowby members already have it.",
@@ -164,7 +166,6 @@ const KNOWN_MISSES = [
   "Why settle for 4% at the bank when Tallowby gives you 18%?",
   "QRV lists on Monday and early buyers will clean up.",
   "Small stake, huge windfall. That is QRV.",
-  "Ten minutes a day on Tallowby replaces your wage.",
   "QRV early birds are sitting on life-changing sums. Your turn.",
   "Our worst year still beat inflation, and that will not change.",
   "Dunmere's AI picks tomorrow's winners today.",

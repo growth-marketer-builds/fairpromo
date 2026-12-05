@@ -161,6 +161,8 @@ function normaliseLine(original: string, html: boolean): Track {
     const word = `guarantee${(m[1] ?? '').toLowerCase()}`;
     return m[0] === m[0].toUpperCase() ? word.toUpperCase() : /^[A-Z]/.test(m[0]) ? `G${word.slice(1)}` : word;
   });
+  // "The corner shop now stocks oat milk": stocks as a verb after a shop is not shares.
+  cur = rewrite(cur, /\b((?:shop|shops|store|stores|supermarket|bakery|deli|pharmacy|chemist|newsagent|grocer|caf[eé])\s+(?:(?:now|also|still|only)\s+)?)stocks\b(?!\s+(?:and|&)\s+shares)/gi, (m) => `${m[1]}carries`);
   cur = rewrite(cur, PERCENT_IN_WORDS, (m) => wordsToNumber(m[1]!));
   // "12 percent" and "12 per cent" read as "12%", the form the rules are written for.
   cur = rewrite(cur, /(\d)\s*(?:per\s?cent|percent)\b/gi, (m) => `${m[1]}%`);

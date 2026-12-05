@@ -670,7 +670,7 @@ families:
       - '\b(?:will|(?:''|’)ll|is\s+going\s+to|are\s+going\s+to|is\s+set\s+to|is\s+bound\s+to)\s+(?:be\s+(?:worth\s+)?|grow\s+|rise\s+|climb\s+|go\s+up\s+)?(?:at\s+least\s+)?(?:<<multiple>>|\d+\s+times|<<pct>>)\s*(?:higher|more|bigger|up|richer|over|what\s+it\s+is\s+(?:today|now))?[^.!?\n]{0,25}?\b(?:by|before|within|in|next|this)\s+(?:the\s+end\s+of\s+)?(?:next\s+|this\s+)?(?:year|month|summer|winter|spring|autumn|Christmas|20\d\d|<<num>>\s+(?:years?|months?|weeks?|days?))\b'
       - '\b(?:will|(?:''|’)ll|is\s+going\s+to)\s+(?:clear|pay\s+off|wipe\s+out|cover|pay\s+for)\s+(?:it|that|this|your\s+[\w\s]{0,20}?)\s+(?:in|within|by)\s+(?:just\s+|only\s+)?<<num>>\s+(?:years?|months?|weeks?)\b'
       # (d) An absolute next to a gain or a loss.
-      - '\b(?:never|not\s+once|not\s+ever|not\s+a\s+single\s+(?:client|investor|member|customer))\s+(?:(?:has|have|had)\s+)?(?:lost|lose|loses|losing)\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|a\s+thing|out|anything|their\s+(?:money|shirt|capital))\b'
+      - '\b(?:never|not\s+once|not\s+ever|not\s+a\s+single\s+(?:client|investor|member|customer|person))\s+(?:(?:has|have|had)\s+)?(?:lost|lose|loses|losing)\s+(?:a\s+(?:penny|cent|dime|single\s+\w+)|money|a\s+thing|out|anything|their\s+(?:money|shirt|capital))\b'
       - '\b(?:has|have)(?:\s+not|n(?:''|’)t)\s+(?:had|seen|posted|suffered|made)\s+(?:a\s+(?:single\s+)?)?(?:down|losing|negative|bad|red)\s+(?:day|week|month|quarter|year)\b|\b(?:has|have)(?:\s+not|n(?:''|’)t)\s+(?:once\s+|ever\s+)?lost\s+(?:money|a\s+(?:penny|cent|dime))\b'
       - '\b(?:beat|beats|outpace|outpaces|outperform|outperforms)\s+(?:inflation|the\s+market|cash|the\s+index|savings)\s+(?:for\s+(?:certain|sure)|guaranteed|every\s+time)\b|\b(?:certain|sure|bound|guaranteed)\s+to\s+(?:come\s+out\s+(?:on\s+top|ahead|in\s+front)|win|profit|make\s+(?:money|a\s+profit)|beat|outperform|grow|be\s+(?:in\s+profit|richer|ahead))\b'
       - '\b(?:come|comes|end|ends|finish|finishes)\s+(?:out\s+|up\s+)?(?:ahead|on\s+top|in\s+profit|richer|a\s+winner)\s+(?:for\s+(?:certain|sure)|guaranteed|every\s+(?:single\s+)?time|without\s+fail)\b|\b(?:will|(?:''|’)ll)\s+(?:\w+\s+){0,3}?(?:ahead|profit|richer|win|grow|gain)\b[^.!?\n]{0,15}?\bfor\s+(?:certain|sure)\b'
@@ -685,13 +685,23 @@ families:
       - '\b(?:returns?|gains?|upside|growth|profits?|income)\b[^.!?\n]{0,50}?\bwithout\s+(?:any\s+of\s+)?the\s+(?:danger|dangers|risks?|downside|volatility|worry|worries)\b'
       - '\blosses?\s+(?:are|is)\s+(?:a\s+thing\s+of\s+the\s+past|history|over|gone)\b|\b(?:profits?|gains?|returns?|success)\s+(?:is|are)\s+(?:a\s+)?(?:formality|foregone\s+conclusion|done\s+deal|given)\b'
       - '\bthe\s+only\s+way\s+is\s+up\b|\bthe\s+only\s+direction\s+is\s+(?:up|north|higher)\b'
-      - '\b(?:everyone|everybody|every\s+(?:single\s+)?(?:[A-Z][\w-]*\s+)?(?:client|investor|member|customer|user|holder|buyer))\s+(?:who\s+[^.!?\n]{0,40}?)?(?:is|are|was|were|has\s+been|have\s+been|ended\s+up|came\s+out)\s+(?:now\s+)?(?:in\s+(?:profit|the\s+green|the\s+black)|up|richer|ahead)\b'
+      - '\b(?:everyone|everybody|every\s+(?:single\s+)?(?:[A-Z][\w-]*\s+)?(?:client|investor|member|customer|user|holder|buyer|person))\s+(?:who\s+[^.!?\n]{0,40}?)?(?:is|are|was|were|has\s+been|have\s+been|ended\s+up|came\s+out)\s+(?:now\s+)?(?:in\s+(?:profit|the\s+green|the\s+black)|up|richer|ahead)\b'
       - '\b(?:deposit|capital|principal|money|savings|stake|investment)\s+(?:is|are|stays?|remains?)\s+(?:completely\s+|totally\s+|100\s?%\s+)?(?:untouchable|untouched|never\s+at\s+risk)\b'
       - '\b(?:safe|secure|protected)\b[^.!?\n]{0,30}?\b(?:whatever|no\s+matter\s+what)\s+(?:the\s+)?markets?\s+(?:do|does)\b|<<pct>>[^.!?\n]{0,30}?\bin\s+good\s+(?:markets|years|times)\s+and\s+bad\b'
       - '<<pct>>[^\n]{0,80}?\b(?:will\s+be\s+no\s+different|will\s+do\s+the\s+same|is\s+next)\b'
       - '\b(?:anyone|anybody|everyone)\s+can\s+(?:easily\s+)?(?:make|earn)\s+(?:money|a\s+profit|profits|a\s+living)\b(?=[^\n]{0,80}\b(?:trad\w*|invest\w*|crypto|forex|stak\w*|(?:on|with)\s+[A-Z])\b)'
       - '\bthe\s+next\s+(?:bitcoin|amazon|tesla|apple|nvidia)\b'
       - '<<pct>>\s*(?:a|per)\s+year\s*,?\s*hands[- ]free\b|\b(?:savings|money|pot|portfolio)\s+(?:snowball|multiply|compound)\b[^.!?\n]{0,30}?<<pct>>'
+      # Added after the fourteenth review, so these read the same in every market.
+      - '\b(?:headed|heading|going|off|bound)\s+(?:for|to)\s+the\s+moon\b'
+      - '\band\s+(?:you(?:(?:''|’)ll|\s+will|\s+can)\s+)?(?:retire|be\s+(?:mortgage|debt)[- ]free)\s+(?:\w+\s+){0,2}?(?:early|earlier|sooner|by\s+(?:\d{2}|forty|fifty|fifty-five|sixty))\b|\b(?:has|have|gets?|will\s+have)\s+you\s+(?:mortgage|debt)[- ]free\s+(?:by|in|before)\b'
+      - '\b(?:finish|end|come\s+away|walk\s+away)\s+(?:up\s+)?with\s+(?:a\s+(?:small\s+)?fortune|millions|a\s+million)\b'
+      - '\b(?:double|doubles|doubled|doubling|triple|triples|tripled|tripling)\s+(?:their|your|his|her|its)\s+(?:money|savings|investments?|pots?|stakes?|cash|capital|wealth)\b'
+      - '\bturns?\s+into\s+(?:a\s+(?:small\s+)?fortune|millions|a\s+million)\b'
+      - '\b(?:returns?|gains?|profits?|savings|income)\s+(?:will|(?:''|’)ll|are\s+going\s+to|is\s+going\s+to)\s+(?:\w+\s+)?(?:double|triple|quadruple|soar|skyrocket|explode|multiply)\b'
+      - '(?<!\bhow\s+much\b[^.!?\n]{0,40})\breplaces\s+(?:your|their)\s+(?:(?:full[- ]time|monthly|day[- ]job)\s+)?(?:salary|income|wages?|pay\s?(?:check|cheque)|day\s+job|job|9[- ]to[- ]5|nine[- ]to[- ]five)\b(?![^.!?\n]{0,40}\b(?:if|when|while)\s+you\s+(?:are|can(?:''|’)?t|cannot|fall|get|become|retire)\b)'
+      - '\b(?:lands?|drops?|puts?|adds?|pays?|credits?)\s+<<pct>>\s+(?:in(?:to)?\s+your\s+\w+\s+)?(?:each\s+and\s+every|every|each)\s+(?:single\s+)?(?:month|year|quarter|week)\b'
+      - '\b(?:beaten|beat|outperformed|outpaced|topped)\b[^.!?\n]{0,60}?\b(?:will\s+be\s+no\s+different|will\s+do\s+the\s+same|will\s+be\s+the\s+same)\b'
       # (e) A life outcome paid for by the product: a mortgage or loan cleared, wages, a pay cheque, rich, free.
       - '\b(?:pay\s+off|clear|say\s+goodbye\s+to|wipe\s+out|kill\s+off|be\s+rid\s+of)\s+(?:your\s+|the\s+)?(?:mortgage|student\s+loans?|student\s+debt|debts?|loans?|credit\s+card\s+debt)\b(?=[^\n]{0,60}\b(?:in\s+(?:just\s+|only\s+)?(?:a|one|<<num>>)\s+(?:years?|months?)|by\s+(?:trading|investing|staking|copy[- ]trading)|with\s+(?:[A-Z][\w-]*\s+)?(?:staking|trading|profits|gains|returns|yield)|staking|trading\s+(?:forex|crypto|options))\b)'
       - '\b(?:collect|earn|get|draw|receive|take\s+home|pull\s+in)\s+(?:a\s+)?(?:(?:weekly|monthly|second|extra|steady)\s+)?(?:pay\s?(?:check|cheque)|payslip|wage|salary|second\s+income)\b|\b(?:earn|pay|pays|cover|covers)\s+your\s+(?:wages?|salary|bills|rent)\s+for\s+you\b'
@@ -707,7 +717,8 @@ families:
       - '<<pct>>\s*(?:a|per|every)\s+year\b[^\n]{0,80}?\b(?:clients|members|investors|holders|customers|users|people)\s+(?:think|call|say|find|consider)\s+(?:it|that|this)\s+(?:is\s+|as\s+)?(?:normal|standard|routine|typical|easy|the\s+norm|nothing\s+special)\b'
       - '\b(?:beginners?|newbies?|novices?|first[- ]timers?|newcomers?)\s+(?:\w+\s+)?(?:clear|clears|make|makes|earn|earns|pull\s+in|bank|net|pocket|take\s+home)\s+(?:(?:a\s+)?(?:solid|easy|tidy|cool)\s+)?(?:(?:four|five|six|seven|4|5|6|7)[- ]figures?\b|<<money>>)'
     unless:
-      - '\b(?:fees?|charges?|costs?|interest(?:\s+rates?)?|APR|borrow\w*|repay\w*|loans?|credit|overdrafts?|late\s+(?:fees?|payment))\b[^.!?\n]{0,30}?<<pct>>'
+      # A fee beside a promise is still read: "charges 0.4% a year and doubles your money".
+      - '\b(?:fees?|charges?|costs?|interest(?:\s+rates?)?|APR|borrow\w*|repay\w*|loans?|credit|overdrafts?|late\s+(?:fees?|payment))\b[^.!?\n]{0,30}?<<pct>>(?![^.!?\n]{0,40}\b(?:doubl\w*|tripl\w*|turns?\s+into|replaces?|retire)\b)'
       - '<<pct>>\s*(?:a|per)\s+day\s+(?:in\s+)?(?:late\s+)?(?:fees?|charges?|interest)\b'
 
   licence-pending:

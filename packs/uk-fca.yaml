@@ -223,6 +223,8 @@ rules:
       - 'capital\s+(?:is\s+)?at\s+risk'
       - 'value\s+of\s+(?:your\s+)?investments?\s+(?:and\s+(?:any\s+|the\s+)?income(?:\s+from\s+(?:them|it))?\s+)?(?:can|may|could)\s+(?:go\s+down|fall)'
       - '(?:may|might|could)\s+get\s+back\s+less\s+than\s+(?:you|they)\s+(?:originally\s+)?(?:invest(?:ed)?|put\s+in|paid\s+in)'
+      # "You might finish with a smaller sum than you paid in": the same warning in other words.
+      - '(?:may|might|could|can)\s+(?:get\s+back|finish\s+with|end\s+up\s+with|be\s+left\s+with|come\s+away\s+with)\s+(?:a\s+)?(?:smaller\s+(?:sum|amount)|less(?:\s+money)?)\s+than\s+(?:you|they)\s+(?:originally\s+|first\s+)?(?:invest(?:ed)?|put\s+in|paid\s+in|started\s+with)'
       - '\binvestments?\s+(?:can|may|could)\s+(?:go\s+down|fall)\s+(?:in\s+value\s+)?as\s+well\s+as\s+(?:go\s+)?(?:up|rise)'
       - "prepared\\s+to\\s+lose\\s+(?:all\\s+)?(?:the\\s+)?money"
     # For this kind of check, unless is read across the whole copy: a cash ISA with no investing in it

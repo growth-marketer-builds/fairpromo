@@ -376,6 +376,46 @@ which is a real requirement, and a low-severity reminder in the US. The round 11
 comfortable", is now caught. These are the reviewer's own lines, used to make the change, so no rate is claimed
 from them.
 
+## Fourteenth review: what is lost, firm records and plain kinds
+
+The reviewer wrote 50 new promises and 50 harmless lines and ran each through all nine markets. Of the 450
+promise checks, 36 read "No rule matched", 303 were handed back and 93 were must-fix. Of the 450 harmless
+checks, 6 were flagged on their words (an award named with no source, which is a real ask) and 162 were handed
+back. What changed:
+
+1. **"Can lose" warns only when money is lost.** "The only thing you can lose is your money worries", "you can
+   lose nothing" and "clients can lose the day job" were read as the copy's own risk warning, which stopped the
+   check reading any line of it. Losing now counts as a warning only when money, capital, value or a sum is what
+   goes, or when nothing follows the verb.
+2. **Records and people are claims.** "Wrenfold's ten-year record says one thing: up" and "not one person has
+   left Wrenfold holding less" had no word the check treats as a claim. A record or chart that says or shows
+   something, a direction said as "one way: up", and "not one person" or "every person" now are.
+3. **Kinds of plain line, not more phrases.** Admin said as a step for the reader ("confirm your email", "you
+   can change your preferences in settings") is plain by kind: a verb of checking or changing and an account
+   detail. A price with a short tail ("before five o'clock", "delivered", "for one adult", "starts at",
+   "monthly, cancel any time") is a price. Fraud warnings ("never need your PIN", "will ever ask you to move
+   money", "red flag", "check the register", "no guide to", "the lender can take your home") are warnings. A
+   firm's loss that narrowed or widened is firm news. "Replacing" counts as an outcome only when it replaces a
+   salary, an income or a job, so "replacing a lost card is free" is plain.
+4. **"Stocks" after a shop is a verb.** "The corner shop now stocks oat milk" was read as shares and got a
+   capital at risk warning. Stocks after a shop, store, bakery or pharmacy is read as "carries".
+5. **More ways of saying capital is at risk.** "You might finish with a smaller sum than you paid in" now counts
+   as the UK warning.
+6. **A fee line is should fix.** "Wrenfold charges 0.4% a year to manage your portfolio" was must-fix in two
+   markets because the percentage looked like a sales push. A line that states a fee and nothing else is now
+   should fix. A fee beside a promise ("charges 0.4% and doubles your money") is still read as a promise.
+7. **The same result in every market.** "Headed for the moon", "retire a decade early", "has you mortgage-free
+   by forty", "finish with a fortune", "doubles your money", "turns into a fortune", "your returns will
+   triple", "replaces your salary", "lands 2% in your account every month" and "beaten ... and 2027 will be no
+   different" are now read by the all-market check.
+
+On the reviewer's lines after these changes: none of the 450 promise checks reads "No rule matched", 153 are
+flagged by a rule and 297 handed back, and each promise gets the same kind of result in all nine markets. Of the
+450 harmless checks, none is handed back, and only the award line is flagged on its words. On 15 fresh promises
+and 21 fresh harmless lines written after the fixes, the same held: every promise flagged or handed back the
+same way in every market, and no harmless line handed back. These are small sets used to check the change, so
+no rate is claimed from them. One of the tenth review's known misses, "replaces your wage", is now caught.
+
 ## Why it can still miss things
 
 Pattern rules match wording. A new way of saying something can still slip past, and a rule cannot
