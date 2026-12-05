@@ -175,7 +175,7 @@ describe('eighth review: what the rules cannot read is not called clean', () => 
   it('hands a figure on an offer line no rule matched to a person or the AI read', () => {
     const r = run('Over twelve months you will be holding €6,500, up from €4,000.', 'GB');
     expect(r.findings.map((f) => f.ruleId)).toEqual(['fairpromo/unread-figure']);
-    expect(r.summary).not.toContain('No issues found');
+    expect(r.summary).not.toMatch(/^No rule matched/);
   });
   it('leaves a stated rate, a fee and a warned line alone', () => {
     for (const t of [

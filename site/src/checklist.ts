@@ -130,8 +130,8 @@ export function renderChecklist() {
         h(
           'div',
           {},
-          h('p', {}, h('strong', {}, 'No issues found by FairPromo in the rule packs that ran.')),
-          h('p', {}, 'FairPromo looks for the common reasons copy gets struck. It does not judge every claim, and this is not the same as compliant. A qualified compliance professional still needs to review it.'),
+          h('p', {}, h('strong', {}, 'No rule matched. This is not a sign-off.')),
+          h('p', {}, 'FairPromo reads only the wording its rules know, so new wording can slip past. It does not judge every claim, and this is not the same as compliant. A person still reads the copy, and a qualified compliance professional still needs to review it.'),
         ),
       ),
     );

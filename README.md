@@ -24,7 +24,7 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 
 - **Every rule traced to the regulator's text:** 290 rules across nine markets plus AI claims, each linked to the official text and the date it was checked, though no compliance professional has reviewed them yet.
 - **Fixes as well as flags:** add a missing warning or swap the wording in one click, then send legal a Word file with tracked changes and keep a record of who signed off.
-- **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose", and two shapes read by their numbers in every market: a sum that grows into a bigger one, and a rate paid by the day or week. New ways of saying the same thing still slip past the rules, so a line no rule matched is marked "Not fully read" for a person or the optional AI second read, unless it is a plain price, rate with its basis, warning, news or service line. Copy that carries its own risk warning is the one exception. On the tenth reviewer's 50 unseen promise lines in nine markets, none read "No issues found"; that is a test result, not a promise that no new wording will.
+- **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose", and two shapes read by their numbers in every market: a sum that grows into a bigger one, and a rate paid by the day or week. New ways of saying the same thing still slip past the rules, so a line no rule matched is marked "Not fully read" for a person or the optional AI second read, unless it is a plain price, rate with its basis, warning, news, admin or service line. Copy that carries its own risk warning is the one exception. The plain kinds are word lists too, so a promise that avoids every list can still pass, and FairPromo never says copy has no issues: a check with no finding says "No rule matched. This is not a sign-off." A person reads the copy either way.
 - **Regression-tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were tuned on them they say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
 
 It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
@@ -237,7 +237,7 @@ node dist/cli.js packs
 ```
 
 It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
-can run in a pipeline. A line no rule read that is not a plain price, rate, warning, news or service line is printed as
+can run in a pipeline. A line no rule read that is not a plain price, rate, warning, news, admin or service line is printed as
 "Not fully read" and fails a run set to `--fail-on medium` or `low`. Formats: `text`, `json`, `docx` and `github`. For US copy the command line
 always adds a low-level reminder to check the FINRA member firm's name is prominent, because a
 text match cannot judge prominence. The demo shows it only when you say you are a broker-dealer.
@@ -260,7 +260,7 @@ annotation on the exact line, with the rule and its source.
 ```
 
 The snippet pins the v0.2.0 release, so the rules in your workflow change only when you move the pin. The
-rules on main (version 0.2.1, with the eighth, ninth and tenth reviews' changes) go out in the next release; to use
+rules on main (version 0.2.1, with the eighth to eleventh reviews' changes) go out in the next release; to use
 them now, pin a commit from main. For the strictest pin, use the full commit the tag points to.
 
 ## Privacy
@@ -274,7 +274,7 @@ AI second read. The sign-off record is kept in your browser's local storage unti
 
 FairPromo is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A
 qualified compliance or legal professional must review and approve every communication before it is
-published. "No issues found by FairPromo" does not mean a communication is compliant. The software is
+published. "No rule matched" does not mean a communication is compliant. The software is
 provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 
 ## Licence

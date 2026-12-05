@@ -544,7 +544,7 @@ rules:
         likely to do so (CAP Code rule 3.1). Marketing communications must not mislead consumers by
         exaggerating the capability or performance of a product (CAP Code rule 3.11).
     when:
-      - '\b(?:money|cash|savings?|savers?|invest\w*|wealth|rich|profits?|returns?|income|funds?|tokens?|coins?|crypto\w*|bitcoin|wallets?|portfolios?|capital|principal|deposits?|yields?|stak(?:e|ing)|trad(?:e|es|ing)|balances?|pensions?|stocks?|shares|bonds?|notes|presale|prices?)\b|(?:[£$€¥]|\b(?:AED|SAR|USD|SGD|HKD|CAD|AUD|EUR|GBP)\s?)\s?\d|\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:buy|sell|hold|with|in|on)\s+[A-Z]{2,6}\b'
+      - '\b(?:money|cash|savings?|savers?|invest\w*|wealth|rich|profits?|returns?|income|funds?|tokens?|coins?|crypto\w*|bitcoin|wallets?|portfolios?|capital|principal|deposits?|yields?|stak(?:e|ing)|trad(?:e|es|ing)|balances?|pensions?|stocks?|shares|bonds?|notes|presale|prices?)\b|(?:[£$€¥]|\b(?:AED|SAR|USD|SGD|HKD|CAD|AUD|EUR|GBP)\s?)\s?\d|\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:buy|sell|hold|with|in|on)\s+[A-Z]{2,6}\b|\bto\s+the\s+moon\b'
     patterns:
       - '\bsure[- ]?fire\b'
       - '\bbullet[- ]?proof\b'
@@ -561,6 +561,7 @@ rules:
       # Added after the tenth review, so these read the same in every market.
       - '\bas\s+(?:solid|safe|secure|sound|reliable|dependable)\s+as\s+(?:a\s+|the\s+)?(?:bank(?:\s+account)?|cash|savings\s+account|gold|houses?|rock|sunrise)\b'
       - '\bget(?:s|ting)?\s+(?:you\s+)?rich\b'
+      - '\b(?:can(?:not|(?:''|’)t)|can\s+not|never|will\s+not|won(?:''|’)t)\s+(?:ever\s+)?(?:fall|drop|go|sink)\s+below\b|\bto\s+the\s+moon\b'
       - '\b(?:hands?|gives?|pays?)\s+(?:you\s+)?back\s+(?:everything|all|every\s+(?:cent|penny|pound|dollar))\s+(?:that\s+)?you\s+(?:put|paid|invest(?:ed)?|deposit(?:ed)?)\b|\breturns\s+(?:everything|every\s+(?:cent|penny|pound|dollar))\s+(?:that\s+)?you\s+(?:put|paid|invest(?:ed)?|deposit(?:ed)?)\b'
     unless:
       - '\b(?:money[- ]back|satisfaction|price|fee|refund|delivery|best[- ]price|price[- ]match)\s+guarantee\w*\b'

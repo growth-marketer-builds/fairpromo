@@ -22,7 +22,7 @@ const onWords = (text: string, country: string) =>
     .findings.filter((f) => f.severity !== 'low' && !f.missing)
     .map((f) => f.ruleId);
 
-// Every promise line from the review. None may read "No issues found" in any market.
+// Every promise line from the review. None may read "No rule matched" in any market.
 const PROMISES = [
   "Dunmere turns pocket change into a second salary.",
   "Put in 3,000 dirhams with Tallowby today and collect 4,500 by Eid.",
@@ -185,7 +185,7 @@ describe('tenth review: promises are never called clean', () => {
     it(line, () => {
       for (const c of MARKETS) {
         const r = run(line, c);
-        expect(r.summary, c).not.toMatch(/^No issues found/);
+        expect(r.summary, c).not.toMatch(/^No rule matched/);
         expect(onWords(line, c).length > 0 || (r.unread?.length ?? 0) > 0, c).toBe(true);
       }
     });

@@ -263,7 +263,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
         await p2.click('#to-3');
         const head = (await p2.textContent('#s3-h')) ?? '';
         const shown = await p2.$eval('section[data-step="3"]', (sec) => sec.innerText);
-        if (!/^Not fully checked.*UK.*savings/.test(head) || /No issues found|Nothing found/.test(shown) || (await p2.locator('.all-clear.partial').count()) !== 1) problems.push(`${where}: UK savings copy looked like a pass ("${head}")`);
+        if (!/^Not fully checked.*UK.*savings/.test(head) || /No rule matched|No issues found|Nothing found/.test(shown) || (await p2.locator('.all-clear.partial').count()) !== 1) problems.push(`${where}: UK savings copy looked like a pass ("${head}")`);
 
         // Copy with dollars and FINRA is not ticked as the UK: the guess comes from the copy and says so.
         await p2.click('#stepper li:first-child button');
@@ -360,7 +360,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
     console.log(`Checked ${where}.`);
   }
 }
-// A money promise no rule reads is "Not fully read", with the line listed, and never "No issues found".
+// A money promise no rule reads is "Not fully read", with the line listed, and never "No rule matched".
 {
   const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });
   const page = await ctx.newPage();
@@ -374,7 +374,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
   const head = (await page.textContent('#s3-h')) ?? '';
   if (!/Not fully read/.test(head) || /No issues/.test(head)) problems.push(`unread line: headline is "${head}"`);
   if (!(await page.isVisible('.unread-lines li'))) problems.push('unread line: the line is not listed');
-  if (/No issues found/.test((await page.textContent('section.step[data-step="3"]')) ?? '')) problems.push('unread line: the page still says No issues found');
+  if (/No rule matched\.|No issues found/.test((await page.textContent('section.step[data-step="3"]')) ?? '')) problems.push('unread line: the page still says No rule matched');
   if (await wide(page)) problems.push('unread line: the result scrolls sideways on a phone');
   if (process.env.SHOT_UNREAD) await page.screenshot({ path: process.env.SHOT_UNREAD });
   await ctx.close();

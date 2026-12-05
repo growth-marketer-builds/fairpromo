@@ -183,7 +183,7 @@ describe('a check with few or no rules is never a pass', () => {
     const r = run('Easy access savings at 4.1% AER with Brindlemark.', ['GB'], ['savings']);
     expect(r.findings).toEqual([]);
     expect(r.summary).toMatch(/^Not fully checked/);
-    expect(r.summary).not.toMatch(/No issues found|Nothing found/);
+    expect(r.summary).not.toMatch(/No rule matched|No issues found|Nothing found/);
   });
 });
 

@@ -95,7 +95,7 @@ function renderHead() {
           : 'Not fully checked. Read what was left out first.'
         : unreadLines().length
           ? 'Not fully read by FairPromo'
-          : 'No issues found by FairPromo'
+          : 'No rule matched. Not a sign-off.'
       : left === 0
         ? partial
           ? `All ${n} fixed, but not fully checked`

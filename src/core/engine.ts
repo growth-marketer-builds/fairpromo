@@ -4,8 +4,14 @@ import type { CheckSettings, Finding, Product, Report, Rule, RulePack, Severity 
 import { readability } from './readability.js';
 import { normalise, toOriginal } from './normalise.js';
 
+/**
+ * What a check with no finding says. Pattern rules read the wording they know, so FairPromo never says copy has no
+ * issues: it says no rule matched and that a person still reads it. Changed after the eleventh review.
+ */
+export const CLEAN_SUMMARY =
+  'No rule matched. This is not a sign-off: FairPromo reads only the wording its rules know, so a person still reads the copy before it goes out.';
 export const DISCLAIMER =
-  "FairPromo is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. “No issues found by FairPromo” does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
+  "FairPromo is a pre-check, not legal advice. It can miss issues and can flag lines that are fine. A qualified compliance or legal professional must review and approve every communication before it is published. “No rule matched” does not mean a communication is compliant. The software is provided as is, without warranty, under the PolyForm Shield License 1.0.0.";
 
 /** Which packs cover which countries. The AI and advertising claims pack runs everywhere. */
 export const COUNTRY_PACKS: Record<string, string[]> = {
@@ -151,7 +157,7 @@ function wideDenial(before: string): boolean {
  * anyone promising guaranteed returns", "if someone tells you it's risk-free, walk away".
  */
 const REPORTED_WARNING = new RegExp(
-  String.raw`(?:\bbeware\b|\bbe\s+(?:wary|careful|suspicious|cautious|sceptical|skeptical)\b|\bwatch\s+out\b|\bsteer\s+clear\b|\bdon(?:'|’)?t\s+(?:trust|believe|fall\s+for)\b|\bdo\s+not\s+(?:trust|believe|fall\s+for)\b|\bnever\s+(?:trust|believe)\b|\bavoid\s+(?:anyone|anybody|any\s+(?:firm|offer|scheme|promise|claim|one)s?|firms?|offers?|promises?|claims?|schemes?|people|those)\b|\bred\s+flags?\b|\bwarning\s+signs?\b|\bscam\w*|\bfraudsters?\b|\b(?:anyone|anybody|someone|somebody)\s+(?:who|that)\s+(?:\w+\s+)?(?:says?|said|claims?|promises?|tells?|offers?|guarantees?|insists?)\b|\b(?:anyone|anybody|someone|somebody|people|firms?|ads?|websites?|apps?)\s+(?:saying|claiming|promising|telling\s+you|offering|guaranteeing|insisting)\b|\bif\s+(?:someone|anyone|somebody|a\s+\w+)\s+(?:\w+\s+)?(?:says?|claims?|promises?|tells?|offers?|guarantees?)\b)[^.!?;]{0,80}$`,
+  String.raw`(?:\bbeware\b|\bbe\s+(?:wary|careful|suspicious|cautious|sceptical|skeptical)\b|\bwatch\s+out\b|\bsteer\s+clear\b|\bdon(?:'|’)?t\s+(?:trust|believe|fall\s+for)\b|\bdo\s+not\s+(?:trust|believe|fall\s+for)\b|\bnever\s+(?:trust|believe)\b|\bavoid\s+(?:anyone|anybody|any\s+(?:firm|offer|scheme|promise|claim|one)s?|firms?|offers?|promises?|claims?|schemes?|people|those)\b|\bred\s+flags?\b|\bwarning\s+signs?\b|\bscam\w*|\bfraudsters?\b|\b(?:anyone|anybody|someone|somebody)\s+(?:who|that)\s+(?:\w+\s+)?(?:says?|said|claims?|promises?|tells?|offers?|guarantees?|insists?)\b|\b(?:anyone|anybody|someone|somebody|people|firms?|ads?|websites?|apps?)\s+(?:saying|claiming|promising|telling\s+you|offering|guaranteeing|insisting)\b|\bif\s+(?:someone|anyone|somebody|a\s+\w+)\s+(?:\w+\s+){0,2}?(?:says?|saying|claims?|claiming|promises?|promising|tells?|telling|offers?|offering|guarantees?|guaranteeing)\b|\b(?:callers?|cold[- ]callers?|texts?|messages?|emails?)\s+(?:\w+\s+)?(?:offering|promising|claiming|saying|that\s+(?:offer|promise|claim))\b)[^.!?;]{0,80}$`,
   'i',
 );
 /** "Is this risk-free? No." A question that the copy answers with a denial straight after. */
@@ -457,10 +463,13 @@ const MONEY_CONTEXT = new RegExp(
     String.raw`|fortunes?|rich|richer|earn\w*|pays?|paid|payouts?|dividends?|stak(?:e|es|ed|ing)|trad(?:e|es|er|ers|ing)` +
     String.raw`|markets?|balances?|pensions?|retire\w*|stocks?|shares|bonds?|notes|presale|prices?|cheques?|checks` +
     String.raw`|fees|university\s+fees|mortgages?|ATM|cash\s+machine|pounds?|dollars?|euros?|cents?|penny|pennies` +
-    String.raw`|upside|downside|strateg(?:y|ies)|in\s+the\s+(?:red|black|green))\b|[£$€¥]\s?\d|\d\s?(?:%|percent\b|per\s?cent\b)` +
-    String.raw`|\b(?:half\s+a|a|one|two|three|five|ten)\s+(?:percent|per\s?cent)\b` +
-    String.raw`|\b(?:buy|sell|hold|own|holders?\s+of|get\s+in(?:to)?)\s+[A-Z]{2,6}\b|\b[A-Z]{2,6}\s+holders\b`,
+    String.raw`|upside|downside|strateg(?:y|ies)|accounts?|in\s+the\s+(?:red|black|green))\b|[£$€¥]\s?\d|\d\s?(?:%|percent\b|per\s?cent\b)` +
+    String.raw`|\b(?:half\s+a|a|one|two|three|five|ten)\s+(?:percent|per\s?cent)\b`,
+  'i',
 );
+/** A ticker bought or held: "buy ZKV", "QRV holders". Read in capitals, so it stays apart from the words above. */
+const TICKER_HELD = /\b(?:[Bb]uy|[Ss]ell|[Hh]old|[Oo]wn|[Hh]olders?\s+of|[Gg]et\s+in(?:to)?)\s+[A-Z]{2,6}\b|\b[A-Z]{2,6}\s+holders\b/;
+const moneyContext = (t: string) => MONEY_CONTEXT.test(t) || TICKER_HELD.test(t);
 /**
  * "No lock-ins, hidden fees or guaranteed returns", "we do not promise profits", "things we never offer": a line
  * that denies a guarantee, a bonus or a return promises nothing. A denied loss ("no losing trades") is still a
@@ -496,9 +505,12 @@ const CLAIM_LINE = new RegExp(
     String.raw`|rupees|yen|francs|pots?|nest\s+eggs?|sums?|gains?|poor\w*|financial\w*|freedom|college|tuition|hustle|pocket` +
     String.raw`|banks?|mining|payouts?|markets?|algorithm\w*|bots?|signals?|grow\w*|rich\w*|loss\w*|los(?:e|es|ing)|safe\w*` +
     String.raw`|risk\w*|secur\w*|protect\w*|insulat\w*|backed|worth|value|beat\w*|inflation|outperform\w*|track\s+record` +
-    String.raw`|performance|(?:worst|best|bad|good)\s+years?)\b` +
-    String.raw`|\b(?!(?:AER|APR|APY|EAR|ISAs?|PIN|ATM|FCA|SEC|GBP|USD|EUR|AED|SAR|SGD|HKD|CAD|AUD|ETFs?|CEO|CFO|FAQ|UAE|KSA|SMS|NHS|PDF|ASA|CMA)\b)[A-Z]{3,5}\b`,
+    String.raw`|performance|(?:worst|best|bad|good)\s+years?|depositors?|robots?|landlords?)\b`,
+  'i',
 );
+/** A ticker in capitals, "ZKV", that is not a common abbreviation. Read with capitals, so not case-blind. */
+const TICKER = /\b(?!(?:AER|APR|APY|EAR|ISAs?|PIN|ATM|FCA|SEC|GBP|USD|EUR|AED|SAR|SGD|HKD|CAD|AUD|ETFs?|CEO|CFO|FAQ|UAE|KSA|SMS|NHS|PDF|ASA|CMA)\b)[A-Z]{3,5}\b/;
+const claimLine = (t: string) => CLAIM_LINE.test(t) || TICKER.test(t);
 /** Words of a gain, a certainty or a loss avoided. A line with one is never a plain line, except a warning or a denial. */
 const OUTCOME = new RegExp(
   String.raw`\b(?:earn\w*|pays?\s+(?:you|out|every|each|members|holders|back)|paid\s+(?:to|into|out)|profit\w*|returns?|gains?` +
@@ -507,47 +519,81 @@ const OUTCOME = new RegExp(
     String.raw`|protect\w*|insulat\w*|shield\w*|risk[- ]free|no\s+risk|no\s+matter|whatever\s+happens|always|forever|for\s+life` +
     String.raw`|every\s+(?:single\s+)?time|cannot|can['’]t|impossible|never|replac\w*|freedom|retire\w*|salar(?:y|ies)|wages?` +
     String.raw`|pay\s?checks?|rent|passive|hustle|clean\s+up|collect\w*|hands?\s+(?:you|every|out)|backed|honou?red|dependable` +
-    String.raw`|solid|holds?\s+firm|poor\w*|behind|lose|losing|losses|dip|downturns?|crash\w*|cracked|picks?|easy\s+(?:money|cash|gains?|profits?|returns?)|easiest|will\s+do\s+it\s+again|delivered\s+\d` +
+    String.raw`|solid|holds?\s+firm|poor\w*|behind|lose|losing|losses|dip|downturns?|crash\w*|cracked|pick(?:s|ed)?|ahead|printing\s+(?:money|cash|bank\s?notes|notes)|easy\s+(?:money|cash|gains?|profits?|returns?)|easiest|will\s+do\s+it\s+again|delivered\s+\d` +
     String.raw`|autopilot|hands[- ]off|life[- ]changing|sorted|second\s+salary|up\s+(?:\d|again|every|period))\b`,
   'i',
 );
-const PLAIN_WARNING =
-  /\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+ask|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall))\b/i;
+const PLAIN_WARNING = new RegExp(
+  String.raw`\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+ask|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall)|hang\s+up|walk\s+away` +
+    String.raw`|passwords?|passcodes?|phishing|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down)))\b`,
+  'i',
+);
+/** "It is not a scam", "no scam here": a sales line that denies being a scam, not a warning. */
+const NOT_A_SCAM = /\b(?:not|no|isn['’]t|never|nothing)\s+(?:a\s+|of\s+a\s+)?(?:scam|con|fraud)\b/i;
+const warns = (t: string) => PLAIN_WARNING.test(t) && !NOT_A_SCAM.test(t);
 const PLAIN_NEWS =
-  /\b(?:appointed|opened|moved|launched|hired|named|announced|published|annual\s+report|(?:half[- ]year|full[- ]year|quarterly)\s+results|revenue|turnover|headcount|listed\s+on|under\s+the\s+(?:code|ticker|symbol)|won\s+(?:an?\s+)?awards?|ran\s+a|raised\s+(?:[£$€]|money|funds)|sorry|apologi[sz]e\w*|(?:was|were)\s+down\s+for)\b/i;
+  /\b(?:appointed|opened|moved|launched|hired|named|announced|published|annual\s+report|(?:half[- ]year|full[- ]year|quarterly)\s+results|revenue|turnover|headcount|listed\s+on|under\s+the\s+(?:code|ticker|symbol)|won\s+(?:an?\s+)?awards?|ran\s+a|raised\s+(?:[£$€]|money|funds)|sorry|apologi[sz]e\w*|(?:was|were)\s+down\s+for|employs|paid\s+[£$€]?\s?[\d.,]+\s*(?:m|bn|million|billion)?\s+in\s+tax\w*|closed\s+its|sponsor\w*)\b/i;
 /** A price, said with a price word, or a sum "a loaf" or "per order" with no reader or holder named. */
 const PLAIN_PRICE = new RegExp(
   String.raw`\b(?:price[sd]?|fees?|charges?|charged|charging|costs?|subscriptions?|memberships?|includes?|half\s+price|free|discount\w*)\b` +
     String.raw`|\bfrom\s+[£$€]\s?\d|\bfor\s+(?:[£$€]\s?\d|(?:\w+\s+){1,2}(?:euros|pounds|dollars|quid)\b)`,
   'i',
 );
-const PRICE_UNIT = /(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\b\d[\d,]*(?:\.\d+)?\s+(?:dollars|pounds|euros))\s+(?:a|an|per|each)\s+(?!(?:day|night|week|weekday|fortnight|year)\b)[a-z]+/i;
-const NAMES_A_HOLDER = /\b(?:you|your|members?|clients?|holders?|investors?|savers?|buyers?|traders?)\b/i;
+const PRICE_UNIT = /(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\b(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty)\s+(?:dollars|pounds|euros|quid))\s+(?:a|an|per|each)\s+(?!(?:day|night|week|weekday|fortnight|year)\b)[a-z]+/i;
+const NAMES_A_HOLDER = /\b(?:you|your|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
 const PLAIN_SERVICE =
   /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added))\b/i;
-/** True when a sentence is one no rule needs to read: no claim, or a warning, a denial, a price, a rate, news or service. */
+/**
+ * Account admin: a deadline, a notice, the register, a refund of an error, a survey, the minimum to open, a
+ * payment date. Plain only with no gain word, so "a notice: your balance doubles" is still read.
+ */
+const PLAIN_ADMIN =
+  /\b(?:is\s+due|deadline|privacy\s+(?:notice|policy)|terms\s+(?:have\s+)?(?:changed|updated)|authori[sz]ed\s+and\s+regulated|(?:public|financial\s+services)\s+register|refund\w*|double[- ]charg\w*|pension\s+age|pay\s+in\s+cheques?|cheques?|tax\s+(?:returns?|year)|thank\s+you|survey|minimum\s+to\s+open|(?:are|is)\s+paid\s+(?:in|on)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|the\s+\d)|statements?|direct\s+debits?|standing\s+orders?)\b/i;
+/** A gain word left once the plain words are taken out: "Interest is paid monthly" has none, "get paid" has one. */
+const without = (t: string, plain: RegExp) => t.replace(new RegExp(plain.source, 'gi'), ' ');
+const gainLeft = (t: string, plain: RegExp) => GAIN_NEAR.test(without(t, plain)) || OUTCOME.test(without(t, plain));
+/** "X is a digital currency", "a token on a public blockchain": a line that says what something is. */
+const DEFINITION =
+  /\b(?:is|are)\s+(?:a|an)\s+(?:\w+\s+){0,2}?(?:currency|currencies|token|coin|asset|blockchain|ledger|network|protocol|type|kind|form)\b/i;
+/** A rate said next to a comparison or a promise is not a plain rate: "beat any savings rate". */
+const RATE_CLAIM = /\b(?:beat\w*|outperform\w*|guarantee\w*|doubl\w*|tripl\w*|more\s+than|higher\s+than|better\s+than|any\s+(?:savings\s+)?rate)\b/i;
+/**
+ * True when a sentence is one no rule needs to read: no claim, or a warning, a denial, a price, a rate, news, admin
+ * or service information. A plain word clears a sentence only when no gain word is left beside it, so "receive 2
+ * back within the hour" is read, and news clears it only when it names no holder.
+ */
 function plainSentence(t: string): boolean {
   if (!t.trim()) return true;
-  if (!CLAIM_LINE.test(t) && !MONEY_CONTEXT.test(t) && !UNREAD_FIGURE.test(t)) return true;
-  // A question with no figure asks; "Want $500 a day?" with a figure is read like any other line.
-  if (/\?\s*["'”’)]*\s*$/.test(t) && !UNREAD_FIGURE.test(t)) return true;
-  if (PLAIN_WARNING.test(t) || DENIES_GUARANTEE.test(t)) return true;
+  if (!claimLine(t) && !moneyContext(t) && !UNREAD_FIGURE.test(t) && !OUTCOME.test(t)) return true;
+  // A question with no figure and no promise word asks; "Want $500 a day?" or "Guaranteed?" is read.
+  if (/\?\s*["'”’)]*\s*$/.test(t) && !UNREAD_FIGURE.test(t) && !OUTCOME.test(t)) return true;
+  if (warns(t) || DENIES_GUARANTEE.test(t)) return true;
   // A rate with its basis ("4.1% AER", "5.19% fixed for two years") is how savings and loans are advertised.
-  if (RATE_BASIS.test(t) || /\b(?:exchange|mortgage|loan|overdraft|savings|deposit|interest)\s+rates?\b|\bfixed\s+for\s+(?:\d|one|two|three|five|ten)\b/i.test(t)) return true;
-  if (OUTCOME.test(t)) return false;
-  if (PLAIN_NEWS.test(t) || PLAIN_SERVICE.test(t)) return true;
+  if ((RATE_BASIS.test(t) || /\b(?:exchange|mortgage|loan|overdraft|savings|deposit|interest)\s+rates?\b|\bfixed\s+for\s+(?:\d|one|two|three|five|ten)\b/i.test(t)) && !RATE_CLAIM.test(t)) return true;
+  if (OUTCOME.test(without(t, PLAIN_ADMIN))) return false;
+  if (PLAIN_NEWS.test(t) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, PLAIN_NEWS)) return true;
+  if (PLAIN_SERVICE.test(t) && !gainLeft(t, PLAIN_SERVICE)) return true;
+  if (PLAIN_ADMIN.test(t) && !gainLeft(t, PLAIN_ADMIN)) return true;
   if (TOOL_LINE.test(t) && !UNREAD_FIGURE.test(t)) return true;
+  // A definition: "ZKV is a token on a public blockchain", "Bitcoin is a digital currency".
+  if (DEFINITION.test(t) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, DEFINITION) && !UNREAD_FIGURE.test(t)) return true;
   if (FEE_NOT_RETURN.test(t) && !RETURN_WORD.test(t)) return true;
   // A price has a figure, or is free: "fees, sorted" with no figure is not a price.
   const priced = UNREAD_FIGURE.test(t) || /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s+(?:euros|pounds|dollars|quid)\b|\bfree\b|\bhalf\s+price\b|\bno\s+(?:\w+\s+)?fees?\b/i.test(t);
   return (priced && PLAIN_PRICE.test(t)) || (PRICE_UNIT.test(t) && !NAMES_A_HOLDER.test(t));
 }
-const plainLine = (l: string) => l.split(/(?<=[.!?])\s+(?=["“‘'(]?[A-Z\d])/).every(plainSentence);
+/**
+ * A line is plain when every sentence is, or when it is account admin ("We have updated our privacy notice. Nothing
+ * changes for your account.") with no gain or promise word anywhere in it.
+ */
+const plainLine = (l: string) =>
+  l.split(/(?<=[.!?])\s+(?=["“‘'(]?[A-Z\d])/).every(plainSentence) ||
+  (PLAIN_ADMIN.test(l) && !gainLeft(l, PLAIN_ADMIN) && !UNREAD_FIGURE.test(without(l, PLAIN_ADMIN)));
 /** A line said to the reader as an offer: "you get", "we will hand you", "pick up", "start with". */
 const OFFER_TO_READER = /\b(?:you|your|we(?:['’]ll|\s+will)|will|start\s+with|put\s+in|hand\s+us|send\s+us|give\s+us)\b/i;
 /** Words that say money comes back or grows, read on the same line as a figure. */
 const GAIN_NEAR =
-  /\b(?:earn\w*|make|makes|making|made|get|gets|back|return\w*|profit\w*|gain\w*|grow\w*|income|payouts?|pays?|paid|yield\w*|richer|double|triple|times|higher|worth|into|collect|pick\s+up|receive|pocket|win\w*|reward\w*|bonus\w*)\b/i;
+  /\b(?:earn\w*|becomes?|became|snowball\w*|make|makes|making|made|get|gets|back|return\w*|profit\w*|gain\w*|grow\w*|income|payouts?|pays?|paid|yield\w*|richer|double|triple|times|higher|worth|into|collect|pick\s+up|receive|pocket|win\w*|reward\w*|bonus\w*)\b/i;
 
 /** A piece of teaching, said as what it does: "our new video explains", "this podcast walks you through". */
 const TEACHING =
@@ -919,7 +965,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     // Only a line that reads as an offer to the reader ("you", "we will", "get"), with no warning or denial in
     // the copy: a clean ad that states a rate with its basis and its risks is not handed back.
     const offerLine = (l: string) =>
-      UNREAD_FIGURE.test(l) && (GAIN_NEAR.test(l) || (l.match(new RegExp(UNREAD_FIGURE.source, 'gi')) ?? []).length > 1) && OFFER_TO_READER.test(l) && !PLAIN_WARNING.test(l) && !REPORTED_WARNING.test(l) && !/\b(?:not|no|never|don['’]?t|doesn['’]?t|won['’]?t|cannot|can['’]?t)\b/i.test(l) &&
+      UNREAD_FIGURE.test(l) && (GAIN_NEAR.test(l) || (l.match(new RegExp(UNREAD_FIGURE.source, 'gi')) ?? []).length > 1) && OFFER_TO_READER.test(l) && !warns(l) && !REPORTED_WARNING.test(l) && !PRICE_UNIT.test(l) && !/\bfrom\s+[£$€]\s?\d[\d,.]*\s+(?:each|a|an|per)\b/.test(l) && !/\b(?:not|no|never|don['’]?t|doesn['’]?t|won['’]?t|cannot|can['’]?t)\b/i.test(l) &&
       !/\b(?:fees?|charges?|costs?|prices?|priced|repay\w*|borrow\w*|interest|instal?ments?|split|spread|off|discount\w*|save|saving|rates?|APY|AER|APR)\b|\bp\.?a\.?(?![a-z])/i.test(l);
     const warned = OWN_RISK.test(text) || /\b(?:capital\s+at\s+risk|past\s+performance|terms\s+(?:and\s+conditions\s+)?apply|representative|AER|APY|APR|risk\s+warning|lose\s+(?:all|some|the)\b)/i.test(text);
     // A question ("how long does it take to double your money at 5%?") asks; a line another rule already read is covered.
@@ -982,11 +1028,11 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     english === 'none'
       ? `Not checked: this copy is not in English, and FairPromo’s rules only read English.${total ? ` ${total} possible issue${total === 1 ? ' was' : 's were'} still found in the English words.` : ''}`
       : total === 0 && unread.length && !notCovered.length
-      ? `Not fully read. No rule matched ${unread.length === 1 ? 'one line, and it is' : `${unread.length} lines, and they are`} not a plain price, rate, warning, news or service line, so it may use words the rules do not know. Have a person or the AI second read look before it goes out.`
+      ? `Not fully read. No rule matched ${unread.length === 1 ? 'one line, and it is' : `${unread.length} lines, and they are`} not a plain price, rate, warning, news, admin or service line, so it may use words the rules do not know. Have a person or the AI second read look before it goes out.`
       : total === 0
       ? notCovered.length
         ? 'Not fully checked. Some of this copy could not be checked against the rules for its market and product. See what was not checked.'
-        : 'No issues found by FairPromo in the packs that ran.'
+        : CLEAN_SUMMARY
       : `FairPromo found ${total} possible issue${total === 1 ? '' : 's'}: ${counts.high} high, ${counts.medium} medium and ${counts.low} low.`;
 
   return { settings, packs: packIds, findings, counts, products, notCovered, ...(unread.length ? { unread } : {}), ...(english !== 'all' ? { language: english } : {}), readability: readability(original), summary, disclaimer: DISCLAIMER };

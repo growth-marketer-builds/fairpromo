@@ -120,7 +120,7 @@ describe('ninth review: a promise is never called clean', () => {
     it(`${c}: every promise line is flagged or handed back`, () => {
       for (const t of PROMISES) {
         const r = run(t, c);
-        expect(r.summary, `${c}: ${t}`).not.toMatch(/No issues found/);
+        expect(r.summary, `${c}: ${t}`).not.toMatch(/^No rule matched/);
         expect(r.findings.length + (r.unread?.length ?? 0), `${c}: ${t}`).toBeGreaterThan(0);
       }
     });

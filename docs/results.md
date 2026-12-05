@@ -264,7 +264,9 @@ in `tests/review-round10.test.ts`:
 1. **The hand-back is turned round.** A line no rule matched is now "Not fully read" unless the engine can
    show it is one of the plain kinds: a price or fee with its figure, a rate with its basis, a warning or
    denial, news about the firm, service information, or a line that names no reader, holder, sum, market
-   or outcome. The second word list is gone. On the reviewer's 50 promise lines in nine markets, none now
+   or outcome. The second word list, of gain phrases, is gone, but each plain kind and the claim test are
+   still word lists, so a line that avoids them all still reads clean. The eleventh review found such lines
+   (below). On the reviewer's 50 promise lines in nine markets, none now
    reads "No issues found": 191 checks are flagged on the words and 259 are handed back. On the 42
    harmless lines, none is flagged and none is handed back; 126 checks say "Not fully checked" because
    FairPromo has no pack for that product in that market. These are the reviewer's own lines, used to
@@ -285,6 +287,34 @@ in `tests/review-round10.test.ts`:
    says so.
 
 Most of the reviewer's promise lines are still handed back, not caught: a person still has to read them.
+
+## Eleventh review: no sign-off, and plain words read with what is beside them
+
+The eleventh reviewer wrote 50 fresh promise lines and 43 harmless ones and ran each in all nine markets.
+In 142 of the 450 promise checks (32%) the summary still said "No issues found", and 117 harmless checks
+were handed back. What changed, each now a test in `tests/review-round11.test.ts`:
+
+1. **No result says "No issues found".** Pattern rules only read the wording they know, so a check with no
+   finding now says "No rule matched. This is not a sign-off", in the engine, the command line and the
+   demo. A person still reads the copy, whatever FairPromo says.
+2. **The claim test reads capitals.** "You", "Your", "Members" and "Everyone" at the start of a sentence
+   were missed, because the word list was read with capitals for tickers. Words and tickers are now
+   read apart.
+3. **One plain word no longer clears a promise.** A service, news, admin or warning word makes a sentence
+   plain only when no gain or promise word is left beside it, and news only when it names no holder.
+   "Send 1 ZKV and receive 2 back within the hour" and "It is not a scam: ... triples what you send" are
+   now handed back.
+4. **Admin and definitions are plain.** Deadlines, notices, the register, refunds of an error, surveys,
+   payment dates, "pay in cheques" and lines that say what something is ("ZKV is a token on a public
+   blockchain") are not handed back when no gain word is beside them.
+5. **False alarms fixed by kind.** "If someone calls offering a guaranteed return, hang up" is a warning;
+   "for 15 dollars" is a price, not an age; "from £55 each" is a price.
+6. **Parity.** "Cannot fall below what you paid" and "to the moon" are now must-fix in all nine markets.
+
+On the reviewer's lines after these changes: 49 of the 50 promises are flagged or handed back in all nine
+markets, and one ("Zero to comfortable in eighteen months") still reads "No rule matched" and is kept as a
+known miss. None of the 43 harmless lines is flagged or handed back. These are the reviewer's own lines,
+used to make the change, so no rate is claimed from them. Each plain kind is still a word list.
 
 ## Why it can still miss things
 

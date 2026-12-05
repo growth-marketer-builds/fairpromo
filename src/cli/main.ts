@@ -33,7 +33,7 @@ Options
                        low or none (default high). A country with no rules for this copy
                        also exits with code 1, and so does copy that is not in English, so
                        a gap never passes as a clean result. A line no rule read that is
-                       not a plain price, rate, warning, news or service line
+                       not a plain price, rate, warning, news, admin or service line
                        ("Not fully read") fails at medium or low
   -h, --help           Show this help
 
@@ -71,7 +71,7 @@ export function formatGithub(report: Report, file: string): string {
   });
   const gaps = report.notCovered.map((n) => `::warning file=${escProp(file)},line=1,title=FairPromo: not checked::${escData(n)}`);
   const unread = (report.unread ?? []).map(
-    (u) => `::warning file=${escProp(file)},line=${u.line + 1},title=FairPromo: not fully read::${escData('No rule matched this line, and it is not a plain price, rate, warning, news or service line. Have a person or the AI second read look before it goes out.')}`,
+    (u) => `::warning file=${escProp(file)},line=${u.line + 1},title=FairPromo: not fully read::${escData('No rule matched this line, and it is not a plain price, rate, warning, news, admin or service line. Have a person or the AI second read look before it goes out.')}`,
   );
   return [...lines, ...gaps, ...unread, `::notice file=${escProp(file)},title=FairPromo::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
 }

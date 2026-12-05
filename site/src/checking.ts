@@ -1,5 +1,5 @@
 // Reading the settings, running the check, what could not be checked, fixes and what is left to do.
-import { applyFixes, check, coverageGaps, effectiveProducts, insertAfterLine, PACKS, packsForCountries, splitLines, COUNTRY_PACKS, countryLabel, type CoverageGap } from '../../src/core/index.js';
+import { applyFixes, CLEAN_SUMMARY, check, coverageGaps, effectiveProducts, insertAfterLine, PACKS, packsForCountries, splitLines, COUNTRY_PACKS, countryLabel, type CoverageGap } from '../../src/core/index.js';
 import { PRODUCT_LABELS, PRODUCTS, type CheckSettings, type ContentType, type Finding, type Product, type Report, type Severity } from '../../src/core/types.js';
 import { h, $, SEV, store, norm, listAnd, readChecked, typePhrase, AUDIENCES } from './ui.js';
 import { state, PRODUCT_NONE } from './state.js';
@@ -42,7 +42,7 @@ export const notFullyChecked = () => report.notCovered.length > 0;
 export const unreadLines = () => (notEnglish() ? [] : report.unread ?? []);
 export const unreadSentence = () => {
   const n = unreadLines().length;
-  return `No rule matched ${n === 1 ? 'one line, and it is' : `${n} lines, and they are`} not a plain price, rate, warning, news or service line, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
+  return `No rule matched ${n === 1 ? 'one line, and it is' : `${n} lines, and they are`} not a plain price, rate, warning, news, admin or service line, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
 };
 /** One plain sentence on what was left out, naming the market and the product. */
 export function gapSentence(): string {
@@ -274,7 +274,7 @@ export function effectiveReport(lead?: string): Report {
           ? `Not fully checked. ${gapSentence()}`
           : unreadLines().length
           ? `Not fully read. ${unreadSentence()}`
-          : 'No issues found by FairPromo in the packs that ran.'
+          : CLEAN_SUMMARY
         : `FairPromo found ${n} possible issue${n === 1 ? '' : 's'}: ${counts.high} must fix, ${counts.medium} should fix and ${counts.low} to check.`)) +
     (dismissed
       ? ` Dismissed by the writer: ${report.findings
