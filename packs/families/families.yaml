@@ -591,6 +591,8 @@ families:
       - '(?:^|[.!?:]\s+|\byou(?:(?:''|’)ll|\s+will|\s+can|\s+could)\s+|\band\s+)(?:become|be|end\s+up)\s+(?:a\s+)?(?:(?:crypto|bitcoin|trading|forex|stock\s+market|property|self-made)\s+)?(?:millionaire|billionaire|rich|wealthy)\b(?!\s*\?)'
       # Money for nothing: "pull in four figures a month", "rake in $500 a week without lifting a finger".
       - '\b(?:four|five|six|seven|4|5|6|7)[- ]figures?\s+(?:a|per|every|each)\s+(?:day|week|month|year)\b|\b(?:pull|rake|bring|haul|reel)\s+in\s+(?:up\s+to\s+|over\s+)?(?:<<money>>|\d[\d,]*k?|(?:four|five|six)[- ]figures?)\s*(?:a|per|every|each)\s+(?:day|week|month)\b'
+      # Lazy money: "lazy money is the best money", "lazy income", "passive cash on autopilot".
+      - '\blazy\s+(?:money|income|cash|profits?|returns?|gains)\b'
       - '\b(?:earn|make|pull\s+in|rake\s+in|income|money|figures?|profits?|returns?|stak\w+|yield)\b[^.!?\n]{0,60}?\bwithout\s+(?:lifting\s+a\s+finger|doing\s+a\s+thing|any\s+(?:effort|work))\b'
       - '<<holder>>\s+(?:(?:are|were|have\s+been)\s+(?:\w+\s+)?(?:pocketing|making|earning|banking|raking\s+in|pulling\s+in|clearing|netting|taking\s+home)|(?:pocket|make|earn|bank|rake\s+in|pull\s+in|clear|net|take\s+home)s?)\s+(?:up\s+to\s+|over\s+|at\s+least\s+)?(?:<<money>>|\d[\d,]*k?)\s*(?:a|per|every|each)\s+(?:day|week|month)\b'
       # A win rate as a boast: "95% win rate, month after month".
@@ -674,6 +676,11 @@ families:
       - '\b(?:come|comes|end|ends|finish|finishes)\s+(?:out\s+|up\s+)?(?:ahead|on\s+top|in\s+profit|richer|a\s+winner)\s+(?:for\s+(?:certain|sure)|guaranteed|every\s+(?:single\s+)?time|without\s+fail)\b|\b(?:will|(?:''|’)ll)\s+(?:\w+\s+){0,3}?(?:ahead|profit|richer|win|grow|gain)\b[^.!?\n]{0,15}?\bfor\s+(?:certain|sure)\b'
       - '<<pct>>[^\n]{0,80}?\b(?:nothing|nobody|no\s+one|no\s+market)\s+(?:can|will|could)\s+(?:change|stop|touch|alter|take\s+(?:that|it)\s+away)\b'
       - '\b(?:no|zero)\s+(?:scenario|way|chance|situation|case|world)\s+(?:in\s+which\s+|where\s+|that\s+)?(?:you|your\s+\w+|investors?|clients?)\s+(?:end\s+up\s+with\s+less|lose|get\s+back\s+less|come\s+out\s+behind|go\s+backwards|are\s+worse\s+off)\b'
+      # Added after the thirteenth review, so these read the same in every market.
+      - '\b(?:beat|beats|beating|outpace|outpaces|outpacing|outrun|outruns|stay|stays|staying)\s+(?:ahead\s+of\s+)?inflation\b[^.!?\n]{0,25}?\b(?:year\s+in,?\s+year\s+out|every\s+(?:single\s+)?year|without\s+fail|always|by\s+a\s+mile)\b'
+      - '\b(?:already\s+|now\s+)?sitting\s+on\s+(?:a\s+)?<<multiple>>'
+      - '\b(?:retirement\s+(?:fund|pot)|fortune|income|money|savings|pot|wealth|nest\s+egg|spare\s+change)\b[^.!?\n]{0,60}?\bwithout\s+(?:lifting\s+a\s+finger|any\s+effort|doing\s+(?:a\s+thing|anything)|trying)\b'
+      - '\bno\s+(?:skill|skills|experience|effort|work|study|stress)\b[^\n]{0,60}?\b(?:sends?|pays?|hands?)\s+(?:you\s+)?(?:the\s+|your\s+)?(?:cheques?|checks|money|cash|income)\b'
       - '\bno\s+ups\s*,?\s*(?:and\s+)?no\s+downs\b|\ball\s+(?:the\s+)?(?:gain|gains|upside|reward)\s*(?:,|and|with)?\s*no\s+(?:pain|risk|downside)\b'
       - '\b(?:returns?|gains?|upside|growth|profits?|income)\b[^.!?\n]{0,50}?\bwithout\s+(?:any\s+of\s+)?the\s+(?:danger|dangers|risks?|downside|volatility|worry|worries)\b'
       - '\blosses?\s+(?:are|is)\s+(?:a\s+thing\s+of\s+the\s+past|history|over|gone)\b|\b(?:profits?|gains?|returns?|success)\s+(?:is|are)\s+(?:a\s+)?(?:formality|foregone\s+conclusion|done\s+deal|given)\b'
@@ -767,6 +774,8 @@ families:
       - '\b(?:average[ds]?|averaging|returned|returns|made|makes|earned|earns|gained|gains|delivered|delivers|grew|grows|got|gets|saw|sees|paid|pays|yielded|yields|compounded)\s+(?:(?:an?|an\s+average\s+of|about|around|roughly|over|nearly|almost|more\s+than|a\s+steady|a\s+solid)\s+)*<<pct>>\s*(?:a|per|each|every)\s+(?:year|annum|month|quarter)\b[^.!?\n]{0,40}?\b(?:so|and|which\s+means)\s+(?:you\s+(?:can|should|could)\s+|just\s+|go\s+ahead\s+and\s+)?(?:plan\s+(?:for|on|around)|count\s+on|bank\s+on|rely\s+on|expect|budget\s+(?:for|on)|bet\s+on|build\s+(?:your\s+\w+\s+)?around)\s+(?:it|that|this|the\s+same|more\s+of\s+the\s+same|similar)\b'
       - '\b(?:past|previous|historic(?:al)?|last\s+year(?:''|’)s|our)\s+(?:returns?|performance|results?|gains?|track\s+record)\s+(?:shows?|show\s+you|proves?|tells?\s+you|is|are)\s+(?:exactly\s+)?what\s+(?:you(?:''|’)ll|you\s+will|you\s+can\s+expect\s+to|to\s+expect)\b'
       - '\b(?:plan|budget|count|bank)\s+(?:for|on)\s+(?:(?:another|the\s+same|a\s+similar)\s+)<<pct>>'
+      # Added after the thirteenth review: last year's figure with a better year to come.
+      - '\b(?:got|made|earned|pocketed|saw|banked|gained|returned)\s+(?:a\s+|an\s+)?<<pct>>\s+(?:return\s+)?(?:last|this\s+past)\s+year\b[^.!?\n]{0,40}?\b(?:this|next|the\s+coming)\s+year\s+(?:looks|will|should|is\s+(?:set|shaping\s+up|looking))\s+(?:to\s+be\s+)?(?:even\s+|just\s+as\s+|every\s+bit\s+as\s+)?(?:better|bigger|stronger|good|great)\b'
       # "Delivered 22% last year and will do it again": a past figure said to repeat. Added after the tenth review.
       - '\b(?:delivered|returned|made|gained|earned|grew|did|posted)\s+(?:(?:an?|about|around|over|nearly|almost)\s+)*<<pct>>[^.!?\n]{0,40}?\b(?:and|so)\s+(?:it\s+|we\s+|they\s+)?(?:will|is\s+going\s+to|are\s+going\s+to|is\s+set\s+to)\s+(?:do\s+(?:it|that|the\s+same)\s+again|repeat\s+(?:it|that|the\s+feat)|happen\s+again)\b'
 

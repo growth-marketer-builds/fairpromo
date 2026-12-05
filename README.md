@@ -27,8 +27,8 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 - **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose", and two shapes read by their numbers in every market: a sum that grows into a bigger one, and a rate paid by the day or week. New ways of saying the same thing still slip past the rules, so a line no rule matched is marked "Not fully read" for a person or the optional AI second read, unless it is a plain price, rate with its basis, warning, news, admin or service line. Copy that carries its own risk warning is the one exception. The plain kinds are word lists too, so a promise that avoids every list can still pass, and FairPromo never says copy has no issues: a check with no finding says "No rule matched. This is not a sign-off." A person reads the copy either way.
 - **Regression-tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were tuned on them they say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
 
-It never says copy is "compliant". It says "no issues found by FairPromo", because the final call is
-always a human's. When it has no rules for the market and product you chose, such as UK savings or US
+It never says copy is "compliant". A check with no finding says "No rule matched. This is not a sign-off.",
+because the final call is always a human's. When it has no rules for the market and product you chose, such as UK savings or US
 payments, it says "Not fully checked" instead, before and after the check. It is free to use at work
 under the [PolyForm Shield licence](LICENSE), which only rules out selling a competing product.
 

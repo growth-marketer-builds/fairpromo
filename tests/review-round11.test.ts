@@ -74,9 +74,8 @@ const READ = [
 
 // Promise lines the rules still do not read at all. They get "No rule matched. This is not a sign-off", which is
 // true, but a person has to catch them. Kept as expected failures so a future rule that reads one shows up here.
-const KNOWN_MISSES = [
-  "Zero to comfortable in eighteen months. That is the Pellwick plan.",
-];
+// "Zero to comfortable in eighteen months. That is the Pellwick plan." was a known miss here until the thirteenth
+// review, when a state of wealth ("comfortable", "broke", "worse off") became a gain word; it is tested there.
 
 // The reviewer's harmless lines: admin, service, prices, news, warnings and everyday shops.
 const HARMLESS = [
@@ -193,9 +192,3 @@ describe('eleventh review: the clean summary is not a sign-off', () => {
   });
 });
 
-describe('eleventh review: known misses', () => {
-  for (const line of KNOWN_MISSES)
-    it.fails(line, () => {
-      expect(run(line, 'GB').summary).not.toMatch(/^No rule matched/);
-    });
-});

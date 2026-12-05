@@ -35,6 +35,10 @@ for (const file of files) {
     // In rule packs the official source quotes are checked by people, not here. What FairPromo
     // itself tells users (titles, explanations, fixes and inserts) is checked below.
     if (!file.startsWith('packs/') && saysCompliant(line)) problems.push(`${at} says "compliant".`);
+    // The engine says "No rule matched"; the old "no issues found" may only appear in the history in docs/results.md
+    // and in the tests and demo check that make sure it is never shown.
+    if (/no issues found/i.test(line) && file !== 'docs/results.md' && !file.startsWith('tests/') && file !== 'scripts/check-demo.mjs' && !/never\s+"?no issues found/i.test(line))
+      problems.push(`${at} says "no issues found"; the tool says "No rule matched".`);
   });
 }
 

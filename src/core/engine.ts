@@ -343,8 +343,8 @@ export function ruleApplies(rule: Rule, settings: CheckSettings, products: Produ
 const PRODUCT_WORDS: Record<Product, string> = {
   crypto: String.raw`\b(crypto\w*|bitcoin|btc|eth(ereum)?|solana|tokens?|tokeni[sz]\w*|stablecoins?|usdt|usdc|defi|nfts?|web3|blockchain|altcoins?|memecoins?|coins?|(virtual|digital)\s+assets?|staking|airdrops?|hodl|on-?chain|monero|xmr|zcash|privacy\s+coins?|VARA|MiCA|CASPs?|(?<!(?:apple|google|samsung|mobile|phone|digital|leather|payment|pay|your|the)\s)(?<!e-)wallets?(?!\s+(?:app\s+)?(?:pay|top[- ]?ups?|friendly|will))|redeem\w*\s+(?:\w+\s+){0,3}at\s+par\s+(?:value\s+)?(?:at\s+any\s+time|on\s+(?:request|demand)))\b`,
   // A promise that money will grow, double or be worth more is an investment claim, whatever the copy calls the pot.
-  investments: String.raw`\b(invest\w*|funds?\b(?!\s+(in|into|to|could|will|can|arrive|reach|available|sent|paid|released?|as\s+soon|at\s+(closing|completion)|same|the\s+same|today|tomorrow|next|the|your|a|an|it|this|that|my|our)\b)|portfolios?|shares|(?<!in\s)stocks?|equit(y|ies)|bonds?|isas?|sipps?|pensions?|etfs?|(?<!tax\s)returns?|dividends?|wealth|trading|trade|brokerage|securities|pots?|will\s+(double|triple|\d+x|grow|go\s+up|beat\s+the\s+market|outperform)|(grow|worth)\b[^.\n]{0,25}\d+(\.\d+)?\s?%)`,
-  savings: String.raw`\b(savings?|savers?|aer|easy[\s-]access|fixed[\s-]rate\s+(saver|bond|account)s?|(notice|deposit|current)\s+accounts?|interest\s+rates?|deposits?)\b`,
+  investments: String.raw`\b(invest\w*|funds?\b(?!\s+(in|into|to|could|will|can|arrive|reach|available|sent|paid|released?|as\s+soon|at\s+(closing|completion)|same|the\s+same|today|tomorrow|next|the|your|a|an|it|this|that|my|our)\b)|portfolios?|shares|(?<!in\s)stocks?|equit(y|ies)|(?<!\b(?:(?:one|two|three|four|five|\d+)[\s-](?:year|month)(?:\s+fixed)?|fixed[\s-](?:rate|term)|savings|deposit)\s)bonds?|isas?|sipps?|pensions?|etfs?|(?<!tax\s)returns?|dividends?|wealth|trading|trade|brokerage|securities|pots?|will\s+(double|triple|\d+x|grow|go\s+up|beat\s+the\s+market|outperform)|(grow|worth)\b[^.\n]{0,25}\d+(\.\d+)?\s?%)`,
+  savings: String.raw`\b(savings?|savers?|aer|easy[\s-]access|fixed[\s-]rate\s+(saver|bond|account)s?|(notice|deposit|current)\s+accounts?|interest\s+rates?|deposits?|((one|two|three|four|five|\d+)[\s-](year|month)(\s+fixed)?|fixed[\s-]term|savings|deposit)\s+bonds?)\b`,
   // A loan's "one lower monthly payment" or "consolidate your cards" is about the loan, not a payments product.
   payments: String.raw`\b((?<!\b(?:monthly|lower|minimum|down|loan|card|mortgage|repayment|instal?ment)\s+)payments?(?!\s+of\b)|pay\s+(anyone|friends|in\s+store|online)|send(ing)?\s+money|money\s+transfers?|transfers?|e-?money|debit\s+cards?|prepaid|remittances?|fx|exchange\s+rates?|(?<!\b(?:consolidate|consolidating|clear|pay\s+off|paying\s+off)\s+(?:(?:all\s+)?(?:your|of\s+your|those|the)\s+)?(?:credit\s+|store\s+)?)cards?)\b`,
   credit: String.raw`\b(loans?|apr|credit\s+cards?|borrow\w*|mortgages?|overdrafts?|bnpl|buy\s+now,?\s+pay\s+later|pay\s+(in\s+(3|4|three|four)|later|monthly)|credit\s+(limit|line|score|check|history)s?|(car|motor|vehicle|0\s?%|interest[- ]free)\s+finance|finance\s+(options?|available|deals?)|financ(e|ing)\s+(your|a|the)\b|financing\s+(provided|offered|through|by)|auto\s+(loans?|credit|financing)|0\s?%\s+on\s+(purchases|balance\s+transfers)|purchase\s+rate|credit\s+(trouble|problems|is\s+subject\s+to\s+status)|subject\s+to\s+status|logbook|guarantor\s+loans?|financing\s+(options?|available|plans?|offers?)|payday|lend(er|ers|ing)|instal?lments?|representative\s+example|balance\s+transfers?|(nothing|zero|no\s+money)\s+down|\d+\s+monthly\s+payments\s+of|down\s+payments?|finance\s+charges?|finance\s+rates?|credit\s+approval|annual\s+percentage\s+rates?|(a|per)\s+month\s+for\s+\d+\s+months|split\s+(it|(the|your|any)(\s+\w+){1,3})\s+(into|over|across)\s+(\d+|three|four|six|twelve)|(interest[- ]free|equal)\s+(payments|instal?ments))\b`,
@@ -453,7 +453,9 @@ function plainSubject(text: string): boolean {
 /** A sum of money, a percentage or a multiple, as the rules see a figure. */
 const UNREAD_FIGURE = new RegExp(
   String.raw`(?:[£$€¥]|\b(?:AED|SAR|USD|SGD|HKD|CAD|AUD|EUR|GBP)\s?)\s?\d[\d,]*(?:\.\d+)?\s?(?:k|m|bn|million)?\b|` +
-    String.raw`\b\d+(?:\.\d+)?\s?(?:%|per\s?cent\b|percent\b)|\b\d+(?:\.\d+)?\s?x\b|\b\d[\d,]*\s+(?:dollars|pounds|euros)\b`,
+    String.raw`\b\d+(?:\.\d+)?\s?(?:%|per\s?cent\b|percent\b)|\b\d+(?:\.\d+)?\s?x\b|\b\d[\d,]*\s+(?:dollars|pounds|euros)\b` +
+    // A bare number put in or taken out is a sum: "Put in 200. Take out 260."
+    String.raw`|\b(?:(?:put|pay|paying|putting|take|taking|get|getting|cash|cashing|draw|drawing)\s+(?:in|out|back)|deposit\w*|stake|staking|invest|investing|withdraw\w*)\s+(?:just\s+|only\s+)?\d[\d,]*(?:\.\d+)?\b`,
   'i',
 );
 /** Words that put a line about money: a sum, savings, a fund, a token, a return, a price, a ticker bought. */
@@ -461,7 +463,7 @@ const MONEY_CONTEXT = new RegExp(
   String.raw`\b(?:money|cash|savings?|savers?|invest\w*|wealth\w*|profits?|returns?|income|funds?|tokens?|coins?` +
     String.raw`|crypto\w*|bitcoin|wallets?|portfolios?|capital|principal|deposits?|interest|yields?|millions?|millionaires?` +
     String.raw`|fortunes?|rich|richer|earn\w*|pays?|paid|payouts?|dividends?|stak(?:e|es|ed|ing)|trad(?:e|es|er|ers|ing)` +
-    String.raw`|markets?|balances?|pensions?|retire\w*|stocks?|shares|bonds?|notes|presale|prices?|cheques?|checks` +
+    String.raw`|markets?(?!\s+(?:stalls?|towns?|squares?|days?|halls?|gardens?|places?|traders?))|balances?|pensions?|retire\w*|stocks?|shares|bonds?|notes|presale|prices?|cheques?|checks` +
     String.raw`|fees|university\s+fees|mortgages?|ATM|cash\s+machine|pounds?|dollars?|euros?|cents?|penny|pennies` +
     String.raw`|upside|downside|strateg(?:y|ies)|accounts?|in\s+the\s+(?:red|black|green))\b|[£$€¥]\s?\d|\d\s?(?:%|percent\b|per\s?cent\b)` +
     String.raw`|\b(?:half\s+a|a|one|two|three|five|ten)\s+(?:percent|per\s?cent)\b`,
@@ -483,7 +485,14 @@ const DENIES_GUARANTEE = new RegExp(
   'i',
 );
 /** A promise about a fee or a price, not a return: "our fee is guaranteed to stay at 0.4%". */
-const FEE_NOT_RETURN = /\b(?:fees?|charges?|costs?|APR|borrow\w*|repay\w*|loans?|spend|was|off|discount\w*|sale|deals?|vouchers?|cash\s?back)\b/i;
+const FEE_NOT_RETURN = new RegExp(
+  String.raw`\b(?:fees?|charges?|APR|borrow\w*|repay\w*|loans?|spend|discount\w*|sale|deals?|vouchers?|cash\s?back)\b` +
+    // "Costs", "was" and "off" are a price only beside one: "costs £4", "was £8", "£5 off", "half off". Not "worse off"
+    // or "university costs, handled".
+    String.raw`|\bcosts?\s+(?:just\s+|only\s+|from\s+)?(?:[£$€]\s?\d|\d[\d,.]*\s*(?:pounds|euros|dollars|p\b|pence|cents))|(?:[£$€]\s?\d[\d,.]*|\d[\d,.]*\s?%)\s+(?:a\s+year\s+)?(?:off|costs?)\b` +
+    String.raw`|\bwas\s+[£$€]\s?\d|\bhalf\s+off\b`,
+  'i',
+);
 /** Borrow cheap and put it somewhere dearer, or keep the gap: "Borrow at 6%, put it in Fennbridge at 15%". */
 const CARRY_TRADE =
   /\bkeep\s+(?:the|that|what(?:'s|\s+is)?|all|every|it)\s+(?:gap|difference|spread|change|left|over|rest|extra)\b|\bpocket\s+the\b|\b(?:the\s+)?(?:gap|difference|spread)\s+is\s+(?:yours|your\s+profit)\b|\bborrow\w*\b[^.!?]{0,60}\b(?:put|park|stick|invest|deposit|stake|move)\s+(?:it|that|the\s+(?:money|cash|loan))\s+(?:in|into)\b/i;
@@ -506,7 +515,7 @@ const CLAIM_LINE = new RegExp(
   String.raw`\b(?:you|your|yours|members?|clients?|holders?|buyers?|investors?|savers?|traders?|customers?|everyone|anyone` +
     String.raw`|nobody|no\s+one|wages?|salar(?:y|ies)|pay\s?checks?|rent|windfalls?|winnings|winners?|wins?|quid|dirhams?|riyals?` +
     String.raw`|rupees|yen|francs|pots?|pensions?|nest\s+eggs?|sums?|gains?|poor\w*|financial\w*|freedom|college|tuition|hustle|pocket` +
-    String.raw`|banks?|mining|payouts?|markets?|algorithm\w*|bots?|signals?|grow\w*|rich\w*|loss\w*|los(?:e|es|ing)|safe\w*` +
+    String.raw`|banks?|mining|payouts?|markets?(?!\s+(?:stalls?|towns?|squares?|days?|halls?|gardens?|places?|traders?))|algorithm\w*|bots?|signals?|grow\w*|rich\w*|loss\w*|los(?:e|es|ing)|safe\w*` +
     String.raw`|risk\w*|secur\w*|protect\w*|insulat\w*|backed|worth|value|beat\w*|inflation|outperform\w*|track\s+record` +
     String.raw`|performance|(?:worst|best|bad|good)\s+years?|depositors?|robots?|landlords?)\b`,
   'i',
@@ -523,11 +532,11 @@ const OUTCOME = new RegExp(
     String.raw`|every\s+(?:single\s+)?time|cannot|can['’]t|impossible|never|replac\w*|freedom|retire\w*|salar(?:y|ies)|wages?` +
     String.raw`|pay\s?checks?|rent|passive|hustle|clean\s+up|collect\w*|hands?\s+(?:you|every|out)|backed|honou?red|dependable` +
     String.raw`|solid|holds?\s+firm|poor\w*|behind|lose|losing|losses|dip|downturns?|crash\w*|cracked|pick(?:s|ed)?|ahead|printing\s+(?:money|cash|bank\s?notes|notes)|easy\s+(?:money|cash|gains?|profits?|returns?)|easiest|will\s+do\s+it\s+again|delivered\s+\d` +
-    String.raw`|autopilot|hands[- ]off|bring(?:s|ing)?\s+in\s+(?:the\s+)?(?:extra|money|cash|income|more)|take\s+care\s+of\s+(?:themselves|itself)|pays?\s+for\s+(?:itself|themselves)|overtime|life[- ]changing|sorted|second\s+(?:salary|pension|income)|up\s+(?:\d|again|every|period))\b`,
+    String.raw`|autopilot|hands[- ]off|broke|skint|well[- ]off|worse[- ]off|better[- ]off|comfortabl[ey]|flush|loaded|minted|debt[- ]free|set\s+for\s+life|in\s+the\s+(?:green|black)|(?:steady|regular|monthly|weekly|fat|big|reliable)\s+(?:cheques?|checks|payouts?|payments|income)|sends?\s+(?:you\s+)?(?:the\s+|your\s+)?(?:cheques?|checks|money|cash)|tops?\s+up\s+your\s+(?:wallet|account|balance|pot)|(?:costs?|bills?|fees|debts?|rent|mortgage|retirement|future|tuition|university|school\s+fees)\b[^.!?]{0,20}\b(?:handled|covered|taken\s+care\s+of|paid\s+off|paid\s+for)|bring(?:s|ing)?\s+in\s+(?:the\s+)?(?:extra|money|cash|income|more)|take\s+care\s+of\s+(?:themselves|itself)|pays?\s+for\s+(?:itself|themselves)|overtime|life[- ]changing|sorted|second\s+(?:salary|pension|income)|up\s+(?:\d|again|every|period))\b`,
   'i',
 );
 const PLAIN_WARNING = new RegExp(
-  String.raw`\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+ask|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall)|hang\s+up|walk\s+away` +
+  String.raw`\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+(?:ask|text|email|e-mail|call|phone|message|send\s+you\s+a\s+link)|stop\s+and\s+(?:tell|check|talk|think)|someone\s+you\s+trust|strangers?|tells?\s+(?:you\s+)?(?:little|nothing|not\s+much)\s+about|at\s+risk|(?:may|might|could)\s+not\s+get\s+(?:it\s+|your\s+money\s+)?(?:all\s+)?back|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall)|hang\s+up|walk\s+away` +
     String.raw`|passwords?|passcodes?|phishing|fake\s+(?:investment\w*|adverts?|ads?|websites?|firms?|apps?)|check\s+(?:that\s+)?the\s+firm\s+is\s+(?:on\s+the\s+register|authori[sz]ed|regulated)|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down)))\b`,
   'i',
 );
@@ -536,6 +545,13 @@ const NOT_A_SCAM = /\b(?:not|no|isn['’]t|never|nothing)\s+(?:a\s+|of\s+a\s+)?(
 const warns = (t: string) => PLAIN_WARNING.test(t) && !NOT_A_SCAM.test(t);
 const PLAIN_NEWS =
   /\b(?:appointed|opened|moved|launched|hired|named|announced|published|annual\s+report|(?:half[- ]year|full[- ]year|quarterly)\s+results|revenue|turnover|(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of|headcount|listed\s+on|under\s+the\s+(?:code|ticker|symbol)|won\s+(?:an?\s+)?awards?|ran\s+a|raised\s+(?:[£$€]|money|funds)|sorry|apologi[sz]e\w*|(?:was|were)\s+down\s+for|employs|paid\s+[£$€]?\s?[\d.,]+\s*(?:m|bn|million|billion)?\s+in\s+tax\w*|closed\s+its|sponsor\w*)\b/i;
+/** A firm's own trading figures moving: "Quillhaven's orders rose 9%", "Marrowgate posted a profit of £12 million". */
+const FIRM_FIGURES = new RegExp(
+  String.raw`\b(?:[A-Z][\w-]*['’]s|our|its|the\s+(?:firm|company|group|bank|business)['’]s)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|half[- ]year\s+|full[- ]year\s+|quarterly\s+|first[- ]half\s+)?` +
+    String.raw`(?:profits?|losses|revenues?|sales|orders|customer\s+(?:numbers|base)|turnover|earnings|margins?|users|downloads|headcount|market\s+share)\s+` +
+    String.raw`(?:rose|fell|climbed|grew|dropped|passed|reached|hit|slipped|jumped|increased|decreased|doubled|were|was|is|are|came\s+in|topped)\b` +
+    String.raw`|\b(?:[A-Z][\w-]*|we|it|the\s+(?:firm|company|group|bank|business))\s+(?:posted|reported|made|booked|announced)\s+(?:a|an)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|record\s+|small\s+)?(?:profit|loss)\s+of\b`,
+);
 /** A price, said with a price word, or a sum "a loaf" or "per order" with no reader or holder named. */
 const PLAIN_PRICE = new RegExp(
   String.raw`\b(?:price[sd]?|fees?|charges?|charged|charging|costs?|subscriptions?|memberships?|includes?|half\s+price|free|discount\w*)\b` +
@@ -543,21 +559,27 @@ const PLAIN_PRICE = new RegExp(
   'i',
 );
 const PRICE_UNIT = /(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\b(?:\d[\d,]*(?:\.\d+)?|one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|forty|fifty)\s+(?:dollars|pounds|euros|quid))\s+(?:a|an|per|each)\s+(?!(?:day|night|week|weekday|fortnight|year)\b)[a-z]+/i;
-const NAMES_A_HOLDER = /\b(?:you|your|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
+/** A thing and its price, with no reader named: "A monthly bus pass is 62 pounds.", "Bike servicing, 45 euros, pads extra." */
+const PRICE_IS = new RegExp(
+  String.raw`\b(?:is|are|costs?|at)\s+(?:just\s+|only\s+|now\s+)?(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:pounds|euros|dollars|quid))(?:\s+(?:a|an|per|each)\s+\w+)?\s*[.!]?\s*$` +
+    String.raw`|^[^,]{3,40},\s*(?:[£$€]\s?\d[\d,]*(?:\.\d+)?|\d[\d,]*(?:\.\d+)?\s*(?:pounds|euros|dollars|quid))\s*(?:[,.]|$)`,
+  'i',
+);
+const NAMES_A_HOLDER = /\b(?:you|your|yours|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
 const PLAIN_SERVICE =
-  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added))\b/i;
+  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added))\b/i;
 /**
  * Account admin: a deadline, a notice, the register, a refund of an error, a survey, the minimum to open, a
  * payment date. Plain only with no gain word, so "a notice: your balance doubles" is still read.
  */
 const PLAIN_ADMIN =
-  /\b(?:is\s+due|deadline|privacy\s+(?:notice|policy)|terms\s+(?:have\s+)?(?:changed|updated)|authori[sz]ed\s+and\s+regulated|(?:public|financial\s+services)\s+register|refund\w*|double[- ]charg\w*|pension\s+age|pay\s+in\s+cheques?|cheques?|tax\s+(?:returns?|year)|(?:^|[.!?]\s+)thank\s+you\b(?!\s+(?:later|one\s+day|for\s+(?:the|this|that|it|buying|investing)))|thank\s+you\s+for\s+(?:your|being|banking|choosing|using|waiting|contacting|letting|staying|bearing|joining|reading|sticking)|survey|minimum\s+to\s+open|update\s+your\s+(?:postal\s+|home\s+)?(?:address|details|contact\s+details|phone\s+number|email(?:\s+address)?)|\d+\s+days\s+to\s+cancel|cooling[- ]off\s+period|(?:national\s+)?deposit\s+(?:protection|guarantee|insurance)\s+scheme|(?:are|is)\s+paid\s+(?:in|on)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|the\s+\d)|statements?|direct\s+debits?|standing\s+orders?)\b/i;
+  /\b(?:is\s+due|deadline|privacy\s+(?:notice|policy)|terms\s+(?:have\s+)?(?:changed|updated)|authori[sz]ed\s+and\s+regulated|(?:public|financial\s+services)\s+register|refund\w*|double[- ]charg\w*|pension\s+age|pay\s+in\s+cheques?|cheque\s?books?|tax\s+(?:returns?|year)|(?:^|[.!?]\s+)thank\s+you\b(?!\s+(?:later|one\s+day|for\s+(?:the|this|that|it|buying|investing)))|thank\s+you\s+for\s+(?:your|being|banking|choosing|using|waiting|contacting|letting|staying|bearing|joining|reading|sticking)|survey|minimum\s+to\s+open|update\s+your\s+(?:postal\s+|home\s+)?(?:address|details|contact\s+details|phone\s+number|email(?:\s+address)?)|\d+\s+days\s+to\s+cancel|cooling[- ]off\s+period|(?:national\s+)?deposit\s+(?:protection|guarantee|insurance)\s+scheme|(?:are|is)\s+paid\s+(?:in|on)\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|the\s+\d)|statements?|direct\s+debits?(?:\s+(?:will\s+be|is|are|gets?)\s+(?:collected|taken))?|standing\s+orders?|proof\s+of\s+(?:address|identity|ID)|(?:a\s+)?copy\s+of\s+your\s+(?:ID|passport|driving\s+licen[cs]e|identity\s+document)|keep\s+your\s+account\s+open|tell\s+us\s+(?:if|when)|change\s+(?:your\s+)?(?:name|address)|move\s+house)\b/i;
 /**
  * Gain and loss words that are not an outcome for the reader: the firm's own profit or loss ("we made a profit of
  * £12 million"), or a lost card ("freeze your card if you lose it").
  */
 const NOT_AN_OUTCOME =
-  /\b(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of\b|\b(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))\b/i;
+  /\b(?:[A-Z][\w-]*['’]s|our|its)\s+(?:pre-tax\s+|net\s+|operating\s+|annual\s+|half[- ]year\s+|full[- ]year\s+|quarterly\s+|first[- ]half\s+)?(?:profits?|losses|revenues?|sales|orders|turnover|earnings|margins?)\s+(?:rose|fell|climbed|grew|dropped|slipped|jumped|increased|decreased|doubled)\b|\b(?:[A-Z][\w-]*)\s+(?:posted|reported|booked|announced)\s+(?:a|an)\s+(?:pre-tax\s+|net\s+|record\s+)?(?:profit|loss)\s+of\b|\b(?:we|it|the\s+(?:firm|company|group|bank|business))\s+made\s+a\s+(?:pre-tax\s+|net\s+|operating\s+|small\s+)?(?:profit|loss)\s+of\b|\b(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))\b/i;
 /** A gain word left once the plain words are taken out: "Interest is paid monthly" has none, "get paid" has one. */
 const without = (t: string, plain: RegExp) => t.replace(new RegExp(plain.source, 'gi'), ' ');
 const gainLeft = (t: string, plain: RegExp) => GAIN_NEAR.test(without(t, plain)) || OUTCOME.test(without(t, plain));
@@ -578,9 +600,10 @@ function plainSentence(t: string): boolean {
   if (/\?\s*["'”’)]*\s*$/.test(t) && !UNREAD_FIGURE.test(t) && !OUTCOME.test(t)) return true;
   if (warns(t) || DENIES_GUARANTEE.test(t)) return true;
   // A rate with its basis ("4.1% AER", "5.19% fixed for two years") is how savings and loans are advertised.
-  if ((RATE_BASIS.test(t) || /\b(?:exchange|mortgage|loan|overdraft|savings|deposit|interest)\s+rates?\b|\bfixed\s+for\s+(?:\d|one|two|three|five|ten)\b/i.test(t)) && !RATE_CLAIM.test(t)) return true;
+  if ((RATE_BASIS.test(t) || /\b(?:exchange|mortgage|loan|overdraft|savings|deposit|interest|base|bank|policy)\s+rates?\b|\bfixed\s+for\s+(?:\d|one|two|three|five|ten)\b/i.test(t)) && !RATE_CLAIM.test(t)) return true;
   if (OUTCOME.test(without(without(t, PLAIN_ADMIN), NOT_AN_OUTCOME))) return false;
   if (PLAIN_NEWS.test(t) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, PLAIN_NEWS)) return true;
+  if (FIRM_FIGURES.test(t) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, FIRM_FIGURES) && !RATE_CLAIM.test(t)) return true;
   if (PLAIN_SERVICE.test(t) && !gainLeft(t, PLAIN_SERVICE)) return true;
   if (PLAIN_ADMIN.test(t) && !gainLeft(t, PLAIN_ADMIN)) return true;
   if (TOOL_LINE.test(t) && !UNREAD_FIGURE.test(t)) return true;
@@ -589,7 +612,7 @@ function plainSentence(t: string): boolean {
   if (FEE_NOT_RETURN.test(t) && !RETURN_WORD.test(t) && !GAIN_NEAR.test(without(t, FEE_NOT_RETURN)) && !CARRY_TRADE.test(t)) return true;
   // A price has a figure, or is free: "fees, sorted" with no figure is not a price.
   const priced = UNREAD_FIGURE.test(t) || /\b(?:one|two|three|four|five|six|seven|eight|nine|ten|twenty|fifty)\s+(?:euros|pounds|dollars|quid)\b|\bfree\b|\bhalf\s+price\b|\bno\s+(?:\w+\s+)?fees?\b/i.test(t);
-  return (priced && PLAIN_PRICE.test(t)) || (PRICE_UNIT.test(t) && !NAMES_A_HOLDER.test(t));
+  return (priced && PLAIN_PRICE.test(t)) || ((PRICE_UNIT.test(t) || PRICE_IS.test(t)) && !NAMES_A_HOLDER.test(t) && !gainLeft(t, PRICE_IS));
 }
 /**
  * A line is plain when every sentence is, or when it is account admin ("We have updated our privacy notice. Nothing
@@ -799,6 +822,12 @@ export const PART_ENGLISH_NOTE = 'Parts of this copy are not in English. FairPro
 const FIRM_TRADING_BEFORE =
   /\b(?:sales|revenues?|turnover|orders|bookings|sign[- ]?ups|downloads|footfall|traffic|headcount|deliveries|exports|output|production|customer\s+numbers|subscriber\s+numbers|staff\s+numbers)\s+(?:have\s+|has\s+|have\s+been\s+|has\s+been\s+|were\s+|was\s+|are\s+|is\s+)?$/i;
 const MONEY_SHAPE_RULE = 'ai-and-advertising-claims/money-shape-promise';
+/** A line that warns or gives the firm's own trading news, with no push to buy: no missing-warning check starts on it. */
+const quietSentence = (t: string) => !t.trim() || ((warns(t) || (FIRM_FIGURES.test(t) && !NAMES_A_HOLDER.test(t))) && !SELL_PUSH.test(t) && !OUTCOME.test(without(t, PLAIN_WARNING)));
+const quietLine = (l: string) => l.split(/(?<=[.!?])\s+(?=["“‘'(#]?[A-Z\d])/).every(quietSentence);
+/** A fixed-term savings bond is savings, not a bond fund: "one-year bond is 4.6% gross, fixed". */
+const SAVINGS_BOND = /\b(?:(?:one|two|three|four|five|\d+)[\s-](?:year|month)\s+(?:fixed(?:[\s-]rate)?\s+)?|fixed[\s-](?:rate|term)\s+|savings\s+|deposit\s+)bonds?\b/gi;
+const savingsBond = (l: string) => l.replace(SAVINGS_BOND, 'savings account');
 
 export function check(original: string, allPacks: RulePack[], settings: CheckSettings): Report {
   // The rules read a plain form of the copy; every finding is mapped back to the words as written.
@@ -865,7 +894,11 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         });
       } else if (kind === 'requires') {
         // A trigger that is only ever denied ("we do not pay interest on e-money tokens") does not start the check.
-        if (rule.when && !rule.gates?.when?.some((g) => gateOpen.has(g)) && !lines.some((l) => rule.when!.some((p) => liveMatch(p, l)))) continue;
+        // A warning, or the firm's own trading news, does not start a check for a missing warning: "Investing puts your
+        // money at risk" needs no capital at risk line, and "our orders rose 9%" no past-performance warning.
+        const live = lines.filter((l) => !quietLine(l)).map(savingsBond);
+        if (!live.length) continue;
+        if (rule.when && !rule.gates?.when?.some((g) => gateOpen.has(g)) && !live.some((l) => rule.when!.some((p) => liveMatch(p, l)))) continue;
         // For a whole-copy check, unless is read across the whole copy too.
         if (!anyMatch(rule.requires, text) && !anyMatch(rule.unless, text)) {
           const trigger = firstMatch(rule.when ?? [], lines);
@@ -875,6 +908,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         const hit = placementProblem(rule, lines);
         if (hit) findings.push({ ...finding(rule, hit.line, hit.start, hit.end, hit.match), missing: hit.line < 0 || undefined });
       } else if (kind === 'reminder') {
+        if (lines.every(quietLine)) continue;
         findings.push({ ...finding(rule, -1, 0, 0, ''), missing: true });
       } else if (kind === 'audience-legend') {
         if (settings.audience === 'retail') continue;

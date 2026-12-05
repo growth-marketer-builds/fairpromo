@@ -21,8 +21,8 @@ that might be.
 
 ## It never says "compliant"
 
-Only a qualified person can approve a financial promotion. FairPromo says "no issues found by
-FairPromo" and carries the disclaimer on every report, export and page. A tool that told a
+Only a qualified person can approve a financial promotion. FairPromo says "No rule matched.
+This is not a sign-off." and carries the disclaimer on every report, export and page. A tool that told a
 marketer their copy was "compliant" would be the most dangerous thing it could do.
 
 ## Everything stays on your machine

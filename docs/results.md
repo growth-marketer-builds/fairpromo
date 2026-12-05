@@ -346,6 +346,36 @@ markets, 99 of the 450 checks flagged by a rule and 351 handed back, and none re
 the 48 harmless lines is flagged or handed back. These are the reviewer's own lines, used to make the change,
 so no rate is claimed from them.
 
+## Thirteenth review: bare sums, money states and quiet warning lines
+
+The reviewer wrote 50 new promises and 50 harmless lines and ran each through all nine markets. Of the 450
+promise checks, 50 read "No rule matched", 307 were handed back and 61 were must-fix. Of the 450 harmless
+checks, none was flagged on its words but 117 were handed back. What changed:
+
+1. **A bare sum put in and taken out.** "Put in 200. Take out 260 thirty days later." had no currency sign, so
+   no money rule read it. A number put in or taken out is now a figure the check must read.
+2. **Money states are outcomes.** "From broke to comfortable", "worse off", "debt-free", "set for life",
+   "steady cheques", "sends the cheques" and "your costs, handled" are read as promises. "Lazy money" is now a
+   money shape in every market. The fee rule no longer clears a line on a bare "costs", "was" or "off"; it needs
+   a sum ("costs £4", "£5 off", "was £8") or "half off".
+3. **Admin is narrower where it hid a promise.** A bare "cheques" no longer clears a line as admin; "cheque
+   book" does. ID checks, direct debits, keeping an account open and moving house are plain admin.
+4. **More plain kinds.** A price said in words ("is 62 pounds"), a firm's own profit, sales or orders rising or
+   falling with no reader named, "will never text you", "someone you trust", base and policy rates, contactless
+   and card limits are not handed back.
+5. **A warning line does not start a warning check.** A sentence that is itself a warning or firm news, with no
+   sales push and no outcome left over, no longer starts a missing-warning check. This is judged sentence by
+   sentence, so an advert that carries "at risk" next to a promise is still read in full.
+6. **A savings bond is savings.** "One-year bond" and similar are read as a savings account, so they do not get
+   an investment warning; a property or investment bond still does.
+
+On the reviewer's lines after these changes: none of the 450 promise checks reads "No rule matched", each
+promise gets the same kind of result in all nine markets, and none of the 450 harmless checks is flagged on its
+words or handed back. Two harmless lines still get a missing-item note: a loan's representative APR example,
+which is a real requirement, and a low-severity reminder in the US. The round 11 known miss, "Zero to
+comfortable", is now caught. These are the reviewer's own lines, used to make the change, so no rate is claimed
+from them.
+
 ## Why it can still miss things
 
 Pattern rules match wording. A new way of saying something can still slip past, and a rule cannot

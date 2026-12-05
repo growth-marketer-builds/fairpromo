@@ -25,7 +25,7 @@ nothing planted are just as useful, because they measure false alarms.
 ## House style
 
 Plain, warm and specific. No em dashes, no hype words, and never call copy "compliant": FairPromo
-says "no issues found by FairPromo". `npm run lint` checks this.
+says "No rule matched. This is not a sign-off." and never "no issues found". `npm run lint` checks both.
 
 ## Before you push
 
