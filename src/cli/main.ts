@@ -35,6 +35,7 @@ Options
                        a gap never passes as a clean result. A line no rule read that is
                        not a plain price, rate, warning, news, admin or service line
                        ("Not fully read") fails at medium or low
+  --fail-on-unread     Also exit with code 1 when any line is "Not fully read", at any level
   -h, --help           Show this help
 
 Files can be .txt, .md or .docx. Everything runs on your machine. Nothing is uploaded.
@@ -76,8 +77,10 @@ export function formatGithub(report: Report, file: string): string {
   return [...lines, ...gaps, ...unread, `::notice file=${escProp(file)},title=FairPromo::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
 }
 
-function shouldFail(report: Report, level: string): boolean {
+function shouldFail(report: Report, level: string, failOnUnread = false): boolean {
   const order: Severity[] = ['high', 'medium', 'low'];
+  // "Not fully read" lines fail the run whatever the level when asked to: a line no rule read never passes silently.
+  if (failOnUnread && report.unread?.length) return true;
   if (level === 'none') return false;
   const cutoff = order.indexOf(level as Severity);
   if (cutoff < 0) throw new Error(`--fail-on must be high, medium, low or none, not "${level}"`);
@@ -153,7 +156,7 @@ export async function main(args: string[]): Promise<number> {
     process.stdout.write(`${report.summary}\n${gaps}Wrote ${out} with comments and tracked changes.\n\n${report.disclaimer}\n`);
   } else if (format === 'github') process.stdout.write(formatGithub(report, file));
   else throw new Error(`--format must be text, json, docx or github, not "${format}"`);
-  return shouldFail(report, arg(args, 'fail-on') ?? 'high') ? 1 : 0;
+  return shouldFail(report, arg(args, 'fail-on') ?? 'high', args.includes('--fail-on-unread')) ? 1 : 0;
 }
 
 main(process.argv.slice(2)).then(

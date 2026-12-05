@@ -9,8 +9,8 @@ See what compliance would likely flag in your financial marketing copy, before y
 **In 30 seconds, with a made-up UK app email:**
 
 1. **The copy.** "The new Growth Pot from Moorvane is here, with guaranteed returns of 7% a year."
-2. **FairPromo.** Must fix: "guaranteed" describes an investment, a return is promised, and there is no capital at risk warning. Each flag links to the FCA rule it comes from.
-3. **The fix.** Add the warning in one click, or take a rewrite such as "The new Growth Pot from Moorvane is here, built for long-term growth." Each rewrite is checked by the rules before you see it. The three examples show sample rewrites with no key; rewrites for your own copy use your own AI key.
+2. **FairPromo.** Must fix: "guaranteed" describes an investment, and a return is promised. Should fix: the 7% is given with no balanced view of how it can change. Each flag links to the FCA rule it comes from.
+3. **The fix.** Take a rewrite such as "The new Growth Pot from Moorvane is here, built for long-term growth, and its value can go down as well as up." Each rewrite is checked by the rules before you see it. The three examples show sample rewrites with no key; rewrites for your own copy use your own AI key.
 
 Before sign-off, up to five readers (your compliance reviewer, the regulator, a first-time customer, your head of marketing and a consumer journalist) push on what is left. Every point quotes your copy or a rule, and the page labels which points came from the checks and which from the optional AI.
 
@@ -238,7 +238,7 @@ node dist/cli.js packs
 
 It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
 can run in a pipeline. A line no rule read that is not a plain price, rate, warning, news, admin or service line is printed as
-"Not fully read" and fails a run set to `--fail-on medium` or `low`. Formats: `text`, `json`, `docx` and `github`. For US copy the command line
+"Not fully read" and fails a run set to `--fail-on medium` or `low`, or any run with `--fail-on-unread`. Formats: `text`, `json`, `docx` and `github`. For US copy the command line
 always adds a low-level reminder to check the FINRA member firm's name is prominent, because a
 text match cannot judge prominence. The demo shows it only when you say you are a broker-dealer.
 
@@ -262,6 +262,8 @@ annotation on the exact line, with the rule and its source.
 The snippet pins the v0.2.0 release, so the rules in your workflow change only when you move the pin. The
 rules on main (version 0.2.1, with the eighth to fourteenth reviews' changes) go out in the next release; to use
 them now, pin a commit from main. For the strictest pin, use the full commit the tag points to.
+On main, the Action also fails when a line is "Not fully read" (`fail-on-unread`, on by default), so a line no rule
+read never passes silently; set it to `false` to keep only the `fail-on` level.
 
 ## Privacy
 

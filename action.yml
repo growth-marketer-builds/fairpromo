@@ -21,6 +21,9 @@ inputs:
   fail-on:
     description: Fail the check at this level or above (high, medium, low or none)
     default: high
+  fail-on-unread:
+    description: Fail the check when a line is "Not fully read" (no rule read it), so it never passes silently (true or false)
+    default: 'true'
 runs:
   using: composite
   steps:
@@ -37,10 +40,13 @@ runs:
         FP_AUDIENCE: ${{ inputs.audience }}
         FP_TYPE: ${{ inputs.type }}
         FP_FAIL_ON: ${{ inputs.fail-on }}
+        FP_FAIL_ON_UNREAD: ${{ inputs.fail-on-unread }}
         FP_CLI: ${{ github.action_path }}/dist/cli.js
       run: |
         status=0
+        unread=()
+        if [ "$FP_FAIL_ON_UNREAD" = "true" ]; then unread=(--fail-on-unread); fi
         for f in $FP_FILES; do
-          node "$FP_CLI" check "$f" --country "$FP_COUNTRY" --audience "$FP_AUDIENCE" --type "$FP_TYPE" --fail-on "$FP_FAIL_ON" --format github || status=$?
+          node "$FP_CLI" check "$f" --country "$FP_COUNTRY" --audience "$FP_AUDIENCE" --type "$FP_TYPE" --fail-on "$FP_FAIL_ON" "${unread[@]}" --format github || status=$?
         done
         exit $status

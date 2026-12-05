@@ -5,7 +5,7 @@ import { check, PACKS } from "../src/core/index.js";
 // Trigger words in their everyday sense (a parcel return, stock on a shelf, a safe deposit box, garden growth, a coin
 // for a locker, the price of a stamp) are no longer handed back, a staff count "from 12 to 20" is not an age, and
 // fraud advice is not a product comparison. A price forecast, quitting a job, and "take your 1,000 to 4,000" are
-// never passed as plain. The lines below are fresh, not the set's own, so the set stays a fair test.
+// never passed as plain. The lines below are fresh, not the set's own; the set itself is now a tuning set.
 
 const MARKETS = ["GB", "US", "DE", "AU", "SG", "HK", "CA", "AE", "SA"];
 const run = (text: string, country: string) =>

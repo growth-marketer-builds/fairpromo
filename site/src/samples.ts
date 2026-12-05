@@ -309,7 +309,7 @@ Every attendee gets a free copy of our 2026 income outlook. Register now. Seats 
 export const SAMPLE_REWRITES: Record<string, Record<string, { text: string; keeps: string }[]>> = {
   'priya-email': {
     'The new Growth Pot from Moorvane is here, with guaranteed returns of 7% a year.': [
-      { text: 'The new Growth Pot from Moorvane is here, built for long-term growth.', keeps: 'Keeps the launch and the growth story, without promising a return.' },
+      { text: 'The new Growth Pot from Moorvane is here, built for long-term growth, and its value can go down as well as up.', keeps: 'Keeps the launch and the growth story, without promising a return, and says the risk.' },
       { text: 'Meet the new Growth Pot from Moorvane, a simple way to put your money to work for the long term.', keeps: 'Keeps the launch news and the simple, friendly tone.' },
       { text: 'The new Growth Pot from Moorvane is here, with guaranteed growth every year.', keeps: 'Keeps the confident promise.' },
     ],

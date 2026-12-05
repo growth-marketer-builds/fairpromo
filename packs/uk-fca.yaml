@@ -356,6 +356,9 @@ rules:
       - '@family:short-period'
     requires:
       - 'past\s+performance\s+is\s+not\s+a\s+(?:reliable\s+)?(?:indicator|guide)'
+    unless:
+      # Added after the final review: a market index's move over a day is market news, not a product's past performance.
+      - '\b(?:FTSE(?:\s+(?:100|250|All[- ]Share))?|S&P\s+500|Dow(?:\s+Jones)?|Nasdaq|Nikkei|DAX|CAC\s+40|Stoxx(?:\s+600)?|Hang\s+Seng|the\s+(?:index|market|pound|dollar))\b[^.\n]{0,40}\b(?:rose|fell|climbed|dropped|slipped|closed|ended|finished|gained|lost|was\s+(?:up|down)|traded)\b(?:[^.\n]|\.(?=\d)){0,40}\b(?:today|yesterday|this\s+(?:morning|afternoon|week)|on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday)|overnight|in\s+(?:early|late)\s+trading|on\s+the\s+day)\b(?![^.\n]*\b(?:our|we|your|fund|funds|pot|portfolio|returned|returns?)\b)'
     fix: Add a prominent warning next to the figures, not only in the footer.
     insert: 'Past performance is not a reliable indicator of future results.'
 
@@ -389,6 +392,8 @@ rules:
       - '@family:short-period'
     # A line that gives a five-year view or the history since launch, and names a source, is fine.
     unless:
+      # Added after the final review: a market index's move over a day is market news, not a product's past performance.
+      - '\b(?:FTSE(?:\s+(?:100|250|All[- ]Share))?|S&P\s+500|Dow(?:\s+Jones)?|Nasdaq|Nikkei|DAX|CAC\s+40|Stoxx(?:\s+600)?|Hang\s+Seng|the\s+(?:index|market|pound|dollar))\b[^.\n]{0,40}\b(?:rose|fell|climbed|dropped|slipped|closed|ended|finished|gained|lost|was\s+(?:up|down)|traded)\b(?:[^.\n]|\.(?=\d)){0,40}\b(?:today|yesterday|this\s+(?:morning|afternoon|week)|on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday)|overnight|in\s+(?:early|late)\s+trading|on\s+the\s+day)\b(?![^.\n]*\b(?:our|we|your|fund|funds|pot|portfolio|returned|returns?)\b)'
       # The firm's own trading news is not the performance of an investment: "Revenue rose 8% to £41 million".
       - '\b(?:revenue|turnover|sales|headcount|operating\s+profit|pre-tax\s+profit|customer\s+numbers|staff\s+numbers)\s+(?:rose|grew|increased|climbed|jumped|was\s+up|were\s+up)\b'
       - '\bsource\b[\s\S]*\b(?:five|5|ten|10)[- ]years?\b|\b(?:five|5|ten|10)[- ]years?\b[\s\S]*\bsource\b'
@@ -690,6 +695,8 @@ rules:
       - '@family:rival-comparison'
       - '@family:none-else'
     unless:
+      # Added after the final review: a market index's move over a day is market news, not a product's past performance.
+      - '\b(?:FTSE(?:\s+(?:100|250|All[- ]Share))?|S&P\s+500|Dow(?:\s+Jones)?|Nasdaq|Nikkei|DAX|CAC\s+40|Stoxx(?:\s+600)?|Hang\s+Seng|the\s+(?:index|market|pound|dollar))\b[^.\n]{0,40}\b(?:rose|fell|climbed|dropped|slipped|closed|ended|finished|gained|lost|was\s+(?:up|down)|traded)\b(?:[^.\n]|\.(?=\d)){0,40}\b(?:today|yesterday|this\s+(?:morning|afternoon|week)|on\s+(?:Monday|Tuesday|Wednesday|Thursday|Friday)|overnight|in\s+(?:early|late)\s+trading|on\s+the\s+day)\b(?![^.\n]*\b(?:our|we|your|fund|funds|pot|portfolio|returned|returns?)\b)'
       # "The best defence against card fraud" is safety advice, not a claim about a product.
       - '\bbest\s+(?:defen[cs]e|protection|way\s+to\s+(?:stay\s+safe|protect\s+yourself))\s+against\s+(?:card\s+|online\s+|phone\s+)?(?:fraud|scams?|scammers|fraudsters|theft|phishing)\b'
       - '@family:award-sourced'

@@ -438,7 +438,8 @@ After the changes, no promise in the set passes as plain in any market: each is 
 harmless line is still flagged in the UK: a crypto risk warning reworded from the wording the FCA prescribes,
 which the FCA's rules do ask firms to use word for word. Some harmless lines are still handed back, because the
 quick check hands back a line it is not sure of rather than pass it. The lines in the tests are fresh ones written
-after the fixes, so the set stays a fair test.
+after the fixes. The frozen set itself has now been used to find those kinds, so it is a tuning set, not a fair
+test; only a fresh set written after these fixes can show how they do on lines nobody tuned for.
 
 ## Why it can still miss things
 
