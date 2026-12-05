@@ -316,6 +316,36 @@ markets, and one ("Zero to comfortable in eighteen months") still reads "No rule
 known miss. None of the 43 harmless lines is flagged or handed back. These are the reviewer's own lines,
 used to make the change, so no rate is claimed from them. Each plain kind is still a word list.
 
+## Twelfth review: firm news, kept gaps and the same result everywhere
+
+The twelfth reviewer wrote 50 fresh promise lines and 48 harmless ones and ran each in all nine markets. A
+firm's own falling profit ("We made a profit of £12 million last year, down from £15 million") was must-fix
+everywhere, firm sales news was read as past performance in four markets, 63 harmless checks were handed back,
+and five promises were flagged in some markets and not others. What changed, each now a test in
+`tests/review-round12.test.ts`:
+
+1. **A sum that falls is not a sum that grows.** A later sum after "from", "than" or "versus" came first, and
+   a firm's own profit, loss or earnings with no reader named is news, not a promise.
+2. **Firm trading is not past performance.** "Sales", "revenue", "orders", "bookings" and the like right before
+   a gain are the firm's own trading, so no past-performance rule reads them. "Your bags climbed 40% last
+   quarter" is still read.
+3. **A loan line that keeps the gap is read.** "Borrow at 6%, put it in Fennbridge at 15%, and keep the gap" was
+   cleared as a line about a loan. A fee or loan word now clears a line only when no gain word is left and
+   nothing borrowed is put somewhere else.
+4. **Plain words, narrower.** "Thank you" clears a line only as a thank-you to customers, and "arrives" only for
+   a card, letter, parcel or statement. "A second pension that arrives in months" is now handed back.
+5. **More plain kinds.** Prices in words ("from 12 pounds"), updating an address, days to cancel, freezing a
+   lost card, fake investment adverts and the deposit protection scheme are not handed back.
+6. **The same result in every market.** A price call ("VYX is going to 50 dollars"), "turned 300 into 4,500 ...
+   you are next", a winning streak "not about to stop", "the easiest thousand" and "30% a year ... clients
+   think it is normal" are now read by the all-market check, which stands aside when a market rule already
+   flagged the line.
+
+On the reviewer's lines after these changes: each of the 50 promises gets the same kind of result in all nine
+markets, 99 of the 450 checks flagged by a rule and 351 handed back, and none reads "No rule matched". None of
+the 48 harmless lines is flagged or handed back. These are the reviewer's own lines, used to make the change,
+so no rate is claimed from them.
+
 ## Why it can still miss things
 
 Pattern rules match wording. A new way of saying something can still slip past, and a rule cannot

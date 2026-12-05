@@ -92,6 +92,8 @@ const ORDINARY = new RegExp(
     String.raw`|tickets?|orders?|baskets?|delivery|shipping|subscriptions?|memberships?)\b`,
   'i',
 );
+/** The firm's own results, said of the firm: "We made a profit of £12 million last year". */
+const FIRM_RESULTS = /\b(?:profits?|loss(?:es)?|earnings|EBITDA|operating\s+income|net\s+income|dividends?\s+paid)\b/i;
 // "£100-£500" is a range. "From £100 to £10,000" is a range too, unless the line says the money grows.
 const RANGE = new RegExp(
   String.raw`\d[\d,.]*\s?(?:k|m|bn)?\s*(?:-|\u2013)\s*${CURRENCY}?\s?\d|\bfrom\s+${CURRENCY}?\s?\d[\d,.]*\s?(?:k|m|bn)?\s+to\s+${CURRENCY}?\s?\d`,
@@ -130,6 +132,7 @@ export function moneyShapes(line: string): ShapeHit[] {
   if (
     (READER.test(line) || collects || GROWS.test(line)) &&
     !ORDINARY.test(line) &&
+    !(FIRM_RESULTS.test(line) && !READER.test(line)) &&
     !(RANGE.test(line) && !GROWS.test(line))
   ) {
     const found: { index: number; end: number; value: number }[] = sums.map((m) => ({
@@ -153,6 +156,8 @@ export function moneyShapes(line: string): ShapeHit[] {
       const a = found[i]!;
       const b = found.slice(i + 1).find((x) => x.value > a.value && a.value > 0);
       if (!b) continue;
+      // "£12 million last year, down from £15 million": the later sum came first, so the money fell.
+      if (/\b(?:from|than|versus|vs\.?)\s*$/i.test(line.slice(a.end, b.index))) continue;
       out.push({ start: a.index, end: b.end, match: line.slice(a.index, b.end), shape: 'sum-grows' });
       break;
     }
