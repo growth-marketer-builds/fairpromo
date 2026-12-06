@@ -89,7 +89,7 @@ Each screen asks for one thing, problems are marked with a shape as well as a co
 button adds space between lines, letters and words. Why it looks and reads the way it does is in
 [design decisions](docs/design-decisions.md#built-for-every-reader).
 
-![FairPromo on a crypto LinkedIn post: four things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
+![FairPromo on a crypto LinkedIn post: five things to fix, each marked in the copy, with what is wrong, how to fix it and the exact text to add](docs/images/demo-findings.png)
 
 ## Who it is for
 
