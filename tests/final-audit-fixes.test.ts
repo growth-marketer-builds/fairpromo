@@ -487,3 +487,11 @@ describe("recheck 10: switch bonuses, pre-approval checks and reward accounts", 
       expect(ids(line).filter((i) => /credit|promised-returns/.test(i))).toEqual([]));
   it("cashback on a loan still asks for the APR", () => expect(ids("Get £50 cashback when you take out a loan with Fernhill.")).toContain("uk-fca-credit/apr-trigger"));
 });
+
+// Added after the eleventh recheck on 6 December 2026: the UK twin of "see if you're pre-approved".
+describe("recheck 11: UK pre-approval checks", () => {
+  for (const line of ["We'll tell you if you're pre-approved before you apply, with no impact on your credit score.", "See if you're pre-approved for a Fernhill credit card without affecting your credit score."])
+    it(`checking is not a promise: ${line}`, () => expect(ids(line)).not.toContain("uk-fca-credit/regardless-of-status"));
+  for (const line of ["You're pre-approved for a Fernhill loan of £5,000.", "Pre-approved loans for everyone, whatever your credit history."])
+    it(`still flagged: ${line}`, () => expect(ids(line)).toContain("uk-fca-credit/regardless-of-status"));
+});

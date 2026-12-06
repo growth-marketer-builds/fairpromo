@@ -37,7 +37,7 @@ rules:
       - '\bguaranteed\s+(?:approval|acceptance|loans?|credit|finance|to\s+be\s+(?:approved|accepted))\b'
       - '\b(?:approval|acceptance)\s+(?:is\s+)?guaranteed\b'
       - '\b(?:loans?|credit|finance|cards?)\s+(?:is\s+|are\s+)?guaranteed\b'
-      - '\bpre[- ]?approved\b'
+      - '(?<!\b(?:if|whether|when|once)\s(?:you(?:''|’)?re|you\s+are)\s)\bpre[- ]?approved\b'
       - '\bno\s+credit\s+checks?\b(?!\s+(?:to|when\s+you)\s+(?:check|see)\s+(?:if\s+you|your\s+eligib|whether))'
       - '\bwithout\s+(?:a\s+|any\s+)?credit\s+checks?\b(?!\s+(?:to|when\s+you)\s+(?:check|see))'
       - '\b(?:everyone|anyone|all\s+applicants?)\s+(?:is\s+|are\s+|gets?\s+)?(?:accepted|approved)\b'
