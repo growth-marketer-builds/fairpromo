@@ -262,3 +262,56 @@ describe("recheck 4: the US card note follows what is sold", () => {
     it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
   it("never adds the note for UK copy", () => expect(run("Apply for the Halvorsen Rewards Visa today. 0% intro APR.", "GB").notCovered.join(" ")).not.toMatch(/US credit card/));
 });
+
+// Added after the fifth recheck on 6 December 2026: a monthly price is read sentence by sentence.
+describe("recheck 5: monthly prices read in their own sentence", () => {
+  for (const line of [
+    "Fix your gas and electricity for £112 a month. Struggling with debt or repayments? We can help.",
+    "Water bill too high? Our average customer pays £36 a month. If you are behind on repayments, ask about our support scheme.",
+    "Brindle Easy Saver. Put away £25 a month. Mortgages, loans and credit cards also available in branch.",
+    "Brindle Money app: track your spending, loans and credit cards in one place. Premium is £3.99 a month.",
+    "Travel insurance and airport lounge access with our Premier account. £18 a month. Overdraft and loans subject to status.",
+    "Income protection from £12 a month. Covers your mortgage or loan repayments if you cannot work.",
+    "Roadside rescue for £5.50 a month. Members can also get discounted car loans.",
+    "Help to Save: put in up to £50 a month and get a 50% bonus. Not available if you only have a loan.",
+    "TV licence: £14.54 a month by Direct Debit. Spread the cost over 12 months.",
+  ])
+    it(`stays quiet: ${JSON.stringify(line)}`, () => expect(ids(line).filter((i) => i.startsWith("uk-fca-credit/"))).toEqual([]));
+  for (const line of ["SIM only deals from £8 a month. No credit check, no contract.", "Gym membership £24.99 a month. No contract, no joining fee, no credit check."])
+    it(`no credit promise: ${JSON.stringify(line)}`, () => expect(ids(line)).not.toContain("uk-fca-credit/regardless-of-status"));
+  for (const line of [
+    "Drive away the new Corsa from £199 a month with Brindle Finance. T&Cs apply.",
+    "New Brindle Sportage from £299 a month. Brindle Finance. Subject to status. 18s and over.",
+    "Sofas from £25 a month with Brindle Finance.",
+    "Spread the cost of Christmas. Pay from £5 a week with a Brindle catalogue account.",
+    "Toyota Yaris from £229 a month on PCP with £2,500 deposit.",
+    "Get the keys today. Hire Purchase from £219 a month, no deposit.",
+    "Nissan Qashqai Acenta Premium\n£289 per month\n£3,499 customer deposit. 48 month PCP.",
+    "New kitchen? Pay in instalments.\nFrom £45 a month",
+    "Pay in 3 with Brindle. £33 a month, no interest.",
+    "Mattress on credit: only £12 a week.",
+    "Washing machines from £4 a week. Pay weekly, no deposit, credit subject to status.",
+  ])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
+  it("a car deposit is not savings", () => expect(run("Toyota Yaris from £229 a month on PCP with £2,500 deposit.").notCovered.join(" ")).not.toMatch(/savings/));
+});
+
+describe("recheck 5: the US card note on named cards and perks", () => {
+  for (const line of [
+    "Juniper Cash Rewards Visa Signature. Unlimited 2% cash rewards on purchases. $0 annual fee.",
+    "Build your credit with the Juniper Secured Mastercard. No credit check to apply.",
+    "Juniper Rewards Mastercard\n3% back at restaurants\n2% back at gas stations\nApply today",
+    "Earn 60,000 bonus points after you spend $4,000 in the first 3 months with the Juniper Preferred Card.",
+    "New cardmembers: get a $200 statement credit after your first purchase with the Juniper Blue Card.",
+    "Juniper Business Platinum\nEarn 5x on flights\n$695 annual fee. See rates and fees.",
+  ])
+    it(`speaks up: ${JSON.stringify(line)}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  for (const line of [
+    "Juniper Budget app: link your bank accounts and credit cards to see all your spending in one place.",
+    "High-yield savings at 4.40% APY. Get your Juniper ATM card in 5 to 7 business days.",
+    "Juniper Checking: no annual fee, 1% cash back on debit purchases.",
+    "Earn 2% cash back with the Juniper Visa Debit card.",
+    "Pay with Visa, Mastercard or PayPal. Free returns.",
+  ])
+    it(`stays quiet: ${JSON.stringify(line)}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+});
