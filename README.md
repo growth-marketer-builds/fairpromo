@@ -2,7 +2,8 @@
 
 [![Tests](https://github.com/growth-marketer-builds/fairpromo/actions/workflows/ci.yml/badge.svg)](https://github.com/growth-marketer-builds/fairpromo/actions/workflows/ci.yml) [![Licence: PolyForm Shield 1.0.0](https://img.shields.io/badge/licence-PolyForm%20Shield%201.0.0-1f3a8a)](LICENSE)
 
-See what compliance would likely flag in your financial marketing copy, before you send it.
+Catch what a regulator would likely flag in your financial marketing copy, before you hit send: 296 rules from
+nine markets, the rule and source for every flag, and a one-click fix.
 
 | | |
 | --- | --- |
