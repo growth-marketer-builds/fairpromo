@@ -27,6 +27,7 @@ cases:
       - { rule: uk-fca-credit/bnpl-risks, line: 2 }
       - { rule: uk-fca-credit/bnpl-free-claim, line: 3 }
       - { rule: uk-fca-credit/regardless-of-status, line: 3 }
+      - { rule: uk-fca-credit/borrow-for-spending, line: 1 }
 
   - id: nadia-payday
     settings: { contentType: landing-page, audience: retail, countries: [GB], excludedCountries: [], channels: [website] }

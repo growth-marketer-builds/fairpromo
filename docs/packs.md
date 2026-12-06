@@ -6,9 +6,9 @@ The README lists each pack in one line. This is the full list of what each one c
 
 FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers.
 
-## `uk-fca-credit` (19 rules)
+## `uk-fca-credit` (20 rules)
 
-FCA Handbook CONC 3 for consumer credit: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, saying a loan is secured on a home, and a monthly cost or rate shown far from its representative example.
+FCA Handbook CONC 3 for consumer credit, plus the advertising code's rule on ads that tie borrowing to Christmas, Black Friday or the sales: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, saying a loan is secured on a home, and a monthly cost or rate shown far from its representative example.
 
 ## `us-credit` (6 rules)
 
@@ -18,9 +18,9 @@ Regulation Z (12 CFR 1026.24) for loan ads: trigger terms such as a monthly paym
 
 SEC Marketing Rule (17 CFR 275.206(4)-1) and Investment Advisers Act section 208(a): guarantees and no-risk claims, benefits with no risks, one-, five- and ten-year performance, gross and hypothetical performance, cherry-picked picks, best accounts shown alone, track records from a previous firm, testimonials and endorsements, ratings without their date and source, and claims of SEC or government approval, and market calls stated as what will happen.
 
-## `us-finra` (12 rules)
+## `us-finra` (13 rules)
 
-FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, comparisons, testimonials, past picks that made money, fund performance without the expense ratio and sales charge, the BrokerCheck link, references to FINRA and the member firm's name.
+FINRA Rule 2210: promissory and exaggerated claims, predictions, tax-free claims, "free" and "no fees" claims that leave out the costs that still apply, comparisons, testimonials, past picks that made money, fund performance without the expense ratio and sales charge, the BrokerCheck link, references to FINRA and the member firm's name.
 
 ## `eu-mica` (28 rules)
 

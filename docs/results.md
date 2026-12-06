@@ -37,8 +37,8 @@ measure accuracy on new wording.
 | Market | Rules | Documents in the tuning set | Planted in the tuning set | Caught on the tuning set | Clean tuning ads with a must-fix or should-fix flag |
 | --- | --- | --- | --- | --- | --- |
 | UK investments and crypto (FCA) | 40 | 20 | 35 | 35 | 0 of 5 |
-| UK and US credit, four sets | 19 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
-| US investments and crypto (SEC, FINRA) | 26 | 20 | 37 | 37 | 0 of 6 |
+| UK and US credit, four sets | 20 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
+| US investments and crypto (SEC, FINRA) | 27 | 20 | 37 | 37 | 0 of 6 |
 | EU crypto (MiCA) | 28 | 20 | 37 | 37 | 0 of 6 |
 | UAE (VARA, DFSA, FSRA) | 28 | 20 | 36 | 36 | 0 of 6 |
 | Singapore (MAS) | 21 | 20 | 35 | 35 | 0 of 6 |
@@ -65,7 +65,7 @@ licence statement, not findings.
 | sg-mas | 7 | 7 | 7 | 0 | 0 of 3 |
 | uae | 8 | 8 | 8 | 0 | 0 of 1 |
 | uk-fca | 53 | 53 | 53 | 0 | 0 of 26 |
-| uk-fca-credit | 8 | 8 | 8 | 0 | 0 of 26 |
+| uk-fca-credit | 9 | 9 | 9 | 0 | 0 of 26 |
 | us-credit | 4 | 4 | 4 | 0 | 0 of 19 |
 | us-finra | 32 | 32 | 32 | 0 | 0 of 19 |
 | us-sec | 13 | 13 | 13 | 0 | 0 of 19 |

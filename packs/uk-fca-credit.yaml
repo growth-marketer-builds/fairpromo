@@ -110,6 +110,10 @@ rules:
       # The example's items, with the APR marked representative, even when it is not headed "representative example".
       - '^(?=[\s\S]*\btotal\s+(?:amount\s+)?payable\b)(?=[\s\S]*(?:\brepresentative\s+\d+(?:\.\d+)?\s?%\s*APR\b|\b\d+(?:\.\d+)?\s?%\s*APR\s+representative\b))'
     unless:
+      # The representative APR shown only because the ad gives an incentive, speed or ease of approval,
+      # a favourable comparison or says poor credit is welcome (CONC 3.5.7R), with no other rate or cost
+      # figure: that APR does not also need a full example.
+      - '^(?=[\s\S]*(?:\b(?:instant|same[- ]day|fast|quick|rapid|60[- ]second)\s+(?:decisions?|approvals?|payouts?|loans?|cash|money|funding)\b|\bdecision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b|\b(?:bad|poor|low|limited|less\s+than\s+perfect)\s+credit\b|\bwhatever\s+your\s+credit\b|\bcashback\b|\bfree\s+gift\b|\b(?:cheaper|lower|better)\s+than\s+(?:your\s+bank|the\s+banks|other|most|any)\b))(?![\s\S]*(?<!\brepresentative\s{1,3}(?:APR\s*(?:is\s+|of\s+|:\s*)?)?)(?<![\d.,])\d+(?:\.\d+)?\s?%(?!\s*(?:APR\s+)?representative))(?![\s\S]*(?:£\d[\d,.]*\s*(?:a|per|each|/)\s*(?:month|week)|\b(?:fee|charge|interest)\s+(?:of\s+)?£\d|£\d[\d,.]*\s+(?:fee|charge|in\s+interest)))[\s\S]*\brepresentative\b'
       # Only 0% anywhere in the copy, and no fee or charge: CONC 3.5.3R(2A) means no example is needed.
       - '^(?![\s\S]*(?<![\d.,])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s?%)(?![\s\S]*\b(?:fee|charge)s?\b)[\s\S]*\b0\s?%'
     fix: >-
@@ -201,6 +205,7 @@ rules:
     requires:
       - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'
       - '\bAPR\s+(?:of\s+)?\d+(?:\.\d+)?\s?%'
+      - '\bAPR\s*(?:is\s+|:\s*)\d+(?:\.\d+)?\s?%'
       # Said in words, as in a radio script.
       - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?APR\b'
     unless:
@@ -335,18 +340,18 @@ rules:
     check: missing-disclosure
     severity: high
     explanation: >-
-      The FCA gives this as an example of a misleading promotion: suggesting a customer's repayments
-      will be lower, for example by consolidating debts, without also saying that the agreement will
-      run longer or that the total amount payable will be higher, where that is the case.
+      Saying a customer's repayments will be lower, for example by consolidating debts, without also
+      saying that the agreement will run longer or that the total amount payable will be higher, where
+      that is the case, is not balanced. The FCA used to give this as a named example in its guidance;
+      its November 2026 changes to CONC 3 removed that list and rely on the general rule below.
     source:
-      citation: FCA Handbook CONC 3.3.10G
+      citation: FCA Handbook CONC 3.3.1R(1) and (1A)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
-        An example of a practice that is likely to contravene the clear, fair and not misleading rule
-        is suggesting that a customer's repayments will be lower under a proposed agreement without
-        also mentioning (where applicable) that the duration of the agreement will be longer or that the
-        total amount payable will be higher.
+        A firm must ensure that each communication and each financial promotion is clear, fair and not
+        misleading, and is balanced: it must not emphasise any potential benefits of a product or
+        service without also giving a fair and prominent indication of any relevant risks.
     patterns:
       - '\b(?:lower|reduce|cut|shrink|halve|slash)\s+(?:your\s+)?(?:monthly\s+)?(?:repayments?|payments?|outgoings)\b'
       - '\bpay\s+less\s+(?:every|each|a|per)\s+month\b'
@@ -561,7 +566,41 @@ rules:
       - '\bno\s+(?:catch(?:es)?|strings(?:\s+attached)?|small\s+print|fine\s+print|gotchas?|downside)\b'
       - '@family:free-credit'
       - '@family:worry-free'
+      # Added after real set 3: festive and sale loans sold as stress-free.
+      - '\btake\s+the\s+stress\s+out\s+of\b|\b(?:magical|merry|happy|fun),?\s+not\s+stressful\b'
+      - '\bhassle[- ]free\s+(?:[\w-]+\s+)?(?:loans?|credit|borrowing|finance|cash)\b'
+      - '\bwithout\s+(?:fretting|worrying|stressing|thinking)\s+(?:over|about)\s+(?:your\s+|the\s+)?(?:budget|money|bills?|finances|cost|repayments?)\b'
+      - '\bpay\s+(?:it|them|this)\s+(?:off|back)\s+with\s+ease\b|\bgrab\s+what\s+you\s+want\s+now\b'
+      - '\blife\s+doesn(?:''|’)?t\s+wait\s+for\s+payday\b'
     fix: Remove "{match}" and give a fair view of what the customer has to repay.
+
+  - id: uk-fca-credit/borrow-for-spending
+    title: Ties borrowing to festive or sale spending
+    plain: 'Don''t tie borrowing to Christmas or the sales.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      The ASA has repeatedly ruled against loan and credit card ads that link borrowing to Black Friday,
+      the sales or Christmas, because they encourage people to borrow for things they may not need or
+      cannot afford. Credit can still be advertised at that time of year, but not as the way to pay for
+      the season's spending.
+    source:
+      citation: CAP Code rule 1.3
+      url: https://www.asa.org.uk/type/non_broadcast/code_section/01.html
+      checked: '2026-12-06'
+      basis: >-
+        Marketing communications must be prepared with a sense of responsibility to consumers and to
+        society.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|pay\s+later|pay\s+in\s+(?:3|4|three|four)|BNPL|instal?lments?|cash\s+advance)\b'
+      - '@product:credit'
+    patterns:
+      - '\b(?:black\s+friday|cyber\s+monday|boxing\s+day\s+sales?|the\s+sales|christmas|xmas|festive\s+(?:season|spending|shopping)|holiday\s+(?:season|shopping|spending))\b'
+    unless:
+      - '\b(?:not|never|don(?:''|’)?t)\s+(?:borrow|use\s+credit)\s+(?:for|to\s+pay\s+for)\s+(?:christmas|the\s+sales|black\s+friday)\b'
+    fix: >-
+      Take out "{match}" next to the offer of credit, or reword so the ad does not suggest borrowing
+      to pay for the season's shopping.
 
   - id: uk-fca-credit/debt-free-claim
     title: Promises the customer will be debt-free faster, by a date or for good
@@ -574,15 +613,11 @@ rules:
       not accurate. Nor is a promise to clear someone's debts for good: the new loan is still a debt
       they have to repay.
     source:
-      citation: FCA Handbook CONC 3.3.1R(1A)(b) and CONC 3.3.10G
+      citation: FCA Handbook CONC 3.3.1R(1A)(b)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
-        A firm must ensure that each communication and each financial promotion is accurate. An example
-        of a practice that is likely to contravene the clear, fair and not misleading rule is suggesting
-        that a customer's repayments will be lower under a proposed agreement without also mentioning
-        (where applicable) that the duration of the agreement will be longer or that the total amount
-        payable will be higher.
+        A firm must ensure that each communication and each financial promotion is accurate.
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit|finance|lend\w*|consolidat\w*)\b'
       - '@product:credit'

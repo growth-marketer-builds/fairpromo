@@ -427,6 +427,9 @@ rules:
       # "Gold prices have soared over the past 30 years", "Proven long-term growth".
       - '\b(?:prices?|value|it)\s+(?:has|have)\s+(?:soared|risen|climbed|grown|rocketed|surged|doubled|tripled)\b[^.\n]{0,40}?\b(?:over|in|during)\s+the\s+(?:last|past|previous)\s+(?:\d+|\w+)\s+(?:years?|decades?)\b'
       - '\bproven\s+(?:long[- ]term\s+)?(?:growth|returns?|performance|gains)\b|\bhistorically\s+proven\b'
+      # Added after real set 3: "Shares were 70p when I first joined", "now £3.55 so everything times by seven".
+      - '\bshares?\s+(?:were|was)\s+[£$€]?\d+(?:\.\d+)?p?\s+when\s+(?:I|we|you)\b|\b(?:joined|bought|started|got\s+in)\b[^.\n]{0,40}\bprice\s+was\s+[£$€]?\d+(?:\.\d+)?p?\b'
+      - '\b(?:everything|it(?:''|’)?s|your\s+money|that(?:''|’)?s|you(?:''|’)?ve)\s+(?:times(?:ed)?|multiplied)\s+(?:by\s+)?(?:two|three|four|five|six|seven|eight|nine|ten|\d+)\b'
       - '@family:gains-anecdote'
       - '@family:short-period'
     requires:

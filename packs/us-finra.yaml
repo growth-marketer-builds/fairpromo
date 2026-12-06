@@ -178,6 +178,36 @@ rules:
       Cut "{match}", or back it with the name of the ranking body, the date, the category and how
       many firms or products were compared, next to the claim.
 
+  - id: us-finra/free-claims
+    title: Says trading or the account is free without saying which costs still apply
+    plain: 'Say which costs still apply when you say "free".'
+    check: missing-disclosure
+    severity: medium
+    explanation: >-
+      FINRA has fined firms over posts that called trading "free" or said there were "no fees" when
+      margin interest, transfer, regulatory or other fees still applied, or when the firm was paid for
+      customer orders. A "free" claim must be fair and balanced, so the costs that remain belong next to
+      it.
+    source:
+      citation: FINRA Rule 2210(d)(1)(A)
+      url: https://www.finra.org/rules-guidance/rulebooks/finra-rules/2210
+      checked: '2026-12-06'
+      basis: >-
+        All member communications must be based on principles of fair dealing and good faith, must be
+        fair and balanced, and must provide a sound basis for evaluating the facts in regard to any
+        particular security or type of security, industry, or service. No member may omit any material
+        fact or qualification if the omission, in light of the context of the material presented, would
+        cause the communications to be misleading.
+    patterns:
+      - '\b(?:100%|totally|completely|absolutely|entirely)\s+free\b'
+      - '\b(?:trade|trading|invest|investing|buy\s+and\s+sell)\s+(?:stocks?\s+|crypto\s+|ETFs?\s+)?(?:for\s+)?free\b|\b(?:free|commission[- ]free|fee[- ]free)\s+(?:trading|trades|investing)\b'
+      - '(?:^|[.!?]\s+|\n)\s*(?:with\s+)?(?:no|zero)\s+fees\b'
+    unless:
+      - '\b(?:other|some|regulatory|transfer|margin|exchange|account|wire)\s+fees?\s+(?:may\s+)?(?:apply|still\s+apply)\b|\bsee\s+(?:our\s+)?(?:fee\s+schedule|pricing\s+page)\b|\bpayment\s+for\s+order\s+flow\b'
+    fix: >-
+      Next to "{match}", say which fees or costs still apply, such as margin interest, transfer or
+      regulatory fees, or link to the fee schedule.
+
   - id: us-finra/tax-free-claims
     title: Tax-free claim without saying which taxes
     plain: 'Say which taxes it is free of.'

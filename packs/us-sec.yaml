@@ -363,6 +363,10 @@ rules:
       - '\b(?:rated|ranked|named|voted|awarded)\s+(?:as\s+)?(?:the\s+)?(?:#\s?1|no\.\s?1|number\s+one|top(?:[- ]\d+)?|best|(?:five|5|four|4)[- ]stars?|a\s+top)\b'
       - '\b(?:five|5|four|4)[- ]star\s+(?:rated|rating|adviser|advisor|firm|fund)\b'
       - '\btop[- ]rated\s+(?:financial\s+)?(?:advis[eo]rs?|firm|wealth\s+manager|planner)\b'
+      # Added after real set 3: "Top 12 Financial Advisor", "Barron's Top Advisor", "Future 50 Award".
+      - '\btop\s+\d+\s+(?:[\w''’-]+\s+){0,3}?(?:advis[eo]rs?|planners?|wealth\s+managers?|RIAs?|firms?)\b'
+      - '\b(?:Barron(?:''|’)?s|Forbes|Financial\s+Times|Investopedia|Citywire|InvestmentNews|Investment\s+News|CNBC|Five\s+Star\s+Professional)\s+(?:top|best|#\s?1)\b'
+      - '\b(?:future|top)\s+\d+\s+awards?\b|\bimpact\s+awards?\b'
       - '\bbest\s+(?:financial\s+|wealth\s+|investment\s+)?(?:advis[eo]rs?|planners?|wealth\s+managers?)\s+(?:in|of)\b'
       - '\b(?:gave|given|giving|awarded|earned|earns|holds?|has|won|got|carries|carrying|boasts?)\s+(?:[\w-]+\s+){0,3}?(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b(?!\s+(?:for\s+)?(?:customer\s+)?(?:service|support|reviews?|on\s+(?:Trustpilot|the\s+App\s+Store|Google)))|\b(?:five|5|four|4)[- ]star\s+(?:rated\s+)?(?:fund|rating|Morningstar|portfolio|ETF)\b|\b(?:Morningstar|Lipper|Citywire|FE\s+fundinfo|Square\s+Mile|Zacks)\s+(?:rated|rating|gave|awarded|stars?|medal(?:ist)?|Gold|Silver|Bronze)\b(?:\s+(?:it|us|the\s+fund|our\s+fund))?(?:\s+(?:a\s+)?(?:five|5|four|4|top)[- ]stars?\b)?'
       - '\baward[- ]winning\b|\bmulti[- ]award\b|\b(?:won|winner\s+of|scooped|took\s+home|picked\s+up|bagged)\s+(?:the\s+|an?\s+)?(?:\w+\s+){0,4}?awards?\b|\bawards?[- ]winners?\b|\b(?:Fund|Manager|Platform|Broker|Adviser|Advisor|Provider|Exchange|App)\s+of\s+the\s+Year\b'
