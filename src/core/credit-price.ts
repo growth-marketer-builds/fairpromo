@@ -14,34 +14,40 @@ const PRICE = /(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:(?:a|per|each|every|\/)\s*
 /** What an everyday price is for. A price in a sentence like this is not a cost of credit. */
 const EVERYDAY = new RegExp(
   String.raw`\b(?:cover(?:s|ed)?|insurance|insured|protection|membership|members|subscri\w*|salary|broadband|gym|streaming|rent|` +
-    String.raw`savers?|saving\w*|ISAs?|pensions?|bills?|tariff|(?:gas\s+and\s+)?electricity|energy\s+(?:bills?|tariffs?|supplier)|(?:gas|water|energy)\s+bills?|SIM|mobile|phone\s+plans?|licen[cs]e|` +
+    String.raw`savers?|saving\w*|ISAs?|pensions?|bills?|tariff|(?:gas\s+and\s+)?electricity|energy\s+(?:bills?|tariffs?|supplier)|(?:gas|water|energy)\s+bills?|SIMs?|mobile|phone\s+plans?|licen[cs]e|TV|fibre|fiber|data|contracts?|line\s+rental|airtime|energy(?![- ]efficien)|direct\s+debit|rooms?|lenses|flowers|titles|ink|` +
     String.raw`donat\w*|give|sponsor\w*|fitness|classes|club|meal\s+kits?|budget\w*|magazines?|newsletters?|apps?|rescue|breakdown|lounge|` +
     String.raw`(?:current|bank|packaged|premium|premier|savings)\s+accounts?|premium\s+(?:is|plan|tier)|accounts?\s+(?:costs?|fees?)|` +
     String.raw`help\s+to\s+save|put\s+(?:in|away)|pay\s+in(?=\s+(?:£|GBP|up\s+to|just|only|as\s+little|from|regular|monthly|each|whatever))|save(?=\s+(?:just\s+|only\s+|up\s+to\s+)?(?:£|GBP|\d)))\b`,
   'i',
 );
 
-/** Words that sell borrowing wherever they sit in the copy. */
-const SELLS_CREDIT = [
-  /\bPCP\b|\b(?:on|with|by|via)\s+HP\b|\bHP\s+(?:finance|agreement|deal|terms|available|from|over|or\s+PCP)\b/,
-  /\b(?:personal\s+contract\s+purchase|hire\s+purchase|(?:on|interest[- ]free|0\s?%)\s+credit)\b/i,
-  /\b(?:APR|representative\s+example|credit\s+(?:provided|agreement|broker|facility|is\s+subject|subject)|subject\s+to\s+status|buy\s+now,?\s+pay\s+later|BNPL|pay\s+in\s+(?:3|4|three|four)\b|pay\s+later|pay\s+nothing\s+(?:today|now|until|for)|catalogue\s+(?:account|credit)|instal?lments?|customer\s+deposit)\b/i,
-  /\b(?:(?:on|with|car|vehicle|motor|retail|interest[- ]free|easy|flexible|instant)\s+finance|0\s?%\s+(?:APR\s+)?finance|finance\s+(?:available|options?|deals?|plans?|offers?|(?:is\s+)?subject|provided|agreement|example))\b/i,
-  // A lender's name: "Vauxhall Finance", "Marlow Credit". Not a credit union or a benefit.
-  /\b(?!(?:Universal|Pension|Tax|Working|Child|Bill|Account|Energy)\b)[A-Z][\w&'’-]+\s+(?:Finance|Credit)\b(?!\s+(?:Union|Tracker|News|Score|Report|Check|Rating|File|accepted))/,
+/**
+ * Clear borrowing: enough on its own to call a price in the same sentence (or a lone price under it) a cost
+ * of credit. Everything vaguer only hands the price back for a person to read.
+ */
+const CLEAR_CREDIT = [
+  /\bPCP\b|\b(?:on|via)\s+HP\b(?!\s+[A-Z])|\bHP\s+(?:finance|agreement|deal|terms|available|from|over|or\s+PCP)\b/,
+  /\b(?:personal\s+contract\s+purchase|hire\s+purchase|(?:on|interest[- ]free|0\s?%|instant|store|easy|flexible|shopping)\s+credit|credit\s+(?:provided|agreement|broker|facility|accounts?|limits?|line))\b/i,
+  /\b(?:APR|representative\s+(?:example|APR)|buy\s+now,?\s+pay\s+later|BNPL|pay\s+in\s+(?:3|4|three|four)\b|pay\s+later|pay\s+nothing\s+(?:today|now|until|for)|catalogue\s+(?:accounts?|credit)|customer\s+deposit)\b/i,
+  /\b(?:(?:on|with|car|vehicle|motor|retail|interest[- ]free|easy|flexible|instant)\s+finance|0\s?%\s+(?:APR\s+)?finance|(?:finance|credit)\s+(?:is\s+)?subject\s+to\s+status|finance\s+(?:available|options?|deals?|plans?|offers?|from|over|provided|agreement|example))\b/i,
+  /\b(?:loans?|borrow(?:ing)?\s+(?:£|up\s+to|from|between|any)|lend(?:er|ers|ing)|repayments?\s+(?:of|from)\s+£)\b/i,
+  // A lender named as the lender: "with Vauxhall Finance", "credit provided by Marlow Credit Ltd".
+  /\b(?:with|by|from|through)\s+(?!(?:Universal|Pension|Tax|Working|Child|Student|Free|Your|Personal)\b)[A-Z][\w&'’-]+\s+(?:Finance|Credit)\b(?!\s+(?:Union|Tracker|News|Score|Report|Check|Rating|File|Monitoring|Expert|Builder|Health|Alerts?|accepted))/,
 ];
 
-/** Borrowing words that count only in the price's own sentence, or just before a price that stands alone. */
-const NEAR_CREDIT =
-  /\b(?:loans?|borrow\w*|lend\w*|repay\w*|financ(?:e|ed|ing)|credit\s+cards?|spread(?:ing)?\s+the\s+cost|monthly\s+(?:re)?payments?\s+of|pay\s+monthly\s+(?:for|on|with))\b/i;
+/** Vaguer borrowing words: a price beside them is handed back, never flagged on their word alone. */
+const SOME_CREDIT = [
+  /\b(?:loans?|borrow\w*|lend\w*|repay\w*|financ(?:e|ed|ing)|credit\s+cards?|instal?lments?|subject\s+to\s+status|spread(?:ing)?\s+(?:the\s+cost|(?:your\s+)?payments?)|monthly\s+(?:re)?payments?\s+of|pay\s+monthly\s+(?:for|on|with))\b/i,
+  /\b(?:(?:with|by)\s+HP|[A-Z][\w&'’-]+\s+(?:Finance|Credit))\b/,
+];
 
-/** A borrowing word after these is not borrowing on offer: "we also offer loans", "behind on repayments". */
+/** A borrowing word after these is not borrowing on offer: "we also offer loans", "behind on repayments", "pay by credit card". */
 const NOT_OFFERED =
-  /\b(?:(?:also|behind\s+on|struggling\s+with|track(?:ing)?|covers?|not\s+(?:a|available)|if\s+you\s+(?:only\s+)?have)(?:\s+[\w,'’]+){0,5}|no)\s+$/i;
+  /\b(?:(?:pay\s+(?:by|with)|also|behind\s+on|struggling\s+with|track(?:ing)?|covers?|not\s+(?:a|available)|if\s+you\s+(?:only\s+)?have)(?:\s+[\w,'’]+){0,5}|no)\s+$/i;
 
 // In the price's own sentence "also" is the offer itself: "Now also available on finance from £99 a month".
 const NOT_OFFERED_OWN =
-  /\b(?:(?:behind\s+on|struggling\s+with|track(?:ing)?|covers?|not\s+(?:a|available)|if\s+you\s+(?:only\s+)?have)(?:\s+[\w,'’]+){0,5}|no)\s+$/i;
+  /\b(?:(?:pay\s+(?:by|with)|behind\s+on|struggling\s+with|track(?:ing)?|covers?|not\s+(?:a|available)|if\s+you\s+(?:only\s+)?have)(?:\s+[\w,'’]+){0,5}|no)\s+$/i;
 
 const offered = (re: RegExp, s: string, own = false) => {
   const g = new RegExp(re.source, re.flags.includes('g') ? re.flags : re.flags + 'g');
@@ -96,10 +102,9 @@ export interface PriceVerdict {
 export function creditPrice(lines: string[]): PriceVerdict {
   const all = sentencesOf(lines);
   const copy = lines.join('\n');
-  const sells = (t: string) => SELLS_CREDIT.some((re) => offered(re, t));
-  const near = (t: string) => offered(NEAR_CREDIT, t);
-  const copySells = sells(copy);
-  const copyNear = near(copy);
+  const clear = (t: string, own = false) => CLEAR_CREDIT.some((re) => offered(re, t, own));
+  const some = (t: string, own = false) => clear(t, own) || SOME_CREDIT.some((re) => offered(re, t, own));
+  const copySome = some(copy);
   const verdict: PriceVerdict = { credit: null, unsure: [] };
   for (let i = 0; i < all.length; i++) {
     const s = all[i]!;
@@ -111,25 +116,18 @@ export function creditPrice(lines: string[]): PriceVerdict {
     const alone = standsAlone(s.text);
     const prev = all[i - 1]?.text ?? '';
     const next = all[i + 1]?.text ?? '';
-    const everydayOwn = EVERYDAY.test(s.text);
-    const strongOwn = SELLS_CREDIT.some((re) => offered(re, s.text, true));
-    const weakOwn = offered(NEAR_CREDIT, s.text, true);
-    const creditBefore = sells(prev) || near(prev);
+    const everyOwn = EVERYDAY.test(s.text);
+    const everyPrev = EVERYDAY.test(prev);
+    const everyNext = alone && EVERYDAY.test(next);
     let answer: 'credit' | 'unsure' | 'bill';
-    // The price's own sentence decides first: "Car finance from £159 a month" is credit whatever follows.
-    if (strongOwn) answer = 'credit';
-    else if (weakOwn) answer = !everydayOwn || copySells || creditBefore ? 'credit' : 'unsure';
-    else if (everydayOwn) answer = copySells || creditBefore ? 'unsure' : 'bill';
-    else if (alone) {
-      // A price on its own is labelled by the line above it: "Pet insurance / £8 a month", "Car finance / From £199 a month".
-      if (creditBefore) answer = EVERYDAY.test(prev) ? 'unsure' : 'credit';
-      else if (EVERYDAY.test(prev)) answer = copySells ? 'unsure' : 'bill';
-      else if (EVERYDAY.test(next)) answer = copySells || sells(next) || near(next) ? 'unsure' : 'bill';
-      else if (sells(next) || copySells) answer = 'credit';
-      else answer = copyNear ? 'unsure' : 'bill';
-    } else if (creditBefore && EVERYDAY.test(prev)) answer = 'unsure';
-    else if (creditBefore || sells(next) || copySells) answer = 'credit';
-    else answer = copyNear ? 'unsure' : 'bill';
+    // Flag only on clear borrowing in the price's own sentence, in the sentence just before it, or for a lone
+    // price in the line under it, with nothing about a bill or cover beside it. Anything less is handed back.
+    if (clear(s.text, true)) answer = everyOwn ? 'unsure' : 'credit';
+    else if (clear(prev) && !everyOwn) answer = everyPrev || everyNext ? 'unsure' : 'credit';
+    else if (clear(next) && !everyOwn && !(alone && everyPrev)) answer = EVERYDAY.test(next) ? 'unsure' : 'credit';
+    else if (some(s.text, true) || some(prev) || (alone && some(next))) answer = 'unsure';
+    else if (everyOwn || everyPrev || everyNext) answer = copySome ? 'unsure' : 'bill';
+    else answer = copySome ? 'unsure' : 'bill';
     if (answer === 'credit' && !verdict.credit) verdict.credit = hit;
     if (answer === 'unsure') verdict.unsure.push(hit);
   }

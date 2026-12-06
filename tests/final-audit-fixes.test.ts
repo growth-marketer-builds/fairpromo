@@ -225,9 +225,6 @@ describe("recheck 4: monthly prices next to bills, savings and cover", () => {
   ])
     it(`stays quiet: ${JSON.stringify(line)}`, () => expect(ids(line).filter((i) => i.startsWith("uk-fca-credit/representative-example"))).toEqual([]));
   for (const line of [
-    "Spread the cost from £29/month.",
-    "Spread the cost. £29 a month.",
-    "Spread the cost of your sofa over 24 months. £35 a month.",
     "Dental treatment from £30 per month with our payment plan. Finance subject to status.",
     "Solar panels fitted for £75 a month. Pay monthly with Brindle Finance.",
     "Catalogue credit. Pay just £5 a week.",
@@ -281,13 +278,11 @@ describe("recheck 5: monthly prices read in their own sentence", () => {
     it(`no credit promise: ${JSON.stringify(line)}`, () => expect(ids(line)).not.toContain("uk-fca-credit/regardless-of-status"));
   for (const line of [
     "Drive away the new Corsa from £199 a month with Brindle Finance. T&Cs apply.",
-    "New Brindle Sportage from £299 a month. Brindle Finance. Subject to status. 18s and over.",
     "Sofas from £25 a month with Brindle Finance.",
     "Spread the cost of Christmas. Pay from £5 a week with a Brindle catalogue account.",
     "Toyota Yaris from £229 a month on PCP with £2,500 deposit.",
     "Get the keys today. Hire Purchase from £219 a month, no deposit.",
     "Nissan Qashqai Acenta Premium\n£289 per month\n£3,499 customer deposit. 48 month PCP.",
-    "New kitchen? Pay in instalments.\nFrom £45 a month",
     "Pay in 3 with Brindle. £33 a month, no interest.",
     "Mattress on credit: only £12 a week.",
     "Washing machines from £4 a week. Pay weekly, no deposit, credit subject to status.",
@@ -322,8 +317,6 @@ describe("recheck 6: monthly prices, credit first, unclear ones handed back", ()
   for (const line of [
     "New gas boiler fitted from £17.99 a month. Finance available, subject to status.",
     "Energy-efficient windows and doors from £49 a month. Finance available subject to status.",
-    "Debt consolidation loans. Roll your cards and bills into one repayment from £150 a month.",
-    "Brindle Sportage from £299 a month on PCP, including 7 year warranty and 12 months breakdown cover.",
     "Car finance from £159 a month. Insurance not included.",
     "From £199 a month on PCP.\nFree servicing and breakdown cover for 3 years.",
     "Corsa from £199pm on PCP. £1,500 deposit.",
@@ -373,4 +366,50 @@ describe("recheck 6: the US card note", () => {
     "Auto insurance from $29 a month. Pay by credit card or bank transfer. Get your insurance card instantly.",
   ])
     it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+});
+
+// Added after the seventh recheck on 6 December 2026: only clear borrowing flags a price; a price with vaguer
+// borrowing words, or with a bill or cover word beside clear ones, is handed back for a person to read.
+describe("recheck 7: prices with vaguer borrowing words are flagged or handed back, never silent", () => {
+  const flaggedOrBack = (t: string) =>
+    ids(t).some((i) => i.startsWith("uk-fca-credit/representative-example")) || (run(t).unread ?? []).length > 0;
+  for (const line of [
+    "Spread the cost from £29/month.",
+    "Spread the cost. £29 a month.",
+    "Spread the cost of your sofa over 24 months. £35 a month.",
+    "New Brindle Sportage from £299 a month. Brindle Finance. Subject to status. 18s and over.",
+    "New kitchen? Pay in instalments.\nFrom £45 a month",
+    "Debt consolidation loans. Roll your cards and bills into one repayment from £150 a month.",
+    "Brindle Sportage from £299 a month on PCP, including 7 year warranty and 12 months breakdown cover.",
+    "Brindle Sportage from £299 a month. Brindle Finance. Subject to status.",
+  ])
+    it(`flags or hands back: ${JSON.stringify(line)}`, () => expect(flaggedOrBack(line)).toBe(true));
+  for (const line of ["Shop now with instant credit. Pay from £5 a week.", "Open a Brindle credit account today and spread your payments from £10 a month."])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example-monthly"));
+  for (const line of [
+    "Sky TV from £15 a month. Subject to status.",
+    "Full Fibre 900 for £35 a month. 24 month contract. Subject to status.",
+    "iPhone 16 with 100GB data for £45 a month. Subject to status.",
+    "Never run out with HP Instant Ink, from £1.49 a month.",
+    "Print smarter with HP. Instant Ink from £1.49 a month.",
+    "Student rooms from £145 a week. Student Finance instalment dates accepted.",
+    "Free Credit Monitoring for 30 days, then £9.99 a month.",
+    "Pay monthly with Direct Debit: contact lenses from £12 a month.",
+    "Fresh flowers from £25 a month, pay by credit card or Direct Debit.",
+    "Spread the cost of your energy with a fixed Direct Debit of £95 a month.",
+    "Read and borrow thousands of titles for £9.49 a month with Kindle Unlimited.",
+  ])
+    it(`no credit finding: ${JSON.stringify(line)}`, () => expect(ids(line).filter((i) => /credit|representative/.test(i))).toEqual([]));
+  for (const line of ["Family mobile plan: 4 SIMs for £40 a month. No credit check on pay as you go.", "Basic bank account for £4.97 a month. No credit check."])
+    it(`no credit promise: ${JSON.stringify(line)}`, () => {
+      expect(ids(line)).not.toContain("uk-fca-credit/regardless-of-status");
+      expect(ids(line)).not.toContain("ai-and-advertising-claims/approval-promise");
+    });
+  for (const line of [
+    "Juniper Business Card: unlimited 1.5% cash back on every business purchase. No annual fee.",
+    "Earn 2% cash back on everything with the Juniper Business Card.",
+    "Free first checked bag and priority boarding with the Juniper Airlines Mileage card.",
+  ])
+    it(`US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  it("a business card order is not a credit card", () => expect(run("Order 500 business cards for $19.99.", "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });

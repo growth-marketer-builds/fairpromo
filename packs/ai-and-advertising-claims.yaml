@@ -247,6 +247,8 @@ rules:
         unlawful (FTC Act section 5). Marketing communications must not materially mislead or be
         likely to do so (CAP Code rule 3.1). Marketing communications must not mislead consumers by
         exaggerating the capability or performance of a product (CAP Code rule 3.11).
+    # A weekly or monthly price on its own sets this off only when it is clearly a cost of credit (credit-price.ts).
+    priceGate: price-trigger
     kind: requires
     when:
       - '@family:credit-cost-cue'

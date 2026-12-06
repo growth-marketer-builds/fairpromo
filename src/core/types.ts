@@ -134,7 +134,7 @@ export interface Rule {
   /** If the rule fires (via `when`) the document must contain one of these. */
   requires?: string[];
   /** Requires rules only: `credit-price` finds the trigger with creditPrice() (a weekly or monthly price that is a cost of credit) instead of `when`. */
-  priceGate?: 'credit-price';
+  priceGate?: 'credit-price' | 'price-trigger';
   /** Leave this rule out when any of these rules also found something, because fixing that one covers this. */
   skipIfFound?: string[];
   /**
