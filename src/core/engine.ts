@@ -921,6 +921,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     !list || gates?.some((g) => gateOpen.has(g)) || anyMatch(list, text);
 
   // Copy about an everyday thing that names no product and says nothing about money promises nothing about money.
+  const unsurePrices = new Set<number>();
   const moneyless = !settings.products?.length && !detectProducts(text).length && !MONEY_WORDS.test(text) && plainSubject(text);
 
   for (const pack of packs) {
@@ -974,9 +975,12 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         if (!live.length) continue;
         if (rule.priceGate === 'credit-price') {
           // A weekly or monthly price is read sentence by sentence: see credit-price.ts.
-          const hit = creditPrice(lines);
-          if (hit && !anyMatch(rule.requires, text) && !anyMatch(rule.unless, text))
-            findings.push({ ...finding(rule, hit.line, hit.start, hit.end, hit.match), missing: true });
+          const { credit: hit, unsure } = creditPrice(lines);
+          if (!anyMatch(rule.requires, text) && !anyMatch(rule.unless, text)) {
+            if (hit) findings.push({ ...finding(rule, hit.line, hit.start, hit.end, hit.match), missing: true });
+            // A price the copy leaves unclear (a bill in copy that also sells credit) is handed back, not guessed.
+            for (const u of unsure) unsurePrices.add(u.line);
+          }
           continue;
         }
         if (rule.when && !rule.gates?.when?.some((g) => gateOpen.has(g)) && !live.some((l) => rule.when!.some((p) => liveMatch(p, l)))) continue;
@@ -1141,8 +1145,12 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     const q = squash(l);
     return q.length >= 12 && asked.some((t) => t === q || t.includes(q));
   };
+  for (const i of [...unsurePrices].sort((a, b) => a - b))
+    if (!findings.some((f) => f.line === i && f.severity !== 'low'))
+      unread.push({ line: i, text: (originalLines.length === lines.length ? originalLines[i]! : lines[i]!).trim() });
   if (english !== 'none' && !ownRisk(text) && !LINE_WARNS.test(text)) {
     for (let i = 0; i < lines.length && unread.length < 5; i++) {
+      if (unsurePrices.has(i)) continue;
       const l = lines[i]!;
       if (isAsked(l)) continue;
       if (plainLine(l) || (ABOUT_THE_FIRM.test(l) && !RETURN_WORD.test(l) && !NAMES_A_HOLDER.test(l))) continue;
@@ -1174,9 +1182,9 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   const CARD_NOT_SOLD_BEFORE =
     /\b(?:no|without|any|all\s+major|major|skip\s+the|no\s+need\s+for(?:\s+a)?|(?:don['’]t|do\s+not|never)\s+need(?:\s+a|\s+your)?|(?:be\s+)?asked\s+for(?:\s+a|\s+your)?|ask\s+for(?:\s+a|\s+your)?|with(?:\s+a|\s+your)?|by|using(?:\s+a|\s+your)?|use(?:\s+a|\s+your)?|accept\w*|take|takes|link(?:\s+a|\s+your)?|pay\s+(?:off|down)(?:\s+a|\s+your|\s+all\s+your)?|consolidate(?:\s+your|\s+all\s+your)?|refinance(?:\s+your)?|add(?:\s+a|\s+your)?|borrowed\s+on(?:\s+a|\s+your)?|debit(?:\s+card)?\s+or)\s+$/i;
   // Cards that are not credit: only for a bare "card".
-  const NOT_CREDIT_CARD = /\b(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|store\s+gift|ATM|cash|bank)\s+$/i;
+  const NOT_CREDIT_CARD = /\b(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|store\s+gift|ATM|cash|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+$/i;
   // A card in a list of things to link or pay with: "link your bank accounts and credit cards".
-  const CLAUSE_NOT_SOLD = /\b(?:link|connect|sync|track|import|accept\w*|pay(?:ing)?\s+(?:with|by)|add)\b[^.!?;:]{0,50}$/i;
+  const CLAUSE_NOT_SOLD = /\b(?:link|connect|sync|track|import|accept\w*|pay(?:ing)?\s+(?:with|by)|add\s+(?:a|your|any)\s+(?:new\s+)?(?=(?:credit\s+|debit\s+)?cards?\b))\b[^.!?;:]{0,50}$/i;
   const NOT_CREDIT_AFTER = /^\s*(?:debit|prepaid|gift)\b/i;
   const CARD_NOT_SOLD_AFTER =
     /^\s*(?:(?:are|is)\s+not\s+accepted|aren['’]t\s+accepted|not\s+(?:needed|required|necessary)|needed|required|necessary|optional|free\b|details|number|accepted|payments?|debt|bills?|interest|balances?|into\s+one|on\s+file|(?:is|will|won['’]t)\s+(?:never\s+|not\s+)?(?:be\s+)?charged|or\s+(?:a\s+)?(?:debit|bank))/i;
@@ -1192,8 +1200,9 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     /\bannual\s+fee\b/i,
     /\bcash\s*back\b|\bcash\s+rewards?\b|\b\d+(?:\.\d+)?\s?%\s+back\b/i,
     /\bbonus\s+(?:points|miles)\b|\b\d+x\s+(?:points|miles|on)\b|\bearn\s+\d+x\b/i,
-    /\bstatement\s+credits?\b|\bcardmembers?\b|\brates\s+and\s+fees\b|\bcredit\s+limits?\b/i,
+    /\bstatement\s+credits?\b|\bcardmembers?\b|\brates\s+and\s+fees\b|\bcredit\s+limits?\b|\bsubject\s+to\s+credit\s+approval\b|\bauthori[sz]ed\s+users?\b|\bcredit\s+line\b/i,
     /\bsecured\s+(?:card|Visa|Mastercard)\b|\bbuild\s+(?:your\s+)?credit\b/i,
+    /\bspend\s+\$[\d,]+\s+(?:in|within)\s+(?:the\s+)?first\b/i,
   ];
   const cardAd =
     // Any credit card mention that is not a no, a way to pay or a debt being paid off.
@@ -1212,10 +1221,10 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     sentences.some(
       (s) =>
         /\b(?:apply|get|open|introducing|meet|sign\s+up\s+for)\b[^.!?\n]{0,60}(?:\b(?:Visa|Mastercard|Amex|American\s+Express)\b|\b[Cc]ards?\b)/i.test(s) &&
-        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|cash|bank)\s+cards?)\b/i.test(s),
+        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|cash|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+cards?)\b/i.test(s),
     ) ||
     // Things only a credit card offers, with no card named: "Earn 5x on flights. $695 annual fee. See rates and fees."
-    (CARD_FEATURES.filter((f) => f.test(text)).length >= 2 && CARD_FEATURES.slice(3).some((f) => f.test(text))) ||
+    (!/\bloans?\b/i.test(text) && CARD_FEATURES.filter((f) => f.test(text)).length >= 2 && CARD_FEATURES.slice(3).some((f) => f.test(text))) ||
     // A card and an APR or a card perk in copy that does not sell a loan.
     (!LOAN_AD.test(text) &&
       (/\bAPR\b/.test(text) || CARD_FEATURES.some((f) => f.test(text))) &&

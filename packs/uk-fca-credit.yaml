@@ -59,7 +59,7 @@ rules:
       - '@family:approval-promise'
     unless:
       # "No credit check" on a gym, a SIM or a tenancy with no borrowing on the line is not about credit.
-      - '^(?![^\n]*\b(?:loans?|borrow\w*|financ\w*|lend\w*|APR|instal\w*|pay\s+later|cards?)\b)[^\n]*\b(?:membership|gym|SIM|broadband|no\s+contract|joining\s+fee|tariff|phone\s+plans?|rent\w*|tenancy|streaming|subscriptions?)\b'
+      - '^(?![^\n]*\b(?:loans?|borrow\w*|financ\w*|lend\w*|APR|instal\w*|pay\s+later|cards?)\b)[^\n]*\b(?:membership|gym|SIM|broadband|no\s+contract|joining\s+fee|tariff|phone\s+plans?|rent\w*|tenancy|lets?|letting|landlords?|streaming|subscriptions?|salary\s+sacrifice)\b'
       # A soft search that does not affect the credit score is a true feature, not a promise of credit.
       - '\b(?:won(?:''|’)?t|will\s+not|doesn(?:''|’)?t|does\s+not)\s+(?:affect|harm|impact)\s+your\s+credit\s+(?:score|rating|file|record)\b(?![\s\S]*\bguaranteed\b)'
       - '\bnot\s+(?:guaranteed|pre[- ]?approved)\b'
@@ -105,7 +105,7 @@ rules:
       - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'
       - '\b(?:loans?|finance|credit|cards?|borrow\w*|overdrafts?)\s+(?:from|at)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
-      - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'
+      - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest(?![- ]free))\b'
       - '\b(?:rates?|APR)\s+(?:from|of|at|as\s+low\s+as)\s+(?:(?:one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety)(?:[- ](?:one|two|three|four|five|six|seven|eight|nine))?)\s+point\s+\w+'
       - '\b(?:borrow|get)\b[^.\n]{0,80}?\b(?:re)?pay\s+(?:back\s+)?(?:just\s+|only\s+)?(?:£\d|(?:one|two|three|four|five|six|seven|eight|nine|a)\s+hundred\b|\w+\s+pounds\b)'
     requires:
@@ -154,7 +154,7 @@ rules:
     # which prices it looks at.
     priceGate: credit-price
     when:
-      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b'
+      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:(?:a|per|each|every|/)\s*(?:month|week|mo|wk|mth)|p/?m|p/?w)\b'
     requires:
       - '\brepresentative\s+example\b'
       # The example's items, with the APR marked representative, even when it is not headed "representative example".

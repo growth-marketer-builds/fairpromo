@@ -315,3 +315,62 @@ describe("recheck 5: the US card note on named cards and perks", () => {
   ])
     it(`stays quiet: ${JSON.stringify(line)}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });
+
+// Added after the sixth recheck on 6 December 2026: three answers for a price, and the price's own words first.
+describe("recheck 6: monthly prices, credit first, unclear ones handed back", () => {
+  const creditIds = (t: string) => ids(t).filter((i) => i.startsWith("uk-fca-credit/"));
+  for (const line of [
+    "New gas boiler fitted from £17.99 a month. Finance available, subject to status.",
+    "Energy-efficient windows and doors from £49 a month. Finance available subject to status.",
+    "Debt consolidation loans. Roll your cards and bills into one repayment from £150 a month.",
+    "Brindle Sportage from £299 a month on PCP, including 7 year warranty and 12 months breakdown cover.",
+    "Car finance from £159 a month. Insurance not included.",
+    "From £199 a month on PCP.\nFree servicing and breakdown cover for 3 years.",
+    "Corsa from £199pm on PCP. £1,500 deposit.",
+    "New Corsa from £199 p/m with Brindle Finance.",
+    "Need a loan? Our customers typically pay £120 a month.",
+    "Now also available on finance from £99 a month. Visit your local Brindle Kitchens showroom.",
+  ])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(creditIds(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
+  for (const line of [
+    "Nursery places from £65 a week. Tax-Free Childcare and Universal Credit accepted.",
+    "Bus travel for £10 a week if you claim Universal Credit. Apply for your pass online.",
+    "Over 50s funeral plan from £20 a month. Brindle Financial Services Ltd is authorised and regulated by the Financial Conduct Authority.",
+    "Brindle Credit Score. Free for 30 days, then £14.99 a month.",
+    "HP Instant Ink plans from £1.49 a month. Never run out of ink again.",
+    "HP Pavilion laptops in stock now. Add Microsoft 365 for £5.99 a month.",
+    "Student account with a £1,500 interest-free overdraft. Add phone insurance for £7 a month.",
+  ])
+    it(`no credit finding: ${JSON.stringify(line)}`, () => expect(creditIds(line).filter((i) => i.startsWith("uk-fca-credit/representative-example"))).toEqual([]));
+  for (const line of [
+    "Gym membership £24.99 a month. No contract, no joining fee, no credit check.",
+    "SIM only deals from £8 a month. No credit check, no contract.",
+    "Rent this 2 bed flat for £950 per month. Deposit £1,095. No credit check required for guarantor lets.",
+    "Company cars through salary sacrifice from £299 a month. No deposit, no credit check.",
+  ])
+    it(`no credit promise: ${JSON.stringify(line)}`, () => {
+      expect(ids(line)).not.toContain("uk-fca-credit/regardless-of-status");
+      expect(ids(line)).not.toContain("ai-and-advertising-claims/approval-promise");
+    });
+  it("hands back a gym price in copy that also sells credit", () => {
+    const r = run("Join Brindle Fitness today and pay nothing until January. Then just £19.99 a month.");
+    expect(r.findings.map((f) => f.ruleId)).not.toContain("uk-fca-credit/representative-example-monthly");
+    expect((r.unread ?? []).length).toBeGreaterThan(0);
+  });
+});
+
+describe("recheck 6: the US card note", () => {
+  for (const line of [
+    "Add an authorized user to your new Juniper credit card and earn 5,000 bonus points.",
+    "Juniper Store Card: save 5% every day at Juniper. Apply at checkout. Subject to credit approval.",
+    "Earn 75,000 bonus miles when you spend $4,000 in the first 3 months. $95 annual fee.",
+    "Students: start building credit with the Juniper Student Visa. Earn 1% cash back on all purchases.",
+  ])
+    it(`speaks up: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  for (const line of [
+    "Juniper HSA: pay for care with your HSA card. No annual fee and no minimum balance.",
+    "Juniper Credit Builder Loan: build credit while you save. No annual fee, no hard pull.",
+    "Auto insurance from $29 a month. Pay by credit card or bank transfer. Get your insurance card instantly.",
+  ])
+    it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+});
