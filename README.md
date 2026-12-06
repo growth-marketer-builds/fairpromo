@@ -16,8 +16,6 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 
 **[Try the live demo](https://growth-marketer-builds.github.io/fairpromo/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
-**Why it is different.** The paid checkers for financial promotions we looked at in December 2026 start with "book a demo", keep their rules private, and none says how its accuracy was measured. FairPromo is free with no sign-up, shows every rule with the regulator's own text and the date it was checked, runs as a GitHub check before anything goes out, and names the lines it could not read. Its tests are public, misses included.
-
 ![The FairPromo front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
 **Rules it checks:** FCA (UK) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
