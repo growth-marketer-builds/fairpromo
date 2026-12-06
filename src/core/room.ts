@@ -10,10 +10,10 @@ import type { Finding, Report, Rule } from './types.js';
 export type RoomPersona = 'compliance' | 'regulator' | 'customer' | 'marketing' | 'journalist';
 
 export const ROOM: { id: RoomPersona; name: string; short: string; cares: string }[] = [
-  { id: 'compliance', name: 'Your compliance reviewer', short: 'CR', cares: 'whether each claim can be backed up and the right warnings are there' },
+  { id: 'compliance', name: 'Your Chief Compliance Officer', short: 'CC', cares: 'whether each claim can be backed up and the right warnings are there' },
   { id: 'regulator', name: 'The regulator', short: 'RG', cares: 'whether an ordinary reader would be misled' },
   { id: 'customer', name: 'A first-time customer', short: 'CU', cares: 'what they think they are being promised' },
-  { id: 'marketing', name: 'Your head of marketing', short: 'MK', cares: 'whether the fixed copy still sells' },
+  { id: 'marketing', name: 'Your CMO', short: 'CM', cares: 'whether the fixed copy still sells' },
   { id: 'journalist', name: 'A consumer journalist', short: 'JN', cares: 'the line that would make a headline' },
 ];
 

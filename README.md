@@ -23,7 +23,7 @@ real UK ads the advertising regulator banned, kept private ([how it was tested](
 2. **FairPromo.** Two must-fix problems: "guaranteed" is used to describe an investment, and a return is promised ("guaranteed returns of 7%"). One should-fix: the 7% is given with no balanced view of how it can change. Each flag links to the FCA rule it comes from. The command line lists these as three findings; the page may group findings about the same words.
 3. **The fix.** Take a rewrite such as "The new Growth Pot from Moorvane is here, built for long-term growth, and its value can go down as well as up." Each rewrite is checked by the rules before you see it. The three examples show sample rewrites with no key; rewrites for your own copy use your own AI key.
 
-Before sign-off, up to five readers (your compliance reviewer, the regulator, a first-time customer, your head of marketing and a consumer journalist) push on what is left. Every point quotes your copy or a rule, and the page labels which points came from the checks and which from the optional AI.
+Before sign-off, up to five readers (your Chief Compliance Officer, the regulator, a first-time customer, your CMO and a consumer journalist) push on what is left. Every point quotes your copy or a rule, and the page labels which points came from the checks and which from the optional AI.
 
 **[Try the live demo](https://growth-marketer-builds.github.io/fairpromo/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
@@ -200,8 +200,7 @@ voice. None of them is trusted on its own word:
 
 ## Up to five readers push back
 
-Before sign-off, up to five readers push on the copy: your compliance reviewer, the regulator, a first-time
-customer, your head of marketing and a consumer journalist. With no key, their points are built from
+Before sign-off, up to five readers push on the copy: your Chief Compliance Officer, the regulator, a first-time customer, your CMO and a consumer journalist. With no key, their points are built from
 the findings, so each one is tied to a flagged line, a missing warning, a long sentence or a number a
 rewrite took out. With your own key an AI writes the points and you can answer back, and the same
 check runs on every line it writes:
