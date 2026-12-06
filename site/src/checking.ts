@@ -47,9 +47,13 @@ export const unreadLines = (): { line: number; text: string; asked?: boolean }[]
   // copy as written stays handed back while it is still there, word for word, in the draft.
   const now = fixed.report.unread ?? [];
   const lines = splitLines(fixed.text).map((l) => l.trim());
+  const taken = new Set(now.map((n) => n.line));
   const kept = (report.unread ?? []).flatMap((u) => {
-    const at = lines.indexOf(u.text.trim());
-    return at >= 0 && !now.some((n) => n.line === at) ? [{ ...u, line: at }] : [];
+    // Two lines with the same words each find their own place in the draft.
+    const at = lines.findIndex((l, i) => l === u.text.trim() && !taken.has(i));
+    if (at < 0) return [];
+    taken.add(at);
+    return [{ ...u, line: at }];
   });
   return [...now, ...kept].sort((a, b) => a.line - b.line);
 };
@@ -59,7 +63,9 @@ export const unreadSentence = () => {
 };
 /** Added to any summary that does not already open with "Not fully read", so the Word file never drops those lines. */
 const withUnread = (summary: string) =>
-  !unreadLines().length || summary.startsWith('Not fully read.') ? summary : `${summary} Also not fully read: ${unreadSentence()}`;
+  !unreadLines().length || summary.startsWith('Not fully read.')
+    ? summary
+    : `${summary} Also not fully read (${unreadLines().length === 1 ? 'line' : 'lines'} ${listAnd(unreadLines().map((u) => String(u.line + 1)))}): ${unreadSentence()}`;
 const withUnreadIf = (yes: boolean, summary: string) => (yes ? withUnread(summary) : summary);
 /** One plain sentence on what was left out, naming the market and the product. */
 export function gapSentence(): string {

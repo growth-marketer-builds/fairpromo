@@ -11,7 +11,9 @@ import { nav } from './nav.js';
 const recordProblem = (problems: string[]) => `Record problem: ${problems.filter((p) => p.startsWith('Entry')).join(' ')}`;
 
 const warnNote = (note: HTMLElement, problems: string[]) => {
-  note.textContent = `${note.textContent!.replace(/ ?Record problem:.*$/, '')} ${recordProblem(problems)} No stage counts as approved.`;
+  // A broken record takes no new decisions, so the note never tells anyone to add theirs.
+  const said = note.textContent!.replace(/ ?Record problem:.*$/, '').replace(/,? then press Next: sign-off(?: to add yours)?\./, '.');
+  note.textContent = `${said} ${recordProblem(problems)} No stage counts as approved, and no new decision can be added. Open the original file, or delete this record and start a new one.`;
   note.hidden = false;
 };
 

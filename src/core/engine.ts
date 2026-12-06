@@ -510,13 +510,35 @@ const CARRY_TRADE =
 const RETURN_WORD = /\b(?:returns?|profits?|gains?|earn\w*|income|yield\w*|grow\w*|rich\w*|millions?|wealth\w*|pays?\s+you|double|triple|invest\w*|sorted)\b/i;
 const ABOUT_THE_FIRM =
   /\b(?:hiring|headcount|staff|employees?|workforce|recruit\w*|donat\w*|charit\w*|food\s+banks?|living\s+wage|offices?|customer\s+service)\b/i;
-const FIRM_BOILERPLATE =
-  /^[^.!?]{0,80}\b(?:is|are)\s+an?\s+(?:[\w-]+\s+){0,3}(?:investment|asset|wealth|fund|pension|savings)\s+(?:manager|management\s+(?:firm|company|group)|firm|house|provider|platform)\b(?:(?:[^.!?]|\.\d)*\b(?:based|founded|headquartered|looking\s+after|manag(?:es|ing)|employs|clients|customers)\b(?:[^.!?]|\.\d)*)?[.!]?$/i;
 /** Every sentence of the line is the firm saying what it is, and none of them talks to the reader. */
+// After the firm says what it is, only these small words may follow, beside names, places, years, amounts and
+// counts: "based in London, looking after £4.2 billion for 60,000 clients". Any other word is a claim and is read.
+const FIRM_TAIL_WORDS = new Set(
+  'a an the and of in on at for over across from since with than more around about nearly almost some its it is was has had has based founded established headquartered looking after manages managing manage employs employing clients customers people staff employees offices countries assets billion million bn m k trillion under management worldwide globally including private institutional retail pension pensions funds schemes families charities endowments advisers advisors wealth investment investments management firm company group independent owned privately part subsidiary limited ltd plc llc inc'.split(' '),
+);
+const firmTailPlain = (rest: string) =>
+  rest
+    .replace(/[£$€]?\d[\d,.]*%?/g, ' ')
+    .split(/[^A-Za-z'’]+/)
+    .filter(Boolean)
+    .every((w) => /^[A-Z]/.test(w) || FIRM_TAIL_WORDS.has(w.toLowerCase()));
+const FIRM_HEAD =
+  /^[^.!?]{0,80}\b(?:is|are)\s+an?\s+(?:[\w-]+\s+){0,3}(?:investment|asset|wealth|fund|pension|savings)\s+(?:manager|management\s+(?:firm|company|group)|firm|house|provider|platform)\b/i;
+const FIRM_EXTRA = /^(?:(?:it|the\s+(?:firm|company|group))\s+was\s+)?(?:founded|established|set\s+up|based|headquartered)\b|^for\s+more\s+information\b|^(?:find\s+out\s+more|visit|see)\s+(?:at\s+)?(?:www\.|https?:)/i;
 const firmBoilerplate = (l: string) => {
   if (/\b(?:you|your|yours|investors?|members?|everyone|anyone|insiders?)\b/i.test(l)) return false;
-  const said = l.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
-  return said.length > 0 && said.every((x) => FIRM_BOILERPLATE.test(x.trim()) || /^(?:founded|based|headquartered)\b[^.!?]*[.!]?$/i.test(x.trim()));
+  const said = l.trim().split(/(?<=[.!?])\s+(?=[A-Z])/).filter(Boolean);
+  let head = false;
+  const ok = said.every((x) => {
+    const t = x.trim();
+    const m = FIRM_HEAD.exec(t);
+    if (m) {
+      head = true;
+      return firmTailPlain(t.slice(m[0].length));
+    }
+    return FIRM_EXTRA.test(t) && (/^for\s+more|^(?:find|visit|see)\b/i.test(t) || firmTailPlain(t));
+  });
+  return head && ok;
 };
 const RATE_BASIS = /\b(?:AER|APY|EAR|gross|p\.a\.)(?![\w.])/i;
 const TOOL_LINE =
@@ -770,7 +792,7 @@ export function coverageGaps(packs: RulePack[], settings: CheckSettings, product
  */
 const MARKET_CUES: [string, RegExp][] = [
   ['GB', /£\s?\d|\bGBP\b|\bFCA\b|\bFSCS\b|\bFinancial Ombudsman\b|\b(?:stocks and shares|cash|lifetime|junior) ISAs?\b|\bSIPPs?\b|\bHMRC\b|\bFinancial Conduct Authority\b|\bPrudential Regulation Authority\b|\bFinancial Services Compensation Scheme\b/i],
-  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b|\bSecurities and Exchange Commission\b(?!\s+of\b)|\bFederal Deposit Insurance\b/],
+  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b(?!\)?,?\s+of\s+[A-Z])|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b|\bSecurities and Exchange Commission\b(?!,?\s+(?:of\s+)?(?!the\b)[A-Z])|\bFederal Deposit Insurance\b/],
   ['AU', /\bA\$|\bAUD\b|\bASIC\b|\bAFSL\b|\bAFCA\b|\bsuperannuation\b|\bASX\b|\bAustralian Securities and Investments Commission\b/],
   ['CA', /\bC\$|\bCAD\b|\bCIRO\b|\bIIROC\b|\bTFSAs?\b|\bRRSPs?\b|\bCIPF\b|\bTSX\b|\bCanadian Investment Regulatory Organization\b/],
   ['SG', /\bS\$|\bSGD\b|\bMAS\b|\bCPF\b|\bSGX\b|\bMonetary Authority of Singapore\b/],
@@ -1138,12 +1160,15 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         : 'FairPromo has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
     );
   // A credit card ad, not a credit card mentioned as a way to pay or as something you do not need.
-  const cardAd = [...text.matchAll(/\bcredit\s+cards?\b/gi)].some((m) => {
-    const before = text.slice(Math.max(0, m.index! - 30), m.index!);
-    const after = text.slice(m.index! + m[0].length, m.index! + m[0].length + 30);
-    return !/\b(?:no|without|any|major|all|by|with|or|and|debit\s+or)\s+$/i.test(before) && !/^\s*(?:needed|required|necessary|details|accepted|or\s+debit|payments?)\b/i.test(after);
-  });
-  if (packIds.includes('us-credit') && (products.includes('credit') || products.includes('payments')) && (cardAd || re(String.raw`\bcards?\b[^.\n]{0,60}\bAPR\b`).test(text)))
+  // A sentence that sells a card, not one that names a card as a way to pay, something you do not need, or a no.
+  const cardAd = text.split(/(?<=[.!?])\s+|\n+/).some(
+    (x) =>
+      /\b(?:credit\s+)?cards?\b/i.test(x) &&
+      (/\bcredit\s+cards?\b/i.test(x) || /\bAPR\b/.test(x)) &&
+      /\bapply\b|\bAPR\b|\brewards?\b|\bannual\s+fee\b|\bcash\s*back\b|\bbalance\s+transfers?\b|\bcredit\s+limit\b|\bintro(?:ductory)?\b|\bget\s+(?:a|an|your)\b|\bsign\s+up\b|\bapproved\b|\bin\s+minutes\b|\d%/i.test(x) &&
+      !/\b(?:no|not|don['’]t|do\s+not|never|cannot|can['’]t|without|accept\w*|take|takes|fund|need|needed|required|pay\s+(?:by|with))\b/i.test(x),
+  );
+  if (packIds.includes('us-credit') && cardAd)
     notCovered.push('FairPromo has no rules for US credit card ads yet, so those rules were not checked.');
   if (english === 'none') notCovered.unshift(NOT_ENGLISH_NOTE);
   else if (english === 'part') notCovered.push(PART_ENGLISH_NOTE);

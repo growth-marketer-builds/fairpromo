@@ -98,12 +98,14 @@ function renderHead() {
           : 'No rule matched. Not a sign-off.'
       : left === 0
         ? partial
-          ? `All ${n} fixed, but not fully checked`
+          ? `${n === 1 ? 'Fixed' : `All ${n} fixed`}, but not fully checked`
           : byHand
-            ? `All ${n} fixed. Check ${byHand} by hand, then send for review.`
+            ? `${n === 1 ? 'Fixed' : `All ${n} fixed`}. Check ${byHand} by hand, then send for review.`
             : promiseLeft(fixed.text)
-              ? `All ${n} fixed. Read the ${promiseLeft(fixed.text)} once more, then send for review.`
-              : `All ${n} fixed. Ready for review.`
+              ? `${n === 1 ? 'Fixed' : `All ${n} fixed`}. Read the ${promiseLeft(fixed.text)} once more, then send for review.`
+              : unreadLines().length && !notEnglish()
+                ? `${n === 1 ? 'Fixed' : `All ${n} fixed`}. Have the lines below read, then send for review.`
+                : `${n === 1 ? 'Fixed' : `All ${n} fixed`}. Ready for review.`
         : done || left !== n
           ? `${left} left to fix`
           : serious === 0

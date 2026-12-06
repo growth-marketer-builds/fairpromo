@@ -105,6 +105,10 @@ rules:
       # it ("car finance from £199 a month").
       - '(?<=\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR|PCP|HP)\b[^.!?\n]{0,60})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b'
       - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?=[^.!?\n]{0,80}\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR)\b)'
+      # A weekly or monthly price on its own line or sentence, in copy that is about borrowing (alsoWhen above), is a
+      # credit cost ("Brindle Car Finance / From £199 a month"), unless that price is for cover, a membership or a
+      # subscription in the same sentence.
+      - '(?<![^.!?\n]{0,60}\b(?:cover|insurance|membership|subscription|salary|data|broadband|gym|streaming|rent)\b[^.!?\n]{0,60})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?![^.!?\n]{0,60}\b(?:cover|insurance|insured|membership|subscription|salary|salaries|data|broadband|gym|streaming|rent)\b)'
       - '\b(?:loans?|finance|credit|cards?|borrow\w*|overdrafts?)\s+(?:from|at)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
       - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'

@@ -146,3 +146,42 @@ describe("recheck: pattern slack", () => {
     expect(r.unread ?? []).toEqual([]);
   });
 });
+
+// Added after the second recheck on 6 December 2026.
+describe("recheck 2: UK monthly prices in credit copy", () => {
+  for (const line of [
+    "Brindle Car Finance\nFrom £199 a month\nApply online today.",
+    "Drive away today. £199 a month. Finance subject to status.",
+    "Loans. From £89 a month.",
+    "Lease the new Corsa for £199 a month. Finance provided by Brindle Motor Finance.",
+  ])
+    it(`asks for the representative example: ${JSON.stringify(line)}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example"));
+  it("leaves cover and memberships alone", () => {
+    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example");
+    expect(ids("Brindle gym membership £30 a month. Finance team hiring now.")).not.toContain("uk-fca-credit/representative-example");
+  });
+});
+
+describe("recheck 2: a claim inside the firm's description", () => {
+  for (const line of [
+    "Halvorsen is an investment manager based in Boston, where money works harder than at any bank.",
+    "Brindle is an investment platform where customers' money works harder than at any high street bank.",
+    "Brindle is an investment platform where clients get in before the crowd.",
+  ])
+    it(`is handed back: ${line}`, () => expect((run(line, "US").unread ?? []).length).toBe(1));
+  it("still lets a plain about-us line and its founding year through", () => {
+    expect(run("Ravensholt Asset Management is an independent investment manager based in London. It was founded in 1998.", "GB", "press-release").unread ?? []).toEqual([]);
+  });
+});
+
+describe("recheck 2: the US card note", () => {
+  for (const line of ["Halvorsen Invest. Credit card not required.", "We do not accept credit cards.", "We don't take credit cards.", "No need for a credit card.", "You cannot fund a Halvorsen IRA with a credit card."])
+    it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+  for (const line of ["Get a loan or credit card in minutes.", "Halvorsen Cash Back Card: 19.99% to 27.99% variable APR."])
+    it(`speaks up: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  it("does not read other countries' securities commissions as the US", () => {
+    expect(guessMarkets("Licensed by the Securities and Exchange Commission, Nigeria.")).toEqual([]);
+    expect(guessMarkets("Regulated by the (SEC) of Thailand.")).toEqual([]);
+    expect(guessMarkets("Halvorsen is registered with the SEC.")).toEqual(["US"]);
+  });
+});
