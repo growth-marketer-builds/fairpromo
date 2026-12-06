@@ -11,6 +11,24 @@ import { renderResults, rulesRun, REPO } from './results-view.js';
 import { suggestRewrites, openRewrite, copyText } from './rewrites.js';
 import { renderSignoff } from './signoff.js';
 import { rewriteTarget } from '../../src/core/rewrite.js';
+
+/** Lines no rule fully read, listed under whatever else the page shows, so a flag or a dismissal never hides them. */
+const unreadAlso = () =>
+  unreadLines().length && !notEnglish()
+    ? [
+        h(
+          'div',
+          { class: 'all-clear partial unread-also' },
+          icon(SEV.medium.shape, 'icon', true),
+          h(
+            'div',
+            {},
+            h('p', {}, h('strong', {}, 'Also not fully read.'), ` ${unreadSentence()}`),
+            h('ul', { class: 'unread-lines' }, ...unreadLines().map((u) => h('li', {}, `Line ${u.line + 1}: ${u.text}${u.asked ? ' (a card above asks for a statement because of words in this line; the rest of the line was not read)' : ''}`))),
+          ),
+        ),
+      ]
+    : [];
 import { nav } from './nav.js';
 
 
@@ -91,6 +109,7 @@ export function renderChecklist() {
           h('p', {}, 'A qualified compliance professional still needs to review it.'),
         ),
       ),
+      ...unreadAlso(),
     );
   } else if (!eff.findings.length && notFullyChecked()) {
     list.replaceChildren(
@@ -102,9 +121,10 @@ export function renderChecklist() {
           'div',
           {},
           h('p', {}, h('strong', {}, 'Not fully checked.'), ` ${gapSentence()}`),
-          h('p', {}, `${rulesRun()} general ${rulesRun() === 1 ? 'rule' : 'rules'} ran on this copy. A qualified compliance professional needs to check it against the rules for this market and product before it goes out.`),
+          h('p', {}, `${plural(rulesRun(), 'rule', 'rules')} ran on this copy. A qualified compliance professional needs to check it against the rules that were left out before it goes out.`),
         ),
       ),
+      ...unreadAlso(),
     );
   } else if (!eff.findings.length && unreadLines().length) {
     list.replaceChildren(
@@ -153,21 +173,7 @@ export function renderChecklist() {
         return item(members[0]!, members, of > 1 ? { n: seen.get(plain)!, of } : undefined);
       }),
       // Lines no rule read are listed under the cards too: one flag elsewhere never makes them pass quietly.
-      ...(unreadLines().length && !notEnglish()
-        ? [
-            h(
-              'div',
-              { class: 'all-clear partial unread-also' },
-              icon(SEV.medium.shape, 'icon', true),
-              h(
-                'div',
-                {},
-                h('p', {}, h('strong', {}, 'Also not fully read.'), ` ${unreadSentence()}`),
-                h('ul', { class: 'unread-lines' }, ...unreadLines().map((u) => h('li', {}, `Line ${u.line + 1}: ${u.text}${u.asked ? ' (a card above asks for a statement because of words in this line; the rest of the line was not read)' : ''}`))),
-              ),
-            ),
-          ]
-        : []),
+      ...unreadAlso(),
     );
   }
 

@@ -511,7 +511,13 @@ const RETURN_WORD = /\b(?:returns?|profits?|gains?|earn\w*|income|yield\w*|grow\
 const ABOUT_THE_FIRM =
   /\b(?:hiring|headcount|staff|employees?|workforce|recruit\w*|donat\w*|charit\w*|food\s+banks?|living\s+wage|offices?|customer\s+service)\b/i;
 const FIRM_BOILERPLATE =
-  /^[^.!?]{0,80}\b(?:is|are)\s+an?\s+(?:[\w-]+\s+){0,3}(?:investment|asset|wealth|fund|pension|savings)\s+(?:manager|management\s+(?:firm|company|group)|firm|house|provider|platform)\b(?:[^.!?]*\b(?:based|founded|headquartered|looking\s+after|manag(?:es|ing)|employs|clients|customers)\b)?/i;
+  /^[^.!?]{0,80}\b(?:is|are)\s+an?\s+(?:[\w-]+\s+){0,3}(?:investment|asset|wealth|fund|pension|savings)\s+(?:manager|management\s+(?:firm|company|group)|firm|house|provider|platform)\b(?:(?:[^.!?]|\.\d)*\b(?:based|founded|headquartered|looking\s+after|manag(?:es|ing)|employs|clients|customers)\b(?:[^.!?]|\.\d)*)?[.!]?$/i;
+/** Every sentence of the line is the firm saying what it is, and none of them talks to the reader. */
+const firmBoilerplate = (l: string) => {
+  if (/\b(?:you|your|yours|investors?|members?|everyone|anyone|insiders?)\b/i.test(l)) return false;
+  const said = l.trim().split(/(?<=[.!?])\s+/).filter(Boolean);
+  return said.length > 0 && said.every((x) => FIRM_BOILERPLATE.test(x.trim()) || /^(?:founded|based|headquartered)\b[^.!?]*[.!]?$/i.test(x.trim()));
+};
 const RATE_BASIS = /\b(?:AER|APY|EAR|gross|p\.a\.)(?![\w.])/i;
 const TOOL_LINE =
   /\b(?:tools?|calculators?|planners?|reports?|events?|webinars?|articles?|guides?|glossary|factsheets?|investor\s+relations)\b/i;
@@ -588,7 +594,7 @@ const PRICE_IS = new RegExp(
 const CANCEL_ANY = /,?\s*(?:and\s+)?cancel\s+(?:any\s?time|whenever\s+you\s+(?:like|want)|at\s+any\s+time)\b/gi;
 const NAMES_A_HOLDER = /\b(?:you|your|yours|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
 const PLAIN_SERVICE =
-  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|will\s+be\s+(?:down|unavailable|offline)|(?:will\s+not|won['’]t)\s+be\s+able\s+to\s+(?:log\s?in|sign\s+in|use|make\s+payments|pay)|sorry\s+for\s+any|make\s+(?:card\s+)?payments|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added)|by\s+appointment|while\s+you\s+wait|(?:keys|items|parcels|goods|cars?|bikes?|books|tools)\s+(?:are\s+)?returned|replacement\s+(?:cards?|PINs?)|working\s+days|how\s+you\s+pay|ways?\s+to\s+pay|pay\s+(?:by|with|using)\s+(?:card|cash|direct\s+debit|bank\s+transfer|cheque|phone|Apple\s+Pay|Google\s+Pay))\b/i;
+  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|will\s+be\s+(?:down|unavailable|offline)|(?:will\s+not|won['’]t)\s+be\s+able\s+to\s+(?:log\s?in|sign\s+in|use|make\s+payments|pay)|sorry\s+for\s+any|make\s+(?:card\s+)?payments|customer\s+(?:line|service|team|support)|call\s+us|(?:on\s+)?the\s+back\s+of\s+(?:your|the)\s+(?:card|statement|letter)|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added)|by\s+appointment|while\s+you\s+wait|(?:keys|items|parcels|goods|cars?|bikes?|books|tools)\s+(?:are\s+)?returned|replacement\s+(?:cards?|PINs?)|working\s+days|how\s+you\s+pay|ways?\s+to\s+pay|pay\s+(?:by|with|using)\s+(?:card|cash|direct\s+debit|bank\s+transfer|cheque|phone|Apple\s+Pay|Google\s+Pay))\b/i;
 /**
  * Account admin: a deadline, a notice, the register, a refund of an error, a survey, the minimum to open, a
  * payment date. Plain only with no gain word, so "a notice: your balance doubles" is still read.
@@ -764,11 +770,11 @@ export function coverageGaps(packs: RulePack[], settings: CheckSettings, product
  */
 const MARKET_CUES: [string, RegExp][] = [
   ['GB', /£\s?\d|\bGBP\b|\bFCA\b|\bFSCS\b|\bFinancial Ombudsman\b|\b(?:stocks and shares|cash|lifetime|junior) ISAs?\b|\bSIPPs?\b|\bHMRC\b|\bFinancial Conduct Authority\b|\bPrudential Regulation Authority\b|\bFinancial Services Compensation Scheme\b/i],
-  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b|\bSecurities and Exchange Commission\b|\bFederal Deposit Insurance\b/],
+  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b|\bSecurities and Exchange Commission\b(?!\s+of\b)|\bFederal Deposit Insurance\b/],
   ['AU', /\bA\$|\bAUD\b|\bASIC\b|\bAFSL\b|\bAFCA\b|\bsuperannuation\b|\bASX\b|\bAustralian Securities and Investments Commission\b/],
   ['CA', /\bC\$|\bCAD\b|\bCIRO\b|\bIIROC\b|\bTFSAs?\b|\bRRSPs?\b|\bCIPF\b|\bTSX\b|\bCanadian Investment Regulatory Organization\b/],
   ['SG', /\bS\$|\bSGD\b|\bMAS\b|\bCPF\b|\bSGX\b|\bMonetary Authority of Singapore\b/],
-  ['HK', /\bHK\$|\bHKD\b|\bSFC\b|\bHKMA\b|\bHKEX\b|\bSecurities and Futures Commission\b|\bHong Kong Monetary Authority\b/],
+  ['HK', /\bHK\$|\bHKD\b|\bSFC\b|\bHKMA\b|\bHKEX\b|\bSecurities and Futures Commission\b(?!\s+of\b)|\bHong Kong Monetary Authority\b/],
   ['EU', /€\s?\d|\d\s?€|\bEUR\b|\bMiCA\b|\bESMA\b|\bBaFin\b|\bCySEC\b|\bUCITS\b/],
   ['AE', /\bAED\b|\bVARA\b|\bDFSA\b|\bFSRA\b|\bADGM\b|\bdirhams?\b/i],
   ['SA', /\bSAR\b|\bSR\s?\d|\briyals?\b|\bTadawul\b|\bCapital Market Authority\b/i],
@@ -1111,7 +1117,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
       if (isAsked(l)) continue;
       if (plainLine(l) || (ABOUT_THE_FIRM.test(l) && !RETURN_WORD.test(l) && !NAMES_A_HOLDER.test(l))) continue;
       // The "about us" line under a press release: what the firm is, where it is based and what it looks after.
-      if (FIRM_BOILERPLATE.test(l) && !OUTCOME.test(l)) continue;
+      if (firmBoilerplate(l) && !OUTCOME.test(l)) continue;
       // A line a rule read, missing statement or not, is not handed back as unread.
       if (findings.some((f) => f.line === i && !f.missing && f.severity !== 'low')) continue;
       // A rule may have asked for a statement because of this line ("add the testimonial statements") without reading
@@ -1131,7 +1137,13 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         ? 'For mortgages and other lending secured on a home, FairPromo checks only that the copy says the loan is secured on the home. The other mortgage rules were not checked.'
         : 'FairPromo has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
     );
-  if (packIds.includes('us-credit') && re(String.raw`\bcredit\s+cards?\b|\bcards?\b[^.\n]{0,60}\bAPR\b`).test(text))
+  // A credit card ad, not a credit card mentioned as a way to pay or as something you do not need.
+  const cardAd = [...text.matchAll(/\bcredit\s+cards?\b/gi)].some((m) => {
+    const before = text.slice(Math.max(0, m.index! - 30), m.index!);
+    const after = text.slice(m.index! + m[0].length, m.index! + m[0].length + 30);
+    return !/\b(?:no|without|any|major|all|by|with|or|and|debit\s+or)\s+$/i.test(before) && !/^\s*(?:needed|required|necessary|details|accepted|or\s+debit|payments?)\b/i.test(after);
+  });
+  if (packIds.includes('us-credit') && (products.includes('credit') || products.includes('payments')) && (cardAd || re(String.raw`\bcards?\b[^.\n]{0,60}\bAPR\b`).test(text)))
     notCovered.push('FairPromo has no rules for US credit card ads yet, so those rules were not checked.');
   if (english === 'none') notCovered.unshift(NOT_ENGLISH_NOTE);
   else if (english === 'part') notCovered.push(PART_ENGLISH_NOTE);

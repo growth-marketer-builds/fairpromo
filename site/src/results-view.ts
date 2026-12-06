@@ -110,7 +110,8 @@ function renderHead() {
             ? `Nothing to fix. ${n} thing${n === 1 ? '' : 's'} to check.`
             : `${n} thing${n === 1 ? '' : 's'} to fix before you send this`;
   // Lines no rule read are counted in the heading too, so a flag elsewhere never hides them.
-  const unreadN = notEnglish() || n === 0 ? 0 : unreadLines().length;
+  const saysUnread = n === 0 && !dismissedN && !partial;
+  const unreadN = notEnglish() || saysUnread ? 0 : unreadLines().length;
   if (unreadN) $('s3-h').textContent += `${/[.]$/.test($('s3-h').textContent ?? '') ? '' : '.'} ${unreadN === 1 ? 'One line' : `${unreadN} lines`} not fully read.`;
   // A visible running total, so progress feels like progress.
   const progress = $('progress');

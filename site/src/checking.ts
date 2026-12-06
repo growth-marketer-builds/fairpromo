@@ -40,11 +40,27 @@ export const reportGaps = () => gapsFor(state.text, report.settings, report.pack
 export const notFullyChecked = () => report.notCovered.length > 0;
 // Lines no rule matched that are not a plain kind of line. A draft with any of them is never called clean: it is "Not fully read".
 // Read from the draft as it stands, fixes included, so the page and the Word file say the same thing.
-export const unreadLines = () => (notEnglish() ? [] : ((fixed.text && fixed.report !== report ? fixed.report : report).unread ?? []));
+export const unreadLines = (): { line: number; text: string; asked?: boolean }[] => {
+  if (notEnglish()) return [];
+  if (!(fixed.text && fixed.report !== report)) return report.unread ?? [];
+  // A fix such as an added risk warning never counts as reading a line it did not touch: a line handed back in the
+  // copy as written stays handed back while it is still there, word for word, in the draft.
+  const now = fixed.report.unread ?? [];
+  const lines = splitLines(fixed.text).map((l) => l.trim());
+  const kept = (report.unread ?? []).flatMap((u) => {
+    const at = lines.indexOf(u.text.trim());
+    return at >= 0 && !now.some((n) => n.line === at) ? [{ ...u, line: at }] : [];
+  });
+  return [...now, ...kept].sort((a, b) => a.line - b.line);
+};
 export const unreadSentence = () => {
   const n = unreadLines().length;
-  return `${n === 1 ? 'One line is' : `${n} lines are`} not a plain price, rate, warning, news, admin or service line, and no rule read what ${n === 1 ? 'it says' : 'they say'}, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
+  return `${n === 1 ? 'One line is' : `${n} lines are`} not a plain price, rate, warning, news, admin or service line, and no rule read all of what ${n === 1 ? 'it says' : 'they say'}, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
 };
+/** Added to any summary that does not already open with "Not fully read", so the Word file never drops those lines. */
+const withUnread = (summary: string) =>
+  !unreadLines().length || summary.startsWith('Not fully read.') ? summary : `${summary} Also not fully read: ${unreadSentence()}`;
+const withUnreadIf = (yes: boolean, summary: string) => (yes ? withUnread(summary) : summary);
 /** One plain sentence on what was left out, naming the market and the product. */
 export function gapSentence(): string {
   const gaps = reportGaps();
@@ -245,7 +261,7 @@ export function draftLead(): string {
   const dismissedN = dismissedCount();
   if (notEnglish()) return report.summary;
   return (
-    (open.length === 0 && dismissedN
+    withUnread(open.length === 0 && dismissedN
       ? `0 open, ${dismissedN} dismissed by you.${notFullyChecked() ? ` Not fully checked. ${gapSentence()}` : ''}`
       : open.length === 0
       ? notFullyChecked()
@@ -266,7 +282,7 @@ export function effectiveReport(lead?: string): Report {
   const dismissed = report.findings.length - n;
   const summary =
     (lead ??
-      (notEnglish()
+      withUnreadIf(!notEnglish(), notEnglish()
         ? report.summary
         : n === 0 && dismissed
         ? `0 open, ${dismissed} dismissed by you.${notFullyChecked() ? ` Not fully checked. ${gapSentence()}` : ''}`

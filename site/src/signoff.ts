@@ -55,12 +55,15 @@ export async function renderSignoff() {
   $('coverage-note-4').replaceChildren(...(notFullyChecked() ? [h('strong', {}, 'Not fully checked. '), `${gapSentence()} Approving here does not cover the rules FairPromo does not have.`] : []));
 
   document.querySelector('label[for="comments"]')!.textContent = openMust > 0 && !cleared
-    ? 'Comments (needed if you approve with must-fix items open)'
-    : 'Comments (optional, but needed if you ask for changes)';
+    ? 'Comments (needed if you approve with must-fix items open, ask for changes or reject)'
+    : 'Comments (optional, but needed if you ask for changes or reject)';
 
   const form = $<HTMLFormElement>('signoff');
-  form.hidden = cleared;
-  if (!cleared) {
+  // A record that fails its check takes no more decisions: adding to it would look like approval on top of a change.
+  form.hidden = cleared || (entries.length > 0 && !trusted);
+  if (entries.length > 0 && !trusted) {
+    $('next-stage').textContent = 'This record failed its check, so no stage counts as approved and no new decision can be added. Open the original file again, or delete this record and start a new one.';
+  } else if (!cleared) {
     // When someone asks for changes, say plainly where it goes next and why.
     const last = entries[entries.length - 1];
     const sentBack = last && last.decision !== 'approve' && last.documentHash === hash;
@@ -158,8 +161,8 @@ export async function onSignoff(e: Event) {
     $('comments').focus();
     return;
   }
-  if (decision === 'request-changes' && !val('comments')) {
-    say('Say what needs to change. Add it in Comments, so the writer knows what to fix.');
+  if ((decision === 'request-changes' || decision === 'reject') && !val('comments')) {
+    say(decision === 'reject' ? 'Say why this version is rejected. Add it in Comments, so the writer knows.' : 'Say what needs to change. Add it in Comments, so the writer knows what to fix.');
     $('comments').setAttribute('aria-invalid', 'true');
     $('comments').setAttribute('aria-describedby', 'signoff-error');
     $('comments').focus();

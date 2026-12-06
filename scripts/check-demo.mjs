@@ -314,7 +314,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
         await p2.click('#to-3');
         const head = (await p2.textContent('#s3-h')) ?? '';
         const shown = await p2.$eval('section[data-step="3"]', (sec) => sec.innerText);
-        if (!/^Not fully checked.*UK.*savings/.test(head) || /No rule matched|No issues found|Nothing found/.test(shown) || (await p2.locator('.all-clear.partial').count()) !== 1) problems.push(`${where}: UK savings copy looked like a pass ("${head}")`);
+        if (!/^Not fully checked.*UK.*savings/.test(head) || /No rule matched|No issues found|Nothing found/.test(shown) || (await p2.locator('.all-clear.partial:not(.unread-also)').count()) !== 1) problems.push(`${where}: UK savings copy looked like a pass ("${head}")`);
 
         // Copy with dollars and FINRA is not ticked as the UK: the guess comes from the copy and says so.
         await p2.click('#stepper li:first-child button');

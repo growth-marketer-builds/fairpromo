@@ -101,9 +101,10 @@ rules:
       - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?(?:APR|interest)\b'
       - '\b(?:APR|interest\s+rates?|rates?)\s+(?:of|from|at|is|are|starting\s+(?:at|from)|as\s+low\s+as)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'
-      # A weekly or monthly price is a credit cost when the copy is about borrowing, wherever the credit word sits
-      # ("car finance from £199 a month"); alsoWhen above asks for that word.
-      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b'
+      # A weekly or monthly price is a credit cost when a borrowing word sits in the same sentence, before or after
+      # it ("car finance from £199 a month").
+      - '(?<=\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR|PCP|HP)\b[^.!?\n]{0,60})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b'
+      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?=[^.!?\n]{0,80}\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR)\b)'
       - '\b(?:loans?|finance|credit|cards?|borrow\w*|overdrafts?)\s+(?:from|at)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
       - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'
@@ -203,9 +204,7 @@ rules:
       - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
       - '\b(?:sorted|approved|accepted|paid\s+out|cash\s+in\s+hand|money\s+in\s+your\s+(?:account|pocket))\s+(?:by|before)\s+(?:teatime|lunch(?:time)?|tonight|tomorrow|bedtime|the\s+weekend)\b'
       - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
-      - '\b(?:money|cash|funds)\s+in\s+your\s+(?:account|bank)\s+(?:in|within)\s+(?:\d+|a\s+few|two|five|ten|thirty|sixty|under\s+\w+)\s+(?:seconds|minutes|mins|hours?)\b'
-      # Ease of approval (CONC 3.5.7R): "no credit check", "everyone is approved".
-      - '\bno\s+credit\s+checks?\b|\b(?:everyone|anyone|all\s+applicants)\s+(?:is\s+|are\s+|gets?\s+)?(?:approved|accepted)\b|\bguaranteed\s+(?:approval|acceptance)\b'
+      - '(?<!\b(?:payments?|transfers?)\s+(?:put|puts|sends?|gets?|lands?)\s+)\b(?:money|cash|funds)\s+in\s+your\s+(?:account|bank)\s+(?:in|within)\s+(?:\d+|a\s+few|two|five|ten|thirty|sixty|under\s+\w+)\s+(?:seconds|minutes|mins|hours?)\b'
     alsoWhen:
       - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|overdrafts?|lend\w*)\b'
       - '@product:credit'
@@ -251,9 +250,7 @@ rules:
       - '\b(?:get\s+)?a\s+decision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b'
       - '\b(?:sorted|approved|accepted|paid\s+out|cash\s+in\s+hand|money\s+in\s+your\s+(?:account|pocket))\s+(?:by|before)\s+(?:teatime|lunch(?:time)?|tonight|tomorrow|bedtime|the\s+weekend)\b'
       - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
-      - '\b(?:money|cash|funds)\s+in\s+your\s+(?:account|bank)\s+(?:in|within)\s+(?:\d+|a\s+few|two|five|ten|thirty|sixty|under\s+\w+)\s+(?:seconds|minutes|mins|hours?)\b'
-      # Ease of approval (CONC 3.5.7R): "no credit check", "everyone is approved".
-      - '\bno\s+credit\s+checks?\b|\b(?:everyone|anyone|all\s+applicants)\s+(?:is\s+|are\s+|gets?\s+)?(?:approved|accepted)\b|\bguaranteed\s+(?:approval|acceptance)\b'
+      - '(?<!\b(?:payments?|transfers?)\s+(?:put|puts|sends?|gets?|lands?)\s+)\b(?:money|cash|funds)\s+in\s+your\s+(?:account|bank)\s+(?:in|within)\s+(?:\d+|a\s+few|two|five|ten|thirty|sixty|under\s+\w+)\s+(?:seconds|minutes|mins|hours?)\b'
       - '\b(?:money|cash|funds)\s+(?:in\s+your\s+account\s+)?(?:today|in\s+minutes|within\s+(?:the\s+)?(?:hour|minutes))\b'
       - '\bcheaper\s+than\b'
       - '(?:\b(?:cashback|free\s+gift)|£\d[\d,]*\s+(?:bonus|reward|voucher|gift\s+card|shopping\s+voucher|(?:Amazon\s+|high\s+street\s+)?gift\s+card))\b'

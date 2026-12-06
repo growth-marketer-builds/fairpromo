@@ -453,7 +453,7 @@ rules:
     patterns:
       - '\b(?:beat|beats|outperform(?:s)?)\s+(?:the\s+)?(?:\w+\s+){0,2}(?:STI|index|market|benchmark|banks?)\s+(?:every|each)\s+(?:single\s+)?(?:year|month|time)\b'
       - '\balways\s+(?:beats?|outperforms?)\b'
-      - '\b(?:Singapore(?:''|’)s|the)\s+(?:safest|most\s+secure|most\s+trusted|most\s+reliable)\s+(?:\w+\s+){0,2}(?:exchange|platform|app|wallet|broker|fund|manager)\b'
+      - '\b(?:Singapore(?:''|’)s|the)\s+(?:safest|most\s+secure|most\s+trusted|most\s+reliable)\s+(?:(?!(?:source|sources|guide|for|of|on|in|to)\b)\w+\s+){0,2}(?:exchange|platform|app|wallet|broker|fund|manager)\b'
       - '\bnever\s+(?:had\s+a\s+)?(?:bad|losing|down|negative)\s+(?:(?:one|two|three|four|five|ten|\d+)[- ])?(?:month|quarter|year|decade)(?:\s+(?:period|stretch|run))?\b|\bnever\s+had\s+a\s+(?:bad|losing|down|negative)\s+(?:period|stretch|run)\b|\bnever\s+cuts?\s+(?:its\s+|the\s+)?(?:payout|dividend|distribution)s?\b'
       - '\b(?:the\s+)?first\s+and\s+only\b|\bno\s+(?:competitor|rival|one|other\s+fund)\s+comes\s+close\b|\bnobody\s+beats\s+us\b'
       - '\b(?:ranked|rated|voted)\s+(?:as\s+)?(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|top|best)\b'

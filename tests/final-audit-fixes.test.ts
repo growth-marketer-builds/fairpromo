@@ -111,3 +111,38 @@ describe("Guessing the market from a regulator's full name", () => {
     expect(guessMarkets("Regulated by the Monetary Authority of Singapore.")).toEqual(["SG"]);
   });
 });
+
+// Added after the recheck on 6 December 2026.
+describe("recheck: firm lines and card notes", () => {
+  it("still hands back a claim that follows the firm's description", () => {
+    const r = run("Halvorsen is an investment platform. Wall Street insiders use it to get in before everyone else.", "US");
+    expect((r.unread ?? []).length + r.findings.filter((f) => !f.missing).length).toBeGreaterThan(0);
+    const r2 = run("Brindle is an investment platform where your money works harder than at any high street bank.");
+    expect((r2.unread ?? []).length + r2.findings.filter((f) => !f.missing).length).toBeGreaterThan(0);
+  });
+  it("does not raise the US card note for 'no credit card needed'", () => {
+    const r = run("Halvorsen Invest. Try our research tools free for 30 days, no credit card needed. Investing involves risk, including the possible loss of principal.", "US");
+    expect(r.notCovered.join(" ")).not.toMatch(/credit card/);
+  });
+});
+
+describe("recheck: UK credit triggers stay with credit", () => {
+  it("leaves a monthly price alone when the credit word is in another sentence", () => {
+    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example");
+  });
+  it("does not read a bank transfer as a fast loan", () => {
+    expect(ids("Brindle Bank: loans, savings and transfers. Faster Payments put money in your account in 2 hours.")).not.toContain("uk-fca-credit/apr-trigger");
+  });
+});
+
+describe("recheck: pattern slack", () => {
+  it("leaves ordinary lines alone", () => {
+    expect(ids("The most trusted source for fund prices is the manager's own factsheet.", "SG")).not.toContain("sg-mas/unjustified-claims");
+    expect(ids("Watch your pot grow or shrink in the app.")).not.toContain("uk-fca/promised-returns");
+    expect(guessMarkets("Registered with the Securities and Exchange Commission of Pakistan.")).toEqual([]);
+  });
+  it("lets the back of your card through as a service line", () => {
+    const r = run("We are sorry for any trouble this causes. Call us on the number on the back of your card if you need help.");
+    expect(r.unread ?? []).toEqual([]);
+  });
+});
