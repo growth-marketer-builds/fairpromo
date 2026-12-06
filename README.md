@@ -27,7 +27,7 @@ Before sign-off, up to five readers (your Chief Compliance Officer, the regulato
 
 **[Try the live demo](https://growth-marketer-builds.github.io/fairpromo/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
-![FairPromo cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing.](docs/images/showcase.gif)
+![The FairPromo page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
 
 **Rules it checks:** FCA (UK) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
