@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { check, PACKS } from "../src/core/index.js";
+import { check, guessMarkets, PACKS } from "../src/core/index.js";
 
 // Added after the final audit on 6 December 2026. Each line here was missed, or wrongly handed back, before.
 const run = (text: string, country = "GB", contentType = "social") =>
@@ -91,5 +91,23 @@ describe("press release furniture", () => {
   it("still reads an about-us line that promises something", () => {
     const r = run("Ravensholt Asset Management is an independent investment manager that grows your money every year.", "GB", "press-release");
     expect((r.unread ?? []).length + r.findings.filter((f) => !f.missing).length).toBeGreaterThan(0);
+  });
+});
+
+describe("Australia: a one-word guarantee next to a return", () => {
+  it("reads 'Guaranteed.' beside a return figure", () => {
+    expect(ids("Free brokerage. Guaranteed. Returns of up to 14% a year.", "AU")).toContain("au-asic/safety-guarantee");
+    expect(ids("Returns of up to 14% a year. Guaranteed.", "AU")).toContain("au-asic/safety-guarantee");
+  });
+  it("leaves a guarantee about delivery alone", () => {
+    expect(ids("Guaranteed. Your card arrives in five days.", "AU")).not.toContain("au-asic/safety-guarantee");
+  });
+});
+
+describe("Guessing the market from a regulator's full name", () => {
+  it("reads the FCA, SEC and MAS spelled out", () => {
+    expect(guessMarkets("Tarnwick Asset Management Ltd is authorised and regulated by the Financial Conduct Authority.")).toEqual(["GB"]);
+    expect(guessMarkets("Registered with the Securities and Exchange Commission.")).toEqual(["US"]);
+    expect(guessMarkets("Regulated by the Monetary Authority of Singapore.")).toEqual(["SG"]);
   });
 });

@@ -763,12 +763,12 @@ export function coverageGaps(packs: RulePack[], settings: CheckSettings, product
  * Only clear signals count, so a plain "$KORA" ticker or a passing word is not read as a market.
  */
 const MARKET_CUES: [string, RegExp][] = [
-  ['GB', /£\s?\d|\bGBP\b|\bFCA\b|\bFSCS\b|\bFinancial Ombudsman\b|\b(?:stocks and shares|cash|lifetime|junior) ISAs?\b|\bSIPPs?\b|\bHMRC\b/i],
-  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b/],
-  ['AU', /\bA\$|\bAUD\b|\bASIC\b|\bAFSL\b|\bAFCA\b|\bsuperannuation\b|\bASX\b/],
-  ['CA', /\bC\$|\bCAD\b|\bCIRO\b|\bIIROC\b|\bTFSAs?\b|\bRRSPs?\b|\bCIPF\b|\bTSX\b/],
-  ['SG', /\bS\$|\bSGD\b|\bMAS\b|\bCPF\b|\bSGX\b/],
-  ['HK', /\bHK\$|\bHKD\b|\bSFC\b|\bHKMA\b|\bHKEX\b/],
+  ['GB', /£\s?\d|\bGBP\b|\bFCA\b|\bFSCS\b|\bFinancial Ombudsman\b|\b(?:stocks and shares|cash|lifetime|junior) ISAs?\b|\bSIPPs?\b|\bHMRC\b|\bFinancial Conduct Authority\b|\bPrudential Regulation Authority\b|\bFinancial Services Compensation Scheme\b/i],
+  ['US', /(?<![A-Za-z])\$\s?\d|\bUSD\b|\bUS\$|\bSEC\b|\bFINRA\b|\bSIPC\b|\bFDIC\b|\b401\(?k\)?|\bRoth IRA\b|\bNasdaq\b|\bNYSE\b|\bSecurities and Exchange Commission\b|\bFederal Deposit Insurance\b/],
+  ['AU', /\bA\$|\bAUD\b|\bASIC\b|\bAFSL\b|\bAFCA\b|\bsuperannuation\b|\bASX\b|\bAustralian Securities and Investments Commission\b/],
+  ['CA', /\bC\$|\bCAD\b|\bCIRO\b|\bIIROC\b|\bTFSAs?\b|\bRRSPs?\b|\bCIPF\b|\bTSX\b|\bCanadian Investment Regulatory Organization\b/],
+  ['SG', /\bS\$|\bSGD\b|\bMAS\b|\bCPF\b|\bSGX\b|\bMonetary Authority of Singapore\b/],
+  ['HK', /\bHK\$|\bHKD\b|\bSFC\b|\bHKMA\b|\bHKEX\b|\bSecurities and Futures Commission\b|\bHong Kong Monetary Authority\b/],
   ['EU', /€\s?\d|\d\s?€|\bEUR\b|\bMiCA\b|\bESMA\b|\bBaFin\b|\bCySEC\b|\bUCITS\b/],
   ['AE', /\bAED\b|\bVARA\b|\bDFSA\b|\bFSRA\b|\bADGM\b|\bdirhams?\b/i],
   ['SA', /\bSAR\b|\bSR\s?\d|\briyals?\b|\bTadawul\b|\bCapital Market Authority\b/i],

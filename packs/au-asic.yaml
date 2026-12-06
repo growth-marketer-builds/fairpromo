@@ -79,6 +79,8 @@ rules:
       - '\bguaranteed?\s+(?:[\w%.$-]+\s+){0,3}(?:returns?|income|profits?|gains?|growth|yields?|capital|approvals?|acceptance)\b'
       - '\b(?:capital|principal|returns?|income)\s+(?:is\s+|are\s+)?guaranteed\b'
       - '\b(?:approval|acceptance)\s+(?:is\s+)?guaranteed\b'
+      - '(?<=(?:^|[.!?])\s*)guaranteed[.!]\s+[^.!?\n]{0,40}\b(?:returns?|income|profits?|yields?|interest)\b'
+      - '\b(?:returns?|income|yields?|interest)\b[^.!?\n]{0,60}[.!]\s+guaranteed[.!]'
       - '\bpre[- ]?approved\b'
       - '\bno\s+applications?\s+(?:refused|declined|rejected)\b|\beveryone\s+(?:is\s+)?(?:approved|accepted)\b'
       - '\b(?:savings|money|capital|investments?|balance|super|funds)\s+(?:is|are|stays?|remains?)\s+(?:\w+\s+)?(?:safe|secure|protected)\b'
