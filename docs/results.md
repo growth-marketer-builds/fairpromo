@@ -465,9 +465,9 @@ were scored. The first run passed too many problems silently. These kinds were n
    asks for a representative example.
 
 Two kinds still pass in that set: a rival called "Unregulated" in a comparison list, which implies the firm
-itself is regulated, and "start with $20" on its own. The real ads and the firms' names are kept out of
-this repository, and the first-run count is not published because the set was then used to make these
-fixes. The tests in `tests/banned-ad-kinds.test.ts` use fresh wordings and invented firms.
+itself is regulated, and "start with $20" on its own. The real ads are not copied here, to be fair to the
+firms, and because the set was then used to make these fixes it is now a regression test rather than an
+accuracy score. The tests in `tests/banned-ad-kinds.test.ts` use fresh wordings and invented firms.
 
 ### A second set of banned ads, the same day
 
@@ -485,7 +485,7 @@ handed back for a person to read, but some still passed silently, so these kinds
    need the risk next to them.
 4. **One false alarm fixed.** "Tap Buy Now" in a how-to is a button name, not pressure to buy.
 
-The first-run count is not published, because this set has now been used for fixes too. Every fresh set has
+This set has now been used for fixes too, so it is also a regression test, not an accuracy score. Every fresh set has
 found kinds the rules did not know, so FairPromo stays a first pass for a person, not a final check.
 
 ## Why it can still miss things

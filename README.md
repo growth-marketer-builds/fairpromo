@@ -15,7 +15,7 @@ nine markets, the rule and source for every flag, and a one-click fix.
 **On this page:** [What is different](#what-is-different) · [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
 
 _The companies in the examples are invented, so no real firm is shown breaking a rule. Testing also used
-real UK ads the advertising regulator banned, kept private ([how it was tested](docs/results.md))._
+real UK ads the advertising regulator banned, with the firms not named ([how it was tested](docs/results.md))._
 
 **In 30 seconds, with an example UK app email:**
 
@@ -64,7 +64,7 @@ built the other way round:
 - **It can stop copy before it goes live.** The same checks run as a GitHub Action, so copy kept in a
   website or content repo can fail the build before it is published.
 - **Tested on real banned ads.** Beyond the test ads, real UK ads the advertising regulator banned were run
-  through it and checked against the reasons given in each ruling; the first-run count is not published because the set was then used for fixes ([how it was tested](docs/results.md)).
+  through it and checked against the reasons given in each ruling. Those ads were then used to improve the rules, so they now work as regression tests, not an accuracy score ([how it was tested](docs/results.md)).
 - **Free, with no sign-up.** It runs in your browser, so the copy stays on your machine.
 
 ## The problem
