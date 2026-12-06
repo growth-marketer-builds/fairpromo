@@ -514,7 +514,7 @@ const ABOUT_THE_FIRM =
 // After the firm says what it is, only these small words may follow, beside names, places, years, amounts and
 // counts: "based in London, looking after £4.2 billion for 60,000 clients". Any other word is a claim and is read.
 const FIRM_TAIL_WORDS = new Set(
-  'a an the and of in on at for over across from since with than more around about nearly almost some its it is was has had has based founded established headquartered looking after manages managing manage employs employing clients customers people staff employees offices countries assets billion million bn m k trillion under management worldwide globally including private institutional retail pension pensions funds schemes families charities endowments advisers advisors wealth investment investments management firm company group independent owned privately part subsidiary limited ltd plc llc inc'.split(' '),
+  'a an the and of in on at as for over across from since with than more around about nearly almost some its it is was has had based founded established headquartered looking after manages managing manage employs employing clients customers people staff employees offices countries assets billion million bn m k trillion under management administration advice worldwide globally including private institutional retail pension pensions funds schemes families charities endowments advisers advisors wealth investment investments management firm company group independent owned privately part subsidiary limited ltd plc llc inc'.split(' '),
 );
 const firmTailPlain = (rest: string) =>
   rest
@@ -1160,14 +1160,18 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         : 'FairPromo has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
     );
   // A credit card ad, not a credit card mentioned as a way to pay or as something you do not need.
-  // A sentence that sells a card, not one that names a card as a way to pay, something you do not need, or a no.
-  const cardAd = text.split(/(?<=[.!?])\s+|\n+/).some(
-    (x) =>
-      /\b(?:credit\s+)?cards?\b/i.test(x) &&
-      (/\bcredit\s+cards?\b/i.test(x) || /\bAPR\b/.test(x)) &&
-      /\bapply\b|\bAPR\b|\brewards?\b|\bannual\s+fee\b|\bcash\s*back\b|\bbalance\s+transfers?\b|\bcredit\s+limit\b|\bintro(?:ductory)?\b|\bget\s+(?:a|an|your)\b|\bsign\s+up\b|\bapproved\b|\bin\s+minutes\b|\d%/i.test(x) &&
-      !/\b(?:no|not|don['’]t|do\s+not|never|cannot|can['’]t|without|accept\w*|take|takes|fund|need|needed|required|pay\s+(?:by|with))\b/i.test(x),
-  );
+  // Any mention of a credit card counts, unless that mention itself is a no or a way to pay: "no credit card
+  // needed", "we do not accept credit cards", "pay by credit card". A "no" elsewhere in the sentence ("no annual
+  // fee") never cancels it.
+  const CARD_NOT_SOLD_BEFORE =
+    /\b(?:no|without|any|all\s+major|major|skip\s+the|no\s+need\s+for(?:\s+a)?|(?:be\s+)?asked\s+for(?:\s+a|\s+your)?|ask\s+for(?:\s+a|\s+your)?|with(?:\s+a|\s+your)?|by|using(?:\s+a|\s+your)?|use(?:\s+a|\s+your)?|accept\w*|take|takes|link(?:\s+a|\s+your)?|pay\s+off(?:\s+a|\s+your)?|borrowed\s+on(?:\s+a|\s+your)?|debit(?:\s+card)?\s+or)\s+$/i;
+  const CARD_NOT_SOLD_AFTER = /^\s*(?:(?:are|is)\s+not\s+accepted|aren['’]t\s+accepted|not\s+(?:needed|required|necessary)|needed|required|necessary|optional|free\b|details|number|accepted|payments?|debt|bills?|or\s+(?:a\s+)?(?:debit|bank))/i;
+  const cardAd =
+    [...text.matchAll(/\bcredit\s+cards?\b/gi)].some(
+      (m) => !CARD_NOT_SOLD_BEFORE.test(text.slice(Math.max(0, m.index! - 30), m.index!)) && !CARD_NOT_SOLD_AFTER.test(text.slice(m.index! + m[0].length, m.index! + m[0].length + 30)),
+    ) ||
+    /\bcards?\b(?:[^.\n]|\.\d){0,80}\bAPR\b/i.test(text) ||
+    ((/\b[A-Z][\w'’-]*\s+Card\b/.test(text) || /\b(?:Visa|Mastercard|American\s+Express|Amex)\b/.test(text)) && /\bAPR\b/.test(text));
   if (packIds.includes('us-credit') && cardAd)
     notCovered.push('FairPromo has no rules for US credit card ads yet, so those rules were not checked.');
   if (english === 'none') notCovered.unshift(NOT_ENGLISH_NOTE);

@@ -6,7 +6,7 @@ The README lists each pack in one line. This is the full list of what each one c
 
 FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers.
 
-## `uk-fca-credit` (20 rules)
+## `uk-fca-credit` (21 rules)
 
 FCA Handbook CONC 3 for consumer credit, plus the advertising code's rule on ads that tie borrowing to Christmas, Black Friday or the sales: credit "regardless of status" (guaranteed, pre-approved, no credit checks), the representative example and representative APR, writing the APR as "%APR", the high-cost short-term credit warning, lower monthly repayments, buy now pay later risks, promotional rates, the security a loan needs, claims of FCA approval, "no fees" and "free" claims that don't hold, worry-free and debt-free promises, comparisons with other lenders, saying a loan is secured on a home, and a monthly cost or rate shown far from its representative example.
 

@@ -40,7 +40,7 @@ describe('UK consumer credit (CONC 3)', () => {
 
   it('asks for a representative example when a rate or cost is shown', () => {
     expect(ids('Personal loans at 6.9% APR. Apply today.')).toContain('uk-fca-credit/representative-example');
-    expect(ids('Borrow £3,000 for just £95 a month with our loans.')).toContain('uk-fca-credit/representative-example');
+    expect(ids('Borrow £3,000 for just £95 a month with our loans.').some((i) => i.startsWith('uk-fca-credit/representative-example'))).toBe(true);
     const full =
       'Loans from 6.9% APR representative.\nRepresentative example: borrowing £7,500 over 48 months at a fixed rate of 6.7% a year. Representative 6.9% APR. Total amount payable £8,584. 48 monthly repayments of £178.83.';
     expect(ids(full)).not.toContain('uk-fca-credit/representative-example');

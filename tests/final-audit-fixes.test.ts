@@ -24,7 +24,7 @@ describe("UK credit ads", () => {
     "Loans at 5.9%. Apply now.",
     "Brindle car finance from £199 a month.",
   ])
-    it(`asks for the representative example: ${line}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example"));
+    it(`asks for the representative example: ${line}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
   it("reads money in the account within minutes as a trigger for the APR", () => {
     expect(ids("Brindle Loans. Money in your account in 10 minutes.")).toContain("uk-fca-credit/apr-trigger");
   });
@@ -128,7 +128,7 @@ describe("recheck: firm lines and card notes", () => {
 
 describe("recheck: UK credit triggers stay with credit", () => {
   it("leaves a monthly price alone when the credit word is in another sentence", () => {
-    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example");
+    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example-monthly");
   });
   it("does not read a bank transfer as a fast loan", () => {
     expect(ids("Brindle Bank: loans, savings and transfers. Faster Payments put money in your account in 2 hours.")).not.toContain("uk-fca-credit/apr-trigger");
@@ -155,10 +155,10 @@ describe("recheck 2: UK monthly prices in credit copy", () => {
     "Loans. From £89 a month.",
     "Lease the new Corsa for £199 a month. Finance provided by Brindle Motor Finance.",
   ])
-    it(`asks for the representative example: ${JSON.stringify(line)}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example"));
+    it(`asks for the representative example: ${JSON.stringify(line)}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
   it("leaves cover and memberships alone", () => {
-    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example");
-    expect(ids("Brindle gym membership £30 a month. Finance team hiring now.")).not.toContain("uk-fca-credit/representative-example");
+    expect(ids("All major credit cards accepted. Brindle breakdown cover from £6 a month.")).not.toContain("uk-fca-credit/representative-example-monthly");
+    expect(ids("Brindle gym membership £30 a month. Finance team hiring now.")).not.toContain("uk-fca-credit/representative-example-monthly");
   });
 });
 
@@ -184,4 +184,26 @@ describe("recheck 2: the US card note", () => {
     expect(guessMarkets("Regulated by the (SEC) of Thailand.")).toEqual([]);
     expect(guessMarkets("Halvorsen is registered with the SEC.")).toEqual(["US"]);
   });
+});
+
+// Added after the third recheck on 6 December 2026: everyday bills and accounts are not credit.
+describe("recheck 3: monthly prices that are not credit", () => {
+  for (const line of [
+    "Switch to Brindle Energy. £89 a month fixed for 12 months. £50 account credit for new customers.",
+    "Brindle Bank. Loans, savings and current accounts. Our Plus account costs £9 a month.",
+    "Regular Saver: pay in up to £300 a month and earn 6% AER. No credit card needed.",
+    "Our pension costs 0.45% a year. Pay in £100 a month and we add tax relief. Finance your future.",
+    "Brindle Mobile SIM only\n£10 a month\n20GB, unlimited calls and texts. No credit check.",
+    "Help to Save: save up to £50 a month and get a 50% bonus if you get Universal Credit.",
+  ])
+    it(`stays quiet: ${JSON.stringify(line)}`, () => expect(ids(line).filter((i) => i.startsWith("uk-fca-credit/representative-example"))).toEqual([]));
+  for (const line of ["Spread the cost of your new boiler. £29 a month.\nCredit provided by Brindle Finance Ltd.", "Sofas on finance. Pay nothing today. Then just £25 a month.", "Buy now, pay later. £15 a week."])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
+});
+
+describe("recheck 3: the US card note on everyday card ads", () => {
+  for (const line of ["Need a credit card with no annual fee? Meet Halvorsen Blue.", "Don't settle. The Halvorsen Platinum credit card has no annual fee and no foreign transaction fees.", "Open a Halvorsen credit card today.", "Introducing the Halvorsen Card. 1.5% cash back. 24.99% variable APR applies."])
+    it(`speaks up: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  for (const line of ["Link your credit card to track rewards and spending in the Halvorsen app.", "Credit cards are not accepted for deposits.", "Try it free for 30 days, no credit card, no commitment."])
+    it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });

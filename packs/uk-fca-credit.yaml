@@ -101,14 +101,6 @@ rules:
       - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?(?:APR|interest)\b'
       - '\b(?:APR|interest\s+rates?|rates?)\s+(?:of|from|at|is|are|starting\s+(?:at|from)|as\s+low\s+as)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'
-      # A weekly or monthly price is a credit cost when a borrowing word sits in the same sentence, before or after
-      # it ("car finance from £199 a month").
-      - '(?<=\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR|PCP|HP)\b[^.!?\n]{0,60})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b'
-      - '(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?=[^.!?\n]{0,80}\b(?:loans?|borrow\w*|credit|finance|instal?lments?|repay\w*|APR)\b)'
-      # A weekly or monthly price on its own line or sentence, in copy that is about borrowing (alsoWhen above), is a
-      # credit cost ("Brindle Car Finance / From £199 a month"), unless that price is for cover, a membership or a
-      # subscription in the same sentence.
-      - '(?<![^.!?\n]{0,60}\b(?:cover|insurance|membership|subscription|salary|data|broadband|gym|streaming|rent)\b[^.!?\n]{0,60})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo)\b(?![^.!?\n]{0,60}\b(?:cover|insurance|insured|membership|subscription|salary|salaries|data|broadband|gym|streaming|rent)\b)'
       - '\b(?:loans?|finance|credit|cards?|borrow\w*|overdrafts?)\s+(?:from|at)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b(?:fee|charge|interest)\s+(?:of\s+)?(?:just\s+|only\s+)?£\d[\d,]*(?:\.\d{2})?'
       - '£\d[\d,]*(?:\.\d{2})?\s+(?:fee|charge|in\s+interest|interest)\b'
@@ -128,6 +120,58 @@ rules:
     fix: >-
       Add a representative example, labelled with those words, with every item given equal
       prominence and at least as prominent as the rate or cost you show.
+    insert: 'Representative example: borrowing £[amount] over [term] months at a [fixed or variable] interest rate of [rate]% a year, with [fees or no fees]. Representative [APR]% APR. Total amount payable £[total]. [Number] monthly repayments of £[repayment].'
+    alsoCheck: >-
+      Fill in figures that are representative of the agreements you expect at least 51% of customers
+      to get from this promotion, not the best case.
+
+  - id: uk-fca-credit/representative-example-monthly
+    title: A monthly or weekly credit cost without a representative example
+    plain: 'Add a representative example next to the rate or cost.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    # One card per copy: when the rate-or-cost rule already asks for the example, this one stays quiet.
+    skipIfFound: [uk-fca-credit/representative-example]
+    explanation: >-
+      A weekly or monthly price in copy that sells borrowing (finance, a loan, instalments, buy now pay later)
+      is an amount relating to the cost of credit, so it needs a representative example next to it, labelled
+      with those words. This is the same rule as a rate of interest; it is checked on its own because a
+      monthly price is only a credit cost when the copy is clearly about borrowing.
+    source:
+      citation: FCA Handbook CONC 3.5.3R, CONC 3.5.4G and CONC 3.5.5R
+      url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
+      checked: '2026-12-06'
+      basis: >-
+        Where a financial promotion indicates a rate of interest or an amount relating to the cost of
+        credit, it must also include a representative example (3.5.3R), with the words "representative
+        example" and equal prominence (3.5.5R).
+    # Only copy that clearly sells borrowing: not bare "credit" (a bill credit, Universal Credit), "card" or
+    # "overdraft", which turn up in energy, phone, savings and bank account ads.
+    alsoWhen:
+      - '\b(?:loans?|borrow\w*|lend\w*|lenders?|finance(?!\s+(?:team|your|director|department))|financing|financed|instal?lments?|repay\w*|APR|PCP|HP|hire\s+purchase|credit\s+(?:provided|agreement|broker|facility|is\s+subject|subject)|on\s+credit|buy\s+now,?\s+pay\s+later|BNPL|pay\s+(?:nothing\s+(?:today|now|until|for)|later|in\s+(?:3|4|three|four)\b))\b'
+    when:
+      # A price on a line or sentence of its own ("From £199 a month"), in copy that sells borrowing.
+      - '(?<=^|\n)[ \t]*(?:(?:from|only|just|then\s+just|then|for|at)\s+)?(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b(?:\s+(?:for|over)\s+\d+\s+(?:months|weeks|years))?[ \t]*[.!]?[ \t]*(?=\n|$)'
+      - '(?:^|(?<=[.!?]\s))(?:(?:from|only|just|then\s+just|then|for|at)\s+)?(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b(?:\s+(?:for|over)\s+\d+\s+(?:months|weeks|years))?[.!](?=\s|$)'
+      # A price with a borrowing word on the same line, unless its own sentence is about an account, a bill,
+      # cover or a membership.
+      - '(?<![^.!?\n]{0,80}\b(?:cover|insurance|insured|membership|subscription|salary|data|broadband|gym|streaming|rent|account|savers?|saving\w*|ISAs?|pensions?|pay\s+in|bills?|tariff|energy|SIM|fees?|donat\w*|give|sponsor|meal\s+kits?|plan\s+costs?)\b[^.!?\n]{0,80})(?<=\b(?:loans?|borrow\w*|lend\w*|lenders?|finance(?!\s+(?:team|your|director|department))|financing|financed|instal?lments?|repay\w*|APR|PCP|HP|hire\s+purchase|credit\s+(?:provided|agreement|broker|facility|is\s+subject|subject)|on\s+credit|buy\s+now,?\s+pay\s+later|BNPL|pay\s+(?:nothing\s+(?:today|now|until|for)|later|in\s+(?:3|4|three|four)\b))\b[^\n]*)(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b(?![^.!?\n]{0,80}\b(?:cover|insurance|insured|membership|subscription|salary|data|broadband|gym|streaming|rent|account|savers?|saving\w*|ISAs?|pensions?|pay\s+in|bills?|tariff|energy|SIM|fees?|donat\w*|give|sponsor|meal\s+kits?|plan\s+costs?)\b)'
+      - '(?<![^.!?\n]{0,80}\b(?:cover|insurance|insured|membership|subscription|salary|data|broadband|gym|streaming|rent|account|savers?|saving\w*|ISAs?|pensions?|pay\s+in|bills?|tariff|energy|SIM|fees?|donat\w*|give|sponsor|meal\s+kits?|plan\s+costs?)\b[^.!?\n]{0,80})(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:a|per|each|every|/)\s*(?:month|week|mo|wk)\b(?![^.!?\n]{0,80}\b(?:cover|insurance|insured|membership|subscription|salary|data|broadband|gym|streaming|rent|account|savers?|saving\w*|ISAs?|pensions?|pay\s+in|bills?|tariff|energy|SIM|fees?|donat\w*|give|sponsor|meal\s+kits?|plan\s+costs?)\b)(?=[^\n]*\b(?:loans?|borrow\w*|lend\w*|lenders?|finance(?!\s+(?:team|your|director|department))|financing|financed|instal?lments?|repay\w*|APR|PCP|HP|hire\s+purchase|credit\s+(?:provided|agreement|broker|facility|is\s+subject|subject)|on\s+credit|buy\s+now,?\s+pay\s+later|BNPL|pay\s+(?:nothing\s+(?:today|now|until|for)|later|in\s+(?:3|4|three|four)\b))\b)'
+    requires:
+      - '\brepresentative\s+example\b'
+      # The example's items, with the APR marked representative, even when it is not headed "representative example".
+      - '^(?=[\s\S]*\btotal\s+(?:amount\s+)?payable\b)(?=[\s\S]*(?:\brepresentative\s+\d+(?:\.\d+)?\s?%\s*APR\b|\b\d+(?:\.\d+)?\s?%\s*APR\s+representative\b))'
+    unless:
+      # The representative APR shown only because the ad gives an incentive, speed or ease of approval,
+      # a favourable comparison or says poor credit is welcome (CONC 3.5.7R), with no other rate or cost
+      # figure: that APR does not also need a full example.
+      - '^(?=[\s\S]*(?:\b(?:instant|same[- ]day|fast|quick|rapid|60[- ]second)\s+(?:decisions?|approvals?|payouts?|loans?|cash|money|funding)\b|\bdecision\s+in\s+(?:\d+|a\s+few|two|five|ten|sixty)\s+(?:minutes|seconds)\b|\b(?:bad|poor|low|limited|less\s+than\s+perfect)\s+credit\b|\bwhatever\s+your\s+credit\b|\bcashback\b|\bfree\s+gift\b|\b(?:cheaper|lower|better)\s+than\s+(?:your\s+bank|the\s+banks|other|most|any)\b))(?![\s\S]*(?<!\brepresentative\s{1,3}(?:APR\s*(?:is\s+|of\s+|:\s*)?)?)(?<![\d.,])\d+(?:\.\d+)?\s?%(?!\s*(?:APR\s+)?representative))(?![\s\S]*(?:£\d[\d,.]*\s*(?:a|per|each|/)\s*(?:month|week)|\b(?:fee|charge|interest)\s+(?:of\s+)?£\d|£\d[\d,.]*\s+(?:fee|charge|in\s+interest)))[\s\S]*\brepresentative\b'
+      # Only 0% anywhere in the copy, and no fee or charge: CONC 3.5.3R(2A) means no example is needed.
+      - '^(?![\s\S]*(?<![\d.,])(?:[1-9]\d*(?:\.\d+)?|0\.\d*[1-9]\d*)\s?%)(?![\s\S]*\b(?:fee|charge)s?\b)[\s\S]*\b0\s?%'
+    fix: >-
+      Add a representative example, labelled with those words, with every item given equal
+      prominence and at least as prominent as the monthly cost you show.
     insert: 'Representative example: borrowing £[amount] over [term] months at a [fixed or variable] interest rate of [rate]% a year, with [fees or no fees]. Representative [APR]% APR. Total amount payable £[total]. [Number] monthly repayments of £[repayment].'
     alsoCheck: >-
       Fill in figures that are representative of the agreements you expect at least 51% of customers

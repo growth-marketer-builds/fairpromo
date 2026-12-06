@@ -8,7 +8,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 | --- | --- |
 | **Who it is for** | Marketing and compliance teams at fintech, crypto, trading and investment firms who write ads, posts, emails and scripts. |
 | **The job** | A first pass before compliance sees the copy: the lines a regulator would likely circle, the rule and its source, and a fix. |
-| **The proof** | 295 rules, each linked to its source and the date it was checked. Test ads run on every change, and real UK ads the advertising regulator banned were run through it ([how it was tested](docs/results.md)). |
+| **The proof** | 296 rules, each linked to its source and the date it was checked. Test ads run on every change, and real UK ads the advertising regulator banned were run through it ([how it was tested](docs/results.md)). |
 | **What it does not do** | It never approves copy and is not legal advice. No compliance professional has reviewed the rules yet. It reads words, not images, and a line it cannot read is handed back, never passed. |
 
 **On this page:** [What is different](#what-is-different) · [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
@@ -32,7 +32,7 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
 (UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
-- **Every rule traced to a named source:** 295 rules across nine markets plus AI claims, each linked to its source and the date it was checked, though no compliance professional has reviewed them yet. The market packs follow the regulator's own text; the AI claims pack rests on advertising codes and enforcement actions, not on one law.
+- **Every rule traced to a named source:** 296 rules across nine markets plus AI claims, each linked to its source and the date it was checked, though no compliance professional has reviewed them yet. The market packs follow the regulator's own text; the AI claims pack rests on advertising codes and enforcement actions, not on one law.
 - **Fixes as well as flags:** add a missing warning or swap the wording in one click, then send legal a Word file with tracked changes and keep a record of who signed off.
 - **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose". In every market they also read two shapes by their numbers: a sum that grows into a bigger one ("turn £1,000 into £5,000"), and a rate paid by the day or week.
 - **Nothing unread passes quietly:** new ways of saying the same thing still slip past rules, so a line no rule could read is marked "Not fully read", for a person or the optional AI second read. Plain lines are let through: a price, a rate with its basis, a warning, news, admin or service. Copy that already carries its own risk warning is not marked. Those plain kinds are word lists too, so a promise that avoids every list can still pass, which is why a check with no finding says "No rule matched. This is not a sign-off." and a person reads the copy either way.
@@ -56,7 +56,7 @@ looks like one of those. If it misses something it should catch, or flags someth
 Most financial promotion checkers are sold after a demo call and keep their rules private. FairPromo is
 built the other way round:
 
-- **Every rule is public.** All 295 rules are in this repo with the regulator's own source, a link and the
+- **Every rule is public.** All 296 rules are in this repo with the regulator's own source, a link and the
   date each was last checked, so a compliance team can see exactly why a line was flagged.
 - **It says what it did not read.** A line no rule could read is marked "Not fully read" instead of
   passing quietly, and a check with no finding says "No rule matched. This is not a sign-off."
@@ -138,7 +138,7 @@ the rule packs for those places.
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
 | [`uk-fca`](packs/uk-fca.yaml) | UK FCA rules for investments, crypto and influencer posts (COBS 4, COBS 22.6, FG24/1) | 40 | Ready |
-| [`uk-fca-credit`](packs/uk-fca-credit.yaml) | UK FCA rules for consumer credit ads (CONC 3) | 20 | Ready |
+| [`uk-fca-credit`](packs/uk-fca-credit.yaml) | UK FCA rules for consumer credit ads (CONC 3) | 21 | Ready |
 | [`us-credit`](packs/us-credit.yaml) | US Regulation Z for loan ads, not cards, mortgages or state laws | 6 | Ready |
 | [`us-sec`](packs/us-sec.yaml) | SEC Marketing Rule for investment advisers | 14 | Ready |
 | [`us-finra`](packs/us-finra.yaml) | FINRA Rule 2210 for broker-dealers | 13 | Ready |
