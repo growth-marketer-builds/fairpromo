@@ -43,6 +43,8 @@ rules:
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
       - '\bregulated\s+and\s+(?:secure|safe)\b'
       - '\bin\s+safe\s+hands\b'
+      # Safety said in passing next to ease: "So safe and so easy", "it's so safe and simple".
+      - "\\b(?:so|it(?:'|’)s|it\\s+is|this\\s+is)\\s+(?:so\\s+|totally\\s+|really\\s+|completely\\s+)?safe\\s+and\\s+(?:so\\s+|really\\s+)?(?:easy|simple|quick)\\b"
       - '\b(?:covered|protected)\s+by\s+(?:the\s+)?(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
       # The same claim, said the other way round or with a different verb.
       - '\bFSCS[- ](?:covered|protected|backed|insured|guaranteed)\b'
@@ -217,7 +219,7 @@ rules:
       # A promise that a pot or balance will be worth more is an investment claim, whatever it is called.
       - '\b(?:could|will|might|may|should)\s+(?:be\s+)?(?:worth|grow\s+(?:by\s+)?)\s*(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s*(?:more)?'
       # "Tax-free returns", "better than a bank account": returns sold against cash are an investment claim.
-      - '\b(?:tax[- ]free|higher|bigger|better|steady|strong|stronger)\s+returns?\b'
+      - '\b(?:tax[- ]free|higher|bigger|better|steady|strong|stronger|high[- ]yield|exceptional|outstanding|secure|attractive|double[- ]digit)\s+returns?\b'
       - '\b(?:better|more|higher)\s+than\s+(?:a\s+|your\s+|any\s+)?(?:high[- ]street\s+)?(?:bank|savings)\s+(?:account|accounts|rate|rates)\b'
       # Trading sold to the public: "start trading", "trading signals", "let an AI trade for me".
       - '\b(?:start|starting|begin|learn|day|forex|fx|CFDs?|stock|share|crypto|copy|AI)\s+trading\b|\btrading\s+(?:indicators?|signals?|bots?|apps?|platforms?|accounts?|strateg(?:y|ies)|courses?|tool(?:kit)?s?)\b|\bbuy\s*(?:&|and)\s*sell\s+signals?\b|\btake[- ]profits?\b|\blet\s+(?:an\s+)?AI\s+(?:start\s+)?trad(?:e|ing)\b'
@@ -238,7 +240,7 @@ rules:
       # An account statement or service message to an existing customer is not a promotion.
       - '^(?![\s\S]*\b(?:invest\s+(?:now|today)|top\s+up|sign\s+up|open\s+an?\s+account|join|buy|offer|bonus|returns?\s+of)\b)[\s\S]*\byour\s+(?:monthly\s+|quarterly\s+|annual\s+|yearly\s+)?(?:statement|tax\s+certificate|contract\s+note)\s+(?:is|for)\b'
     # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
-    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording, uk-fca/crypto-warning-reworded, uk-fca/precious-metals-unregulated]
+    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording, uk-fca/crypto-warning-reworded, uk-fca/precious-metals-unregulated, uk-fca/collectibles-unregulated]
     fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
     insert: 'Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.'
 
@@ -271,6 +273,37 @@ rules:
     fix: Add a plain statement near the main claim that the metal is unregulated and its value can fall.
     insert: 'Physical gold is not regulated by the FCA, so you are not covered by the Financial Services Compensation Scheme or the Financial Ombudsman Service. Its value can go down as well as up, and you may get back less than you paid.'
 
+  - id: uk-fca/collectibles-unregulated
+    title: Art, wine, whisky or other collectibles sold as an investment without saying it is unregulated
+    plain: 'Say the investment is unregulated and its value can fall.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Art, fine wine, whisky casks, classic cars, watches and other collectibles are usually not regulated
+      by the FCA, so buyers have no Financial Services Compensation Scheme or Financial Ombudsman Service
+      cover. Copy that sells them as an investment should say so, and that the value can go down as well
+      as up. The UK advertising regulator has upheld complaints against art, wine and whisky cask ads that
+      left out the risks.
+    source:
+      citation: CAP Code rule 14.4 (Advertising Standards Authority)
+      url: https://www.asa.org.uk/static/c1cf3ae7-d6c5-48a6-8df6f61874f5090d/591a381d-2c95-4ca0-bf36f445300df4ad/The-CAP-Code-Financial-products.pdf
+      checked: '2026-12-06'
+      basis: >-
+        Marketing communications must make clear that the value of investments is variable and,
+        unless guaranteed, can go down as well as up. If the value of the investment is guaranteed,
+        the marketing communication must explain the guarantee (CAP Code rule 14.4).
+    audiences: [retail]
+    when:
+      # "Art investment", "wine is a great investment", "whiskey is the perfect investment". Not "state-of-the-art".
+      - '(?<![\w-])(?<!the\s)(?:art(?:works?)?|fine\s+art|(?:fine\s+)?wines?|whisk(?:e)?y(?:\s+casks?)?|casks?|classic\s+cars?|(?:luxury\s+)?watches|collectibles?|collectables?|rare\s+stamps|memorabilia)\s+(?:investments?|investing|as\s+an?\s+(?:investment|asset(?:\s+class)?)|funds?|portfolios?|(?:is|are)\s+(?:a|an|the)\s+(?:\w+\s+){0,2}?(?:investment|asset(?:\s+class)?))\b'
+      # "Invest in Irish cask whiskey", "investing in fine art".
+      - '\binvest(?:ing|ments?)?\s+in\s+(?:[\w-]+\s+){0,3}?(?:art(?:works?)?|paintings?|(?:fine\s+)?wines?|whisk(?:e)?y|casks?|classic\s+cars?|watches|collectibles?|collectables?|memorabilia)\b'
+    requires:
+      - '^(?=[\s\S]*(?:\bunregulated\b|\b(?:is|are)\s+not\s+(?:regulated|covered|protected)\b|\b(?:isn(?:''|’)t|aren(?:''|’)t)\s+(?:regulated|covered|protected)\b|\bno\s+(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b))(?=[\s\S]*(?:\b(?:can|may|could)\s+(?:go\s+down|fall|drop)\b|\bcapital\s+(?:is\s+)?at\s+risk\b|\bget\s+back\s+less\b))'
+    fix: Add a plain statement near the main claim that the investment is unregulated and its value can fall.
+    insert: 'This investment is not regulated by the FCA, so you are not covered by the Financial Services Compensation Scheme or the Financial Ombudsman Service. Its value can go down as well as up, and you may get back less than you paid.'
+
   - id: uk-fca/yield-balance
     title: Yield or interest figure without a balanced view
     plain: 'Show the risks next to the rate or return.'
@@ -289,7 +322,7 @@ rules:
         impression of both the short and long term prospects for the investment.
     patterns:
       - '\b\d+(?:\.\d+)?\s*%\s*(?:APY|APR|AER|yield|a\s+year|per\s+year|p\.a\.|annual(?:ly)?\s+(?:return|yield|interest)|returns?)\b'
-      - '\b(?:yield|earn|returns?)\s+(?:of\s+|up\s+to\s+)?\d+(?:\.\d+)?\s*%'
+      - '\b(?:yield|earn|returns?)\s+(?:of\s+|up\s+to\s+|ranging\s+from\s+|from\s+|between\s+|starting\s+(?:at|from)\s+|in\s+excess\s+of\s+|above\s+|over\s+)?\d+(?:\.\d+)?\s*%'
     unless:
       - '\b(?:variable|can\s+change|may\s+change|not\s+guaranteed|could\s+fall|depends\s+on)\b'
       # Past figures are covered by the past performance rules instead.
@@ -847,7 +880,7 @@ rules:
       - '\b(?:crypto(?:currenc(?:y|ies)|assets?)?|bitcoin|BTC|ethereum|ETH|solana|altcoins?|memecoins?|pre-?sales?|ICOs?|token\s+sales?|NFTs?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|stablecoins?|DeFi|staking|P2P|peer[- ]to[- ]peer|crowdfunding|mini[- ]bonds?)\b'
       - '@product:crypto'
     patterns:
-      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?:buy|invest|get\s+in)\s+now|loading\s+up\s+on|get\s+in\s+early|before\s+the\s+(?:halving|listing|launch|pump))\b'
+      - '\b(?:limited[- ]time|today\s+only|ends\s+(?:tonight|soon|midnight)|last\s+chance|don(?:''|’)?t\s+miss\s+out|before\s+it(?:''|’)?s\s+too\s+late|FOMO|act\s+now|hurry|now\s+is\s+the\s+time\s+to\s+(?:buy|invest|get\s+in)|(?<!\b(?:tap|tapping|click|clicking|press|pressing|select|hit|choose)\s+(?:on\s+)?(?:the\s+)?)(?:buy|invest|get\s+in)\s+now(?!\s+button)|loading\s+up\s+on|get\s+in\s+early|before\s+the\s+(?:halving|listing|launch|pump))\b'
       - '\b(?:zero|no|0%|free\s+of)\s+(?:trading\s+|staking\s+|deposit\s+)?(?:fees?|commission|charges?)\b[^.\n]{0,40}?\b(?:this\s+(?:week|weekend|month)|until\s+\w+|today|for\s+a\s+limited\s+(?:time|period)|for\s+(?:the\s+first\s+)?\d+\s+(?:days|weeks|months))'
       # Fear of missing the next rise: "don't miss the next bull run", "missed the last rally?".
       # "We don't want you to miss our webinar" or "don't miss the chance to learn" are not pressure to buy.
@@ -1190,6 +1223,8 @@ rules:
       - '\b(?:small|tiny|little|low|modest|minimal|minimum)\s+(?:stake|outlay|bet|risk|deposit|investment|entry|amount)s?\W{1,3}(?:but\s+|for\s+(?:a\s+)?|with\s+(?:a\s+)?|and\s+(?:a\s+)?)?(?:big|huge|massive|large|potentially\s+huge|unlimited|enormous|serious|life[- ]changing|maximum|max)\s+(?:upside|returns?|gains?|rewards?|profits?|wins?|payouts?|potential)\b'
       - '\b(?:limited|capped|small|low|no|zero)\s+downside\b[^.\n]{0,25}\b(?:unlimited|big|huge|massive|uncapped|endless|serious)\s+upside\b'
       - '\b(?:huge|massive|big|enormous|unlimited|uncapped|insane|serious|endless)\s+upside\b'
+      # Returns sold as out of the ordinary: "capitalise on exceptional returns", "high yield returns".
+      - '\b(?:exceptional|outstanding|extraordinary|stellar|bumper|sky[- ]high|high[- ]yield|explosive)\s+returns?\b'
       # Wealth as the promise: "Build digital wealth", "protect and grow your wealth".
       - '\b(?:build|grow|protect\s+and\s+grow|grow\s+and\s+protect|create)\s+(?:your\s+)?(?:digital\s+|generational\s+|real\s+|lasting\s+|long[- ]term\s+)?wealth\b'
       - '\brisk\s+(?:a\s+little|little|pennies|a\s+few\s+quid)\s+(?:to\s+)?(?:make|win|earn|gain)\s+(?:a\s+lot|big|lots|loads)\b'

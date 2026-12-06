@@ -359,6 +359,11 @@ families:
       # Money on autopilot.
       - '\b(?:money|profits?|income|gains|returns|wealth|cash)\s+on\s+autopilot\b|\bset\s+(?:it\s+)?and\s+forget\s+(?:it\s+)?(?:profits?|income|gains|returns?)\b|\b(?:sit|kick)\s+back\s+(?:and|while)\b[^.!?\n]{0,40}\b(?:money|profits?|gains|returns?|cash|income|earnings?)\s+(?:rolls?|flows?|pours?|stacks?|piles?|grows?|comes?)\b|\b(?:just\s+)?(?:tap|click|swipe)\s+(?:a\s+button\s+)?(?:and|to)\s+(?:start\s+)?(?:earn(?:ing)?|profit(?:ing)?|make\s+money|get\s+rich)\b|\bif\s+you\s+can\s+[^.!?\n]{1,30}?\byou\s+can\s+(?:invest|trade|make\s+money|profit|earn)\b'
 
+      # Money made easily or from the sofa: "a super quick, easy way of making extra money", "make money from your
+      # phone in such an easy way". A cashback card ("an easy way to earn cashback") is not a promise of profit.
+      - '\b(?:quick|easy|simple|fast)(?:,?\s+(?:and\s+)?(?:quick|easy|simple|fast))?\s+way\s+(?:of|to)\s+(?:mak(?:e|ing)|earn(?:ing)?)\s+(?:extra\s+|more\s+|some\s+|real\s+|serious\s+|passive\s+)?(?:money|cash(?!\s*back)|income|profits?)\b|\b(?:mak(?:e|ing)|earn(?:ing)?)\s+(?:extra\s+|more\s+|some\s+|real\s+|serious\s+|passive\s+)?(?:money|cash(?!\s*back)|income|profits?)\b[^.!?\n]{0,40}?\b(?:in\s+)?(?:such\s+an?\s+|a\s+really\s+|a\s+super\s+|a\s+)?(?:easy|simple)\s+way\b'
+      - '\b(?:mak(?:e|ing)|earn(?:ing)?)\s+(?:extra\s+|more\s+|some\s+|real\s+|serious\s+|passive\s+|easy\s+)?(?:money|cash(?!\s*back)|income|profits?)\s+(?:from|on|with)\s+(?:your|my|the|their)\s+(?:phone|mobile|sofa|couch|bed|laptop)\b'
+
   # Investing made to sound simple, quick or for anyone: "super-easy crypto trades", "Who said trading was hard?",
   # "Invest in crypto for as little as £1", "doesn't need a finance degree".
   trivial-investing:

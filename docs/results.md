@@ -36,7 +36,7 @@ measure accuracy on new wording.
 
 | Market | Rules | Documents in the tuning set | Planted in the tuning set | Caught on the tuning set | Clean tuning ads with a must-fix or should-fix flag |
 | --- | --- | --- | --- | --- | --- |
-| UK investments and crypto (FCA) | 39 | 20 | 35 | 35 | 0 of 5 |
+| UK investments and crypto (FCA) | 40 | 20 | 35 | 35 | 0 of 5 |
 | UK and US credit, four sets | 19 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
 | US investments and crypto (SEC, FINRA) | 26 | 20 | 37 | 37 | 0 of 6 |
 | EU crypto (MiCA) | 28 | 20 | 37 | 37 | 0 of 6 |
@@ -467,8 +467,26 @@ were scored. The first run passed too many problems silently. These kinds were n
 Two kinds still pass in that set: a rival called "Unregulated" in a comparison list, which implies the firm
 itself is regulated, and "start with $20" on its own. The real ads and the firms' names are kept out of
 this repository, and the first-run count is not published because the set was then used to make these
-fixes. The tests in `tests/banned-ad-kinds.test.ts` use fresh wordings and invented firms. The proof is a
-second set of rulings the rules have never seen.
+fixes. The tests in `tests/banned-ad-kinds.test.ts` use fresh wordings and invented firms.
+
+### A second set of banned ads, the same day
+
+A second set of 14 fresh rulings, labelled before the first run, covered crypto posters, a finfluencer post,
+an NFT app, car leasing, and art, wine, whisky and gold sold as investments. Most problems were flagged or
+handed back for a person to read, but some still passed silently, so these kinds were added:
+
+1. **Art, wine, whisky and other collectibles sold as investments.** Like gold, these are usually not
+   regulated by the FCA, so the ad must say so and that the value can fall (CAP Code rule 14.4). "Art
+   investment", "invest in cask whisky" and "wine is a great investment" are read. "State-of-the-art
+   investment app" is not.
+2. **Easy money from a phone.** "A quick, easy way of making extra money from your phone" and "so safe and
+   so easy" in an influencer post are now flagged.
+3. **Returns sold as exceptional.** "Exceptional returns ranging from 21% +" and "high yield returns" now
+   need the risk next to them.
+4. **One false alarm fixed.** "Tap Buy Now" in a how-to is a button name, not pressure to buy.
+
+The first-run count is not published, because this set has now been used for fixes too. Every fresh set has
+found kinds the rules did not know, so FairPromo stays a first pass for a person, not a final check.
 
 ## Why it can still miss things
 
