@@ -106,7 +106,7 @@ export interface Rule {
    * patterns. Their matches always get the negation guard, and each family's unless list only
    * quiets that family's matches.
    */
-  families?: { id: string; patterns: string[]; unless: string[] }[];
+  families?: { id: string; patterns: string[]; unless: string[]; needs?: string[] }[];
   /**
    * Product gates on when and alsoWhen: the condition also holds when the person chose one of these
    * products, or when the copy's words say it.

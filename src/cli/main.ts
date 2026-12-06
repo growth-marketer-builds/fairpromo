@@ -6,6 +6,7 @@ import type { Audience, Channel, CheckSettings, ContentType, Product, Report, Se
 import { formatText } from './format.js';
 import { docxBuffer } from '../export/docx.js';
 import { SECOND_READ_PROVIDERS, secondRead } from '../core/second-read.js';
+import pkg from '../../package.json';
 
 const HELP = `FairPromo: a pre-check for financial and AI marketing copy. Not legal advice.
 
@@ -36,10 +37,14 @@ Options
                        not a plain price, rate, warning, news, admin or service line
                        ("Not fully read") fails at medium or low
   --fail-on-unread     Also exit with code 1 when any line is "Not fully read", at any level
+  --version            Print the version
   -h, --help           Show this help
 
 Files can be .txt, .md or .docx. Everything runs on your machine. Nothing is uploaded.
 `;
+
+const CHANNELS = ['public-social', 'website', 'app', 'email', 'print', 'broadcast', 'private-meeting'];
+const FORMATS = ['text', 'json', 'docx', 'github'];
 
 function arg(args: string[], name: string): string | undefined {
   const i = args.indexOf(`--${name}`);
@@ -101,6 +106,10 @@ export async function main(args: string[]): Promise<number> {
     process.stdout.write(HELP);
     return 0;
   }
+  if (command === '--version' || command === '-v' || command === 'version') {
+    process.stdout.write(`${pkg.version}\n`);
+    return 0;
+  }
   if (command === 'packs') {
     for (const p of PACKS) process.stdout.write(`${p.id.padEnd(28)}${p.name} (${p.rules.length} rules)\n`);
     return 0;
@@ -111,32 +120,50 @@ export async function main(args: string[]): Promise<number> {
   }
 
   const type = (arg(args, 'type') ?? 'landing-page') as ContentType;
-  if (!CONTENT_TYPES.includes(type)) throw new Error(`Unknown --type "${type}"`);
+  if (!CONTENT_TYPES.includes(type)) throw new Error(`Unknown --type "${type}". Use ${CONTENT_TYPES.join(', ')}.`);
   const audience = (arg(args, 'audience') ?? 'retail') as Audience;
-  if (!['retail', 'professional', 'institutional'].includes(audience)) throw new Error(`Unknown --audience "${audience}"`);
+  if (!['retail', 'professional', 'institutional'].includes(audience)) throw new Error(`Unknown --audience "${audience}". Use retail, professional or institutional.`);
   const packs = list(arg(args, 'packs'));
   const unknown = packs.filter((p) => !packIds().includes(p));
   if (unknown.length) throw new Error(`Unknown pack: ${unknown.join(', ')}. Run "fairpromo packs" to see them.`);
   const products = list(arg(args, 'product')).map((p) => p.toLowerCase()) as Product[];
   const badProduct = products.filter((p) => !PRODUCTS.includes(p));
   if (badProduct.length) throw new Error(`Unknown --product "${badProduct.join(', ')}". Use ${PRODUCTS.join(', ')}.`);
+  const countries = list(arg(args, 'country') ?? 'GB').map((c) => c.toUpperCase());
+  const excluded = list(arg(args, 'exclude')).map((c) => c.toUpperCase());
+  for (const [flag, codes] of [['country', countries], ['exclude', excluded]] as const) {
+    const bad = codes.filter((c) => !/^[A-Z]{2}$/.test(c));
+    if (bad.length) throw new Error(`Unknown --${flag} "${bad.join(', ')}". Use two-letter country codes such as GB, US or SG.`);
+  }
+  if (!countries.length) throw new Error('--country needs at least one two-letter country code such as GB.');
+  const channels = list(arg(args, 'channel')) as Channel[];
+  const badChannel = channels.filter((c) => !CHANNELS.includes(c));
+  if (badChannel.length) throw new Error(`Unknown --channel "${badChannel.join(', ')}". Use ${CHANNELS.join(', ')}.`);
+  const format = arg(args, 'format') ?? 'text';
+  if (!FORMATS.includes(format)) throw new Error(`--format must be text, json, docx or github, not "${format}"`);
+  const failOn = arg(args, 'fail-on') ?? 'high';
+  if (!['high', 'medium', 'low', 'none'].includes(failOn)) throw new Error(`--fail-on must be high, medium, low or none, not "${failOn}"`);
+  const aiId = arg(args, 'ai');
+  if (aiId && !SECOND_READ_PROVIDERS.some((x) => x.id === aiId)) throw new Error(`--ai must be ${SECOND_READ_PROVIDERS.map((x) => x.id).join(', ')}, not "${aiId}"`);
 
   const settings: CheckSettings = {
     contentType: type,
     audience,
-    countries: list(arg(args, 'country') ?? 'GB').map((c) => c.toUpperCase()),
-    excludedCountries: list(arg(args, 'exclude')).map((c) => c.toUpperCase()),
-    channels: (list(arg(args, 'channel')) as Channel[]).length ? (list(arg(args, 'channel')) as Channel[]) : ['website'],
+    countries,
+    excludedCountries: excluded,
+    channels: channels.length ? channels : ['website'],
     packs: packs.length ? packs : undefined,
     products: products.length ? products : undefined,
   };
 
   const text = await readInput(file);
+  if (!text.trim()) {
+    process.stderr.write('fairpromo: Nothing to check. The file is empty or only has spaces.\n');
+    return 2;
+  }
   let report = check(text, PACKS, settings);
-  const aiId = arg(args, 'ai');
   if (aiId) {
-    const p = SECOND_READ_PROVIDERS.find((x) => x.id === aiId);
-    if (!p) throw new Error(`--ai must be ${SECOND_READ_PROVIDERS.map((x) => x.id).join(', ')}, not "${aiId}"`);
+    const p = SECOND_READ_PROVIDERS.find((x) => x.id === aiId)!;
     const envName = { anthropic: 'ANTHROPIC_API_KEY', openai: 'OPENAI_API_KEY', google: 'GEMINI_API_KEY' }[p.id];
     const key = process.env[envName];
     if (!key) throw new Error(`--ai ${p.id} needs your key in ${envName}`);
@@ -146,7 +173,6 @@ export async function main(args: string[]): Promise<number> {
     for (const f of findings) counts[f.severity]++;
     report = { ...report, findings, counts };
   }
-  const format = arg(args, 'format') ?? 'text';
   if (format === 'json') process.stdout.write(JSON.stringify(report, null, 2) + '\n');
   else if (format === 'text') process.stdout.write(formatText(report, text, process.stdout.isTTY ?? false));
   else if (format === 'docx') {
@@ -155,8 +181,7 @@ export async function main(args: string[]): Promise<number> {
     const gaps = report.notCovered.map((n) => `Not checked: ${n}\n`).join('');
     process.stdout.write(`${report.summary}\n${gaps}Wrote ${out} with comments and tracked changes.\n\n${report.disclaimer}\n`);
   } else if (format === 'github') process.stdout.write(formatGithub(report, file));
-  else throw new Error(`--format must be text, json, docx or github, not "${format}"`);
-  return shouldFail(report, arg(args, 'fail-on') ?? 'high', args.includes('--fail-on-unread')) ? 1 : 0;
+  return shouldFail(report, failOn, args.includes('--fail-on-unread')) ? 1 : 0;
 }
 
 main(process.argv.slice(2)).then(

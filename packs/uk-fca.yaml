@@ -34,7 +34,7 @@ rules:
     patterns:
       # Service promises ("we guarantee to answer within 2 minutes") are not product claims.
       # Said of the firm's staff, not the product: "our staff are guaranteed a pension" is not a product claim.
-      - '(?<!money[- ]back\s)(?<!price\s)(?<!\b(?:fees?|prices?|charges?|costs?|pricing|subscriptions?)\s+(?:is|are|will\s+be|stays?)\s+)(?<!\b(?:staff|employees|workers|colleagues|team(?:\s+members)?|people\s+who\s+work\s+(?:here|for\s+us))\s+(?:is|are|will\s+be|get|gets)\s+)\bguarantee(?:d|s)?\b(?!\s+(?:an?\s+)?(?:pension|salary|wage|living\s+wage|bonus|interview|job\s+interview|place|seat|ticket|entry)\b)(?!\s+(?:that\s+)?(?:we\s+(?:will\s+)?(?:never|won(?:''|’)t|will\s+not|do\s+not|don(?:''|’)t)\s+(?:ever\s+)?(?:sell|share|rent|pass\s+on|give\s+away|trade)|(?:your\s+|the\s+)?(?:data|privacy|personal\s+(?:data|information|details))\b))(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+|our\s+)?(?:reply|response|call\s*back)|(?:24/7\s+|round[- ]the[- ]clock\s+)?(?:support|service|help|delivery)|by\s+us\s+(?:not\s+)?to\s+(?:be\s+processed|rise|change|increase|go\s+up|stay|remain|arrive|reach)|not\s+to\s+(?:rise|change|increase|go\s+up)|to\s+be\s+processed))'
+      - '@family:guarantee-word'
       - '\b(?:capital|money|funds|savings|investments?|crypto(?:assets?)?|bitcoin|BTC|coins?|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?)\s+(?:is|are)\s+(?:always\s+|fully\s+|completely\s+|totally\s+|100%\s+)?(?:protected|secure|safe)\b'
       - '\b(?:capital|money|funds|investments?|loans?)\s+(?:is|are)\s+(?:always\s+|fully\s+|100%\s+)?secured\b'
       # Not about the firm's buildings or systems: "our offices are completely secure" is not a product claim.
@@ -43,6 +43,8 @@ rules:
       - '\bsafe(?:st)?\s+way\s+to\s+(?:grow|invest|build)\b'
       - '\bregulated\s+and\s+(?:secure|safe)\b'
       - '\bin\s+safe\s+hands\b'
+      # Safest as a description of the product: "Bitcoin is the safest asset in the world".
+      - '\b(?:is|are|it(?:''|’)s)\s+the\s+(?:safest|most\s+secure)\s+(?:\w+\s+){0,2}?(?:assets?|investments?|places?\s+(?:for|to\s+put)\s+your\s+money|coins?|crypto(?:currency|asset)?s?|stores?\s+of\s+value|bets?|way\s+to\s+(?:invest|save|grow))\b'
       # Safety said in passing next to ease: "So safe and so easy", "it's so safe and simple".
       - "\\b(?:so|it(?:'|’)s|it\\s+is|this\\s+is)\\s+(?:so\\s+|totally\\s+|really\\s+|completely\\s+)?safe\\s+and\\s+(?:so\\s+|really\\s+)?(?:easy|simple|quick)\\b"
       - '\b(?:covered|protected)\s+by\s+(?:the\s+)?(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b'
@@ -164,6 +166,8 @@ rules:
       - '\b\d+(?:\.\d+)?x\s+(?:by|in|this|before|within)\b'
       - '\bnever\s+(?:had\s+a\s+|made\s+a\s+|posted\s+a\s+)?(?:losing|down|negative|red)\s+(?:day|week|month|quarter|year)\b'
       - '\bnever\s+lost\s+(?:money|a\s+(?:penny|cent))\b'
+      # Winning told as a rule: "our clients always make money", "members consistently profit".
+      - '\b(?:always|reliably|consistently|never\s+fail\s+to)\s+(?:make|makes|made|earn|earns|earned)\s+(?:(?:good|real|serious|big)\s+)?(?:money|a\s+profit|profits?|returns?|gains?|cash)\b|\b(?:always|reliably|consistently)\s+(?:profit|profits|win|wins|double|doubles|beat\s+the\s+market)\b'
       - "\\b(?:has|have)(?:\\s+not|n(?:'|’)t)\\s+(?:had|made|posted)\\s+a\\s+(?:losing|down|negative)\\s+(?:day|week|month|quarter|year)\\b"
       - '\b(?:can|will)\s+never\s+(?:fall|drop|go)\s+below\b'
       - '\bpast\s+performance\s+is\s+an?\s+(?:good|reliable|strong|great)\s+(?:guide|indicator)\b'
@@ -742,6 +746,8 @@ rules:
         and (c) the key facts and assumptions used to make the comparison are included.
     patterns:
       - '\b(?:the\s+)?(?:best|top(?![- ]up)|leading|highest[- ]paying|cheapest|safest|simplest|easiest)\s+(?:\w+\s+){0,3}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|rates?|returns?)\b'
+      # "The easiest way to buy bitcoin", "the cheapest place to trade": a best-in-market claim about the act itself.
+      - '\bthe\s+(?:best|easiest|simplest|cheapest|fastest|quickest|safest|smartest)\s+(?:way|place|app|platform)\s+to\s+(?:buy|sell|trade|invest(?:\s+in)?|own|get\s+into|hold|save|grow)\b'
       - '\b(?:rated?|rates|ranked|voted)\s+(?:us\s+|it\s+)?(?:the\s+)?(?:#\s?1|number\s+one|no\.\s?1|best|top)\b'
       - "\\b(?:the\\s+)?(?:(?:UK|world|country|nation|Britain|America)(?:'|’)s\\s+)?most\\s+(?:trusted|popular|secure|reliable|recommended)\\b(?:\\s+[\\w-]+){0,3}"
       - '\b(?:#\s?1|number\s+one|no\.\s?1)\s+(?:\w+\s+){0,2}(?:ISA|SIPP|pension|savings|investment|fund|broker|platform|app|account|choice)\b'

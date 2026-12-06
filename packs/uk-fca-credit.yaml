@@ -88,6 +88,11 @@ rules:
         goods, the duration of the agreement, the total amount payable and the amount of each
         repayment, accompanied by the words "representative example" and given equal prominence
         (3.5.5R). A rate of interest includes a monthly or daily rate or an APR (3.5.4G).
+    # When nobody chose a product, a bare rate ("15% a year") on its own is not taken for credit:
+    # the copy must also say something about borrowing.
+    alsoWhen:
+      - '@product:credit'
+      - '\b(?:APR|loans?|borrow\w*|lend\w*|lenders?|credit|finance|financing|instal?lments?|repay\w*|overdrafts?|buy\s+now,?\s+pay\s+later|BNPL|interest[- ]free|card|pay\s+(?:it\s+)?(?:back|monthly|over))\b'
     when:
       # A fee or charge as a percentage ("we charge 0.45% a year") is a cost of an account, not a credit rate.
       # "Earn up to 8.5% p.a" is a rate paid to the customer, not a cost of credit.

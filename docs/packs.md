@@ -2,7 +2,7 @@
 
 The README lists each pack in one line. This is the full list of what each one checks.
 
-## `uk-fca` (37 rules)
+## `uk-fca` (40 rules)
 
 FCA Handbook COBS 4 (fair, clear and not misleading; comparisons; tax; deposit protection claims; access to money; past and future performance; cryptoassets and other high-risk investments, including the 24-hour cooling-off period and incentives), COBS 22.6 (no crypto derivatives for retail) and FCA guidance FG24/1 on social media and influencers.
 
@@ -50,6 +50,6 @@ UAE: VARA marketing regulations and guidance for virtual assets (safety and guar
 
 Saudi Arabia: CMA Capital Market Institutions Regulations, Investment Funds Regulations and Real Estate Investment Funds Regulations: the licence statement, forecasts and expected returns, guarantees and no-risk claims, past performance with its source, standard periods and benchmark, returns before fees, testimonials, the warnings for falling values, gearing, income, currency, illiquid and real estate investments, zakat and tax benefits, and paid promotions.
 
-## `ai-and-advertising-claims` (20 rules)
+## `ai-and-advertising-claims` (22 rules)
 
 AI and advertising claims, runs for every market: AI forecasts, first or only AI claims, AI money promises, exaggerated capability, and AI claims that need proof. It also holds general checks for savings, payments and credit copy in markets with no FairPromo rules for those products: sure gains, approval for everyone, credit sold as free, credit amounts and monthly or flat rates without the yearly cost, "free" and "no limits" payment claims, deposit insurance claimed for a wallet or coins, savings rates without their basis, comparisons with every bank, and deadlines or scarcity. For markets with no local rule it also checks investments sold as safe, protected or paying a set return, past returns sold as a promise, a regulator or central bank said to approve the firm, and savings said to be guaranteed in full. Each general check stands aside when a market rule flags the same thing. It cites US and UK rules (SEC Marketing Rule, FTC Act and CAP Code) as examples of how regulators treat these claims, not as the law in every market.

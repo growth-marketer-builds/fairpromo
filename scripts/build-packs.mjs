@@ -47,9 +47,14 @@ const families = {};
 for (const [id, fam] of Object.entries(familyFile.families ?? {})) {
   const where = `packs/families/families.yaml ${id}`;
   if (!fam.patterns?.length) fail(where, 'a family needs patterns');
-  families[id] = { patterns: (fam.patterns ?? []).map((p) => fillParts(p, where)), unless: (fam.unless ?? []).map((p) => fillParts(p, where)) };
+  families[id] = {
+    patterns: (fam.patterns ?? []).map((p) => fillParts(p, where)),
+    unless: (fam.unless ?? []).map((p) => fillParts(p, where)),
+    needs: (fam.needs ?? []).map((p) => fillParts(p, where)),
+  };
   checkPatterns(where, 'patterns', families[id].patterns);
   checkPatterns(where, 'unless', families[id].unless);
+  checkPatterns(where, 'needs', families[id].needs);
 }
 
 /**
@@ -71,7 +76,7 @@ function expand(rule, field, at) {
         fail(at, `${field} names unknown family ${fam[1]}`);
         continue;
       }
-      if (field === 'patterns') (rule.families ??= []).push({ id: fam[1], patterns: f.patterns, unless: f.unless });
+      if (field === 'patterns') (rule.families ??= []).push({ id: fam[1], patterns: f.patterns, unless: f.unless, ...(f.needs.length ? { needs: f.needs } : {}) });
       else out.push(...f.patterns);
     } else if (prod) {
       if (!PRODUCTS.includes(prod[1])) fail(at, `${field} names unknown product ${prod[1]}`);

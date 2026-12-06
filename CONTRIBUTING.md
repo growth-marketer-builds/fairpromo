@@ -34,6 +34,6 @@ contact details or anyone's private information in a rule, a test or a sample.
 
 ## Licence of contributions
 
-FairPromo is released under the PolyForm Shield License 1.0.0. By contributing, you agree that your
-contribution is licensed under the Apache License 2.0, so the maintainer can move the whole project to
-an open source licence later without asking each contributor again.
+FairPromo is released under the PolyForm Shield License 1.0.0, and contributions come in under the
+same licence. Sign off each commit (`git commit -s`) to confirm you wrote the change and have the right
+to give it, as set out in the Developer Certificate of Origin (https://developercertificate.org).

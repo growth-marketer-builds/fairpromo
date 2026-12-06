@@ -50,6 +50,16 @@ parts:
   shortperiod: '(?:(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:<<num>>\s+)?(?:days?|weeks?|fortnights?|quarters?)\b|(?:in|over|within|during|across)\s+(?:(?:just|only|the\s+(?:last|past|first)|under|less\s+than|barely|a\s+mere)\s+)*(?:<<fewmonths>>\s+)?months?\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:<<num>>\s+)?(?:weeks?|fortnights?|quarters?)\b|(?:this|last|past|the\s+past|the\s+last)\s+(?:<<fewmonths>>\s+)?months?\b|since\s+(?:January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept?|Oct|Nov|Dec|the\s+start\s+of\s+(?:the|this)\s+(?:year|month|quarter)|New\s+Year|(?:the\s+)?(?:spring|summer|autumn|fall|winter|Easter|Christmas|Diwali|Ramadan|Eid|Hari\s+Raya|Chinese\s+New\s+Year|Lunar\s+New\s+Year|Golden\s+Week)|the\s+(?:launch|listing|presale|pre-sale|drop|IPO|TGE))\b|\b(?:year|month|quarter)[- ]to[- ]date\b|\bYTD\b|\bovernight\b)'
 
 families:
+  # "Guaranteed" as a bare word. It counts only when the same sentence is about money, returns or a
+  # financial product, so "guaranteed parking", "satisfaction guaranteed" and "we guarantee a reply
+  # within 2 hours" stay quiet. A sentence of three words or fewer ("Bitcoin. Guaranteed.") is read
+  # with the rest of its line.
+  guarantee-word:
+    patterns:
+      - '(?<!money[- ]back\s)(?<!price\s)(?<!\b(?:fees?|prices?|charges?|costs?|pricing|subscriptions?)\s+(?:is|are|will\s+be|stays?)\s+)(?<!\b(?:staff|employees|workers|colleagues|team(?:\s+members)?|people\s+who\s+work\s+(?:here|for\s+us))\s+(?:is|are|will\s+be|get|gets)\s+)\bguarantee(?:d|s)?\b(?!\s+(?:an?\s+)?(?:pension|salary|wage|living\s+wage|bonus|interview|job\s+interview|place|seat|ticket|entry)\b)(?!\s+(?:that\s+)?(?:we\s+(?:will\s+)?(?:never|won(?:''|’)t|will\s+not|do\s+not|don(?:''|’)t)\s+(?:ever\s+)?(?:sell|share|rent|pass\s+on|give\s+away|trade)|(?:your\s+|the\s+)?(?:data|privacy|personal\s+(?:data|information|details))\b))(?!\s+(?:scheme|fund|to\s+(?:answer|reply|respond|call|get\s+back)|(?:a\s+|our\s+)?(?:reply|response|call\s*back)|(?:24/7\s+|round[- ]the[- ]clock\s+)?(?:support|service|help|delivery)|by\s+us\s+(?:not\s+)?to\s+(?:be\s+processed|rise|change|increase|go\s+up|stay|remain|arrive|reach)|not\s+to\s+(?:rise|change|increase|go\s+up)|to\s+be\s+processed))'
+    needs:
+      - '\b(?:returns?|income|interest|profits?|gains?|yields?|growth|grow(?:s|ing)?|payouts?|pay(?:s|ing)?\s+out|dividends?|rates?|APR|APY|AER|capital|money|cash|savings?|saver|invest\w*|crypto\w*|bitcoin|BTC|ETH|coins?|tokens?|funds?|portfolios?|pensions?|loans?|credit|mortgages?|deposits?|ISAs?|bonds?|shares|stocks?|trad(?:e|es|ing)|wealth|earn\w*|win(?:s|nings)?|double|triple|value|prices?\s+(?:will\s+)?(?:rise|go\s+up)|account\s+(?:approval|opening)|approv(?:al|ed)|accepted|no\s+credit\s+check)\b'
+      - '<<pct>>|<<money>>|<<multiple>>'
   referral-reward:
     patterns:
       # Bring, invite or tell a friend, then any reward: "bring a mate and we both get a tenner".

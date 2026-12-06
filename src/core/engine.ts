@@ -921,7 +921,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
           const sets: MatchSet[] = [{ patterns: rule.patterns ?? [], guard: !!rule.skipNegated, unless: ruleSentence }];
           for (const f of rule.families ?? []) {
             const [famLine, famSentence] = splitUnless(f.unless);
-            if (!anyMatch(famLine, lineText)) sets.push({ patterns: f.patterns, guard: true, unless: [...ruleSentence, ...famSentence] });
+            if (!anyMatch(famLine, lineText)) sets.push({ patterns: f.patterns, guard: true, unless: [...ruleSentence, ...famSentence], needs: f.needs });
           }
           for (const h of lineMatches(sets, lineText)) {
             if (rule.check === 'performance-claims' && FIRM_TRADING_BEFORE.test(lineText.slice(0, h.start))) continue;
@@ -1188,7 +1188,8 @@ function firstMatch(patterns: string[], lines: string[]): { line: number; start:
  * before it deny. When two patterns catch overlapping text, only the longer match is kept, so one
  * problem is reported once.
  */
-type MatchSet = { patterns: string[]; guard: boolean; unless?: string[] };
+/** needs: the match counts only when its sentence (or, for a sentence of three words or fewer, its line) also has one of these. */
+type MatchSet = { patterns: string[]; guard: boolean; unless?: string[]; needs?: string[] };
 
 /**
  * Splits an unless list in two. A denial ("not guaranteed", "no one can promise") is read only in the
@@ -1256,7 +1257,7 @@ function lineMatches(sets: MatchSet[], lineText: string): { start: number; end: 
   const all: { start: number; end: number; match: string }[] = [];
   const defined = sets.some((x) => x.guard) ? definedSpans(lineText) : [];
   const harmless = harmlessSpans(lineText);
-  for (const { patterns, guard, unless } of sets) {
+  for (const { patterns, guard, unless, needs } of sets) {
     for (const p of patterns) {
       const g = re(p, true);
       let m: RegExpExecArray | null;
@@ -1269,6 +1270,10 @@ function lineMatches(sets: MatchSet[], lineText: string): { start: number; end: 
         if (guard && negated(lineText, m.index, m[0], m.index + m[0].length)) continue;
         if (guard && defined.some(([a, b]) => m!.index >= a && m!.index + m![0].length <= b)) continue;
         if (unless?.length && anyMatch(unless, sentenceAt(lineText, m.index))) continue;
+        if (needs?.length) {
+          const said = sentenceAt(lineText, m.index);
+          if (!anyMatch(needs, said.trim().split(/\s+/).length <= 3 ? lineText : said)) continue;
+        }
         if (harmless.some(([a, b]) => m!.index < b && a < m!.index + m![0].length)) continue;
         // Never cut a number in two: "going to 2" in "going to 250k" quotes the whole figure.
         let end = m.index + m[0].length;

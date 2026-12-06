@@ -9,7 +9,7 @@ See what compliance would likely flag in your financial marketing copy, before y
 **In 30 seconds, with a made-up UK app email:**
 
 1. **The copy.** "The new Growth Pot from Moorvane is here, with guaranteed returns of 7% a year."
-2. **FairPromo.** Must fix: "guaranteed" describes an investment, and a return is promised. Should fix: the 7% is given with no balanced view of how it can change. Each flag links to the FCA rule it comes from.
+2. **FairPromo.** Two must-fix problems: "guaranteed" is used to describe an investment, and a return is promised ("guaranteed returns of 7%"). One should-fix: the 7% is given with no balanced view of how it can change. Each flag links to the FCA rule it comes from. The command line lists these as three findings; the page may group findings about the same words.
 3. **The fix.** Take a rewrite such as "The new Growth Pot from Moorvane is here, built for long-term growth, and its value can go down as well as up." Each rewrite is checked by the rules before you see it. The three examples show sample rewrites with no key; rewrites for your own copy use your own AI key.
 
 Before sign-off, up to five readers (your compliance reviewer, the regulator, a first-time customer, your head of marketing and a consumer journalist) push on what is left. Every point quotes your copy or a rule, and the page labels which points came from the checks and which from the optional AI.
@@ -22,16 +22,16 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
 (UAE) · AI claims (every market). [See every rule and its source](#what-it-checks).
 
-- **Every rule traced to the regulator's text:** 293 rules across nine markets plus AI claims, each linked to the official text and the date it was checked, though no compliance professional has reviewed them yet.
+- **Every rule traced to a named source:** 293 rules across nine markets plus AI claims, each linked to its source and the date it was checked, though no compliance professional has reviewed them yet. The market packs follow the regulator's own text; the AI claims pack rests on advertising codes and enforcement actions, not on one law.
 - **Fixes as well as flags:** add a missing warning or swap the wording in one click, then send legal a Word file with tracked changes and keep a record of who signed off.
 - **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose". In every market they also read two shapes by their numbers: a sum that grows into a bigger one ("turn £1,000 into £5,000"), and a rate paid by the day or week.
 - **Nothing unread passes quietly:** new ways of saying the same thing still slip past rules, so a line no rule could read is marked "Not fully read", for a person or the optional AI second read. Plain lines are let through: a price, a rate with its basis, a warning, news, admin or service. Copy that already carries its own risk warning is not marked. Those plain kinds are word lists too, so a promise that avoids every list can still pass, which is why a check with no finding says "No rule matched. This is not a sign-off." and a person reads the copy either way.
-- **Tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were tuned on them they say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
+- **Tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were adjusted until they passed these ads, the results say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
 
 It never says copy is "compliant". A check with no finding says "No rule matched. This is not a sign-off.",
 because the final call is always a human's. When it has no rules for the market and product you chose, such as UK savings or US
 payments, it says "Not fully checked" instead, before and after the check. It is free to use at work
-under the [PolyForm Shield licence](LICENSE), which only rules out selling a competing product.
+under the [PolyForm Shield licence](LICENSE). The code is source-available: the licence bars providing any product that competes with FairPromo, free or paid.
 
 **What this is, and what it isn't.** A fast first pass that catches many of the common reasons copy gets
 struck, before it reaches your compliance team. It is not a full compliance review and it will miss
@@ -139,7 +139,7 @@ endorsements, tax-free or guaranteed income claims, missing disclosures or risk 
 audience and distribution legends, forward-looking statements, AI claims, and prominence.
 
 Each document also gets a readability score (Flesch reading ease) with its longest sentences listed,
-as a guide for the FCA Consumer Duty expectation that people can understand what they are sent. It is
+as a guide for the FCA Consumer Duty, the UK rule that firms must help customers understand what they are sent. It is
 there as a guide only.
 
 ## How it works
@@ -200,13 +200,12 @@ Anyone who can edit the browser's storage could rebuild it, so keep the exported
 
 ## Test sets
 
-Rules engine only, 5 December 2026. These are regression sets the rules were built and tuned
-against, not a blind measure of accuracy. Each market has a set of about 20 ads originally written by a
+Rules engine only, 5 December 2026. These are regression sets (fixed test ads that run on every change to show nothing broke) that the rules were built and tuned against, which means adjusted until they passed. They are not a blind measure of accuracy. Each market has a set of about 20 ads originally written by a
 reviewer who had not seen the rules, the way marketers really write: paraphrase, slang, numbers in
 words and lines that look risky but are fine. Every gap a set found was then fixed, so the scores
-below are what the tuned rules get on the copy they were tuned on.
+below are what the rules get on the copy they were adjusted on.
 
-| Market | Documents in the tuning set | Planted in the tuning set | Caught on the tuning set | Clean tuning ads with a must-fix or should-fix flag |
+| Market | Documents in the test set | Planted in the test set | Caught in the test set | Clean test ads with a must-fix or should-fix flag |
 | --- | --- | --- | --- | --- |
 | UK investments and crypto | 20 | 35 | 35 | 0 of 5 |
 | UK and US credit, four sets | 76 | 140 | 140 | 0 of 23 |
@@ -221,7 +220,7 @@ below are what the tuned rules get on the copy they were tuned on.
 
 Every gap was fixed with rules for the wording found and close variants of it, with new tests, and
 the sets now run on every change so nothing is lost later. A fix does not cover every way of saying
-the same thing, and fresh wording can still slip past. Because the rules were tuned on these sets,
+the same thing, and fresh wording can still slip past. Because the rules were adjusted on these sets,
 they are not blind: only a set written after the rules are frozen, and never used to change them,
 would measure accuracy on new wording. A second
 regression set of 111 documents, 57 written for the [personas](docs/personas.md) and 54 clean lines
@@ -237,9 +236,17 @@ node dist/cli.js check examples/crypto-app-retail.txt --country GB --type social
 node dist/cli.js packs
 ```
 
+`--format docx` prints the summary and writes a Word file with comments and tracked changes. By default the file is named `<your file>.fairpromo.docx` and is saved in the folder you ran the command from. The last line it prints says the path it wrote. Use `--out <file>` to choose another place.
+
 It exits with code 1 when it finds anything at `--fail-on` level or above (high by default), so it
-can run in a pipeline. A line no rule read that is not a plain price, rate, warning, news, admin or service line is printed as
-"Not fully read" and fails a run set to `--fail-on medium` or `low`, or any run with `--fail-on-unread`. Formats: `text`, `json`, `docx` and `github`. For US copy the command line
+can run in a pipeline. It exits with code 2 for an empty file or a bad option, and prints one line saying why. `fairpromo --version` prints the version.
+
+A line no rule read that is not a plain price, rate, warning, news, admin or service line is printed as
+"Not fully read". By default the command line does not fail on those lines (the GitHub Action does). To fail on them, add `--fail-on-unread`. They also fail a run set to `--fail-on medium` or `low`. Formats: `text`, `json`, `docx` and `github`.
+
+In `--format json`, each finding's `line` counts from 0. The text output and GitHub annotations count from 1.
+
+For US copy the command line
 always adds a low-level reminder to check the FINRA member firm's name is prominent, because a
 text match cannot judge prominence. The demo shows it only when you say you are a broker-dealer.
 
@@ -261,7 +268,7 @@ annotation on the exact line, with the rule and its source.
 ```
 
 The snippet pins the v0.2.0 release, so the rules in your workflow change only when you move the pin. The
-rules on main (version 0.2.1, with the eighth to fourteenth reviews' changes) go out in the next release; to use
+rules on main (version 0.2.1, which includes the rule and wording fixes made after v0.2.0) go out in the next release; to use
 them now, pin a commit from main. For the strictest pin, use the full commit the tag points to.
 On main, the Action also fails when a line is "Not fully read" (`fail-on-unread`, on by default), so a line no rule
 read never passes silently; set it to `false` to keep only the `fail-on` level.
@@ -280,10 +287,12 @@ qualified compliance or legal professional must review and approve every communi
 published. "No rule matched" does not mean a communication is compliant. The software is
 provided as is, without warranty, under the PolyForm Shield License 1.0.0.
 
+FairPromo is not affiliated with or endorsed by any regulator it names. Regulator names appear only to show where a rule comes from.
+
 ## Licence
 
 Source-available under the [PolyForm Shield License 1.0.0](LICENSE). You can use, change and share it
-for free, including at work, for anything except building a product that competes with FairPromo.
+for free, including at work. The licence bars providing any product that competes with FairPromo, free or paid. Read the licence for the exact words.
 
 Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/growth-marketer-builds)
 
@@ -291,7 +300,7 @@ Required Notice: Copyright (c) 2026 growth-marketer-builds (https://github.com/g
 
 1. **Local review of the newer packs** by a compliance professional in each market, with the
    findings published here.
-2. **More markets and products:** mortgages and US credit card ads, Canadian investment dealer rules, onshore UAE rules, Saudi crypto rules and Japan.
+2. **More markets and products:** mortgages and US credit card ads, onshore UAE rules, Saudi crypto rules and Japan.
 3. **More formats:** app store listings and event slides.
 4. **Re-review only what changed,** so compliance sees just the lines edited since they last looked.
 5. **Weekly rule watch** that flags when a regulator changes a rule or guidance note.

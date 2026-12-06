@@ -202,7 +202,7 @@ export function renderReadability() {
       h('summary', {}, h('span', {}, r.tooShort ? h('strong', {}, `Reading ease: ${r.label}.`) : h('strong', {}, `Reading ease: ${r.score} out of 100.`), r.tooShort ? '' : ' ', r.tooShort ? '' : h('span', { class: 'read-label' }, `${r.label}.`))),
       h('p', {}, `Sentences average ${r.averageSentenceLength} words.`),
       ...hard,
-      h('p', { class: 'hint' }, `Flesch reading ease${state.settings.countries.includes('GB') ? ', a guide for the FCA Consumer Duty expectation that people understand what they are sent' : ''}. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.`),
+      h('p', { class: 'hint' }, `Flesch reading ease${state.settings.countries.includes('GB') ? ', a guide for the FCA Consumer Duty, the UK rule that firms must help customers understand what they are sent' : ''}. It measures sentence and word length only, not whether a claim is fair. It is a guide, not a rule.`),
     ),
   );
 }

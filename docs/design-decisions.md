@@ -76,9 +76,8 @@ and runs only the rules that apply.
 ## Source-available, not open source
 
 FairPromo is free to use, change and share, including at work, under the PolyForm Shield License.
-The one thing it does not allow is building a competing product from it. Contributions are licensed
-under Apache 2.0, so the project can move to an open source licence later without asking each
-contributor again.
+The one thing it does not allow is providing a product that competes with it, free or paid. Contributions come in under
+the same licence, with a Developer Certificate of Origin sign-off on each commit.
 
 ## The name and the mark
 

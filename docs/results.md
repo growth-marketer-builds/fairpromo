@@ -235,7 +235,7 @@ person instead. What changed, each now a test in `tests/review-round9.test.ts`:
    matched it, the result says "Not fully read" and lists the line for a person or the AI second read. The
    tenth review showed this still let new wording through, because it needed words from two lists, so it
    was turned round (below). A question, a line that denies a guarantee, a rate given
-   with its basis ("4.1% AER"), a fee or a price, and news about the firm's own staff or giving are not
+   with its basis ("4.1% AER", the yearly rate with interest added), a fee or a price, and news about the firm's own staff or giving are not
    handed back, and neither is copy that carries its own risk warning. On the reviewer's 40 missed
    promise lines, run in nine markets, none now says "No issues found".
 2. **Two shapes read by their numbers, not their words.** A sum that grows: two sums about the reader's
