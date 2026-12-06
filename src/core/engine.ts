@@ -1164,14 +1164,41 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   // needed", "we do not accept credit cards", "pay by credit card". A "no" elsewhere in the sentence ("no annual
   // fee") never cancels it.
   const CARD_NOT_SOLD_BEFORE =
-    /\b(?:no|without|any|all\s+major|major|skip\s+the|no\s+need\s+for(?:\s+a)?|(?:be\s+)?asked\s+for(?:\s+a|\s+your)?|ask\s+for(?:\s+a|\s+your)?|with(?:\s+a|\s+your)?|by|using(?:\s+a|\s+your)?|use(?:\s+a|\s+your)?|accept\w*|take|takes|link(?:\s+a|\s+your)?|pay\s+off(?:\s+a|\s+your)?|borrowed\s+on(?:\s+a|\s+your)?|debit(?:\s+card)?\s+or)\s+$/i;
-  const CARD_NOT_SOLD_AFTER = /^\s*(?:(?:are|is)\s+not\s+accepted|aren['’]t\s+accepted|not\s+(?:needed|required|necessary)|needed|required|necessary|optional|free\b|details|number|accepted|payments?|debt|bills?|or\s+(?:a\s+)?(?:debit|bank))/i;
+    /\b(?:no|without|any|all\s+major|major|skip\s+the|no\s+need\s+for(?:\s+a)?|(?:don['’]t|do\s+not|never)\s+need(?:\s+a|\s+your)?|(?:be\s+)?asked\s+for(?:\s+a|\s+your)?|ask\s+for(?:\s+a|\s+your)?|with(?:\s+a|\s+your)?|by|using(?:\s+a|\s+your)?|use(?:\s+a|\s+your)?|accept\w*|take|takes|link(?:\s+a|\s+your)?|pay\s+(?:off|down)(?:\s+a|\s+your|\s+all\s+your)?|consolidate(?:\s+your|\s+all\s+your)?|refinance(?:\s+your)?|add(?:\s+a|\s+your)?|borrowed\s+on(?:\s+a|\s+your)?|debit(?:\s+card)?\s+or)\s+$/i;
+  // Cards that are not credit: only for a bare "card".
+  const NOT_CREDIT_CARD = /\b(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|store\s+gift)\s+$/i;
+  const CARD_NOT_SOLD_AFTER =
+    /^\s*(?:(?:are|is)\s+not\s+accepted|aren['’]t\s+accepted|not\s+(?:needed|required|necessary)|needed|required|necessary|optional|free\b|details|number|accepted|payments?|debt|bills?|interest|balances?|into\s+one|on\s+file|(?:is|will|won['’]t)\s+(?:never\s+|not\s+)?(?:be\s+)?charged|or\s+(?:a\s+)?(?:debit|bank))/i;
+  const cardSold = (at: number, len: number, bare = false) =>
+    !CARD_NOT_SOLD_BEFORE.test(text.slice(Math.max(0, at - 30), at)) &&
+    !CARD_NOT_SOLD_AFTER.test(text.slice(at + len, at + len + 30)) &&
+    !(bare && NOT_CREDIT_CARD.test(text.slice(Math.max(0, at - 30), at)));
+  // Copy that sells a loan and only mentions cards (paying them off, consolidating them) is not a card ad.
+  const LOAN_AD = /\b(?:(?:personal|auto|car|student|home|consolidation)\s+loans?|refinanc\w*|consolidat\w*|mortgages?|lines?\s+of\s+credit)\b/i;
+  const sentences = text.split(/(?<=[.!?])\s+|\n+/);
   const cardAd =
+    // Any credit card mention that is not a no, a way to pay or a debt being paid off.
+    // In loan copy, only a mention that offers the card ("loans and credit cards from Larkspur"), not a comparison.
     [...text.matchAll(/\bcredit\s+cards?\b/gi)].some(
-      (m) => !CARD_NOT_SOLD_BEFORE.test(text.slice(Math.max(0, m.index! - 30), m.index!)) && !CARD_NOT_SOLD_AFTER.test(text.slice(m.index! + m[0].length, m.index! + m[0].length + 30)),
+      (m) =>
+        cardSold(m.index!, m[0].length) &&
+        (!LOAN_AD.test(text) ||
+          /\b(?:apply|get|open|our|new|from|introducing|rewards?|cash\s*back|points|annual\s+fee|limits?)\b/i.test(
+            sentences.find((s) => text.indexOf(s) <= m.index! && m.index! < text.indexOf(s) + s.length) ?? '',
+          )),
     ) ||
-    /\bcards?\b(?:[^.\n]|\.\d){0,80}\bAPR\b/i.test(text) ||
-    ((/\b[A-Z][\w'’-]*\s+Card\b/.test(text) || /\b(?:Visa|Mastercard|American\s+Express|Amex)\b/.test(text)) && /\bAPR\b/.test(text));
+    // Terms only a card has.
+    /\bintro(?:ductory)?\s+APR\b|\bAPR\s+(?:on|for)\s+(?:purchases|balance\s+transfers?|cash\s+advances?)\b/i.test(text) ||
+    // A named card being offered: "Apply for the Larkspur Rewards Visa".
+    sentences.some(
+      (s) =>
+        /\b(?:apply|get|open|introducing|meet|sign\s+up\s+for)\b[^.!?\n]{0,60}(?:\b(?:Visa|Mastercard|Amex|American\s+Express)\b|\b[Cc]ards?\b)/i.test(s) &&
+        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report)\s+cards?)\b/i.test(s),
+    ) ||
+    // A card and an APR in copy that does not sell a loan.
+    (!LOAN_AD.test(text) &&
+      /\bAPR\b/.test(text) &&
+      [...text.matchAll(/(?<!\bcredit\s+)\b(?:[Cc]ards?|Visa|Mastercard|Amex|American\s+Express)\b/g)].some((m) => cardSold(m.index!, m[0].length, true)));
   if (packIds.includes('us-credit') && cardAd)
     notCovered.push('FairPromo has no rules for US credit card ads yet, so those rules were not checked.');
   if (english === 'none') notCovered.unshift(NOT_ENGLISH_NOTE);

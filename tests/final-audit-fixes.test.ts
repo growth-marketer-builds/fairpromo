@@ -207,3 +207,58 @@ describe("recheck 3: the US card note on everyday card ads", () => {
   for (const line of ["Link your credit card to track rewards and spending in the Halvorsen app.", "Credit cards are not accepted for deposits.", "Try it free for 30 days, no credit card, no commitment."])
     it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });
+
+// Added after the fourth recheck on 6 December 2026: the line next to a price decides what it is.
+describe("recheck 4: monthly prices next to bills, savings and cover", () => {
+  for (const line of [
+    "Pet insurance\n£8 a month\nBrindle also offers loans.",
+    "Brindle Bank\nLoans | Savings | Insurance\nHome insurance\n£11 a month",
+    "Brindle Bank Regular Saver\n£50 a month\nLoans and mortgages also available.",
+    "Gym membership\n£22 a month\nNo loans, no contracts.",
+    "Broadband\n£27 a month\nRepayments? None. Cancel anytime.",
+    "Streaming\n£7.99 a month\nWatch finance documentaries and more.",
+    "Save £25 a month with Brindle. We also offer personal loans.",
+    "Brindle Credit Union. Save £10 a month. Loans available to members.",
+    "Brindle Finance Tracker app. Budget better for £2.99 a month.",
+    "Magazine: £3.99 a month. Finance news every week.",
+    "Student loan repayments? Our budgeting course is £5 a month.",
+  ])
+    it(`stays quiet: ${JSON.stringify(line)}`, () => expect(ids(line).filter((i) => i.startsWith("uk-fca-credit/representative-example"))).toEqual([]));
+  for (const line of [
+    "Spread the cost from £29/month.",
+    "Spread the cost. £29 a month.",
+    "Spread the cost of your sofa over 24 months. £35 a month.",
+    "Dental treatment from £30 per month with our payment plan. Finance subject to status.",
+    "Solar panels fitted for £75 a month. Pay monthly with Brindle Finance.",
+    "Catalogue credit. Pay just £5 a week.",
+    "Car finance on the new Brindle Hatch\nFrom £199 a month",
+  ])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
+});
+
+describe("recheck 4: the US card note follows what is sold", () => {
+  for (const line of [
+    "Apply for the Halvorsen Rewards Visa today.",
+    "Apply now for the Halvorsen Cash Rewards Mastercard and earn a $200 bonus.",
+    "0% intro APR on purchases for 15 months.",
+    "Get the Halvorsen card. 0% intro APR for 15 months on purchases and balance transfers.",
+    "Get the card that rewards you. 0% intro APR for 15 months.",
+    "Halvorsen Business Credit Cards. Higher limits, 2x points.",
+    "Personal loans and credit cards from Halvorsen.",
+  ])
+    it(`speaks up: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  for (const line of [
+    "Pay off your credit card debt with a personal loan from 8.99% APR.",
+    "Consolidate your credit cards into one low monthly payment. Loans from 7.49% APR.",
+    "Personal loans to pay down credit cards. 8.99% - 23.99% APR.",
+    "Tired of high credit card interest? Refinance with a Halvorsen personal loan at 9.99% APR.",
+    "We accept Visa and Mastercard. Personal loans from 8.99% APR.",
+    "We don't need your credit card.",
+    "Your credit card is never charged during the free trial.",
+    "Add a credit card on file to book your appointment.",
+    "Credit cards charge 24% on average. Our personal loan is 11.99% APR.",
+    "Get a Halvorsen gift card for $50.",
+  ])
+    it(`stays quiet: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+  it("never adds the note for UK copy", () => expect(run("Apply for the Halvorsen Rewards Visa today. 0% intro APR.", "GB").notCovered.join(" ")).not.toMatch(/US credit card/));
+});
