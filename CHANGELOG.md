@@ -15,6 +15,10 @@ Package version 0.2.1 on main.
 - README: clearer command line notes, licence wording, plain explanations of terms, and a non-affiliation line.
 - Site: a note on the first screen that no qualified compliance professional has reviewed the rules.
 - Added SECURITY.md, CODE_OF_CONDUCT.md and this file.
+- "Guarantee" said of support, parking or a refund is no longer flagged; said of money, returns or a product it still is.
+- Now flags "the easiest way to buy", "our clients always make money" and "the safest asset" as claims.
+- A bare rate with no word about borrowing no longer asks for a credit example.
+- Contributions now come in under the project licence with a sign-off, not a separate licence.
 - Rule fixes from later reviews: more ways of promising a return, denials read per sentence, look-alike letters, plain price and rate lines left alone, UK banned-ad wording, art, wine and whisky sold as investments.
 - A line no rule read is marked "Not fully read". The Action now fails on those lines by default.
 - A check with no finding now says "No rule matched. This is not a sign-off." and never calls the copy clean.
