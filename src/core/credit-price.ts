@@ -14,7 +14,7 @@ const PRICE = /(?:£|GBP\s?)\d[\d,]*(?:\.\d{2})?\s*(?:(?:a|per|each|every|\/)\s*
 /** What an everyday price is for. A price in a sentence like this is not a cost of credit. */
 const EVERYDAY = new RegExp(
   String.raw`\b(?:cover(?:s|ed)?|insurance|insured|protection|membership|members|subscri\w*|salary|broadband|gym|streaming|rent|` +
-    String.raw`savers?|saving\w*|ISAs?|pensions?|bills?|tariff|(?:gas\s+and\s+)?electricity|energy\s+(?:bills?|tariffs?|supplier)|(?:gas|water|energy)\s+bills?|SIMs?|mobile|phone\s+plans?|licen[cs]e|TV|fibre|fiber|data|contracts?|line\s+rental|airtime|energy(?![- ]efficien)|direct\s+debit|rooms?|lenses|flowers|titles|ink|(?:free\s+)?trials?|cancel\s+any\s?time|cottages?|lodges?|holidays?|breaks?|stays?|nights?|hotels?|(?:car|van|tool)\s+hire|bookkeeping|payroll|study|learn|courses?|assistants?|servic(?:e|ing)\s+plans?|servicing|` +
+    String.raw`savers?|saving\w*|ISAs?|pensions?|bills?|tariff|(?:gas\s+and\s+)?electricity|energy\s+(?:bills?|tariffs?|supplier)|(?:gas|water|energy)\s+bills?|SIMs?|mobile|phone\s+plans?|licen[cs]e|TV|fibre|fiber|data|contracts?|line\s+rental|airtime|energy(?![- ]efficien)|direct\s+debit|rooms?|lenses|flowers|titles|ink|(?:free\s+)?trials?|cancel\s+any\s?time|cottages?|lodges?|holidays?|breaks?|stays?|nights?|hotels?|(?:car|van|tool)\s+hire|bookkeeping|payroll|study|learn|courses?|assistants?|servic(?:e|ing)\s+plans?|servicing|credit\s+(?:reports?|scores?|files?|ratings?)|librar(?:y|ies)|lessons?|coaching|tuition|hire(?!\s+purchase)|` +
     String.raw`donat\w*|give|sponsor\w*|fitness|classes|club|meal\s+kits?|budget\w*|magazines?|newsletters?|apps?|rescue|breakdown|lounge|` +
     String.raw`(?:current|bank|packaged|premium|premier|savings)\s+accounts?|premium\s+(?:is|plan|tier)|accounts?\s+(?:costs?|fees?)|` +
     String.raw`help\s+to\s+save|put\s+(?:in|away)|pay\s+in(?=\s+(?:£|GBP|up\s+to|just|only|as\s+little|from|regular|monthly|each|whatever))|save(?=\s+(?:just\s+|only\s+|up\s+to\s+)?(?:£|GBP|\d)))\b`,
@@ -31,14 +31,16 @@ const CLEAR_CREDIT = [
   /\b(?:APR|representative\s+(?:example|APR)|buy\s+now,?\s+pay\s+later|BNPL|pay\s+in\s+(?:3|4|three|four)\b|catalogue\s+(?:accounts?|credit)|customer\s+deposit)\b/i,
   // Finance on offer, not finance as a subject ("help with finance, payroll and tax", "study finance from £49").
   /\b(?:(?:car|van|vehicle|motor|motorbike|bike|caravan|motorhome|campervan|boat|retail|interest[- ]free|flexible)\s+finance|(?<!\b(?:and|personal|business|corporate|study|studying|learn|learning|in|of|public|your|my|with)\s)\b[a-z]+\s+finance\s+(?:from\s+£|for\s+all|made\s+easy|specialists?)|on\s+finance\b(?!\s*,|\s+(?:and|or)\s)|0\s?%\s+(?:APR\s+)?finance|finance\s+(?:available|options?|deals?|plans?|offers?|provided|agreement|example|made\s+easy|for\s+all|specialists?)|(?:finance|credit)\s+(?:is\s+)?subject\s+to\s+status)\b/i,
-  /\b(?:(?<!\bcourtesy\s+(?:car\s+)?)loans?(?!\s+(?:cars?|vehicles?|bikes?|phones?))|borrow(?:ing)?\s+(?:£|up\s+to|from|between|any)|lend(?:er|ers|ing)|repayments?\s+(?:of|from)\s+£)\b/i,
+  // A loan of money, not a loan car or an instrument on loan: the kind of loan or its amount says so.
+  /^\s*(?:personal\s+)?loans?\s*[.!:]?\s*$|\b(?:need|want|apply\s+for|get|take\s+out)\s+a\s+(?:personal\s+)?loan\b|\bloan\s+(?:applications?|approved|approval|decisions?)\b/i,
+  /\b(?:(?:personal|car|van|home\s+improvement|short[- ]term|payday|guarantor|logbook|secured|unsecured|business|debt\s+consolidation|consolidation|student|bridging|instalment)\s+loans?\b|loans?\s+(?:of|from|up\s+to|between)\s+£|borrow(?:ing)?\s+(?:(?:up\s+to|from|between)\s+)?£|repayments?\s+(?:of|from)\s+£)/i,
   // A lender named as the lender: "with Vauxhall Finance", "credit provided by Marlow Credit Ltd".
   /\b(?:with|by|from|through)\s+(?!(?:Universal|Pension|Tax|Working|Child|Student|Free|Your|Personal)\b)[A-Z][\w&'’-]+\s+(?:Finance|Credit)\b(?!\s+(?:Union|Tracker|News|Score|Report|Check|Rating|File|Monitoring|Expert|Builder|Health|Alerts?|accepted))/,
 ];
 
 /** Vaguer borrowing words: a price beside them is handed back, never flagged on their word alone. */
 const SOME_CREDIT = [
-  /\b(?:loans?|borrow\w*|lend\w*|repay\w*|financ(?:e|ed|ing)|credit\s+cards?|instal?lments?|subject\s+to\s+status|spread(?:ing)?\s+(?:the\s+cost|(?:your\s+)?payments?)|pay\s+later|pay\s+nothing\s+(?:today|now|until|for)|(?:on|with)\s+finance|finance\s+(?:from|over)|monthly\s+(?:re)?payments?\s+of|pay\s+monthly\s+(?:for|on|with))\b/i,
+  /\b(?:pay\s+weekly|weekly\s+payments?|instant\s+decisions?|loans?|borrow\w*|lend\w*|repay\w*|financ(?:e|ed|ing)|credit\s+cards?|instal?lments?|subject\s+to\s+status|spread(?:ing)?\s+(?:the\s+cost|(?:your\s+)?payments?)|pay\s+later|pay\s+nothing\s+(?:today|now|until|for)|(?:on|with)\s+finance|finance\s+(?:from|over)|monthly\s+(?:re)?payments?\s+of|pay\s+monthly\s+(?:for|on|with))\b/i,
   /\b(?:(?:with|by)\s+HP|[A-Z][\w&'’-]+\s+(?:Finance|Credit))\b/,
 ];
 

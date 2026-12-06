@@ -373,7 +373,7 @@ rules:
         repayment can cause you serious money problems. For help, go to moneyhelper.org.uk". The risk
         warning must be included in a financial promotion in a prominent way.
     when:
-      - '\b(?:payday|short[- ]term|cash\s+advance)\s+loans?\b'
+      - '\b(?:payday|short[- ]term|cash\s+advance)\s+loans?\b(?!\s+(?:equipment|of\s+(?:equipment|a|the)|cars?|vehicles?|bikes?|wheelchairs?|instruments?|items?|kit))'
       - '\b(?:till|until|before|to|tide\s+you\s+over\s+(?:to|until))\s+payday\b'
       - '\b(?:borrow|loans?)\b[^.\n]{0,80}\bfor\s+(?:\d{1,2}|seven|ten|fourteen|twenty[- ]one|twenty[- ]eight|thirty|thirty[- ]one|forty[- ]five|sixty)\s+days\b'
       - '\b(?:[1-9]\d{2,}|\d{1,3}(?:,\d{3})+)(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'

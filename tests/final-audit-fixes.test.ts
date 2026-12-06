@@ -438,3 +438,27 @@ describe("recheck 8: everyday prices beside borrowing-like words", () => {
   ])
     it(`no US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });
+
+// Added after the ninth recheck on 6 December 2026: a loan of money says what kind or how much; things on loan are not credit.
+describe("recheck 9: loans of things, libraries and credit reports", () => {
+  const creditIds = (t: string) => ids(t).filter((i) => /credit|representative|approval|hcstc/.test(i));
+  for (const line of [
+    "Credit report and score for £14.99 a month. See what lenders see.",
+    "Know where you stand with lenders. Brindle Credit Reports, £9.99 a month.",
+    "Borrow from our tool library for just £5 a month. Drills, sanders and more.",
+    "Join the toy library: borrow up to 4 toys at a time for £3 a month.",
+    "Borrow any e-book for £7.99 a month.",
+    "Piano lessons £30 a week. Instrument loan included.",
+    "Football coaching for kids, £8 a week. Kit on loan for the first month.",
+    "Violin hire £12 a month. Loan instruments available for beginners.",
+    "Wheelchair hire from £15 a week. Short term loan equipment is also available from the Red Cross.",
+  ])
+    it(`no credit finding: ${JSON.stringify(line)}`, () => expect(creditIds(line)).toEqual([]));
+  for (const line of ["Laptops from £7 a week at our pay weekly store. Instant decision.", "Pay weekly washing machines from £4 a week. Free delivery and installation."])
+    it(`flags or hands back: ${JSON.stringify(line)}`, () =>
+      expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example")) || (run(line).unread ?? []).length > 0).toBe(true));
+  for (const line of ["Loans. From £89 a month.", "Need a loan? Our customers typically pay £120 a month.", "Get the keys today. Hire Purchase from £219 a month, no deposit."])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line).some((i) => i.startsWith("uk-fca-credit/representative-example"))).toBe(true));
+  for (const line of ["New cardmembers earn a $200 statement credit after spending $500.", "Cardmembers get 20% off at Juniper Outlet this weekend."])
+    it(`US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+});

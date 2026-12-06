@@ -348,7 +348,7 @@ const PRODUCT_WORDS: Record<Product, string> = {
   savings: String.raw`\b(savings?|savers?|aer|easy[\s-]access|fixed[\s-]rate\s+(saver|bond|account)s?|(notice|deposit|current)\s+accounts?|interest\s+rates?|(?<!\b(?:customer|no|zero|nil|low|small)\s|£[\d,.]+k?\s|£0\s)deposits?(?!\s+(?:contribution|paid|required))|((one|two|three|four|five|\d+)[\s-](year|month)(\s+fixed)?|fixed[\s-]term|savings|deposit)\s+bonds?)\b`,
   // A loan's "one lower monthly payment" or "consolidate your cards" is about the loan, not a payments product.
   payments: String.raw`\b((?<!\b(?:monthly|lower|minimum|down|loan|card|mortgage|repayment|instal?ment|final|balloon|weekly)\s+)payments?(?!\s+(?:of|from|as\s+low\s+as)\b)|pay\s+(anyone|friends|in\s+store|online)|send(ing)?\s+money|money\s+transfers?|transfers?|e-?money|debit\s+cards?|prepaid|remittances?|fx|exchange\s+rates?|(?<!\b(?:consolidate|consolidating|clear|pay\s+off|paying\s+off)\s+(?:(?:all\s+)?(?:your|of\s+your|those|the)\s+)?(?:credit\s+|store\s+)?)cards?)\b`,
-  credit: String.raw`\b(loans?|apr|pcp|(optional\s+)?final\s+payments?|balloon\s+payments?|guaranteed\s+future\s+value|GMFV|\w+\s+finance\s+(for|with|made|specialists?)|credit\s+histor(y|ies)|credit\s+accounts?|(instant|store|shopping)\s+credit|spread\s+(your\s+)?payments|personal\s+contract\s+purchase|hire\s+purchase|catalogue\s+(account|credit)|customer\s+deposit|(on|with)\s+finance|credit\s+cards?|borrow\w*|mortgages?|overdrafts?|bnpl|buy\s+now,?\s+pay\s+later|pay\s+(in\s+(3|4|three|four)|later|monthly)|credit\s+(limit|line|score|check|history)s?|(car|motor|vehicle|0\s?%|interest[- ]free)\s+finance|finance\s+(options?|available|deals?)|financ(e|ing)\s+(your|a|the)\b|financing\s+(provided|offered|through|by)|auto\s+(loans?|credit|financing)|0\s?%\s+on\s+(purchases|balance\s+transfers)|purchase\s+rate|credit\s+(trouble|problems|is\s+subject\s+to\s+status)|subject\s+to\s+status|logbook|guarantor\s+loans?|financing\s+(options?|available|plans?|offers?)|payday|lend(er|ers|ing)|instal?lments?|representative\s+example|balance\s+transfers?|(nothing|zero|no\s+money)\s+down|\d+\s+monthly\s+payments\s+of|down\s+payments?|finance\s+charges?|finance\s+rates?|credit\s+approval|annual\s+percentage\s+rates?|(a|per)\s+month\s+for\s+\d+\s+months|split\s+(it|(the|your|any)(\s+\w+){1,3})\s+(into|over|across)\s+(\d+|three|four|six|twelve)|(interest[- ]free|equal)\s+(payments|instal?ments))\b`,
+  credit: String.raw`\b(loans?|apr|pcp|pay\s+weekly|(optional\s+)?final\s+payments?|balloon\s+payments?|guaranteed\s+future\s+value|GMFV|\w+\s+finance\s+(for|with|made|specialists?)|credit\s+histor(y|ies)|credit\s+accounts?|(instant|store|shopping)\s+credit|spread\s+(your\s+)?payments|personal\s+contract\s+purchase|hire\s+purchase|catalogue\s+(account|credit)|customer\s+deposit|(on|with)\s+finance|credit\s+cards?|borrow\w*|mortgages?|overdrafts?|bnpl|buy\s+now,?\s+pay\s+later|pay\s+(in\s+(3|4|three|four)|later|monthly)|credit\s+(limit|line|score|check|history)s?|(car|motor|vehicle|0\s?%|interest[- ]free)\s+finance|finance\s+(options?|available|deals?)|financ(e|ing)\s+(your|a|the)\b|financing\s+(provided|offered|through|by)|auto\s+(loans?|credit|financing)|0\s?%\s+on\s+(purchases|balance\s+transfers)|purchase\s+rate|credit\s+(trouble|problems|is\s+subject\s+to\s+status)|subject\s+to\s+status|logbook|guarantor\s+loans?|financing\s+(options?|available|plans?|offers?)|payday|lend(er|ers|ing)|instal?lments?|representative\s+example|balance\s+transfers?|(nothing|zero|no\s+money)\s+down|\d+\s+monthly\s+payments\s+of|down\s+payments?|finance\s+charges?|finance\s+rates?|credit\s+approval|annual\s+percentage\s+rates?|(a|per)\s+month\s+for\s+\d+\s+months|split\s+(it|(the|your|any)(\s+\w+){1,3})\s+(into|over|across)\s+(\d+|three|four|six|twelve)|(interest[- ]free|equal)\s+(payments|instal?ments))\b`,
 };
 
 /** The products the copy seems to promote, from its own words. Empty when it does not say. */
@@ -1193,7 +1193,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   const CARD_NOT_SOLD_BEFORE =
     /\b(?:no|without|any|all\s+major|major|skip\s+the|no\s+need\s+for(?:\s+a)?|(?:don['’]t|do\s+not|never)\s+need(?:\s+a|\s+your)?|(?:be\s+)?asked\s+for(?:\s+a|\s+your)?|ask\s+for(?:\s+a|\s+your)?|with(?:\s+a|\s+your)?|by|using(?:\s+a|\s+your)?|use(?:\s+a|\s+your)?|accept\w*|take|takes|link(?:\s+a|\s+your)?|pay\s+(?:off|down)(?:\s+a|\s+your|\s+all\s+your)?|consolidate(?:\s+your|\s+all\s+your)?|refinance(?:\s+your)?|add(?:\s+a|\s+your)?|borrowed\s+on(?:\s+a|\s+your)?|debit(?:\s+card)?\s+or)\s+$/i;
   // Cards that are not credit: only for a bare "card".
-  const NOT_CREDIT_CARD = /\b(?:debit|gift|prepaid|loyalty|SIM|ID|library|greeting|membership|key|report|store\s+gift|ATM|cash|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+$/i;
+  const NOT_CREDIT_CARD = /\b(?:debit|gift|prepaid|loyalty|SIM|ID|library|greeting|membership|key|report|store\s+gift|ATM|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+$/i;
   // A card in a list of things to link or pay with: "link your bank accounts and credit cards".
   const CLAUSE_NOT_SOLD = /\b(?:link|connect|sync|track|import|accept\w*|pay(?:ing)?\s+(?:with|by)|add\s+(?:a|your|any)\s+(?:new\s+)?(?=(?:credit\s+|debit\s+)?cards?\b))\b[^.!?;:]{0,50}$/i;
   const NOT_CREDIT_AFTER = /^\s*(?:debit|prepaid|gift)\b/i;
@@ -1205,7 +1205,7 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     !CLAUSE_NOT_SOLD.test(text.slice(Math.max(0, at - 60), at)) &&
     !(bare && (NOT_CREDIT_CARD.test(text.slice(Math.max(0, at - 30), at)) || NOT_CREDIT_AFTER.test(text.slice(at + len, at + len + 12)))) &&
     // A business card is a contact card unless the copy talks about card perks.
-    !(bare && /\bbusiness\s+$/i.test(text.slice(Math.max(0, at - 30), at)) && !CARD_FEATURES.some((f) => f.test(text)));
+    !(bare && /\b(?:business|cash)\s+$/i.test(text.slice(Math.max(0, at - 30), at)) && !CARD_FEATURES.some((f) => f.test(text)));
   // Copy that sells a loan and only mentions cards (paying them off, consolidating them) is not a card ad.
   const LOAN_AD = /\b(?:(?:personal|auto|car|student|home|consolidation)\s+loans?|refinanc\w*|consolidat\w*|mortgages?|lines?\s+of\s+credit)\b/i;
   const sentences = text.split(/(?<=[.!?])\s+|\n+/);
@@ -1230,12 +1230,13 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
           )),
     ) ||
     // Terms only a card has.
-    /\bintro(?:ductory)?\s+APR\b|\bAPR\s+(?:on|for)\s+(?:purchases|balance\s+transfers?|cash\s+advances?)\b/i.test(text) ||
+    /\bintro(?:ductory)?\s+APR\b|\bAPR\s+(?:on|for)\s+(?:purchases|balance\s+transfers?|cash\s+advances?)\b|\bcardmembers?\b/i.test(text) ||
     // A named card being offered: "Apply for the Larkspur Rewards Visa".
     sentences.some(
       (s) =>
         /\b(?:apply|get|open|introducing|meet|sign\s+up\s+for)\b[^.!?\n]{0,60}(?:\b(?:Visa|Mastercard|Amex|American\s+Express)\b|\b[Cc]ards?\b)/i.test(s) &&
-        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|cash|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+cards?)\b/i.test(s),
+        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+cards?)\b/i.test(s) &&
+        !(/\bcash\s+cards?\b/i.test(s) && !CARD_FEATURES.some((f) => f.test(text))),
     ) ||
     // Things only a credit card offers, with no card named: "Earn 5x on flights. $695 annual fee. See rates and fees."
     (!/\bloans?\b/i.test(text) && CARD_FEATURES.filter((f) => f.test(text)).length >= 2 && CARD_FEATURES.slice(3, 6).some((f) => f.test(text))) ||
