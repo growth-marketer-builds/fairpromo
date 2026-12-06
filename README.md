@@ -4,7 +4,7 @@
 
 See what compliance would likely flag in your financial marketing copy, before you send it.
 
-**On this page:** [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Regression sets](#regression-sets) · [Privacy](#privacy)
+**On this page:** [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
 
 **In 30 seconds, with a made-up UK app email:**
 
@@ -24,8 +24,9 @@ Before sign-off, up to five readers (your compliance reviewer, the regulator, a 
 
 - **Every rule traced to the regulator's text:** 290 rules across nine markets plus AI claims, each linked to the official text and the date it was checked, though no compliance professional has reviewed them yet.
 - **Fixes as well as flags:** add a missing warning or swap the wording in one click, then send legal a Word file with tracked changes and keep a record of who signed off.
-- **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose", and two shapes read by their numbers in every market: a sum that grows into a bigger one, and a rate paid by the day or week. New ways of saying the same thing still slip past the rules, so a line no rule matched is marked "Not fully read" for a person or the optional AI second read, unless it is a plain price, rate with its basis, warning, news, admin or service line. Copy that carries its own risk warning is the one exception. The plain kinds are word lists too, so a promise that avoids every list can still pass, and FairPromo never says copy has no issues: a check with no finding says "No rule matched. This is not a sign-off." A person reads the copy either way.
-- **Regression-tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were tuned on them they say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
+- **Rules first, then a reader:** the rules catch the classic wording and close variants, such as "guaranteed returns" or "you can't lose". In every market they also read two shapes by their numbers: a sum that grows into a bigger one ("turn £1,000 into £5,000"), and a rate paid by the day or week.
+- **Nothing unread passes quietly:** new ways of saying the same thing still slip past rules, so a line no rule could read is marked "Not fully read", for a person or the optional AI second read. Plain lines are let through: a price, a rate with its basis, a warning, news, admin or service. Copy that already carries its own risk warning is not marked. Those plain kinds are word lists too, so a promise that avoids every list can still pass, which is why a check with no finding says "No rule matched. This is not a sign-off." and a person reads the copy either way.
+- **Tested in every market:** 256 ads with 462 planted problems and 76 clean ads run on every change, and because the rules were tuned on them they say nothing about copy nobody has seen ([how it was tested](docs/results.md)).
 
 It never says copy is "compliant". A check with no finding says "No rule matched. This is not a sign-off.",
 because the final call is always a human's. When it has no rules for the market and product you chose, such as UK savings or US
@@ -197,7 +198,7 @@ Limits, plainly: the record lives in the browser it was made in, and each review
 in, not a verified login. It is a working record of who approved what, not a secure audit trail.
 Anyone who can edit the browser's storage could rebuild it, so keep the exported PDF with your files.
 
-## Regression sets
+## Test sets
 
 Rules engine only, 5 December 2026. These are regression sets the rules were built and tuned
 against, not a blind measure of accuracy. Each market has a set of about 20 ads originally written by a
