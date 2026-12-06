@@ -1,10 +1,8 @@
 # Changelog
 
-Dates are the day the work was committed. FairPromo was called PromoProof until 4 December 2026. Only 0.1.8 and 0.2.0 have git tags; the other versions are dated from their release commits.
+Dates are the day the work was committed. FairPromo was called PromoProof until 4 December 2026. Only 0.1.8, 0.2.0 and 0.3.0 have git tags; the other versions are dated from their release commits.
 
-## Unreleased
-
-Package version 0.2.1 on main.
+## v0.3.0 (6 December)
 
 - The optional AI second read now defaults to gpt-6.2-sol and gemini-3.8-flash, since gpt-5 shuts down on 11 December and Gemini 2.5 Pro is closed to new users. You can still name any model.
 - From a fresh set of 23 real UK and US ads that regulators ruled on: credit ads that make borrowing sound stress-free or tie it to Christmas, Black Friday or the sales; "free" and "no fees" claims under FINRA; adviser ratings such as "Top 12 Financial Advisor" with no date; share prices told as "was 30p, now £3.55". A representative APR written "APR is 42.6%" is now recognised, and an APR shown only because of a speed or reward claim no longer asks for a full example.

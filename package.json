@@ -1,6 +1,6 @@
 {
   "name": "fairpromo",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "A pre-check that flags the lines in financial and AI marketing copy that compliance or legal would likely strike, with the rule, the source and a suggested rewrite.",
   "license": "PolyForm-Shield-1.0.0",
   "private": true,

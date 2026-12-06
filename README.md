@@ -285,17 +285,16 @@ annotation on the exact line, with the rule and its source.
 
 ```yaml
 - uses: actions/checkout@v4
-- uses: growth-marketer-builds/fairpromo@v0.2.0
+- uses: growth-marketer-builds/fairpromo@v0.3.0
   with:
     files: copy/launch-email.md copy/landing.md
     type: email
     country: GB
 ```
 
-The snippet pins the v0.2.0 release, so the rules in your workflow change only when you move the pin. The
-rules on main (version 0.2.1, which includes the rule and wording fixes made after v0.2.0) go out in the next release; to use
-them now, pin a commit from main. For the strictest pin, use the full commit the tag points to.
-On main, the Action also fails when a line is "Not fully read" (`fail-on-unread`, on by default), so a line no rule
+The snippet pins the v0.3.0 release, so the rules in your workflow change only when you move the pin. For the
+strictest pin, use the full commit the tag points to.
+The Action also fails when a line is "Not fully read" (`fail-on-unread`, on by default), so a line no rule
 read never passes silently; set it to `false` to keep only the `fail-on` level.
 
 ## Privacy
