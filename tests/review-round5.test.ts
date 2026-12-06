@@ -57,6 +57,10 @@ describe('words hidden by a hyphen or a look-alike letter', () => {
     expect(normalise('guaranteеd sаfe').text).toBe('guaranteed safe');
     expect(normalise('гарантия ασφαλές').text).toBe('гарантия ασφαλές');
   });
+  it('reads a Cyrillic "у" standing in for "u" in a claim word, and keeps it as "y" elsewhere', () => {
+    expect(normalise('Gуaranteed returns').text).toBe('Guaranteed returns');
+    expect(normalise('rеturns every уear').text).toBe('returns every year');
+  });
 });
 
 describe('a reminder never hides a must-fix', () => {

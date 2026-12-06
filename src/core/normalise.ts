@@ -151,7 +151,12 @@ function normaliseLine(original: string, html: boolean): Track {
   // "G-U-A-R-A-N-T-E-E-D". The same mark between every pair, so "U.S." or "e-mail" is left alone.
   cur = rewrite(cur, /\b[A-Za-z]([ .\-_])(?:[A-Za-z]\1){3,}[A-Za-z]\b/g, (m) => m[0].replace(/[ .\-_]/g, ''));
   cur = rewrite(cur, FOOTNOTE_MARK, () => '');
-  cur = rewrite(cur, MIXED_SCRIPT, (m) => m[0].replace(/./gu, (c) => LOOKALIKE[c] ?? c));
+  cur = rewrite(cur, MIXED_SCRIPT, (m) => {
+    const asLatin = m[0].replace(/./gu, (c) => LOOKALIKE[c] ?? c);
+    // A Cyrillic "у" also stands in for "u": "Gуaranteed" is "Guaranteed".
+    const asU = m[0].replace(/./gu, (c) => (c === 'у' || c === 'ү' ? 'u' : c === 'У' ? 'U' : (LOOKALIKE[c] ?? c)));
+    return asU !== asLatin && (LEET_TARGETS.test(asU) || SPLIT_TARGETS.test(asU)) ? asU : asLatin;
+  });
   cur = rewrite(cur, SPLIT_WORD, (m) => (SPLIT_TARGETS.test(m[1]! + m[2]!) ? m[1]! + m[2]! : undefined));
   cur = rewrite(cur, LEET_WORD, (m) => {
     const plain = m[0].replace(/[013457@$]/g, (c) => LEET[c]!);

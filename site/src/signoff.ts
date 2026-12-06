@@ -74,7 +74,7 @@ export async function renderSignoff() {
   if (entries.length) {
     status.append(
       result.intact
-        ? h('span', { class: 'ok' }, 'Record checked: nothing has changed since each decision was saved.')
+        ? h('span', { class: 'ok' }, 'Record checked: no decision in it has been edited since it was saved.')
         : h('span', { class: 'bad' }, `Record problem: ${result.problems.filter((p) => p.startsWith('Entry')).join(' ')}`),
     );
   } else status.textContent = 'No decisions yet. The first one will show here.';
