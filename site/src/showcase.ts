@@ -3,7 +3,7 @@ import { check, insertAfterLine, PACKS, packsForCountries, splitLines } from '..
 import { type Finding } from '../../src/core/types.js';
 import { SAMPLES } from './samples.js';
 import { runOnEnd } from '../../src/core/room.js';
-import { h, $, icon, SEV, TYPE_ICON } from './ui.js';
+import { h, $, icon, SEV, TYPE_ICON, listAnd } from './ui.js';
 import { tidy, sevRank } from './checking.js';
 import { nav } from './nav.js';
 
@@ -212,13 +212,21 @@ function renderShow(i: number, focusTab = false) {
   const toCheck = notes.filter((f) => f.severity === 'low').length;
   const n = notes.length - toCheck;
   $('show-sum').textContent = `${n} ${n === 1 ? 'problem' : 'problems'} found${toCheck ? `, and ${toCheck} ${toCheck === 1 ? 'thing' : 'things'} to check` : ''}`;
+  // Problems that ask for the same fix share one row with all their numbers, so the list never repeats itself.
+  const rows: { f: Finding; nums: { n: number; marked: boolean }[] }[] = [];
+  notes.forEach((f, i) => {
+    const marked = !missingRows.includes(f);
+    const row = rows.find((r) => r.f.plain === f.plain && r.f.severity === f.severity && !!r.f.missing === !!f.missing);
+    if (row) row.nums.push({ n: i + 1, marked });
+    else rows.push({ f, nums: [{ n: i + 1, marked }] });
+  });
   $('show-notes').replaceChildren(
-    ...notes.map((f, i) => [f, !missingRows.includes(f)] as const).map(([f, marked], i) =>
+    ...rows.map(({ f, nums }) =>
       h(
         'li',
         {},
-        h('span', { class: `pin ${cls(f)}${marked ? '' : ' add'}`, 'aria-hidden': 'true' }, String(i + 1)),
-        h('p', {}, h('span', { class: 'visually-hidden' }, `${i + 1}. ${f.missing ? 'Missing: ' : ''}`), ...keepHyphens(f.plain)),
+        h('span', { class: 'pins', 'aria-hidden': 'true' }, ...nums.map(({ n, marked }) => h('span', { class: `pin ${cls(f)}${marked ? '' : ' add'}` }, String(n)))),
+        h('p', {}, h('span', { class: 'visually-hidden' }, `${listAnd(nums.map(({ n }) => String(n)))}. ${f.missing ? 'Missing: ' : ''}`), ...keepHyphens(f.plain)),
         h('span', { class: `tag ${cls(f)}` }, SEV[f.severity].word),
       ),
     ),
@@ -309,19 +317,23 @@ export function setupShow() {
   });
   document.addEventListener('visibilitychange', () => hold(document.hidden));
   $('show-open').addEventListener('click', () => nav.loadSample(SHOWS[showAt]?.sample ?? 'lena-post'));
-  // The sheet keeps the height of its tallest example, so the page never jumps as they change.
+  // Each example's card fits its own copy, so there is no empty band under a short post. On wide screens the
+  // section keeps the height of its tallest example, so the page beside and below never moves as they change.
+  // On phones the card sits in the flow, and only changes when someone picks another example.
   const sheet = $('show-panel');
+  const wide = window.matchMedia('(min-width: 901px)');
   const fit = (fitShow = () => {
     if (!sheet.offsetParent) return;
     balanceTabs();
+    area.style.minHeight = '';
+    if (!wide.matches) return;
     const keep = showAt;
-    sheet.style.minHeight = '';
     let tallest = 0;
     for (let i = 0; i < SHOWS.length; i++) {
       renderShow(i);
-      tallest = Math.max(tallest, sheet.offsetHeight);
+      tallest = Math.max(tallest, area.offsetHeight);
     }
-    sheet.style.minHeight = `${tallest}px`;
+    area.style.minHeight = `${tallest}px`;
     renderShow(keep);
   });
   let resizeTimer = 0;

@@ -289,7 +289,7 @@
             </div>
             <label for="editor2" class="visually-hidden">Edit your copy</label>
             <textarea id="editor2" class="editor" hidden spellcheck="true"></textarea>
-            <ol id="doc" class="doc"></ol>
+            <ol id="doc" class="doc" tabindex="0" aria-label="Your copy"></ol>
             <p class="hint" id="doc-hint"><span id="mark-hint">Marked words have something to fix. Select one to see it in the list.</span> <span id="char-count"></span></p>
             <div id="readability" class="readability"></div>
           </section>
@@ -371,7 +371,7 @@
           <p id="log-status" class="status" role="status" aria-live="polite"></p>
           <p id="handoff-status" class="status" role="status" aria-live="polite"></p>
           <ol id="log" class="log"></ol>
-          <div class="actions-row">
+          <div class="actions-row log-actions">
             <button id="export-pdf" type="button" class="button secondary">Download sign-off record (PDF)</button>
             <button id="export-csv" type="button" class="button ghost">Download sign-off record (spreadsheet)</button>
             <button id="export-handoff" type="button" class="button secondary">Save a file for the next reviewer</button>

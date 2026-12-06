@@ -140,7 +140,19 @@ export function renderChecklist() {
     buildGroups(items);
     const open = state.open ? cardKey(state.open) : undefined;
     state.open = open && groups.has(open) ? open : keyOf(items[0]!);
-    list.replaceChildren(...[...groups.values()].map((members) => item(members[0]!, members)));
+    // Cards that ask for the same fix in other words get a place number, so they never read as one card shown twice.
+    const cards = [...groups.values()];
+    const total = new Map<string, number>();
+    for (const c of cards) total.set(c[0]!.plain, (total.get(c[0]!.plain) ?? 0) + 1);
+    const seen = new Map<string, number>();
+    list.replaceChildren(
+      ...cards.map((members) => {
+        const plain = members[0]!.plain;
+        const of = total.get(plain) ?? 1;
+        seen.set(plain, (seen.get(plain) ?? 0) + 1);
+        return item(members[0]!, members, of > 1 ? { n: seen.get(plain)!, of } : undefined);
+      }),
+    );
   }
 
   // A fix can raise something new, such as a warning that now sits too low. Say so, never hide it.
@@ -182,7 +194,7 @@ export function renderChecklist() {
   );
 }
 
-export function item(f: Finding, all: Finding[] = [f]): HTMLElement {
+export function item(f: Finding, all: Finding[] = [f], place?: { n: number; of: number }): HTMLElement {
   const key = keyOf(f);
   // Every finding on the card, for its status and for dismissing it; the same-rule repeats, for the fixes.
   const keys = all.map(keyOf);
@@ -244,7 +256,7 @@ export function item(f: Finding, all: Finding[] = [f]): HTMLElement {
     ...(others.length
       ? [
           h('p', { class: 'also-h' }, h('strong', {}, `These words also break ${others.length === 1 ? 'one more rule' : `${others.length} more rules`}. One rewrite of the sentence can fix them all:`)),
-          h('ul', { class: 'also-list' }, ...uniqBy(others, (o) => o.ruleId).map((o) => h('li', { class: isFixed(o) ? 'done' : '' }, isFixed(o) ? icon(ICONS.check, 'sev-icon ok') : sevIcon(o.severity), ' ', h('span', {}, `${o.plain} ${o.suggestion}`), isFixed(o) ? h('span', { class: 'visually-hidden' }, ' (fixed)') : null))),
+          h('ul', { class: 'also-list' }, ...uniqBy(others, (o) => o.ruleId).map((o) => h('li', { class: isFixed(o) ? 'done' : '' }, isFixed(o) ? icon(ICONS.check, 'icon sev-icon ok') : sevIcon(o.severity), ' ', h('span', {}, `${o.plain} ${o.suggestion}`), isFixed(o) ? h('span', { class: 'visually-hidden' }, ' (fixed)') : null))),
         ]
       : []),
     rewrite !== undefined ? h('p', { class: 'add-text' }, h('strong', {}, 'Your rewrite: '), rewrite || '(delete these words)') : null,
@@ -404,7 +416,7 @@ export function item(f: Finding, all: Finding[] = [f]): HTMLElement {
     h(
       'summary',
       {},
-      done ? icon(ICONS.check, 'sev-icon ok') : sevIcon(f.severity),
+      done ? icon(ICONS.check, 'icon sev-icon ok') : sevIcon(f.severity),
       // Everyday words first, then the flagged words themselves, so repeats of one rule are easy to tell apart.
       h(
         'span',
@@ -412,6 +424,7 @@ export function item(f: Finding, all: Finding[] = [f]): HTMLElement {
         h('span', { class: 'item-plain' }, ...keepHyphens(f.plain)),
         f.ai ? h('span', { class: 'ai-tag' }, 'AI read') : null,
         isInline(f) && f.match.trim() ? h('span', { class: 'item-quote' }, `“${f.match.trim().length > 48 ? `${f.match.trim().slice(0, 46).trimEnd()}…` : f.match.trim()}”`) : null,
+        place ? h('span', { class: 'count-tag' }, h('span', { class: 'visually-hidden' }, ', '), `Place ${place.n} of ${place.of}`, h('span', { class: 'visually-hidden' }, ' with this problem')) : null,
         many ? h('span', { class: 'count-tag' }, h('span', { class: 'visually-hidden' }, ', found '), `${members.length} times`) : null,
         others.length ? h('span', { class: 'count-tag' }, h('span', { class: 'visually-hidden' }, ', '), `${uniqBy(others, (o) => o.ruleId).length + 1} rules`) : null,
       ),

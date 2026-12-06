@@ -755,7 +755,8 @@ section.panel[aria-labelledby='log-h'] {
 }
 
 @media (max-width: 640px) {
-  .next-row .button {
+  .next-row .button,
+  .log-actions .button:not(.link) {
     flex: 1 1 100%;
   }
   .next-row .button.primary {
@@ -769,11 +770,12 @@ section.panel[aria-labelledby='log-h'] {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.05fr);
   /* The words sit centred beside the showcase; on phones the showcase follows the intro. */
-  grid-template-rows: 1fr auto auto auto auto auto auto 1fr;
+  grid-template-rows: 1fr auto auto auto auto auto auto auto 1fr;
   grid-template-areas:
     '. show'
     'title show'
     'lede show'
+    'note show'
     'covers show'
     'cta show'
     'proof show'
@@ -789,6 +791,13 @@ section.panel[aria-labelledby='log-h'] {
 
 .hero .lede {
   grid-area: lede;
+}
+
+/* The early warning sits right under the intro, on every screen size. */
+.hero .hero-note {
+  grid-area: note;
+  max-width: 46ch;
+  margin: 12px 0 0;
 }
 
 .hero .showcase {
@@ -1104,14 +1113,10 @@ section.panel[aria-labelledby='log-h'] {
   outline: none;
 }
 
-/* The copy area grows to fill the steady height, so the list of problems always sits snug at the bottom. */
+/* The card fits its example, with the list of problems straight under the copy. */
 .show-sheet {
   display: flex;
   flex-direction: column;
-}
-
-.show-sheet > .preview-doc {
-  flex: 1;
 }
 
 .show-sheet.swap > * {
@@ -1314,6 +1319,13 @@ section.panel[aria-labelledby='log-h'] {
   border-top: 1px solid var(--rule);
 }
 
+/* Problems that share a fix share a row, their numbers stacked so the words still line up. */
+.review-notes .pins {
+  display: grid;
+  gap: 4px;
+  align-self: start;
+}
+
 .review-notes .pin {
   align-self: start;
   vertical-align: baseline;
@@ -1474,7 +1486,7 @@ section.panel[aria-labelledby='log-h'] {
   .hero {
     grid-template-columns: minmax(0, 1fr);
     grid-template-rows: none;
-    grid-template-areas: 'title' 'lede' 'start' 'covers' 'cta' 'show' 'proof' 'for';
+    grid-template-areas: 'title' 'lede' 'note' 'start' 'covers' 'cta' 'show' 'proof' 'for';
     padding-bottom: 36px;
   }
   .hero-start {
@@ -2292,6 +2304,11 @@ section.panel[aria-labelledby='log-h'] {
     linear-gradient(to top, rgb(36 29 34 / 16%), transparent) bottom / 100% 20px no-repeat scroll;
 }
 
+/* The copy box scrolls on wide screens, so it takes keyboard focus; the ring sits inside so the panel edge never clips it. */
+.doc:focus-visible {
+  outline-offset: -3px;
+}
+
 .doc li {
   counter-increment: line;
   display: grid;
@@ -2744,8 +2761,13 @@ section.panel[aria-labelledby='log-h'] {
   margin: 10px 0 0;
 }
 
+/* The two ways to take the list away sit apart, and wrap onto their own rows when space is short. */
 .report-link {
   margin-top: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
 }
 
 section.step.dropping {
@@ -3069,7 +3091,6 @@ section.step.dropping {
 @media (max-width: 600px) {
   .source a,
   .why a,
-  .all-rules > summary,
   #covers-all {
     display: inline-block;
     padding-block: 6px;
@@ -3144,6 +3165,10 @@ section.step.dropping {
   font-size: 0.8125rem;
   font-weight: 600;
   color: var(--ink-2);
+}
+
+.count-tag + .count-tag {
+  margin-left: 6px;
 }
 
 .note.repeat-note {
