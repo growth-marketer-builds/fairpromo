@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="960" height="320" viewBox="0 22 960 320" role="img" aria-labelledby="t d">
   <title id="t">How FairPromo works</title>
-  <desc id="d">Your copy goes in, you answer three questions, FairPromo runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to an audit record.</desc>
+  <desc id="d">Your copy goes in, you answer three questions, FairPromo runs the rules for the countries you picked and lists each finding with its rule, source, reason and fix. From there you download edits for Word, or take it through sign-off by marketing, compliance and legal to a sign-off record.</desc>
   <defs>
     <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
       <path d="M0 0 10 5 0 10z" fill="#4A1D4F"/>
@@ -56,10 +56,10 @@
   <text class="s"><tspan x="276" y="268">Marketing, then</tspan><tspan x="276" dy="18">compliance, then legal</tspan></text>
 
   <rect class="out" x="500" y="210" width="200" height="110" rx="10"/>
-  <text class="h" x="516" y="241">Audit record</text>
+  <text class="h" x="516" y="241">Sign-off record</text>
   <text class="s"><tspan x="516" y="268">Who approved what and</tspan><tspan x="516" dy="18">when, as a PDF or</tspan><tspan x="516" dy="18">spreadsheet</tspan></text>
 
   <line class="l" x1="460" y1="265" x2="498" y2="265" marker-end="url(#a)"/>
 
-  <text class="s"><tspan x="740" y="252">Runs in your browser.</tspan><tspan x="740" dy="18">Nothing you paste leaves</tspan><tspan x="740" dy="18">your computer.</tspan></text>
+  <text class="s"><tspan x="740" y="243">Runs in your browser.</tspan><tspan x="740" dy="18">Nothing you paste leaves</tspan><tspan x="740" dy="18">your computer unless you</tspan><tspan x="740" dy="18">turn on the AI second read.</tspan></text>
 </svg>
