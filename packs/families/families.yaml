@@ -430,7 +430,7 @@ families:
       - '\b(?:bad|poor|no|low|zero|thin)\s+credit\b[?,!.]*\s*(?:is\s+)?(?:ok(?:ay)?|fine|welcome|accepted|no\s+(?:problem|worries|sweat|issue)|you(?:''|’)?re\s+(?:in|approved)|we\s+say\s+yes|still\s+approved|not\s+a\s+problem)\b'
       - '\bno\s+(?:income\s+(?:proof|documents?|docs|checks?|statements?|verification)|payslips?|pay\s+slips?|proof\s+of\s+(?:income|employment)|bank\s+statements?|salary\s+(?:proof|slips?|certificates?)|employment\s+checks?|affordability\s+checks?)\b|\bno\s+questions\s+asked\b|\bno[- ]doc(?:s|ument(?:ation)?)?\s+(?:loans?|lending|credit|approval)\b'
       - '\b(?:never|no\s+one\s+is|nobody\s+is|no\s+one\s+gets|nobody\s+gets)\s+(?:ever\s+)?(?:turned\s+(?:down|away)|refused|declined|rejected)\b|\bwe\s+(?:never|don(?:''|’)?t|won(?:''|’)?t)\s+(?:say\s+no|turn\s+(?:anyone|you)\s+(?:down|away)|decline\s+(?:anyone|applications?))\b|\bwe\s+say\s+yes\s+(?:to\s+every(?:one|body)|when\s+others\s+say\s+no)\b'
-      - '\b(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
+      - '\b(?<!\b(?:if|whether|when|once)\s)(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
       # Approved for everyone: "Pre-approved for everyone", "accepted for all applicants".
       - '\b(?:pre-?approved|approved|accepted)\s+for\s+(?:every(?:one|body)|any(?:one|body)|all\s+(?:applicants|customers|borrowers))\b|\bpre-?approved\s+for\s+all\b'
       # Nobody looks: "nobody checks your credit report", "we never pull your credit file".
@@ -605,7 +605,7 @@ families:
       # A gain backed by someone's word: "passive income for life, guaranteed by the Thornwick fund".
       - '\b(?:income|returns?|profits?|gains?|payouts?|yields?|growth|dividends?)\b(?:(?!\b(?:not|never|no)\b|n(?:''|’)t\b)[^.!?\n]){0,40}?\bguaranteed\s+(?:by|for\s+life|forever)\b'
       # Income promised for a day, week or month: "make 2,000 a week trading forex", "earn £500 a day".
-      - '(?:^|[.!?:]\s+|\byou(?:(?:''|’)ll|\s+will|\s+can|\s+could)?\s+|\band\s+)(?:make|earn|pocket|bank|take\s+home|clear|net)\s+(?:up\s+to\s+|over\s+|at\s+least\s+)?(?:<<money>>|\d[\d,]*(?:\.\d+)?k?)\s*(?:a|per|every|each)\s+(?:day|week|month)\b'
+      - '(?:^|[.!?:]\s+|\byou(?:(?:''|’)ll|\s+will|\s+can|\s+could)?\s+|\band\s+)(?:make|earn|pocket|bank|take\s+home|clear|net)\s+(?:up\s+to\s+|over\s+|at\s+least\s+)?(?:<<money>>|\d[\d,]*(?:\.\d+)?k?)\s*(?:a|per|every|each)\s+(?:day|week|month)\b(?!\s+(?:in\s+)?(?:cash\s?back|rewards?|interest|points|vouchers?|off)\b)'
       # A win rate as a boast: "our trading bot wins 100% of its trades".
       - '\b(?:wins?|won|winning|profitable\s+on|right\s+(?:on|about)|correct\s+on)\s+(?:<<pct>>|all|every\s+(?:one|single\s+one))\s+of\s+(?:its|our|their|the|my|his|her|your)?\s*(?:trades?|picks?|calls?|bets?|signals?|positions?|investments?)\b'
       # Beating the market promised: "you'll beat the market", "beat the market every year".

@@ -102,6 +102,9 @@ const RANGE = new RegExp(
 /** Money in, more money out: "collect 4,500 by Eid", "three hundred in, nine hundred out". */
 const COLLECT =
   /\b(?:collect\w*|walk(?:s|ed)?\s+(?:away|off)\s+with|cash(?:es|ed)?\s+out|take\s+home|pocket\w*)\b|\bin\b[^.!?\n]*\bout\b/i;
+/** Words that make the later sum a condition the reader meets: "pay in £1,500", "receive $2,000 in direct deposits". */
+const CONDITION =
+  /\b(?:pay(?:s|ing)?\s+in|deposit\w*|spend\w*|receiv\w*|within\s+\d+\s+days|to\s+qualify|qualif\w*|minimum|at\s+least|switch\w*|open\s+(?:a|an|your)\b)\b/i;
 const GROWS = /\b(?:grows?|grew|grown|turns?|turned|becomes?|became|makes?|made|doubles?|triples?|multipl\w*|into)\b/i;
 
 const PCT_WORDS = String.raw`(?:\d+(?:\.\d+)?\s*(?:%|per\s?cent\b|percent\b)|\b(?:half\s+a|a\s+quarter\s+of\s+a|a|one|two|three|four|five|ten)\s+(?:per\s?cent|percent)\b)`;
@@ -158,6 +161,9 @@ export function moneyShapes(line: string): ShapeHit[] {
       if (!b) continue;
       // "£12 million last year, down from £15 million": the later sum came first, so the money fell.
       if (/\b(?:from|than|versus|vs\.?)\s*$/i.test(line.slice(a.end, b.index))) continue;
+      // "£175 when you switch and pay in £1,500 a month": the bigger sum is the condition for the bonus, not its growth.
+      const between = line.slice(a.end, b.index);
+      if (CONDITION.test(between) && !GROWS.test(between)) continue;
       out.push({ start: a.index, end: b.end, match: line.slice(a.index, b.end), shape: 'sum-grows' });
       break;
     }

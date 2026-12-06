@@ -251,7 +251,7 @@ rules:
       - '\b(?:approved|accepted|decision|cash|money|funds|paid)\s+(?:in|within)\s+(?:\d+|sixty|thirty|ten|five|two|a\s+few|under\s+\w+)\s+(?:seconds|minutes|mins|secs)\b'
       - '(?<!\b(?:payments?|transfers?)\s+(?:put|puts|sends?|gets?|lands?)\s+)\b(?:money|cash|funds)\s+in\s+your\s+(?:account|bank)\s+(?:in|within)\s+(?:\d+|a\s+few|two|five|ten|thirty|sixty|under\s+\w+)\s+(?:seconds|minutes|mins|hours?)\b'
     alsoWhen:
-      - '\b(?:loans?|borrow\w*|credit\s+cards?|credit|finance|overdrafts?|lend\w*)\b'
+      - '\b(?:loans?|borrow\w*|credit\s+cards?|(?<!\b(?:in|into)\s)credit(?!\s+(?:union|interest))|finance|overdrafts?|lend\w*)\b'
       - '@product:credit'
     requires:
       - '\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?APR\b'

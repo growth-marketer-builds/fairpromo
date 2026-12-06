@@ -121,7 +121,7 @@ rules:
       - '\bevery(?:one|body)\s+(?:gets\s+(?:approved|financed|a\s+loan|our\s+(?:best|lowest|top)\s+rates?|the\s+(?:best|lowest|same)\s+rates?)|drives|rides)\b'
       - '\b(?:a\s+)?(?:hundred|100)\s?(?:percent|per\s?cent|%)\s+(?:approval|approved|acceptance)\b'
       - '\bwe\s+say\s+yes\s+when\s+others\s+say\s+no\b'
-      - '\b(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
+      - '\b(?<!\b(?:if|whether|when|once)\s)(?:you(?:''|’)?re|you\s+are|everyone\s+is)\s+(?:already\s+)?pre-?approved\b'
       - '\bevery(?:one|body)\s+who\s+applies\s+is\b'
       - '\bno(?:body|\s+one)(?:(?:''|’)s|\s+is|\s+gets)?\s+(?:ever\s+)?turned\s+(?:away|down)\b'
       - '\byour\s+(?:credit\s+)?(?:score|history|rating)\s+(?:doesn(?:''|’)?t|does\s+not|won(?:''|’)?t)\s+matter\b'

@@ -1234,8 +1234,8 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
     // A named card being offered: "Apply for the Larkspur Rewards Visa".
     sentences.some(
       (s) =>
-        /\b(?:apply|get|open|introducing|meet|sign\s+up\s+for)\b[^.!?\n]{0,60}(?:\b(?:Visa|Mastercard|Amex|American\s+Express)\b|\b[Cc]ards?\b)/i.test(s) &&
-        !/\b(?:accept\w*|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+cards?)\b/i.test(s) &&
+        /\b(?:apply|get|open|introducing|meet|sign\s+up\s+for|pre-?approved|pre-?qualif\w*|qualify|offer)\b[^.!?\n]{0,60}(?:\b(?:Visa|Mastercard|Amex|American\s+Express)\b|\b[Cc]ards?\b)/i.test(s) &&
+        !/\b(?:accept\w*(?!\s+(?:your|this|the)\s+(?:pre-?approved\s+|pre-?qualified\s+)?offer)|pay(?:ing)?\s+(?:with|by)|use\s+(?:a|your|any)|link\w*|(?:debit|gift|prepaid|loyalty|SIM|ID|library|business|greeting|membership|key|report|ATM|bank|HSA|FSA|insurance|health|benefits?|transit|EBT|metro|rail)\s+cards?)\b/i.test(s) &&
         !(/\bcash\s+cards?\b/i.test(s) && !CARD_FEATURES.some((f) => f.test(text))),
     ) ||
     // Things only a credit card offers, with no card named: "Earn 5x on flights. $695 annual fee. See rates and fees."

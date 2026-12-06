@@ -462,3 +462,28 @@ describe("recheck 9: loans of things, libraries and credit reports", () => {
   for (const line of ["New cardmembers earn a $200 statement credit after spending $500.", "Cardmembers get 20% off at Juniper Outlet this weekend."])
     it(`US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
 });
+
+// Added after the tenth recheck on 6 December 2026: switch bonuses, pre-approval checks and reward accounts.
+describe("recheck 10: switch bonuses, pre-approval checks and reward accounts", () => {
+  for (const [line, c] of [
+    ["Earn £175 when you switch to a Larkfield current account and pay in £1,500 a month.", "GB"],
+    ["Get $300 when you open a new checking account and receive $2,000 a month in direct deposits.", "US"],
+  ] as const)
+    it(`a switch bonus is not money that grows: ${line}`, () => expect(ids(line, c)).not.toContain("ai-and-advertising-claims/money-shape-promise"));
+  for (const line of ["Your £100 deposit grows into £10,000 in a year.", "Put £100 in and watch it grow into £10,000 by next year."])
+    it(`money that grows is still flagged: ${line}`, () => expect(ids(line)).toContain("ai-and-advertising-claims/money-shape-promise"));
+  for (const line of [
+    "See if you are pre-approved for the Beacon Mastercard in 60 seconds with no impact on your credit score.",
+    "Prequalify for the Beacon Rewards Visa today.",
+    "Accept your pre-approved offer for the Beacon Platinum Mastercard today.",
+  ])
+    it(`US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
+  for (const line of ["See if you're pre-approved in minutes. No impact to your credit score.", "Find out if you're pre-approved for a Harbor auto loan today."])
+    it(`checking for pre-approval is not a promise: ${line}`, () =>
+      expect(ids(line, "US").filter((i) => /everyone-qualifies|approval/.test(i))).toEqual([]));
+  it("a pre-approval said as a fact is still flagged", () => expect(ids("You're pre-approved! Claim your loan today.", "US")).toContain("us-credit/everyone-qualifies"));
+  for (const line of ["Earn £5 a month cashback when you pay in £1,000 a month and stay in credit.", "Earn £5 a month cashback when you pay in £1,000 a month."])
+    it(`a reward account is not credit or a promised return: ${line}`, () =>
+      expect(ids(line).filter((i) => /credit|promised-returns/.test(i))).toEqual([]));
+  it("cashback on a loan still asks for the APR", () => expect(ids("Get £50 cashback when you take out a loan with Fernhill.")).toContain("uk-fca-credit/apr-trigger"));
+});
