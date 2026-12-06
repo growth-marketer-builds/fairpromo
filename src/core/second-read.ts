@@ -17,8 +17,8 @@ export interface SecondReadProvider {
 
 export const SECOND_READ_PROVIDERS: SecondReadProvider[] = [
   { id: 'anthropic', label: 'Anthropic (Claude)', model: 'claude-sonnet-5-5', keyHint: 'Starts with sk-ant-' },
-  { id: 'openai', label: 'OpenAI (ChatGPT models)', model: 'gpt-5', keyHint: 'Starts with sk-' },
-  { id: 'google', label: 'Google (Gemini)', model: 'gemini-2.5-pro', keyHint: 'From Google AI Studio' },
+  { id: 'openai', label: 'OpenAI (ChatGPT models)', model: 'gpt-6.2-sol', keyHint: 'Starts with sk-' },
+  { id: 'google', label: 'Google (Gemini)', model: 'gemini-3.8-flash', keyHint: 'From Google AI Studio' },
 ];
 
 /** What the AI must send back: each problem names a rule from the list and quotes the copy exactly. */
