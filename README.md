@@ -11,9 +11,12 @@ See what compliance would likely flag in your financial marketing copy, before y
 | **The proof** | 295 rules, each linked to its source and the date it was checked. Test ads run on every change, and real UK ads the advertising regulator banned were run through it ([how it was tested](docs/results.md)). |
 | **What it does not do** | It never approves copy and is not legal advice. No compliance professional has reviewed the rules yet. It reads words, not images, and a line it cannot read is handed back, never passed. |
 
-**On this page:** [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
+**On this page:** [What is different](#what-is-different) · [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
 
-**In 30 seconds, with a made-up UK app email:**
+_The companies in the examples are invented, so no real firm is shown breaking a rule. Testing also used
+real UK ads the advertising regulator banned, kept private ([how it was tested](docs/results.md))._
+
+**In 30 seconds, with an example UK app email:**
 
 1. **The copy.** "The new Growth Pot from Moorvane is here, with guaranteed returns of 7% a year."
 2. **FairPromo.** Two must-fix problems: "guaranteed" is used to describe an investment, and a return is promised ("guaranteed returns of 7%"). One should-fix: the 7% is given with no balanced view of how it can change. Each flag links to the FCA rule it comes from. The command line lists these as three findings; the page may group findings about the same words.
@@ -47,6 +50,21 @@ loan ads. For loans secured on a home it only checks that the copy says so. It d
 other mortgage rules, US credit card ads or US state lending laws, and the page says so when copy
 looks like one of those. If it misses something it should catch, or flags something it shouldn't, please
 [say so in Discussions](https://github.com/growth-marketer-builds/fairpromo/discussions) with the wording.
+
+## What is different
+
+Most financial promotion checkers are sold after a demo call and keep their rules private. FairPromo is
+built the other way round:
+
+- **Every rule is public.** All 295 rules are in this repo with the regulator's own source, a link and the
+  date each was last checked, so a compliance team can see exactly why a line was flagged.
+- **It says what it did not read.** A line no rule could read is marked "Not fully read" instead of
+  passing quietly, and a check with no finding says "No rule matched. This is not a sign-off."
+- **It can stop copy before it goes live.** The same checks run as a GitHub Action, so copy kept in a
+  website or content repo can fail the build before it is published.
+- **Tested on real banned ads.** Beyond the test ads, real UK ads the advertising regulator banned were run
+  through it and scored against the reasons given in each ruling ([how it was tested](docs/results.md)).
+- **Free, with no sign-up.** It runs in your browser, so the copy stays on your machine.
 
 ## The problem
 
