@@ -6,6 +6,7 @@
 // The AI can only point at rules FairPromo already has, and only at words that are really in the copy.
 // Anything else it says is dropped, so it cannot invent a rule or quote text that is not there.
 import { anyMatch, finding, ruleApplies, splitLines } from './engine.js';
+import { DATA_NOTICE, fence } from './input.js';
 import type { Finding, Report, Rule, RulePack } from './types.js';
 
 export interface SecondReadProvider {
@@ -60,9 +61,11 @@ export function rulesInPlay(report: Report, packs: RulePack[]): Rule[] {
 
 export function secondReadPrompt(text: string, report: Report, packs: RulePack[]): { system: string; user: string } {
   const rules = rulesInPlay(report, packs);
-  const numbered = splitLines(text)
-    .map((l, i) => `${i + 1}: ${l}`)
-    .join('\n');
+  const numbered = fence(
+    splitLines(text)
+      .map((l, i) => `${i + 1}: ${l}`)
+      .join('\n'),
+  );
   const found = report.findings.length
     ? report.findings.map((f) => `- ${f.ruleId}${f.line >= 0 ? ` (line ${f.line + 1})` : ''}`).join('\n')
     : '- none';
@@ -72,6 +75,7 @@ export function secondReadPrompt(text: string, report: Report, packs: RulePack[]
   const s = report.settings;
   const system =
     'You are a careful financial promotions reviewer giving a second read after an automated pattern check. ' +
+    DATA_NOTICE +
     'Read the copy for meaning, including paraphrase, slang, numbers written in words and claims split across sentences. ' +
     'Report only clear breaches of the listed rules that the pattern check has not already raised. ' +
     'Name a rule only by an id from the list. Quote the copy exactly, a few words from one line, copied character for character. ' +

@@ -4,6 +4,7 @@
 // number the copy did not already have. The page then shows what changed word by word and how much of
 // the original it kept, so the writer can see the punch survived.
 import { splitLines } from './engine.js';
+import { DATA_NOTICE, fence } from './input.js';
 import type { CheckSettings, Finding, Report, Rule } from './types.js';
 
 /** The words the AI is asked to replace: the whole sentence, or only the flagged words when they repeat. */
@@ -77,11 +78,12 @@ export function rewritePrompt(
   const why = problems
     .map((f) => {
       const r = rules.get(f.ruleId);
-      return `- "${f.match}": ${f.title}. ${f.plain} ${r?.explanation ?? f.explanation} [${f.source.citation}]`;
+      return `- ${fence(f.match)}: ${f.title}. ${f.plain} ${r?.explanation ?? f.explanation} [${f.source.citation}]`;
     })
     .join('\n');
   const system =
     'You rewrite marketing copy for financial products so it stays persuasive and stops breaking the rules listed. ' +
+    DATA_NOTICE +
     'Keep the selling point, the tone, the reading level and every true fact, number and name in the original. ' +
     'Do not add any new number, rate, date, promise, product feature, award or claim that the original does not make. ' +
     'If the fix needs a fact only the brand knows, such as a time period, a source, a date or a fee, write a short placeholder in square brackets, like [period] or [source], and never make the fact up. ' +
@@ -94,8 +96,8 @@ export function rewritePrompt(
   const context = copy.length > 6000 ? `${copy.slice(0, 6000)}\n[copy continues]` : copy;
   const user =
     `Settings: ${s.contentType}, ${s.audience} audience, for ${s.countries.join(', ') || 'no country'}.\n\n` +
-    `The whole copy, for context:\n${context}\n\n` +
-    `${target.phrase ? 'The words to replace' : 'The sentence to rewrite'}:\n${target.original}\n\n` +
+    `The whole copy, for context:\n${fence(context)}\n\n` +
+    `${target.phrase ? 'The words to replace' : 'The sentence to rewrite'}:\n${fence(target.original)}\n\n` +
     `What is wrong with it:\n${why}\n\n` +
     'Return JSON: {"options":[{"text":"...","keeps":"one short sentence"}]}';
   return { system, user };

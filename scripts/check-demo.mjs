@@ -171,7 +171,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       await page.click('#signoff button[type=submit]');
       await page.waitForTimeout(100);
     }
-    if (!(await page.textContent('#log-status')).includes('nothing has changed')) problems.push(`${where}: approval record not intact`);
+    if (!(await page.textContent('#log-status')).includes('no decision in it has been edited')) problems.push(`${where}: approval record not intact`);
     if ((await page.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: no cleared mark after three approvals`);
     for (const button of ['#export-pdf', '#export-csv']) {
       const [d] = await Promise.all([page.waitForEvent('download'), page.click(button)]);
@@ -189,7 +189,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       await p2.waitForSelector('section[data-step="3"]:not([hidden])');
       if (!(await p2.isVisible('#handoff-note'))) problems.push(`${where}: the opened sign-off file does not say who reviewed it last`);
       if (!(await p2.textContent('#handoff-status')).includes('3 earlier decisions')) problems.push(`${where}: the sign-off file lost its decisions`);
-      if (!(await p2.textContent('#log-status')).includes('nothing has changed')) problems.push(`${where}: the opened sign-off record does not check out`);
+      if (!(await p2.textContent('#log-status')).includes('no decision in it has been edited')) problems.push(`${where}: the opened sign-off record does not check out`);
       if ((await p2.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: the opened sign-off file is not shown as signed off`);
       await other.close();
     }
@@ -212,7 +212,7 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
         const raised = prompt.split('Already raised by the pattern check:')[1]?.split('The copy, with line numbers:')[0] ?? '';
         const rules = (prompt.split('Rules that apply:')[1] ?? '').split('\n').map((l) => l.match(/^- ([\w-]+\/[\w-]+):/)?.[1]).filter(Boolean);
         const ruleId = rules.find((r) => !raised.includes(r));
-        const first = (prompt.split('The copy, with line numbers:\n')[1] ?? '').split('\n')[0].replace(/^1: /, '').split(' ').slice(0, 3).join(' ');
+        const first = (prompt.split('The copy, with line numbers:\n<<<\n')[1] ?? '').split('\n')[0].replace(/^1: /, '').split(' ').slice(0, 3).join(' ');
         const text = JSON.stringify({ problems: [{ ruleId, quote: first, why: 'A test reply.' }] });
         await route.fulfill({
           status: 200,
@@ -255,6 +255,11 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
         await p2.waitForFunction(() => !/^Reading/.test(document.getElementById('file-status').textContent ?? ''));
         if ((await p2.textContent('#file-status')) !== "We couldn't read that PDF. Try a Word file or paste the text.") problems.push(`${where}: a broken PDF showed "${await p2.textContent('#file-status')}"`);
 
+        // A binary file renamed .txt is refused in plain words, never loaded as garbage.
+        await p2.setInputFiles('#file', { name: 'photo.txt', mimeType: 'text/plain', buffer: Buffer.from(Array.from({ length: 4000 }, (_, i) => (i * 37 + 11) % 256)) });
+        await p2.waitForFunction(() => !/^Reading/.test(document.getElementById('file-status').textContent ?? ''));
+        if (!/That file is not text/.test((await p2.textContent('#file-status')) ?? '')) problems.push(`${where}: a binary .txt showed "${await p2.textContent('#file-status')}"`);
+
         // UK savings copy has no product rules: said on the questions step, and the result is never a pass.
         await p2.fill('#editor', 'Fixed-rate saver: 4.6% AER. Your rate is guaranteed for the full term. Open an account with Brindlemark today.');
         await p2.click('#to-2');
@@ -277,7 +282,10 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
         const para = 'Guaranteed returns of 9% a year with zero risk. Join Corvane today.\n';
         await p2.fill('#editor', para.repeat(Math.ceil(50001 / para.length)));
         await p2.click('#to-2');
-        if (!(await p2.isVisible('section[data-step="1"]')) || !/Split it into pieces/.test((await p2.textContent('#file-status')) ?? '')) problems.push(`${where}: a paste over 50,000 characters was not held back with a message`);
+        if (!(await p2.isVisible('section[data-step="1"]')) || !/Split it into pieces/.test((await p2.textContent('#long-note')) ?? '')) problems.push(`${where}: a paste over 50,000 characters was not held back with a message`);
+        // The message shows once, not once under the box and again in the status line.
+        const said = await p2.$$eval('section[data-step="1"] [id]', (els) => els.filter((e) => e.offsetParent && /Split it into pieces/.test(e.textContent ?? '')).length);
+        if (said !== 1) problems.push(`${where}: the 50,000 character message showed ${said} times`);
         // A very long paste gets a notice, says it is checking, and repeated problems are one card with a count.
         await p2.fill('#editor', para.repeat(Math.floor(40000 / para.length)));
         if (!(await p2.isVisible('#long-note'))) problems.push(`${where}: a 40,000 character paste showed no notice`);

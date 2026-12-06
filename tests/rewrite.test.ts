@@ -35,7 +35,8 @@ describe('Suggest rewrites', () => {
     expect(system).toMatch(/never make the fact up/);
     expect(system).toMatch(/Do not add any new number/);
     expect(user).toContain(target.original);
-    expect(user).toContain('"guaranteed"');
+    // The flagged words are fenced as data, so the old quoted form is now <<<\nguaranteed\n>>>.
+    expect(user).toContain('<<<\nguaranteed\n>>>');
   });
 
   it('reads options, even in a fence, and drops blanks and repeats', () => {

@@ -10,6 +10,7 @@ import { goTo, renderStepper } from './steps.js';
 import { rerun } from './results-view.js';
 import { openHandoff } from './signoff.js';
 import { nav } from './nav.js';
+import { hasNoText } from '../../src/core/input.js';
 
 // ---------- Loading copy ----------
 
@@ -115,7 +116,7 @@ export async function readFile(file: File) {
       throw new ReadError('That is not a FairPromo sign-off file. Ask the person who sent it to save it again from the Sign-off step.');
     }
     const parsed = await parseFile(file);
-    if (!parsed.text.trim()) throw new ReadError('No text was found in that file. If it is a scanned PDF, its text is a picture FairPromo cannot read. Paste the text instead.');
+    if (hasNoText(parsed.text)) throw new ReadError('No text was found in that file. If it is a scanned PDF, its text is a picture FairPromo cannot read. Paste the text instead.');
     state.typeTouched = false;
     setDocument(`file:${file.name}`, file.name, parsed.text, parsed.hasImages);
     status.textContent = `Read ${file.name}. Nothing was uploaded. The text is in the box above. Select Next when it looks right.`;

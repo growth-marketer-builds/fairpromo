@@ -1,4 +1,4 @@
-import { readFileSync, writeFileSync } from 'node:fs';
+import { readFileSync, statSync, writeFileSync } from 'node:fs';
 import { basename, extname } from 'node:path';
 import { check, PACKS, packIds } from '../core/index.js';
 import { CONTENT_TYPES, PRODUCTS } from '../core/types.js';
@@ -6,6 +6,7 @@ import type { Audience, Channel, CheckSettings, ContentType, Product, Report, Se
 import { formatText } from './format.js';
 import { docxBuffer } from '../export/docx.js';
 import { SECOND_READ_PROVIDERS, secondRead } from '../core/second-read.js';
+import { MAX_INPUT_CHARS, NOT_TEXT, hasNoText, looksBinary } from '../core/input.js';
 import pkg from '../../package.json';
 
 const HELP = `FairPromo: a pre-check for financial and AI marketing copy. Not legal advice.
@@ -55,14 +56,23 @@ function list(value: string | undefined): string[] {
   return (value ?? '').split(',').map((s) => s.trim()).filter(Boolean);
 }
 
+const TOO_BIG = `That file is over ${MAX_INPUT_CHARS.toLocaleString('en-GB')} characters, more than FairPromo checks in one go. Split it into pieces, such as one email, page or script each, and check them one at a time.`;
+
 async function readInput(file: string): Promise<string> {
-  if (extname(file).toLowerCase() === '.docx') {
+  const docx = extname(file).toLowerCase() === '.docx';
+  // A big file is refused before it is read, so it can never keep the check busy for minutes.
+  if (statSync(file).size > (docx ? 5_000_000 : MAX_INPUT_CHARS * 4)) throw new Error(TOO_BIG);
+  let text: string;
+  if (docx) {
     // mammoth is CommonJS, so its functions live on the default export.
     const mammoth = (await import('mammoth')).default;
-    const { value } = await mammoth.extractRawText({ path: file });
-    return value;
+    text = (await mammoth.extractRawText({ path: file })).value;
+  } else {
+    text = readFileSync(file, 'utf8');
+    if (looksBinary(text)) throw new Error(NOT_TEXT);
   }
-  return readFileSync(file, 'utf8');
+  if (text.length > MAX_INPUT_CHARS) throw new Error(TOO_BIG);
+  return text;
 }
 
 // GitHub Actions workflow commands: one annotation per finding, on the line it is about.
@@ -157,7 +167,7 @@ export async function main(args: string[]): Promise<number> {
   };
 
   const text = await readInput(file);
-  if (!text.trim()) {
+  if (hasNoText(text)) {
     process.stderr.write('fairpromo: Nothing to check. The file is empty or only has spaces.\n');
     return 2;
   }

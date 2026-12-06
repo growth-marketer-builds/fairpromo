@@ -4,6 +4,7 @@
 // not have, is dropped and listed. Without a key the challenges are built from the findings alone; with
 // the visitor's own key an AI writes them and can answer back, and the same checks apply to every line.
 import { splitLines } from './engine.js';
+import { DATA_NOTICE, fence } from './input.js';
 import type { Finding, Report, Rule } from './types.js';
 
 export type RoomPersona = 'compliance' | 'regulator' | 'customer' | 'marketing' | 'journalist';
@@ -291,10 +292,10 @@ export const ROOM_SCHEMA = {
 function evidenceBrief(ctx: RoomContext): string {
   const lines = splitLines(ctx.text);
   const f = ctx.findings.map((x) =>
-    x.missing ? `- missing ${x.ruleId}: ${x.title}` : `- finding ${x.ruleId} on line ${lineOf(lines, x.line)} (index ${x.line}): "${x.match}". ${x.title}`,
+    x.missing ? `- missing ${x.ruleId}: ${x.title}` : `- finding ${x.ruleId} on line ${lineOf(lines, x.line)} (index ${x.line}): ${fence(x.match)}. ${x.title}`,
   );
   const h = ctx.readability.hardSentences.map((x) => `- readability line index ${x.line}: ${x.words} words in one sentence`);
-  const r = ctx.rewrites.map((x) => `- rewrite on line index ${x.line}: "${x.original}" became "${x.replacement}"`);
+  const r = ctx.rewrites.map((x) => `- rewrite on line index ${x.line}: ${fence(x.original)} became ${fence(x.replacement)}`);
   return [...f, ...h, ...r].join('\n') || '- nothing flagged';
 }
 
@@ -302,12 +303,13 @@ export function roomPrompt(ctx: RoomContext): { system: string; user: string } {
   const people = ROOM.map((p) => `- ${p.id}: ${p.name}, who cares about ${p.cares}`).join('\n');
   const system =
     'You play five readers who push back on a piece of financial marketing before it is signed off. ' +
+    DATA_NOTICE +
     'Each reader gives one or two short, specific challenges in their own voice, and says in one line what would settle it. ' +
     'Every challenge must point at one item from the evidence list: kind finding (give its ruleId and quote the flagged words exactly), ' +
     'missing (give its ruleId), readability (give the line index), rewrite (quote the words the rewrite took out), ' +
     'or quote (words copied exactly from the copy, for a point no rule covers). Use kind none only for a pure opinion. ' +
     'Never quote a number that is not in the copy or the evidence list. Write plain, everyday sentences.';
-  const numbered = splitLines(ctx.text).map((l, i) => `${i}: ${l}`).join('\n');
+  const numbered = fence(splitLines(ctx.text).map((l, i) => `${i}: ${l}`).join('\n'));
   const user =
     `The readers:\n${people}\n\nThe copy, with line indexes:\n${numbered}\n\nThe evidence list:\n${evidenceBrief(ctx)}\n\n` +
     'Return JSON: {"challenges":[{"persona":"...","says":"...","ask":"...","kind":"...","ruleId":"","quote":"","line":0}]}';
@@ -318,10 +320,11 @@ export function replyPrompt(ctx: RoomContext, c: Challenge, answer: string): { s
   const p = ROOM.find((x) => x.id === c.persona)!;
   const system =
     `You are ${p.name}, who cares about ${p.cares}. The writer has answered your challenge. ` +
+    DATA_NOTICE +
     'Reply in two or three plain sentences: say whether the answer settles it and, if not, exactly what is still missing. ' +
     'Point at one item from the evidence list the same way as before (kind, ruleId, quote, line). Never quote a number that is not in the copy or the evidence list.';
   const user =
-    `The copy:\n${ctx.text}\n\nThe evidence list:\n${evidenceBrief(ctx)}\n\nYour challenge: ${c.says}\nThe writer's answer: ${answer}\n\n` +
+    `The copy:\n${fence(ctx.text)}\n\nThe evidence list:\n${evidenceBrief(ctx)}\n\nYour challenge: ${c.says}\nThe writer's answer:\n${fence(answer)}\n\n` +
     `Return JSON: {"challenges":[{"persona":"${c.persona}","says":"...","ask":"...","kind":"...","ruleId":"","quote":"","line":0}]}`;
   return { system, user };
 }

@@ -1,7 +1,7 @@
 // The three steps and the stepper at the top of the page.
 import { h, $, HOME_TITLE, STEPS } from './ui.js';
 import { state } from './state.js';
-import { renderCoverageWarn, LONG_COPY, tooLong, TOO_LONG } from './checking.js';
+import { renderCoverageWarn, renderLongNotes, LONG_COPY, tooLong } from './checking.js';
 import { fitShow } from './showcase.js';
 import { rerun } from './results-view.js';
 import { keepWork } from './signoff.js';
@@ -20,8 +20,9 @@ export function goTo(step: number, focus = true, push = true) {
   }
   if (step > 1 && tooLong()) {
     step = 1;
-    $('file-status').textContent = TOO_LONG;
-    $('file-status').classList.add('error');
+    // The note under the box already says it, so the page says it once, not twice.
+    $('file-status').textContent = '';
+    renderLongNotes();
     $('editor').focus();
     focus = false;
   }

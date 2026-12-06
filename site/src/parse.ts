@@ -1,4 +1,5 @@
 // Reads an uploaded file into plain text, entirely in the browser. Nothing is sent anywhere.
+import { NOT_TEXT, looksBinary } from '../../src/core/input.js';
 
 export interface Parsed {
   text: string;
@@ -29,8 +30,10 @@ export async function parseFile(file: File): Promise<Parsed> {
   try {
     if (kind === 'docx') return await parseDocx(await file.arrayBuffer());
     if (kind === 'pdf') return await parsePdf(await file.arrayBuffer());
-    if (name.endsWith('.html') || name.endsWith('.htm')) return parseHtml(await file.text());
-    return { text: await file.text(), hasImages: false };
+    const text = await file.text();
+    if (looksBinary(text)) throw new ReadError(NOT_TEXT);
+    if (name.endsWith('.html') || name.endsWith('.htm')) return parseHtml(text);
+    return { text, hasImages: false };
   } catch (e) {
     if (e instanceof ReadError) throw e;
     // A PDF locked with a password can be opened once the password is taken off.
