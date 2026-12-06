@@ -115,7 +115,7 @@ event invites, decks and factsheets, and FAQs. You tell FairPromo what it is, th
 professional or institutional), where it will run, where it must not reach and the channels. It runs
 the rule packs for those places.
 
-![The front page switching between a video script and a web page, each marked up, then picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, ready for review](docs/images/demo.gif)
+![The front page switching between a video script and a web page, each marked up, then picking an example press release, seeing three things to fix, and adding each one with a click until it reads All 3 fixed, then send for review](docs/images/demo.gif)
 
 | Pack | Covers | Rules | Status |
 | --- | --- | --- | --- |
