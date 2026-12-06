@@ -39,10 +39,11 @@ export function gapWords(gaps: CoverageGap[]): string {
 export const reportGaps = () => gapsFor(state.text, report.settings, report.packs, report.products);
 export const notFullyChecked = () => report.notCovered.length > 0;
 // Lines no rule matched that are not a plain kind of line. A draft with any of them is never called clean: it is "Not fully read".
-export const unreadLines = () => (notEnglish() ? [] : report.unread ?? []);
+// Read from the draft as it stands, fixes included, so the page and the Word file say the same thing.
+export const unreadLines = () => (notEnglish() ? [] : ((fixed.text && fixed.report !== report ? fixed.report : report).unread ?? []));
 export const unreadSentence = () => {
   const n = unreadLines().length;
-  return `No rule matched ${n === 1 ? 'one line, and it is' : `${n} lines, and they are`} not a plain price, rate, warning, news, admin or service line, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
+  return `${n === 1 ? 'One line is' : `${n} lines are`} not a plain price, rate, warning, news, admin or service line, and no rule read what ${n === 1 ? 'it says' : 'they say'}, so FairPromo has not fully read ${n === 1 ? 'it' : 'them'}. Have a person or the AI second read look before it goes out.`;
 };
 /** One plain sentence on what was left out, naming the market and the product. */
 export function gapSentence(): string {
@@ -330,7 +331,9 @@ export const approvalFor = (f: Finding) => approved.find((a) => a.ruleId === f.r
 export function settingsSentence() {
   const s = state.settings;
   const aud = AUDIENCES.find((a) => a[0] === s.audience)?.[1].toLowerCase() ?? s.audience;
-  const firmNote = usFirm === 'adviser' ? ' (as an investment adviser)' : usFirm === 'broker' ? ' (as a broker-dealer)' : ' (adviser and broker-dealer rules)';
+  // The adviser and broker-dealer note only means something for investments and crypto, not for a card or a loan.
+  const investing = report.products.some((p) => p === 'investments' || p === 'crypto');
+  const firmNote = !investing ? '' : usFirm === 'adviser' ? ' (as an investment adviser)' : usFirm === 'broker' ? ' (as a broker-dealer)' : ' (adviser and broker-dealer rules)';
   const names = [...new Set(s.countries.map((c) => (COUNTRY_PACKS[c]?.includes('eu-mica') ? 'the European Union' : c === 'US' ? countryLabel(c) + firmNote : countryLabel(c))))];
   const places = listAnd(names);
   // One product reads in full ("investments and funds"); several read short, so the list never doubles up its "and".

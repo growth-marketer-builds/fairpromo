@@ -157,6 +157,7 @@ rules:
     patterns:
       - '\b(?:guaranteed|certain|assured|promised)\s+(?:returns?|profits?|income|gains?|yield)\b'
       - '\b(?:double|triple|10x|100x)\s+your\s+(?:money|investment|savings)\b'
+      - '\bwatch\s+(?:your|the)\s+(?:money|investment|savings|pot|wealth|cash)\s+(?:multiply|grow|soar|snowball|double)\b'
       - '\bwill\s+(?:definitely|certainly)\s+(?:grow|rise|increase|go\s+up)\b'
       - '\b(?:get(?:ting)?\s+rich|eas(?:y|iest)\s+money|passive\s+income\s+for\s+life)\b'
       - '\b\d+(?:\.\d+)?\s*%[^.\n]{0,30}\bevery\s+(?:single\s+)?(?:year|month|week)\b'

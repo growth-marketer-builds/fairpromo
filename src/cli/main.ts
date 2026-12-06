@@ -58,15 +58,33 @@ function list(value: string | undefined): string[] {
 
 const TOO_BIG = `That file is over ${MAX_INPUT_CHARS.toLocaleString('en-GB')} characters, more than FairPromo checks in one go. Split it into pieces, such as one email, page or script each, and check them one at a time.`;
 
+// UK is the common spelling; the rules use the ISO code GB.
+const toCode = (c: string) => (c.toUpperCase() === 'UK' ? 'GB' : c.toUpperCase());
+
 async function readInput(file: string): Promise<string> {
   const docx = extname(file).toLowerCase() === '.docx';
+  let size: number;
+  try {
+    const st = statSync(file);
+    if (st.isDirectory()) throw new Error(`${file} is a folder. Give one file.`);
+    size = st.size;
+  } catch (e) {
+    const code = (e as NodeJS.ErrnoException).code;
+    if (code === 'ENOENT' || code === 'ENOTDIR') throw new Error(`No file at ${file}.`);
+    if (code === 'EISDIR') throw new Error(`${file} is a folder. Give one file.`);
+    throw e;
+  }
   // A big file is refused before it is read, so it can never keep the check busy for minutes.
-  if (statSync(file).size > (docx ? 5_000_000 : MAX_INPUT_CHARS * 4)) throw new Error(TOO_BIG);
+  if (size > (docx ? 5_000_000 : MAX_INPUT_CHARS * 4)) throw new Error(TOO_BIG);
   let text: string;
   if (docx) {
     // mammoth is CommonJS, so its functions live on the default export.
     const mammoth = (await import('mammoth')).default;
-    text = (await mammoth.extractRawText({ path: file })).value;
+    try {
+      text = (await mammoth.extractRawText({ path: file })).value;
+    } catch {
+      throw new Error("We couldn't read that Word file. Save it again as .docx, or use a .txt file.");
+    }
   } else {
     text = readFileSync(file, 'utf8');
     if (looksBinary(text)) throw new Error(NOT_TEXT);
@@ -87,7 +105,7 @@ export function formatGithub(report: Report, file: string): string {
   });
   const gaps = report.notCovered.map((n) => `::warning file=${escProp(file)},line=1,title=FairPromo: not checked::${escData(n)}`);
   const unread = (report.unread ?? []).map(
-    (u) => `::warning file=${escProp(file)},line=${u.line + 1},title=FairPromo: not fully read::${escData('No rule matched this line, and it is not a plain price, rate, warning, news, admin or service line. Have a person or the AI second read look before it goes out.')}`,
+    (u) => `::warning file=${escProp(file)},line=${u.line + 1},title=FairPromo: not fully read::${escData(u.asked ? 'A rule asks for a statement because of words in this line, but the rest of the line was not read. Have a person or the AI second read look before it goes out.' : 'No rule matched this line, and it is not a plain price, rate, warning, news, admin or service line. Have a person or the AI second read look before it goes out.')}`,
   );
   return [...lines, ...gaps, ...unread, `::notice file=${escProp(file)},title=FairPromo::${escData(`${report.summary} ${report.disclaimer}`)}`, ''].join('\n');
 }
@@ -139,8 +157,8 @@ export async function main(args: string[]): Promise<number> {
   const products = list(arg(args, 'product')).map((p) => p.toLowerCase()) as Product[];
   const badProduct = products.filter((p) => !PRODUCTS.includes(p));
   if (badProduct.length) throw new Error(`Unknown --product "${badProduct.join(', ')}". Use ${PRODUCTS.join(', ')}.`);
-  const countries = list(arg(args, 'country') ?? 'GB').map((c) => c.toUpperCase());
-  const excluded = list(arg(args, 'exclude')).map((c) => c.toUpperCase());
+  const countries = list(arg(args, 'country') ?? 'GB').map(toCode);
+  const excluded = list(arg(args, 'exclude')).map(toCode);
   for (const [flag, codes] of [['country', countries], ['exclude', excluded]] as const) {
     const bad = codes.filter((c) => !/^[A-Z]{2}$/.test(c));
     if (bad.length) throw new Error(`Unknown --${flag} "${bad.join(', ')}". Use two-letter country codes such as GB, US or SG.`);

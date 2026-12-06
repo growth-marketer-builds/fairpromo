@@ -63,7 +63,7 @@ built the other way round:
 - **It can stop copy before it goes live.** The same checks run as a GitHub Action, so copy kept in a
   website or content repo can fail the build before it is published.
 - **Tested on real banned ads.** Beyond the test ads, real UK ads the advertising regulator banned were run
-  through it and scored against the reasons given in each ruling ([how it was tested](docs/results.md)).
+  through it and checked against the reasons given in each ruling; the first-run count is not published because the set was then used for fixes ([how it was tested](docs/results.md)).
 - **Free, with no sign-up.** It runs in your browser, so the copy stays on your machine.
 
 ## The problem
@@ -225,7 +225,7 @@ Anyone who can edit the browser's storage could rebuild it, so keep the exported
 
 ## Test sets
 
-Rules engine only, 5 December 2026. These are regression sets (fixed test ads that run on every change to show nothing broke) that the rules were built and tuned against, which means adjusted until they passed. They are not a blind measure of accuracy. Each market has a set of about 20 ads originally written by a
+Rules engine only, 6 December 2026. These are regression sets (fixed test ads that run on every change to show nothing broke) that the rules were built and tuned against, which means adjusted until they passed. They are not a blind measure of accuracy. Each market has a set of about 20 ads originally written by a
 reviewer who had not seen the rules, the way marketers really write: paraphrase, slang, numbers in
 words and lines that look risky but are fine. Every gap a set found was then fixed, so the scores
 below are what the rules get on the copy they were adjusted on.

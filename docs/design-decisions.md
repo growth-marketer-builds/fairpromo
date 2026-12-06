@@ -52,7 +52,7 @@ and plain zeros, and left-aligned text with generous spacing. An earlier version
 Hyperlegible Next, whose slashed zero made figures such as 2026 look like code in a marketing tool. A "Larger text" button makes text bigger and adds space between lines,
 letters and words. Each step asks one question. Everything works with a keyboard, controls have
 labels and live updates for screen readers, and the demo is checked with axe on desktop and phone,
-on the paper page and the optional dark page, before each release. It has not yet been tested by screen reader users. These choices
+on the light page and the dark page, before each release. It has not yet been tested by screen reader users. These choices
 came from writing for people with ADHD, autism and dyslexia, and they make it faster for everyone.
 
 ## A sign-off record that shows when the copy changed
@@ -91,14 +91,10 @@ deliberately not a seal or stamp, because FairPromo does not approve anything.
 The page looks like a draft on a desk: warm paper, plum ink, a red pen for what must change, amber
 for what should, green for what is fixed. There is one page colour, and the draft is the only white
 sheet on it, so the eye knows where the copy is. The first screen shows the tool at work instead of
-describing it: a sheet that rotates through a social post, a newsletter, a blog, a press release and a
-web page, each already marked up. Each problem has a numbered pin in the text and a matching note
+describing it: a sheet with six tabs (social post, newsletter, script, blog, press release, web page), each already marked up. It stays still until Play is pressed, holds on hover or focus, and, for anyone who asked for reduced motion, swaps tabs without any animation. Each problem has a numbered pin in the text and a matching note
 below in everyday words, with its severity. The tabs name the copy types, so a visitor knows in
-seconds what they can check. The rotation pauses on hover or focus, has a pause button, and does not
-move at all for anyone who has asked their device to reduce motion. Headlines are set in Newsreader,
+seconds what they can check. Headlines are set in Newsreader,
 a serif made for reading on screens, which gives the page the feel of an edited document; everything
 else stays in Lexend. The examples are a plain list rather than a grid of matching cards, and the logo is the
 same plum tile, white price tag and gold bars on every page, light or dark, because a mark that changes
-colour is not a mark. Everyone sees the paper page first, even on a
-device set to dark, because the desk is the design; a labelled "Dark mode" button beside "Larger text" switches to a dark page
-and is remembered on that device.
+colour is not a mark. The page follows the device's light or dark setting. Reading settings, beside Larger text, holds Dark background, Easy-reading font and Calm colours, each remembered on that device.

@@ -90,3 +90,36 @@ describe('npm run demo when the port is taken', () => {
     }
   }, 20000);
 });
+
+describe('command line: country and input errors', () => {
+  it('treats --country UK (any case) as GB', () => {
+    for (const c of ['UK', 'uk']) {
+      const r = run('check', good, '--country', c, '--format', 'json');
+      expect(r.err).not.toContain('no rules for UK');
+      expect(r.out).not.toContain('no rules for UK');
+      expect(r.out).not.toMatch(/"UK"/);
+    }
+    const uk = run('check', good, '--country', 'UK', '--format', 'json').out;
+    const gb = run('check', good, '--country', 'GB', '--format', 'json').out;
+    expect(uk).toBe(gb);
+  }, 30000);
+  it('says plainly when the file is missing', () => {
+    const missing = join(dir, 'nope.txt');
+    const r = run('check', missing);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain(`No file at ${missing}.`);
+    expect(r.err).not.toContain('ENOENT');
+  });
+  it('says plainly when the path is a folder', () => {
+    const r = run('check', dir);
+    expect(r.code).toBe(2);
+    expect(r.err).toContain(`${dir} is a folder. Give one file.`);
+    expect(r.err).not.toContain('EISDIR');
+  });
+  it('says plainly when a .docx is not a Word file', () => {
+    const r = run('check', write('fake.docx', 'just some text'));
+    expect(r.code).toBe(2);
+    expect(r.err).toContain("We couldn't read that Word file. Save it again as .docx, or use a .txt file.");
+    expect(r.err).not.toMatch(/jszip|http/i);
+  });
+});

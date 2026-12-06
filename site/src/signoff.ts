@@ -1,12 +1,19 @@
 // Sign-off, the approval log, work kept while the tab is open, and handing the work on.
 import { type CheckSettings, type Finding } from '../../src/core/types.js';
-import { addApproval, formatWhen, nextStage, normalise, sha256, STAGES, verifyLog, type ApprovalEntry, type Decision, type Stage } from '../../src/core/approval.js';
+import { addApproval, formatWhen, nextStage, normalise, sha256, STAGES, verifyLog, type ApprovalEntry, type Decision } from '../../src/core/approval.js';
 import { type TextImage } from '../../src/export/approval-pdf.js';
 import { h, $, icon, ICONS, SEV, save, download, STAGE_TEXT, LOGGED, readChecked } from './ui.js';
 import { DEFAULT_SETTINGS, state } from './state.js';
 import { UsFirm, usFirm, notFullyChecked, gapSentence, ai, report, fixed, isFixed, raisedByFixes, keyOf, rewriteEnds, plural, openFindings, cardCounts, signoffReport, setAi, setUsFirm } from './checking.js';
 import { docTitle, fileBase } from './exports.js';
 import { nav } from './nav.js';
+
+const recordProblem = (problems: string[]) => `Record problem: ${problems.filter((p) => p.startsWith('Entry')).join(' ')}`;
+
+const warnNote = (note: HTMLElement, problems: string[]) => {
+  note.textContent = `${note.textContent!.replace(/ ?Record problem:.*$/, '')} ${recordProblem(problems)} No stage counts as approved.`;
+  note.hidden = false;
+};
 
 /** The sign-off record for the copy open now. */
 export const log = () => state.logs[state.docId] ?? [];
@@ -15,12 +22,16 @@ export async function renderSignoff() {
   nav.renderRoom();
   const entries = log();
   const hash = await sha256(normalise(fixed.text));
+  const result = await verifyLog(entries, fixed.text);
+  // A record that fails its own check approves nothing: no stage shows as approved or up next.
+  const trusted = result.intact;
   const next = nextStage(entries, hash);
-  const cleared = next === 'done';
+  const cleared = trusted && next === 'done';
+  const upNext = next === 'done' ? null : next;
 
   const stages: HTMLElement[] = STAGES.map((s) => {
-    const done = cleared || STAGES.indexOf(s) < STAGES.indexOf(next as Stage);
-    const current = next === s;
+    const done = trusted && (cleared || STAGES.indexOf(s) < STAGES.indexOf(upNext ?? s));
+    const current = trusted && upNext === s;
     return h(
       'li',
       { class: done ? 'done' : current ? 'current' : '', 'aria-current': current ? 'step' : false },
@@ -45,7 +56,7 @@ export async function renderSignoff() {
 
   document.querySelector('label[for="comments"]')!.textContent = openMust > 0 && !cleared
     ? 'Comments (needed if you approve with must-fix items open)'
-    : 'Comments (optional)';
+    : 'Comments (optional, but needed if you ask for changes)';
 
   const form = $<HTMLFormElement>('signoff');
   form.hidden = cleared;
@@ -54,11 +65,10 @@ export async function renderSignoff() {
     const last = entries[entries.length - 1];
     const sentBack = last && last.decision !== 'approve' && last.documentHash === hash;
     $('next-stage').textContent = sentBack
-      ? `${STAGE_TEXT[last.stage]} ${last.decision === 'reject' ? 'rejected this version' : 'asked for changes'}. Make the changes, then ${STAGE_TEXT[next].toLowerCase()} signs off again.`
-      : `${STAGE_TEXT[next]}: record your decision`;
+      ? `${STAGE_TEXT[last.stage]} ${last.decision === 'reject' ? 'rejected this version' : 'asked for changes'}. Make the changes, then ${STAGE_TEXT[upNext ?? 'marketing'].toLowerCase()} signs off again.`
+      : `${STAGE_TEXT[upNext ?? 'marketing']}: record your decision`;
   }
 
-  const result = await verifyLog(entries, fixed.text);
   const lastApproval = [...entries].reverse().find((e) => e.decision === 'approve');
   const changed = !!lastApproval && !result.matchesLastApproval;
   const changedText = changed
@@ -75,8 +85,11 @@ export async function renderSignoff() {
     status.append(
       result.intact
         ? h('span', { class: 'ok' }, 'Record checked: no decision in it has been edited since it was saved.')
-        : h('span', { class: 'bad' }, `Record problem: ${result.problems.filter((p) => p.startsWith('Entry')).join(' ')}`),
+        : h('span', { class: 'bad' }, recordProblem(result.problems)),
     );
+    // The same warning sits in the hand-off note, so it is seen before the sign-off step too.
+    const note = $('handoff-note');
+    if (!result.intact && !note.hidden) warnNote(note, result.problems);
   } else status.textContent = 'No decisions yet. The first one will show here.';
 
   $('log').replaceChildren(
@@ -145,6 +158,15 @@ export async function onSignoff(e: Event) {
     $('comments').focus();
     return;
   }
+  if (decision === 'request-changes' && !val('comments')) {
+    say('Say what needs to change. Add it in Comments, so the writer knows what to fix.');
+    $('comments').setAttribute('aria-invalid', 'true');
+    $('comments').setAttribute('aria-describedby', 'signoff-error');
+    $('comments').focus();
+    return;
+  }
+  $('comments').removeAttribute('aria-invalid');
+  $('comments').removeAttribute('aria-describedby');
   try {
     state.logs[state.docId] = await addApproval(log(), fixed.text, signoffReport(), {
       stage: next,
@@ -346,6 +368,10 @@ export function openHandoff(raw: string): boolean {
       ? `Opened a sign-off file. ${entries.length === 1 ? 'One decision' : `${entries.length} decisions`} so far, the last by ${last.reviewer} (${last.role}). Read the copy and anything still open below, then press Next: sign-off to add yours.`
       : 'Opened a sign-off file. Nobody has signed off yet. Read the copy and anything still open below, then press Next: sign-off.';
     note.hidden = false;
+    // A file whose record fails its check says so here, before anyone reads "decisions so far" as good news.
+    void verifyLog(entries).then((r) => {
+      if (!r.intact) warnNote(note, r.problems);
+    });
     $('handoff-status').textContent = entries.length
       ? `Opened the sign-off file with ${entries.length} earlier ${entries.length === 1 ? 'decision' : 'decisions'}. Add yours above.`
       : 'Opened the sign-off file. Nobody has signed off yet.';

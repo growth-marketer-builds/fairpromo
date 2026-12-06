@@ -380,7 +380,8 @@ const PROMO_CUE = new RegExp(
 const OWN_RISK = new RegExp(
   String.raw`\b(?:may|might|could|can|will)\s+(?:also\s+)?` +
     String.raw`(?:fall|go\s+down|drop|lose|decline|move\s+sharply|swing)\b|\bat\s+risk\b|\bnot\s+guaranteed\b` +
-    String.raw`|\bvolatil\w*|\b(?:high|significant)\s+risks?\b|\bget\s+back\s+less\b|\beither\s+way\b`,
+    String.raw`|\bvolatil\w*|\b(?:high|significant)\s+risks?\b|\bget\s+back\s+less\b|\beither\s+way\b` +
+    String.raw`|\binvest(?:ing|ments?)\s+(?:\w+\s+){0,2}involves?\s+risks?\b|\b(?:possible\s+)?loss\s+of\s+(?:principal|capital|(?:the\s+)?money\s+you\s+invest)\b`,
   'i',
 );
 
@@ -509,12 +510,14 @@ const CARRY_TRADE =
 const RETURN_WORD = /\b(?:returns?|profits?|gains?|earn\w*|income|yield\w*|grow\w*|rich\w*|millions?|wealth\w*|pays?\s+you|double|triple|invest\w*|sorted)\b/i;
 const ABOUT_THE_FIRM =
   /\b(?:hiring|headcount|staff|employees?|workforce|recruit\w*|donat\w*|charit\w*|food\s+banks?|living\s+wage|offices?|customer\s+service)\b/i;
+const FIRM_BOILERPLATE =
+  /^[^.!?]{0,80}\b(?:is|are)\s+an?\s+(?:[\w-]+\s+){0,3}(?:investment|asset|wealth|fund|pension|savings)\s+(?:manager|management\s+(?:firm|company|group)|firm|house|provider|platform)\b(?:[^.!?]*\b(?:based|founded|headquartered|looking\s+after|manag(?:es|ing)|employs|clients|customers)\b)?/i;
 const RATE_BASIS = /\b(?:AER|APY|EAR|gross|p\.a\.)(?![\w.])/i;
 const TOOL_LINE =
   /\b(?:tools?|calculators?|planners?|reports?|events?|webinars?|articles?|guides?|glossary|factsheets?|investor\s+relations)\b/i;
 /** A line that is itself a warning or a basis: "past performance", "capital at risk", "terms apply". */
 const LINE_WARNS =
-  /\b(?:past\s+performance|capital\s+at\s+risk|terms\s+(?:and\s+conditions\s+)?apply|representative|risk\s+warning|lose\s+(?:all|some|part|the\s+(?:lot|money|capital|value|whole|amount|sum))\b|not\s+a\s+reliable|is\s+not\s+(?:a\s+)?guarantee|warning\s+list|can\s+be\s+zero)/i;
+  /\b(?:past\s+performance|capital\s+at\s+risk|terms\s+(?:and\s+conditions\s+)?apply|representative|risk\s+warning|lose\s+(?:all|some|part|the\s+(?:lot|money|capital|value|whole|amount|sum))\b|not\s+a\s+reliable|is\s+not\s+(?:a\s+)?guarantee|warning\s+list|can\s+be\s+zero|invest(?:ing|ments?)\s+(?:\w+\s+){0,2}involves?\s+risks?|loss\s+of\s+(?:principal|capital|(?:the\s+)?money\s+you\s+invest)|registration\s+does\s+not\s+imply)/i;
 /**
  * The hand-back, turned round after the tenth review: in English copy, a line that names a reader, a holder, a sum,
  * a market or an outcome is "Not fully read" unless no rule needs to read it, because it is one of the plain kinds
@@ -549,7 +552,7 @@ const OUTCOME = new RegExp(
 );
 const PLAIN_WARNING = new RegExp(
   String.raw`\b(?:warning|warn\w*|scams?|scammers?|fraud\w*|too\s+good\s+to\s+be\s+true|report\s+(?:it|them|this)|never\s+(?:share|give|tell)|will\s+never\s+(?:ask|text|email|e-mail|call|phone|message|send\s+you\s+a\s+link)|stop\s+and\s+(?:tell|check|talk|think)|someone\s+you\s+trust|strangers?|tells?\s+(?:you\s+)?(?:little|nothing|not\s+much)\s+about|at\s+risk|(?:may|might|could)\s+not\s+get\s+(?:it\s+|your\s+money\s+)?(?:all\s+)?back|(?:does|do)\s+not\s+(?:offer|give|provide)\s+(?:\w+\s+)?advice|not\s+(?:financial|investment)\s+advice|can\s+fall|may\s+(?:get\s+back\s+less|lose|be\s+repossessed)|repossessed|lying|liars?|be\s+careful|beware|(?:do|does|will)\s+not\s+always|not\s+guaranteed|no\s+guarantee|(?:could|might)\s+(?:lose|fall)|hang\s+up|walk\s+away` +
-    String.raw`|never\s+(?:need|want|ask\s+for)\s+your\s+(?:PIN|password|passcode|card\s+details|security\s+(?:code|details)|one[- ]time\s+code)|(?:never|ever)\s+(?:\w+\s+){0,2}ask\s+you\s+to\s+(?:move|transfer|send)\s+(?:your\s+)?(?:money|funds|savings|cash)|red\s+flags?|check\s+the\s+(?:regulator['’]s\s+|FCA\s+|financial\s+services\s+|official\s+)?register|(?:no|not\s+a)\s+(?:reliable\s+)?guide\s+to|(?:lender|bank|they)\s+(?:can|could|may|will)\s+(?:take|repossess)\s+(?:back\s+)?your\s+(?:home|house|property)|passwords?|passcodes?|phishing|fake\s+(?:investment\w*|adverts?|ads?|websites?|firms?|apps?)|check\s+(?:that\s+)?the\s+firm\s+is\s+(?:on\s+the\s+register|authori[sz]ed|regulated)|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down)))\b`,
+    String.raw`|never\s+(?:need|want|ask\s+for)\s+your\s+(?:PIN|password|passcode|card\s+details|security\s+(?:code|details)|one[- ]time\s+code)|(?:never|ever)\s+(?:\w+\s+){0,2}ask\s+you\s+to\s+(?:move|transfer|send)\s+(?:your\s+)?(?:money|funds|savings|cash)|red\s+flags?|check\s+the\s+(?:regulator['’]s\s+|FCA\s+|financial\s+services\s+|official\s+)?register|(?:no|not\s+a)\s+(?:reliable\s+)?guide\s+to|(?:lender|bank|they)\s+(?:can|could|may|will)\s+(?:take|repossess)\s+(?:back\s+)?your\s+(?:home|house|property)|passwords?|passcodes?|phishing|fake\s+(?:investment\w*|adverts?|ads?|websites?|firms?|apps?)|check\s+(?:that\s+)?the\s+firm\s+is\s+(?:on\s+the\s+register|authori[sz]ed|regulated)|two[- ]factor|price\s+(?:changes|moves|swings)|prices?\s+(?:can\s+)?(?:change|move|swing|go\s+(?:up\s+and\s+down|down))|invest(?:ing|ments?)\s+(?:\w+\s+){0,2}involves?\s+risks?|loss\s+of\s+(?:principal|capital|(?:the\s+)?money\s+you\s+invest)|registration\s+does\s+not\s+imply)\b`,
   'i',
 );
 /** "It is not a scam", "no scam here": a sales line that denies being a scam, not a warning. */
@@ -585,7 +588,7 @@ const PRICE_IS = new RegExp(
 const CANCEL_ANY = /,?\s*(?:and\s+)?cancel\s+(?:any\s?time|whenever\s+you\s+(?:like|want)|at\s+any\s+time)\b/gi;
 const NAMES_A_HOLDER = /\b(?:you|your|yours|members?|clients?|holders?|investors?|savers?|depositors?|buyers?|traders?|everyone|every\s+(?:customer|account))\b/i;
 const PLAIN_SERVICE =
-  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added)|by\s+appointment|while\s+you\s+wait|(?:keys|items|parcels|goods|cars?|bikes?|books|tools)\s+(?:are\s+)?returned|replacement\s+(?:cards?|PINs?)|working\s+days|how\s+you\s+pay|ways?\s+to\s+pay|pay\s+(?:by|with|using)\s+(?:card|cash|direct\s+debit|bank\s+transfer|cheque|phone|Apple\s+Pay|Google\s+Pay))\b/i;
+  /\b(?:apps?|log\s?in|login|passcodes?|PIN|cards?|branch\w*|open\s+(?:from|until|\d)|\d{1,2}(?::\d\d)?\s?(?:am|pm)|\d{2}:\d{2}|minutes?|hours?|seconds?|same\s+day|taps?|contactless|(?:spending|daily|card|withdrawal)\s+limits?|maintenance|will\s+be\s+(?:down|unavailable|offline)|(?:will\s+not|won['’]t)\s+be\s+able\s+to\s+(?:log\s?in|sign\s+in|use|make\s+payments|pay)|sorry\s+for\s+any|make\s+(?:card\s+)?payments|customer\s+(?:line|service|team|support)|call\s+us|freeze\s+(?:your\s+)?(?:card|account)|(?:if|when)\s+you\s+lose\s+(?:it|your\s+(?:card|phone|wallet))|lost\s+(?:or\s+stolen\s+)?(?:cards?|phones?)|(?:cards?|letters?|parcels?|statements?|PINs?|cheques?|packages?|orders?|replacements?|post)\s+(?:\w+\s+){0,2}?arrives?|delivery|running\s+late|website|at\s+any\s+time|without\s+(?:a\s+)?penalty|no\s+penalty|recycled|online|paid\s+(?:monthly|annually|yearly|quarterly|weekly)|interest\s+is\s+(?:paid|calculated|charged|added)|by\s+appointment|while\s+you\s+wait|(?:keys|items|parcels|goods|cars?|bikes?|books|tools)\s+(?:are\s+)?returned|replacement\s+(?:cards?|PINs?)|working\s+days|how\s+you\s+pay|ways?\s+to\s+pay|pay\s+(?:by|with|using)\s+(?:card|cash|direct\s+debit|bank\s+transfer|cheque|phone|Apple\s+Pay|Google\s+Pay))\b/i;
 /**
  * Account admin: a deadline, a notice, the register, a refund of an error, a survey, the minimum to open, a
  * payment date. Plain only with no gain word, so "a notice: your balance doubles" is still read.
@@ -616,6 +619,7 @@ const RATE_CLAIM = /\b(?:beat\w*|outperform\w*|guarantee\w*|doubl\w*|tripl\w*|mo
 // by the other meaning of each word, so a line about money still reads as one.
 const OTHER_SENSE = new RegExp(
   String.raw`\b(?:parcel\s+)?returns?\s+(?:label|postage|polic(?:y|ies)|form|address|window|of\s+(?:cups|trays|items|goods))\b|\breturns?\s+(?:are|is)\s+(?:free|processed|easy|accepted)\b|\b(?:for|thanks\s+for|on)\s+your\s+return\b|\bcan\s+be\s+returned\b` +
+    String.raw`|\bnotes?\s+(?:to|for)\s+editors?\b|\beditor['’]?s?\s+notes?\b` +
     String.raw`|\bstocks?\s+(?:of|levels?)\b(?!\s+(?:and\s+shares|market))|\b(?:in|out\s+of)\s+stock\b|\bhas\s+stocks\s+of\b` +
     String.raw`|\bsafe\s+(?:deposit\s+box(?:es)?|word|copy|travels|journey|place\s+to\s+(?:keep|store)\s+(?:your\s+)?(?:keys|documents|receipt))\b|\bsafe,?\s+(?:and\s+)?secure\s+(?:login|sign[- ]in)\b|\bkeep\s+(?:your\s+|a\s+)?(?:keys|phone|receipts?|password|PIN|card|documents?|ID|copy)\b[^.!?]{0,20}?\bsafe\b|\bkeep\s+a\s+safe\s+copy\b` +
     String.raw`|\bgrowth\s+hormone\b|\bgrowth\s+in\s+the\s+(?:garden|shop|store|café|cafe|centre|center)\b|\b(?:customer|team|staff|member(?:ship)?|footfall|visitor)\s+growth\b` +
@@ -1094,12 +1098,26 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
   const originalLines = splitLines(original);
   // Copy that carries its own risk warning has been written with the risk in mind, and a fund advert with its
   // figures and warnings is not handed back line by line.
+  // A statement a rule asks for, in the words the rule suggests, is a disclosure the rules know: never handed back.
+  const squash = (t: string) => t.toLowerCase().replace(/[^a-z0-9%£$€]+/g, ' ').trim();
+  const asked = allPacks.flatMap((p) => p.rules.map((r) => r.insert ?? '')).filter((t) => t && !t.includes('[')).map(squash);
+  const isAsked = (l: string) => {
+    const q = squash(l);
+    return q.length >= 12 && asked.some((t) => t === q || t.includes(q));
+  };
   if (english !== 'none' && !ownRisk(text) && !LINE_WARNS.test(text)) {
     for (let i = 0; i < lines.length && unread.length < 5; i++) {
       const l = lines[i]!;
+      if (isAsked(l)) continue;
       if (plainLine(l) || (ABOUT_THE_FIRM.test(l) && !RETURN_WORD.test(l) && !NAMES_A_HOLDER.test(l))) continue;
+      // The "about us" line under a press release: what the firm is, where it is based and what it looks after.
+      if (FIRM_BOILERPLATE.test(l) && !OUTCOME.test(l)) continue;
+      // A line a rule read, missing statement or not, is not handed back as unread.
       if (findings.some((f) => f.line === i && !f.missing && f.severity !== 'low')) continue;
-      unread.push({ line: i, text: (originalLines.length === lines.length ? originalLines[i]! : l).trim() });
+      // A rule may have asked for a statement because of this line ("add the testimonial statements") without reading
+      // what the line itself claims. The line is still handed back, and says so, so the two never contradict.
+      const asked = findings.some((f) => f.line === i && f.missing && f.match && f.severity !== 'low');
+      unread.push({ line: i, text: (originalLines.length === lines.length ? originalLines[i]! : l).trim(), ...(asked ? { asked: true } : {}) });
     }
   }
   const counts: Record<Severity, number> = { high: 0, medium: 0, low: 0 };
@@ -1113,6 +1131,8 @@ export function check(original: string, allPacks: RulePack[], settings: CheckSet
         ? 'For mortgages and other lending secured on a home, FairPromo checks only that the copy says the loan is secured on the home. The other mortgage rules were not checked.'
         : 'FairPromo has no rules for mortgages or other lending secured on a home yet, so those rules were not checked.',
     );
+  if (packIds.includes('us-credit') && re(String.raw`\bcredit\s+cards?\b|\bcards?\b[^.\n]{0,60}\bAPR\b`).test(text))
+    notCovered.push('FairPromo has no rules for US credit card ads yet, so those rules were not checked.');
   if (english === 'none') notCovered.unshift(NOT_ENGLISH_NOTE);
   else if (english === 'part') notCovered.push(PART_ENGLISH_NOTE);
   const summary =

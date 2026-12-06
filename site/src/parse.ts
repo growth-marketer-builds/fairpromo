@@ -62,9 +62,13 @@ export function looksLikeHtml(text: string): boolean {
 }
 
 export function parseHtml(html: string): Parsed {
-  const doc = new DOMParser().parseFromString(html, 'text/html');
+  const hasImages = /<(?:img|svg|picture|video)\b/i.test(html);
+  // Image tags and on* handlers are cut out before parsing, so a bad image address never makes the browser try to load it.
+  const safe = html
+    .replace(/<img\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi, '')
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, '');
+  const doc = new DOMParser().parseFromString(safe, 'text/html');
   doc.querySelectorAll('script,style,noscript,template').forEach((el) => el.remove());
-  const hasImages = doc.querySelector('img,svg,picture,video') !== null;
   doc.querySelectorAll(BLOCK).forEach((el) => el.append('\n'));
   const text = (doc.body?.textContent ?? '')
     .split('\n')

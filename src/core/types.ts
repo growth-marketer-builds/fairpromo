@@ -244,7 +244,8 @@ export interface Report {
    * Lines no rule read that are not a plain price, rate, warning, news, admin or service line. They are handed to a
    * person or the AI second read, so a report with any of them is never summed up as "No rule matched".
    */
-  unread?: { line: number; text: string }[];
+  /** Lines no rule read in full. `asked` marks a line a rule asked for a statement about, without reading its claim. */
+  unread?: { line: number; text: string; asked?: boolean }[];
   /** Set when the copy is not all in English, which is all the rules read: none or only part of it is. */
   language?: 'none' | 'part';
   readability: Readability;

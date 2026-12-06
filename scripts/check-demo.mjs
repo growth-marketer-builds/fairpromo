@@ -192,6 +192,52 @@ for (const [name, viewport] of [['desktop', { width: 1280, height: 900 }], ['pho
       if (!(await p2.textContent('#log-status')).includes('no decision in it has been edited')) problems.push(`${where}: the opened sign-off record does not check out`);
       if ((await p2.locator('.stages li.cleared').count()) !== 1) problems.push(`${where}: the opened sign-off file is not shown as signed off`);
       await other.close();
+
+      // A sign-off file whose record was edited says so in the step 3 note, and no stage shows as approved.
+      const saved = JSON.parse(readFileSync(await d.path(), 'utf8'));
+      saved.log[0].reviewer = 'Someone Else';
+      const bad = await (await browser.newContext({ viewport, colorScheme })).newPage();
+      bad.on('pageerror', (e) => problems.push(`${where} edited sign-off file: page error ${e.message}`));
+      await bad.goto(url);
+      await bad.setInputFiles('#file', { name: 'edited.signoff-record.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(saved)) });
+      await bad.waitForSelector('section[data-step="3"]:not([hidden])');
+      await bad.waitForFunction(() => document.querySelector('#handoff-note')?.textContent.includes('Record problem'));
+      await bad.click('#to-4');
+      if ((await bad.locator('.stages li.done, .stages li.cleared').count()) !== 0) problems.push(`${where}: an edited sign-off file still shows a stage as approved`);
+      if (!(await bad.textContent('#handoff-note')).includes('was changed after it was recorded')) problems.push(`${where}: the step 3 note does not carry the record warning`);
+      await bad.context().close();
+    }
+
+    // Asking for changes needs a comment, the same way approving with open items does.
+    {
+      const fresh = await (await browser.newContext({ viewport, colorScheme })).newPage();
+      await fresh.goto(url);
+      await fresh.evaluate(() => document.querySelector('.example').click());
+      await fresh.waitForSelector('section[data-step="3"]:not([hidden])');
+      await fresh.click('#to-4');
+      await fresh.fill('#reviewer', 'Test Writer');
+      await fresh.fill('#role', 'Content lead');
+      await fresh.check('input[name="decision"][value="request-changes"]');
+      await fresh.click('#signoff button[type=submit]');
+      if (!(await fresh.textContent('#signoff-error')).includes('Say what needs to change')) problems.push(`${where}: asking for changes with no comment was allowed`);
+      await fresh.fill('#comments', 'Remove the promise of returns.');
+      await fresh.click('#signoff button[type=submit]');
+      if ((await fresh.textContent('#signoff-error')).trim()) problems.push(`${where}: asking for changes with a comment was refused`);
+      await fresh.context().close();
+    }
+
+    // An HTML file with an image error handler loads without a console error, and its words are read.
+    {
+      const hp = await (await browser.newContext({ viewport, colorScheme })).newPage();
+      const errs = [];
+      hp.on('console', (m) => m.type() === 'error' && errs.push(m.text()));
+      hp.on('pageerror', (e) => errs.push(e.message));
+      await hp.goto(url);
+      await hp.setInputFiles('#file', { name: 'x.html', mimeType: 'text/html', buffer: Buffer.from('<p>Guaranteed returns.</p><img src=x onerror="alert(1)"><p onclick="x()">More words.</p>') });
+      await hp.waitForFunction(() => document.querySelector('#editor')?.value.includes('More words'));
+      await hp.waitForTimeout(300);
+      if (errs.length) problems.push(`${where}: an HTML file with an image handler logged: ${errs[0]}`);
+      await hp.context().close();
     }
 
     // Larger text must not break the layout.

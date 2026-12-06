@@ -152,6 +152,22 @@ export function renderChecklist() {
         seen.set(plain, (seen.get(plain) ?? 0) + 1);
         return item(members[0]!, members, of > 1 ? { n: seen.get(plain)!, of } : undefined);
       }),
+      // Lines no rule read are listed under the cards too: one flag elsewhere never makes them pass quietly.
+      ...(unreadLines().length && !notEnglish()
+        ? [
+            h(
+              'div',
+              { class: 'all-clear partial unread-also' },
+              icon(SEV.medium.shape, 'icon', true),
+              h(
+                'div',
+                {},
+                h('p', {}, h('strong', {}, 'Also not fully read.'), ` ${unreadSentence()}`),
+                h('ul', { class: 'unread-lines' }, ...unreadLines().map((u) => h('li', {}, `Line ${u.line + 1}: ${u.text}${u.asked ? ' (a card above asks for a statement because of words in this line; the rest of the line was not read)' : ''}`))),
+              ),
+            ),
+          ]
+        : []),
     );
   }
 

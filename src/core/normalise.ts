@@ -150,6 +150,9 @@ function normaliseLine(original: string, html: boolean): Track {
   // Letters spaced out one by one, five or more, with spaces, hyphens, dots or underscores: "G U A R A N T E E D",
   // "G-U-A-R-A-N-T-E-E-D". The same mark between every pair, so "U.S." or "e-mail" is left alone.
   cur = rewrite(cur, /\b[A-Za-z]([ .\-_])(?:[A-Za-z]\1){3,}[A-Za-z]\b/g, (m) => m[0].replace(/[ .\-_]/g, ''));
+  // Markdown emphasis with underscores, "_guaranteed_" or "__risk-free__": the underscores go, so the word reads
+  // as a word. An underscore inside a word, as in "snake_case_name", is left alone.
+  cur = rewrite(cur, /(?<![A-Za-z0-9_])_{1,2}(?=[^\s_])|(?<=[^\s_])_{1,2}(?![A-Za-z0-9_])/g, () => '');
   cur = rewrite(cur, FOOTNOTE_MARK, () => '');
   cur = rewrite(cur, MIXED_SCRIPT, (m) => {
     const asLatin = m[0].replace(/./gu, (c) => LOOKALIKE[c] ?? c);

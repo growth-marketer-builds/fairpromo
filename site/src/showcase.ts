@@ -297,6 +297,7 @@ export function setupShow() {
     showPaused = on;
     // The name says what the button will do next, matching the icon it shows.
     pause.removeAttribute('aria-pressed');
+    pause.dataset.paused = String(on);
     pause.title = on ? 'Play the examples' : 'Pause the examples';
     const label = pause.querySelector('.visually-hidden');
     if (label) label.textContent = pause.title;

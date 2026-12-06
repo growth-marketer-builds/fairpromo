@@ -1,0 +1,95 @@
+import { describe, expect, it } from "vitest";
+import { check, PACKS } from "../src/core/index.js";
+
+// Added after the final audit on 6 December 2026. Each line here was missed, or wrongly handed back, before.
+const run = (text: string, country = "GB", contentType = "social") =>
+  check(text, PACKS, { contentType, audience: "retail", countries: [country], excludedCountries: [], channels: ["social"] } as never);
+const ids = (text: string, country = "GB") => run(text, country).findings.map((f) => f.ruleId);
+
+describe("Markdown emphasis with underscores", () => {
+  it("reads _guaranteed_ and __risk-free__ as the words", () => {
+    const r = ids("# Corvane Bond\n\nReturns are _guaranteed_. This fund is __risk-free__.\n\nCapital at risk.");
+    expect(r).toContain("uk-fca/guaranteed-protected-secure");
+    expect(r).toContain("uk-fca/risk-free-language");
+    expect(ids("Corvane Fund: _100% safe_ for your savings.")).not.toEqual([]);
+  });
+  it("leaves an underscore inside a name alone", () => {
+    expect(ids("Our new_product_name launches today.")).toEqual([]);
+  });
+});
+
+describe("UK credit ads", () => {
+  for (const line of [
+    "Loans from 5.9%. Apply today at Brindle Loans.",
+    "Loans at 5.9%. Apply now.",
+    "Brindle car finance from £199 a month.",
+  ])
+    it(`asks for the representative example: ${line}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example"));
+  it("reads money in the account within minutes as a trigger for the APR", () => {
+    expect(ids("Brindle Loans. Money in your account in 10 minutes.")).toContain("uk-fca-credit/apr-trigger");
+  });
+  it("uses the UK credit pack, not the general check, for a payday ad", () => {
+    const r = ids("Brindle Quick Cash: no credit check. Everyone is approved. Money in your account in 10 minutes. Just £29 a month.");
+    expect(r).toContain("uk-fca-credit/apr-trigger");
+    expect(r).not.toContain("ai-and-advertising-claims/credit-cost-missing");
+  });
+});
+
+describe("a line a rule asked about", () => {
+  it("is handed back as asked, never as a line no rule matched", () => {
+    const r = run("Get a Brindle loan at 5.9% APR.");
+    expect(r.findings.length).toBeGreaterThan(0);
+    for (const u of r.unread ?? []) expect(u.asked).toBe(true);
+  });
+});
+
+describe("standard warnings", () => {
+  it("counts the US risk statement as a warning", () => {
+    const r = run("Join our webinar on how bond ladders work.\nAll investing involves risk, including the possible loss of the money you invest.", "US");
+    expect(r.unread ?? []).toEqual([]);
+    const r2 = run("Investing involves risk, including the possible loss of principal.\nRegistration does not imply a certain level of skill or training.", "US");
+    expect(r2.unread ?? []).toEqual([]);
+  });
+  it("counts every warning a pack inserts as a warning line", () => {
+    for (const p of PACKS)
+      for (const rule of p.rules) {
+        if (!rule.insert || /\[/.test(rule.insert)) continue;
+        const r = run(`Corvane runs a webinar on Thursday.\n${rule.insert}`, "US");
+        expect(r.unread?.map((u) => u.text) ?? [], `${rule.id}`).not.toContain(rule.insert.trim());
+      }
+  });
+});
+
+describe("service notices", () => {
+  it("lets a maintenance notice through", () => {
+    const r = run("Our app will be down for maintenance on Sunday from 1am to 5am.\nYou will not be able to log in or make payments during this time.\nWe are sorry for any trouble this causes.");
+    expect(r.unread ?? []).toEqual([]);
+  });
+});
+
+describe("US credit cards", () => {
+  it("says US credit card rules were not checked", () => {
+    expect(run("Halvorsen Platinum credit card: 19.99% APR. No annual fee. Apply today.", "US").notCovered.join(" ")).toMatch(/no rules for US credit card ads/);
+  });
+});
+
+describe("plain claims", () => {
+  it("names most trusted and a never-losing period in Singapore", () => {
+    const r = run("Trade crypto with Pelantra, Singapore's most trusted exchange.\nBitcoin has never had a losing four-year period.", "SG");
+    expect(r.findings.filter((f) => f.ruleId === "sg-mas/unjustified-claims").map((f) => f.line).sort()).toEqual([0, 1]);
+  });
+  it("names watch your money multiply in the UK", () => {
+    expect(ids("Buy QLM today and watch your money multiply.")).toContain("uk-fca/promised-returns");
+  });
+});
+
+describe("press release furniture", () => {
+  it("lets 'Notes to editors' and the firm's about-us line through", () => {
+    const r = run("Ends.\n\nNotes to editors\nRavensholt Asset Management is an independent investment manager based in London, looking after £4.2 billion for 60,000 clients.", "GB", "press-release");
+    expect(r.unread ?? []).toEqual([]);
+  });
+  it("still reads an about-us line that promises something", () => {
+    const r = run("Ravensholt Asset Management is an independent investment manager that grows your money every year.", "GB", "press-release");
+    expect((r.unread ?? []).length + r.findings.filter((f) => !f.missing).length).toBeGreaterThan(0);
+  });
+});

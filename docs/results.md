@@ -30,7 +30,7 @@ change cannot lose what the rules catch today. Because the rules were tuned agai
 are not blind. Only a set written after the rules are frozen, and never used to change them, would
 measure accuracy on new wording.
 
-## Current results, 5 December 2026
+## Current results, 6 December 2026
 
 ### Market sets: caught on the tuning set
 

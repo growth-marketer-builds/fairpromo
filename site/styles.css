@@ -1093,11 +1093,11 @@ section.panel[aria-labelledby='log-h'] {
 }
 
 .show-pause .play-i,
-.show-pause[aria-pressed='true'] .pause-i {
+.show-pause[data-paused='true'] .pause-i {
   display: none;
 }
 
-.show-pause[aria-pressed='true'] .play-i {
+.show-pause[data-paused='true'] .play-i {
   display: block;
 }
 
@@ -3285,4 +3285,9 @@ section.step.dropping {
 
 .unread-lines li + li {
   margin-top: 4px;
+}
+
+/* Lines no rule read, listed under the cards when other lines were flagged. */
+.unread-also {
+  margin-top: 1.25rem;
 }
