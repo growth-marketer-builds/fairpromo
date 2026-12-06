@@ -4,6 +4,13 @@
 
 See what compliance would likely flag in your financial marketing copy, before you send it.
 
+| | |
+| --- | --- |
+| **Who it is for** | Marketing and compliance teams at fintech, crypto, trading and investment firms who write ads, posts, emails and scripts. |
+| **The job** | A first pass before compliance sees the copy: the lines a regulator would likely circle, the rule and its source, and a fix. |
+| **The proof** | 293 rules, each linked to its source and the date it was checked. Test ads run on every change, and real UK ads the advertising regulator banned were run through it ([how it was tested](docs/results.md)). |
+| **What it does not do** | It never approves copy and is not legal advice. No compliance professional has reviewed the rules yet. It reads words, not images, and a line it cannot read is handed back, never passed. |
+
 **On this page:** [Try it](#try-it) · [Who it is for](#who-it-is-for) · [What it checks](#what-it-checks) · [How it works](#how-it-works) · [Test sets](#test-sets) · [Privacy](#privacy)
 
 **In 30 seconds, with a made-up UK app email:**
