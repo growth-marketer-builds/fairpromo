@@ -9,7 +9,8 @@ description: >-
   rule, credit "regardless of status", the representative example and representative APR, the
   high-cost short-term credit warning, lower repayments, and buy now, pay later offers. It does not
   cover mortgages or other credit secured on land. Pattern checks only catch wording. They cannot
-  work out an APR or tell whether an example is truly representative.
+  work out an APR or tell whether an example is truly representative. Checked on 6 December 2026
+  against the FCA's November 2026 changes to CONC 3 (policy statement PS26/24).
 
 rules:
   - id: uk-fca-credit/regardless-of-status
@@ -26,7 +27,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.3R and CONC 3.3.4G
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must not in a financial promotion or a communication to a customer state or imply that
         credit is available regardless of the customer's financial circumstances or status (3.3.3R).
@@ -79,7 +80,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.3R, CONC 3.5.4G and CONC 3.5.5R
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         Where a financial promotion indicates a rate of interest or an amount relating to the cost of
         credit, it must also include a representative example (3.5.3R). The example must comprise the
@@ -139,7 +140,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.5R and CONC 3.5.7R
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         Where a financial promotion indicates a rate of interest or an amount relating to the cost
         of credit, it must also include a representative example, accompanied by the words
@@ -176,7 +177,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.7R and CONC 3.5.8G
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A financial promotion must include the representative APR if it states or implies that credit
         is available to individuals who might otherwise consider their access to credit restricted,
@@ -233,7 +234,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.7R(2)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: 'The representative APR must be given no less prominence than any of the matters in (1).'
     # Prominence is most at risk where the claim is the headline: the first line, a subject line or a line in capitals.
     headline: true
@@ -264,7 +265,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.9R(1)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: 'In a financial promotion an APR must be shown as "%APR".'
     patterns:
       - '\bAPR\s*(?:of|:|is|at|=)\s*(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
@@ -284,7 +285,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.9R(3)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         The representative APR must be accompanied by the word "representative", except where the APR
         stated is the APR that would apply to all credit agreements entered into as a result of the
@@ -314,7 +315,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.4.1R
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/4.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must not communicate or approve for communication a financial promotion in relation to
         high-cost short-term credit, unless it contains the following risk warning: "Warning: Late
@@ -378,7 +379,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.11AG
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A communication or financial promotion in relation to a BNPL agreement is likely to be unfair or
         misleading if it refers to a zero percentage or low interest, introductory or other promotional
@@ -412,7 +413,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.4G(2)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         If a rule in CONC 3.5 applies to a rate of interest or a charge, and the rate or charge applies
         for only a limited period, the duration of the period and the rate or amount following that
@@ -439,11 +440,12 @@ rules:
     source:
       citation: FCA Handbook CONC 3.5.11R
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         Where a financial promotion concerns a facility for which security is or may be required, the
         promotion must state that security is or may be required and specify the nature of the
-        security.
+        security. From 23 February 2027 (PS26/24) the wording becomes "is or is likely to be
+        required".
     when:
       - '\bsecured\s+(?:loans?|lending|credit|borrowing)\b'
       - '\blogbook\s+loans?\b'
@@ -451,7 +453,7 @@ rules:
       - '\b(?:bring|use|with)\s+(?:in\s+)?(?:just\s+)?your\s+(?:car(?:\s+|(?:''|’)s\s+)?)?(?:logbook|V5C?)\b'
     requires:
       - '\bsecured\s+(?:on|against|by)\s+(?:your\s+)?\w+'
-      - '\bsecurity\s+(?:is|may\s+be|will\s+be)\s+required\b'
+      - '\bsecurity\s+(?:is|may\s+be|will\s+be|is\s+likely\s+to\s+be)\s+required\b'
       - '\b(?:guarantor|your\s+(?:car|vehicle|home|property))\b'
     fix: Say that security is or may be required and what it is, for example "secured against your car".
 
@@ -466,7 +468,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.1R(1) and (1A)(b)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must ensure that a communication or a financial promotion is clear, fair, and not
         misleading. A firm must ensure that each communication and each financial promotion is
@@ -492,7 +494,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.1R(1A)(b)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must ensure that each communication and each financial promotion is accurate.
     alsoWhen:
@@ -514,7 +516,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.11AG(2)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A communication or financial promotion in relation to a BNPL agreement is likely to be unfair or
         misleading if it refers to a zero percentage or low interest, introductory or other promotional
@@ -546,7 +548,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.1R(1A)(c)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must ensure that each communication and each financial promotion is balanced and, in
         particular, does not emphasise any potential benefits of a product or service without also
@@ -639,7 +641,7 @@ rules:
     source:
       citation: FCA Handbook CONC 3.3.1R(1) and (1A)(b)
       url: https://www.handbook.fca.org.uk/handbook/CONC/3/3.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         A firm must ensure that a communication or a financial promotion is clear, fair, and not
         misleading. A firm must ensure that each communication and each financial promotion is
@@ -669,7 +671,7 @@ rules:
     source:
       citation: FCA Handbook MCOB 3A.5.1R(1)(b)
       url: https://www.handbook.fca.org.uk/handbook/MCOB/3A/5.html
-      checked: '2026-12-04'
+      checked: '2026-12-06'
       basis: >-
         When communicating or approving a financial promotion concerning an MCD regulated mortgage
         contract which indicates an interest rate or any figures relating to the cost of the credit to

@@ -74,4 +74,12 @@ describe("real set 3 kinds", () => {
       ),
     ).not.toContain("us-finra/free-claims");
   });
+  it("accepts the February 2027 security wording", () => {
+    expect(
+      run("Secured loans from Hollin Finance. Security is likely to be required."),
+    ).not.toContain("uk-fca-credit/security");
+    expect(run("Secured loans from Hollin Finance, decided in minutes.")).toContain(
+      "uk-fca-credit/security",
+    );
+  });
 });

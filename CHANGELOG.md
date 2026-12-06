@@ -8,6 +8,7 @@ Package version 0.2.1 on main.
 
 - The optional AI second read now defaults to gpt-6.2-sol and gemini-3.8-flash, since gpt-5 shuts down on 11 December and Gemini 2.5 Pro is closed to new users. You can still name any model.
 - From a fresh set of 23 real UK and US ads that regulators ruled on: credit ads that make borrowing sound stress-free or tie it to Christmas, Black Friday or the sales; "free" and "no fees" claims under FINRA; adviser ratings such as "Top 12 Financial Advisor" with no date; share prices told as "was 30p, now £3.55". A representative APR written "APR is 42.6%" is now recognised, and an APR shown only because of a speed or reward claim no longer asks for a full example.
+- UK credit rules re-checked against the FCA's November 2026 changes to CONC 3 (PS26/24). None of the rules FairPromo uses were removed. Two citations moved to the clear, fair and not misleading rule, and the security check already accepts the "is likely to be required" wording that starts on 23 February 2027.
 - Added "Nothing to check" for empty files, with exit code 2.
 - Added `fairpromo --version`.
 - Bad option values (such as `--fail-on bogus`) now stop with a short error before any report.
