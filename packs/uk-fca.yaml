@@ -56,6 +56,8 @@ rules:
       # Similar terms: "low risk", "kept safe" and "never worry" tell people the same thing.
       - '\b(?:low|lower|minimal|little)[- ]risk\s+(?:investment|option|choice|(?:way|route|path|approach)\s+to\s+(?:grow|invest|build|save))\b'
       - '\b(?:coins?|crypto(?:assets?)?|bitcoin|BTC|money|funds|savings|investments?)\s+(?:is|are)\s+(?:kept|held|stored)\s+(?:safe(?:ly)?|secure(?:ly)?)\b(?!\s+in\s+(?:a\s+|an\s+)?(?:segregated|safeguarded|ring[- ]fenced|separate|designated)\s+(?:client\s+|customer\s+)?(?:bank\s+)?accounts?)'
+      # "Safe, tangible store of value": a store of value called safe.
+      - '\bsafe\b,?\s+(?:[\w-]+,?\s+){0,2}?store\s+of\s+value\b'
       - '\bnever\s+(?:have\s+to\s+|need\s+to\s+)?worry\b'
       - '\bworry[- ]free\b'
       # Added after the 2026-12-04 final review: safety in everyday words.
@@ -211,12 +213,14 @@ rules:
     when:
       # Job titles and bond grades ("chief investment officer", "investment grade") are not investing.
       - '\binvest(?:ing|ment|ments|or|ors)?\b(?!\s+(?:officer|committee|director|grade|team))'
-      - '\b(?:fund|portfolio|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|staking|memecoins?|altcoins?)\b'
+      - '\b(?:fund|portfolios?|shares|stocks|ISA|bonds?|crypto|bitcoin|ethereum|solana|(?<!(?:security|access|auth|API|login|session|bearer|refresh|verification|hardware|software)\s)tokens?|staking|memecoins?|altcoins?)\b'
       # A promise that a pot or balance will be worth more is an investment claim, whatever it is called.
       - '\b(?:could|will|might|may|should)\s+(?:be\s+)?(?:worth|grow\s+(?:by\s+)?)\s*(?:up\s+to\s+)?\d+(?:\.\d+)?\s*%\s*(?:more)?'
       # "Tax-free returns", "better than a bank account": returns sold against cash are an investment claim.
       - '\b(?:tax[- ]free|higher|bigger|better|steady|strong|stronger)\s+returns?\b'
       - '\b(?:better|more|higher)\s+than\s+(?:a\s+|your\s+|any\s+)?(?:high[- ]street\s+)?(?:bank|savings)\s+(?:account|accounts|rate|rates)\b'
+      # Trading sold to the public: "start trading", "trading signals", "let an AI trade for me".
+      - '\b(?:start|starting|begin|learn|day|forex|fx|CFDs?|stock|share|crypto|copy|AI)\s+trading\b|\btrading\s+(?:indicators?|signals?|bots?|apps?|platforms?|accounts?|strateg(?:y|ies)|courses?|tool(?:kit)?s?)\b|\bbuy\s*(?:&|and)\s*sell\s+signals?\b|\btake[- ]profits?\b|\blet\s+(?:an\s+)?AI\s+(?:start\s+)?trad(?:e|ing)\b'
       - '@product:crypto'
       - '@product:investments'
     requires:
@@ -234,9 +238,38 @@ rules:
       # An account statement or service message to an existing customer is not a promotion.
       - '^(?![\s\S]*\b(?:invest\s+(?:now|today)|top\s+up|sign\s+up|open\s+an?\s+account|join|buy|offer|bonus|returns?\s+of)\b)[\s\S]*\byour\s+(?:monthly\s+|quarterly\s+|annual\s+|yearly\s+)?(?:statement|tax\s+certificate|contract\s+note)\s+(?:is|for)\b'
     # The prescribed crypto warning already says people can lose all their money, so fixing it covers this.
-    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording, uk-fca/crypto-warning-reworded]
+    skipIfFound: [uk-fca/crypto-risk-warning, uk-fca/crypto-warning-wording, uk-fca/crypto-warning-reworded, uk-fca/precious-metals-unregulated]
     fix: Add a capital at risk statement near the main benefit claim, not only in the footer.
     insert: 'Capital at risk. The value of your investments can go down as well as up, and you may get back less than you invested.'
+
+  - id: uk-fca/precious-metals-unregulated
+    title: Gold or other precious metals sold as an investment without saying it is unregulated
+    plain: 'Say the gold is unregulated and its value can fall.'
+    check: missing-disclosure
+    severity: high
+    kind: requires
+    explanation: >-
+      Physical gold, silver and other precious metals are not regulated by the FCA, so buyers have no
+      Financial Services Compensation Scheme or Financial Ombudsman Service cover. Copy that sells them
+      as an investment, an asset or a way to grow wealth should say so, and that the value can go down
+      as well as up. The UK advertising regulator has upheld complaints against gold ads that left
+      both out.
+    source:
+      citation: CAP Code rule 14.4 (Advertising Standards Authority)
+      url: https://www.asa.org.uk/static/c1cf3ae7-d6c5-48a6-8df6f61874f5090d/591a381d-2c95-4ca0-bf36f445300df4ad/The-CAP-Code-Financial-products.pdf
+      checked: '2026-12-06'
+      basis: >-
+        Marketing communications must make clear that the value of investments is variable and,
+        unless guaranteed, can go down as well as up. If the value of the investment is guaranteed,
+        the marketing communication must explain the guarantee (CAP Code rule 14.4).
+    audiences: [retail]
+    when:
+      - '\b(?:gold|silver|platinum|palladium|bullion|precious\s+metals?)\b(?!\s+(?:plan|tier|members?(?:hip)?|cards?|accounts?|standard|status|level|package|award|medal|partner|sponsor))(?=[\s\S]*\b(?:invest\w*|assets?|portfolios?|wealth|returns?|store\s+of\s+value|hedge)\b)'
+      - '\b(?:invest\w*|assets?|portfolios?|wealth|returns?|store\s+of\s+value|hedge)\b(?=[\s\S]*\b(?:gold|silver|platinum|palladium|bullion|precious\s+metals?)\b(?!\s+(?:plan|tier|members?(?:hip)?|cards?|accounts?|standard|status|level|package|award|medal|partner|sponsor)))'
+    requires:
+      - '^(?=[\s\S]*(?:\bunregulated\b|\b(?:is|are)\s+not\s+(?:regulated|covered|protected)\b|\b(?:isn(?:''|’)t|aren(?:''|’)t)\s+(?:regulated|covered|protected)\b|\bno\s+(?:FSCS|Financial\s+Services\s+Compensation\s+Scheme)\b))(?=[\s\S]*(?:\b(?:can|may|could)\s+(?:go\s+down|fall|drop)\b|\bcapital\s+(?:is\s+)?at\s+risk\b|\bget\s+back\s+less\b))'
+    fix: Add a plain statement near the main claim that the metal is unregulated and its value can fall.
+    insert: 'Physical gold is not regulated by the FCA, so you are not covered by the Financial Services Compensation Scheme or the Financial Ombudsman Service. Its value can go down as well as up, and you may get back less than you paid.'
 
   - id: uk-fca/yield-balance
     title: Yield or interest figure without a balanced view
@@ -352,6 +385,11 @@ rules:
       - '\b(?:doubled|tripled|quadrupled|\d+x(?:ed|(?:''|’)d))\s+(?:(?:my|our|their|your|his|her|the|its)\s+)?(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|cash|initial\s+(?:investment|stake|deposit)|deposit|net\s+worth)\b|\b(?:money|investments?|stake|savings|pot|portfolio|capital|holdings?|bags?|deposit|units|tokens|coins)\s+(?:has\s+|have\s+|had\s+)?(?:more\s+than\s+|nearly\s+|almost\s+|already\s+)?(?:doubled|tripled|quadrupled)\b|\b\d+[- ]baggers?\b'
       - '\b(?:ranked|rated|placed|came|finished)\s+(?:\w+\s+){0,2}?(?:top|first|1st|#\s?1|number\s+one|best)\b[^.\n]{0,40}\b(?:over|in|for|during)\s+the\s+(?:last|past|previous)\s+(?:\w+\s+){0,2}?(?:months?|years?|quarters?|weeks?)\b'
       - '(?<!\b(?:will|to|could|should|can|may|might|would)\s)\b(?:beat|beaten|beating|beats|crushed|crushing|crushes|smashed|smashing|smashes|trounced|thrashed|outperformed|outperforming|outperforms|outpaced|outstripped)\s+(?:the\s+|its\s+|their\s+|our\s+|every\s+|all\s+(?:of\s+)?(?:its\s+|their\s+)?)?(?:S&P(?:\s*500)?|FTSE(?:\s*(?:100|250|All[- ]Share))?|Nasdaq|Dow(?:\s+Jones)?|ASX(?:\s*200)?|TSX|Hang\s+Seng|STI|TASI|MSCI(?:\s+\w+)?|benchmark|index|market|peers|sector(?:\s+average)?|peer\s+group|average\s+fund|competition|rivals|competitors)\b'
+      # "£10 in Bitcoin in 2012 would be worth over £50,000": a past price rise told as a sum.
+      - '[£$€]\s?\d[\d,.]*k?\s+(?:in|of|into|on)\s+#?[\w$]+(?:\s+[\w$]+)?\s+(?:in|back\s+in)\s+(?:19|20)\d\d\b[^.\n]{0,60}?\bwould\s+(?:now\s+)?(?:be\s+worth|have\s+(?:grown|turned|become))\b'
+      # "Gold prices have soared over the past 30 years", "Proven long-term growth".
+      - '\b(?:prices?|value|it)\s+(?:has|have)\s+(?:soared|risen|climbed|grown|rocketed|surged|doubled|tripled)\b[^.\n]{0,40}?\b(?:over|in|during)\s+the\s+(?:last|past|previous)\s+(?:\d+|\w+)\s+(?:years?|decades?)\b'
+      - '\bproven\s+(?:long[- ]term\s+)?(?:growth|returns?|performance|gains)\b|\bhistorically\s+proven\b'
       - '@family:gains-anecdote'
       - '@family:short-period'
     requires:
@@ -826,6 +864,32 @@ rules:
       - '@family:crowd-pressure'
     fix: Remove "{match}". Let the reader decide in their own time, with the risks in front of them.
 
+  - id: uk-fca/trivialised-risk
+    title: Investing made to sound simple, quick or for anyone
+    plain: 'Don''t make investing sound easy. Say what can go wrong.'
+    check: promissory-language
+    severity: medium
+    explanation: >-
+      Copy that sells investing or crypto as easy, instant or needing no know-how plays down the risk
+      and can take advantage of people with little experience. The UK advertising regulator has upheld
+      complaints against crypto and trading ads for lines such as "simple and easy to use", "super-easy
+      crypto trades", "invest with one click" and "Who said trading was hard?".
+    source:
+      citation: FCA Handbook COBS 4.2.1R; FCA FG23/3 para 2.33(b) for cryptoassets; CAP Code rule 14.1
+      url: https://www.fca.org.uk/publication/finalised-guidance/fg23-3.pdf
+      checked: '2026-12-06'
+      basis: >-
+        A firm must ensure that a communication or a financial promotion is fair, clear and not
+        misleading (COBS 4.2.1R). Promotions should not trivialise the risks involved or take advantage
+        of consumers' lack of experience or knowledge (FG23/3 para 2.33(b)). Marketers must ensure that
+        they do not take advantage of consumers' inexperience or credulity (CAP Code rule 14.1).
+    audiences: [retail]
+    patterns:
+      - '@family:trivial-investing'
+    fix: >-
+      Remove "{match}". Say plainly what the reader is buying and that they can lose money, and let the
+      product's features stand without calling investing easy.
+
   - id: uk-fca/no-fees-claim
     title: '"Zero fees" or "commission free" with no word on other charges'
     plain: 'Don''t say "no fees" unless you say what people still pay.'
@@ -1126,6 +1190,8 @@ rules:
       - '\b(?:small|tiny|little|low|modest|minimal|minimum)\s+(?:stake|outlay|bet|risk|deposit|investment|entry|amount)s?\W{1,3}(?:but\s+|for\s+(?:a\s+)?|with\s+(?:a\s+)?|and\s+(?:a\s+)?)?(?:big|huge|massive|large|potentially\s+huge|unlimited|enormous|serious|life[- ]changing|maximum|max)\s+(?:upside|returns?|gains?|rewards?|profits?|wins?|payouts?|potential)\b'
       - '\b(?:limited|capped|small|low|no|zero)\s+downside\b[^.\n]{0,25}\b(?:unlimited|big|huge|massive|uncapped|endless|serious)\s+upside\b'
       - '\b(?:huge|massive|big|enormous|unlimited|uncapped|insane|serious|endless)\s+upside\b'
+      # Wealth as the promise: "Build digital wealth", "protect and grow your wealth".
+      - '\b(?:build|grow|protect\s+and\s+grow|grow\s+and\s+protect|create)\s+(?:your\s+)?(?:digital\s+|generational\s+|real\s+|lasting\s+|long[- ]term\s+)?wealth\b'
       - '\brisk\s+(?:a\s+little|little|pennies|a\s+few\s+quid)\s+(?:to\s+)?(?:make|win|earn|gain)\s+(?:a\s+lot|big|lots|loads)\b'
       - '\b(?:multipl(?:y|ies)|magnif(?:y|ies)|amplif(?:y|ies)|turbocharge|boost)\s+(?:your\s+)?(?:gains|profits|returns|winnings)\b(?![^.\n]{0,40}\b(?:and|or)\s+(?:your\s+)?loss)'
     unless:

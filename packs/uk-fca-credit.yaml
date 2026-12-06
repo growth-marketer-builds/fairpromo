@@ -90,7 +90,8 @@ rules:
         (3.5.5R). A rate of interest includes a monthly or daily rate or an APR (3.5.4G).
     when:
       # A fee or charge as a percentage ("we charge 0.45% a year") is a cost of an account, not a credit rate.
-      - '(?<!\b(?:charges?|charging|charged|fees?|costs?)\s+(?:(?:of|is|are|just|only|from)\s+)*)(?<![\d.,])\b\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?(?:APR|p\.?a\.?|interest|(?:interest\s+)?rate|a\s+(?:year|month)|per\s+(?:year|month|annum))\b(?!\s+(?:fee|charge|platform\s+fee|management\s+fee))'
+      # "Earn up to 8.5% p.a" is a rate paid to the customer, not a cost of credit.
+      - '(?<!\b(?:earn|earns|earning|yield|yields|pays?|paying|returns?)\s+(?:(?:up\s+to|of|from|just|only|around|about)\s+)*)(?<!\b(?:charges?|charging|charged|fees?|costs?)\s+(?:(?:of|is|are|just|only|from)\s+)*)(?<![\d.,])\b\d+(?:\.\d+)?\s?%\s*(?:representative\s+)?(?:APR|p\.?a\.?|interest|(?:interest\s+)?rate|a\s+(?:year|month)|per\s+(?:year|month|annum))\b(?!\s+(?:fee|charge|platform\s+fee|management\s+fee))'
       - '\b(?:zero|one|two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|thirteen|fourteen|fifteen|sixteen|seventeen|eighteen|nineteen|twenty|thirty|forty|fifty|sixty|seventy|eighty|ninety|hundred)\b[\w\s-]{0,40}?\bper\s?cent\s+(?:representative\s+)?(?:APR|interest)\b'
       - '\b(?:APR|interest\s+rates?|rates?)\s+(?:of|from|at|is|are|starting\s+(?:at|from)|as\s+low\s+as)\s+(?:just\s+|only\s+)?\d+(?:\.\d+)?\s?%'
       - '\b\d+(?:\.\d+)?\s?%\s+on\s+(?:purchases|balance\s+transfers|money\s+transfers|spending)\b'

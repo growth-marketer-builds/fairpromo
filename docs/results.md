@@ -36,7 +36,7 @@ measure accuracy on new wording.
 
 | Market | Rules | Documents in the tuning set | Planted in the tuning set | Caught on the tuning set | Clean tuning ads with a must-fix or should-fix flag |
 | --- | --- | --- | --- | --- | --- |
-| UK investments and crypto (FCA) | 37 | 20 | 35 | 35 | 0 of 5 |
+| UK investments and crypto (FCA) | 39 | 20 | 35 | 35 | 0 of 5 |
 | UK and US credit, four sets | 19 UK, 6 US | 76 | 140 | 140 | 0 of 23 |
 | US investments and crypto (SEC, FINRA) | 26 | 20 | 37 | 37 | 0 of 6 |
 | EU crypto (MiCA) | 28 | 20 | 37 | 37 | 0 of 6 |
@@ -440,6 +440,35 @@ which the FCA's rules do ask firms to use word for word. Some harmless lines are
 quick check hands back a line it is not sure of rather than pass it. The lines in the tests are fresh ones written
 after the fixes. The frozen set itself has now been used to find those kinds, so it is a tuning set, not a fair
 test; only a fresh set written after these fixes can show how they do on lines nobody tuned for.
+
+## Real ads the UK advertising regulator banned, 6 December 2026
+
+The next test used real ads: 18 crypto, trading-app and gold ads that the UK Advertising Standards
+Authority (ASA) ruled against, with each ad's words as the ruling quotes them. The examples below are
+reworded with invented names, so no real ad or firm is named here. The labels are the ASA's
+own findings, written down before the first run, and only the kinds of problem FairPromo says it checks
+were scored. The first run passed too many problems silently. These kinds were new to it:
+
+1. **Investing made to sound easy.** "simple and easy to use", "super-easy crypto trades", "invest with one
+   click", "buy bitcoin in 5 minutes", "for as little as £5", "doesn't need a finance degree" and "Who said
+   trading was hard?" are now flagged under a new rule, citing COBS 4.2.1R, FCA guidance FG23/3 and CAP Code
+   rule 14.1.
+2. **Gold sold as an investment.** Physical gold is not regulated by the FCA, so a gold, silver or bullion ad
+   that sells it as an asset or a way to grow wealth must say so, and that its value can fall (CAP Code rule
+   14.4). A gold membership tier or a gold medal is not read this way.
+3. **Past rises told as a story.** "£10 in Bitcoin in 2012 would be worth over £50,000", "prices have climbed
+   over the past 20 years" and "historically proven" now need the past performance warning.
+4. **The push and the promise.** "Missed PEPE? Get ZORKO", "Don't think about it. Just start.", "become the
+   first millionaire in your family", "Invested: £20 Income: £860", "build digital wealth" and "no point in
+   keeping your money in the bank" are now read.
+5. **One false alarm fixed.** "Earn up to 6.5% p.a" is a rate paid out, not a cost of credit, so it no longer
+   asks for a representative example.
+
+Two kinds still pass in that set: a rival called "Unregulated" in a comparison list, which implies the firm
+itself is regulated, and "start with $20" on its own. The real ads and the firms' names are kept out of
+this repository, and the first-run count is not published because the set was then used to make these
+fixes. The tests in `tests/banned-ad-kinds.test.ts` use fresh wordings and invented firms. The proof is a
+second set of rulings the rules have never seen.
 
 ## Why it can still miss things
 

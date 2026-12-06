@@ -217,6 +217,8 @@ families:
       - '\b(?:few|limited)\s+(?:spots?|places?|seats?|slots?|spaces?|allocations?|units?)\s+(?:left|remain(?:ing)?|available)\b|\b(?:spots?|places?|seats?|slots?|spaces?|allocations?|units?)\s+(?:are\s+|is\s+)?(?:strictly\s+|very\s+|extremely\s+)?limited\b|\blimited\s+(?:spots|places|seats|slots|spaces|allocations?)\b|\blast\s+(?:few|remaining|handful\s+of)\s+(?:\w+\s+)?(?:spots?|places?|seats?|slots?|spaces?|allocations?|units?|tokens?)\b'
       # A clock emoji next to a deadline word.
       - '(?:⏰|⏳|⌛|🚨)\s*(?:last|final|only|hurry|ending|ends|closing|limited|few)\b'
+      # Fear of missing the next one: "Missed PEPE. Get ZORKO", "Missed bitcoin? Buy this".
+      - '\bmissed\s+(?:out\s+on\s+)?(?!(?:it|this|that|the|our|your|a|an)\b)\$?[A-Za-z]{2,12}\s*[.!?,]\s*(?:get|buy|grab)\s+(?!(?:the|a|an|your|our|it)\b)\$?[A-Za-z]{2,12}\b'
     unless:
       - '\bno\s+(?:need\s+to\s+(?:hurry|rush)|rush|hurry)\b|\b(?:don(?:''|’)?t|do\s+not)\s+(?:rush|hurry)\b|\btake\s+your\s+time\b'
 
@@ -226,6 +228,8 @@ families:
   # with the market rules.
   deadline-pressure:
     patterns:
+      # Act before thinking, the strongest push of all: "Don't think about it. Just start."
+      - '\b(?:don(?:''|’)?t|do\s+not)\s+(?:think|overthink|hesitate|wait)(?:\s+(?:about\s+it|twice))?\s*[.!,]?\s*(?:just\s+)?(?:start|buy|invest|trade|jump\s+in|do\s+it|go\s+for\s+it)\b'
       - '\b(?:last|final)\s+(?:chance|call|hours?|days?|orders?|few\s+(?:hours|days|spots|places|seats|slots))\b'
       # A small count left: "only 12 seats left", "only a handful of allocations remain".
       - '\b(?:only|just|a\s+mere|less\s+than|fewer\s+than|under)\s+(?:<<num>>|a\s+handful(?:\s+of)?|a\s+small\s+number\s+of|very\s+few|few|limited)\s+(?:\w+\s+){0,2}?(?:places?|spots?|seats?|slots?|spaces?|allocations?|units?|tickets?|invites?|memberships?|positions?|openings?|tokens?|NFTs?|plots?|apartments?|villas?|whitelist\s+spots?|days?|hours?)\s+(?:are\s+|is\s+)?(?:left|remain(?:ing)?|to\s+go|available|up\s+for\s+grabs|on\s+offer)\b'
@@ -355,8 +359,22 @@ families:
       # Money on autopilot.
       - '\b(?:money|profits?|income|gains|returns|wealth|cash)\s+on\s+autopilot\b|\bset\s+(?:it\s+)?and\s+forget\s+(?:it\s+)?(?:profits?|income|gains|returns?)\b|\b(?:sit|kick)\s+back\s+(?:and|while)\b[^.!?\n]{0,40}\b(?:money|profits?|gains|returns?|cash|income|earnings?)\s+(?:rolls?|flows?|pours?|stacks?|piles?|grows?|comes?)\b|\b(?:just\s+)?(?:tap|click|swipe)\s+(?:a\s+button\s+)?(?:and|to)\s+(?:start\s+)?(?:earn(?:ing)?|profit(?:ing)?|make\s+money|get\s+rich)\b|\bif\s+you\s+can\s+[^.!?\n]{1,30}?\byou\s+can\s+(?:invest|trade|make\s+money|profit|earn)\b'
 
+  # Investing made to sound simple, quick or for anyone: "super-easy crypto trades", "Who said trading was hard?",
+  # "Invest in crypto for as little as £1", "doesn't need a finance degree".
+  trivial-investing:
+    patterns:
+      - '\b(?:simple|quick|fast)\s+(?:and|&)\s+easy\b|\bsuper[- ]easy\b|\beasy\s+(?:and|&)\s+(?:simple|quick|fast)\b'
+      - '\b(?:invest|buy|trade)\w*\s+(?:in\s+)?(?:[\w’''-]+\s+){0,4}?(?:with|in)\s+(?:just\s+)?(?:one|a\s+single|1)\s+(?:click|tap|swipe)\b'
+      - '\b(?:buy|trade|invest\s+in)\s+(?:\d+\+?\s+)?(?:crypto\w*|bitcoin|BTC|ETH|coins?|tokens?|stocks?|shares?)\s+in\s+(?:just\s+|under\s+|only\s+)?(?:minutes|seconds|(?:\d+|five|ten|two|three)\s+(?:minutes|mins|seconds))\b'
+      - '\b(?:buy|invest\s+in)\s+(?:bitcoin|crypto\w*|BTC|ETH)\s+(?:with\s+(?:a\s+)?(?:credit|debit)\s+card\s+)?instantly\b'
+      - '\b(?:crypto\w*|bitcoin|BTC|ETH)\b[^.\n]{0,40}?\bas\s+little\s+as\s+[£$€]\s?\d{1,3}\b|\bas\s+little\s+as\s+[£$€]\s?\d{1,3}\b[^.\n]{0,40}?\b(?:crypto\w*|bitcoin|BTC|ETH)\b'
+      - '\b(?:doesn(?:''|’)?t|does\s+not|don(?:''|’)?t|do\s+not)\s+(?:need|require|take)\s+(?:a\s+)?(?:finance|economics|trading|investing)\s+degree\b'
+      - '\bwho\s+(?:said|says)\s+(?:trading|investing|crypto)\s+(?:was|is|has\s+to\s+be)\s+(?:hard|difficult|complicated)\b|\b(?:trading|investing)\s+(?:shouldn(?:''|’)?t|doesn(?:''|’)?t\s+have\s+to|has\s+never\s+been)\s+(?:be\s+)?(?:this\s+)?(?:simple|easy|easier)\b|\b(?:trading|investing)\s+made\s+(?:simple|easy)\b'
+
   deposit-comparison:
     patterns:
+      # Leaving the bank behind: "There is no point in keeping your money in the bank".
+      - '\bno\s+point\s+(?:in\s+)?(?:keeping|leaving|putting|holding)\s+(?:your\s+)?(?:money|cash|savings)\s+in\s+(?:the|a|your)\s+bank\b'
       - '\b(?:just\s+like|like|as\s+(?:good|safe|secure|reliable|solid|steady|stable|dependable|predictable|sturdy|sound|boring)\s+as|better\s+than|safer\s+than|steadier\s+than|sturdier\s+than|sounder\s+than|more\s+(?:stable|reliable|secure|dependable|predictable|solid)\s+than|less\s+risky\s+than|(?:pays?|earns?|yields?|returns?)\s+(?:more|double|twice|triple|\d+x)\s+(?:than|what)|beats?|beating|outperforms?|outperforming|tops?|trumps?|(?:far|much|way|miles)\s+(?:better|safer|steadier)\s+than|similar\s+to|same\s+as|a\s+(?:better|smarter|safer)\s+(?:alternative|option)\s+to)\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+|putting\s+money\s+in\s+(?:a|the)\s+|money\s+in\s+(?:a|the)\s+)?(?:\w+\s+){0,4}?<<deposit>>'
       # Twice the payout of a deposit: "double the rate of a fixed deposit".
       - '\b(?:twice|double|triple|\d+x)\s+(?:the\s+)?(?:rate|payout|interest|return|yield|income)\s+(?:of|on|from)\s+(?:a\s+|an\s+|the\s+|your\s+|any\s+)?(?:\w+\s+){0,2}?<<deposit>>'
@@ -365,6 +383,10 @@ families:
 
   outcome-promise:
     patterns:
+      # Riches as the outcome: "become the first millionaire in your family".
+      - '\b(?:how\s+(?:do|can|to)\s+(?:you\s+|I\s+)?|you\s+(?:can|could|will|too\s+can)\s+|helps?\s+you\s+)(?:become|becoming)\s+(?:the\s+first\s+|a\s+)?millionaire\b'
+      # A tiny stake shown turning into income: "Invested: $20 Income: $974".
+      - '\binvested\s*:?\s*[£$€]\s?\d[\d,.]*\s*[,|/\-\u2013]?\s*(?:income|profit|returns?|earned|made|now\s+worth)\s*:?\s*[£$€]\s?\d'
       - '\b(?:retire|be\s+debt[- ]free|be\s+mortgage[- ]free|quit\s+your\s+job|become\s+a\s+millionaire|be\s+financially\s+free|reach\s+financial\s+freedom|pay\s+off\s+your\s+mortgage)\s+(?:\w+\s+){0,2}?(?:sooner|earlier|faster|early|years\s+(?:early|earlier|sooner|ahead)|by\s+(?:\d{2}|forty|fifty|fifty-five|sixty))\b'
       # Leave work behind: "fire your boss", "never work again", "live off your dividends".
       - '\bfire\s+your\s+boss\b|\bquit\s+(?:your|the)\s+(?:9[- ]to[- ]5|nine[- ]to[- ]five|day\s+job|rat\s+race)\b|\bnever\s+(?:have\s+to\s+)?work\s+again\b|\b(?:retire|be\s+retired)\s+(?:rich|a\s+millionaire|on\s+a\s+beach)\b|\blive\s+off\s+(?:your\s+)?(?:dividends|passive\s+income|crypto|trading\s+profits)\b|\b(?:become|be)\s+a\s+millionaire\s+(?:by|in|before)\b|\bfinancial\s+freedom\s+(?:in|within|by)\s+<<num>>\s+(?:years?|months?)\b'
