@@ -413,3 +413,28 @@ describe("recheck 7: prices with vaguer borrowing words are flagged or handed ba
     it(`US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).toMatch(/credit card/));
   it("a business card order is not a credit card", () => expect(run("Order 500 business cards for $19.99.", "US").notCovered.join(" ")).not.toMatch(/credit card/));
 });
+
+// Added after the eighth recheck on 6 December 2026: free trials, holiday lets, courtesy cars and finance as a subject.
+describe("recheck 8: everyday prices beside borrowing-like words", () => {
+  const creditIds = (t: string) => ids(t).filter((i) => /credit|representative|approval/.test(i));
+  for (const line of [
+    "Start your free trial. Pay nothing today, then £9.99 a month. Cancel anytime.",
+    "Try Brindle Audio: pay nothing for 30 days, then £7.99 a month.",
+    "Cottages from £399 a week. Book now, pay later with a low deposit.",
+    "Holiday parks: lodges from £299 a week. Pay later with a £30 deposit.",
+    "Car hire from £99 a week. Book now, pay later.",
+    "Service plans from £15 a month. Courtesy loan car included.",
+    "Bookkeeping from £99 a month. We help small businesses with finance, payroll and tax.",
+    "Study accounting and finance from £49 a month with Brindle Online.",
+    "Learn personal finance from £5 a month.",
+  ])
+    it(`no credit finding: ${JSON.stringify(line)}`, () => expect(creditIds(line)).toEqual([]));
+  for (const line of ["Motorbike finance for all credit histories. Payments from £25 a week.", "Caravan finance made easy. Payments from £30 a week."])
+    it(`asks for the example: ${JSON.stringify(line)}`, () => expect(ids(line)).toContain("uk-fca-credit/representative-example-monthly"));
+  for (const line of [
+    "Juniper Gold status: free checked bags, lounge access and 2x miles on every flight.",
+    "Juniper Hotels: earn 3x points on every stay and enjoy airport lounge access.",
+    "Juniper Checking: no annual fee and no foreign transaction fees.",
+  ])
+    it(`no US card note: ${line}`, () => expect(run(line, "US").notCovered.join(" ")).not.toMatch(/credit card/));
+});
