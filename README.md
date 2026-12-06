@@ -27,7 +27,7 @@ Before sign-off, up to five readers (your Chief Compliance Officer, the regulato
 
 **[Try the live demo](https://growth-marketer-builds.github.io/fairpromo/)**. No sign-up, and nothing you paste leaves your browser unless you turn on the optional AI second read.
 
-![The FairPromo front page cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing. Beside it, the list of rules it checks lights up the ones each example was checked against](docs/images/showcase.gif)
+![FairPromo cycling through a LinkedIn post, a newsletter, a video script, a blog for funds and banks, a token press release and a bank web page, each marked up with numbered problems, including dashed lines where a warning is missing.](docs/images/showcase.gif)
 
 **Rules it checks:** FCA (UK) · FCA consumer credit (UK) · SEC and FINRA (US) · Regulation Z (US loans) · MiCA (EU) · ASIC (Australia) · MAS
 (Singapore) · SFC (Hong Kong) · CIRO and CSA (Canada) · CMA (Saudi Arabia) · VARA, DFSA and FSRA
@@ -348,7 +348,7 @@ FairPromo was called PromoProof until December 2026. It was renamed so it is not
 
 ## Built with Claude Code
 
-FairPromo was built with [Claude Code](https://claude.com/claude-code). The maintainer chose the
+FairPromo was built with [Claude Code](https://claude.com/claude-code). I chose the
 problem, the people it is for, the scope and the bar every rule source has to meet, and reviewed each
 change. Claude Code wrote most of the code and first drafts. The commits show the work as it happened.
 
